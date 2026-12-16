@@ -1,7 +1,6 @@
 import { Box } from "@mui/material";
 import {
   Meta,
-  ResultTile,
   RowItem,
   RowList,
   Section,
@@ -12,6 +11,7 @@ import type { BotLadderState, LadderState } from "@/lib/bots";
 import { BotMark } from "./BotMark";
 import { ladderGameHref } from "./hooks";
 import { recordWords, shortDate, unlockHint } from "./labels";
+import { RecordMarks } from "./RecordMarks";
 
 const Name = ({ state }: { state: BotLadderState }) => (
   <>
@@ -29,44 +29,10 @@ const Name = ({ state }: { state: BotLadderState }) => (
   </>
 );
 
-/** Small W, D and L counts; only the non-zero ones. */
-function RecordMarks({ state }: { state: BotLadderState }) {
-  const { wins, draws, losses, games } = state.record;
-  if (!games) return null;
-  return (
-    <Box
-      component="span"
-      aria-label={recordWords(state.record)}
-      sx={{
-        display: "inline-flex",
-        gap: "var(--space-sm)",
-        fontVariantNumeric: "tabular-nums",
-        color: "var(--color-ink-2)",
-        fontWeight: 500,
-      }}
-    >
-      {(
-        [
-          ["win", wins],
-          ["draw", draws],
-          ["loss", losses],
-        ] as const
-      )
-        .filter(([, n]) => n > 0)
-        .map(([outcome, n]) => (
-          <Box
-            key={outcome}
-            component="span"
-            aria-hidden
-            sx={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
-          >
-            <ResultTile outcome={outcome} size={20} />
-            {n}
-          </Box>
-        ))}
-    </Box>
-  );
-}
+const showOnPhone = {
+  display: "none",
+  "@media (max-width: 599px)": { display: "inline" },
+};
 
 const hideOnPhone = { "@media (max-width: 599px)": { display: "none" } };
 
@@ -125,7 +91,7 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
                     current ? (
                       <>
                         <Box component="span" sx={hideOnPhone}>
-                          <RecordMarks state={state} />
+                          <RecordMarks record={state.record} />
                         </Box>
                         <StatusChip label="Up next" variant="accent" />
                       </>
@@ -178,7 +144,7 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
       >
         {beaten.length === 0 ? (
           <Meta style={{ margin: 0 }}>
-            Nobody yet. Win a best of three against{" "}
+            Nobody yet. Win a game against{" "}
             {ladder.bots.find((b) => b.status === "current")?.bot.name ??
               "the first opponent"}{" "}
             and they move down here.
@@ -191,11 +157,18 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
                 href={ladderGameHref(state.bot.id)}
                 leading={<BotMark botId={state.bot.id} size={40} />}
                 title={<Name state={state} />}
-                meta={`Beaten ${shortDate(state.beatenAt)}`}
+                meta={
+                  <>
+                    {`Beaten ${shortDate(state.beatenAt)}`}
+                    <Box component="span" sx={showOnPhone}>
+                      {`. ${recordWords(state.record) ?? ""}`}
+                    </Box>
+                  </>
+                }
                 trailing={
                   <>
                     <Box component="span" sx={hideOnPhone}>
-                      <RecordMarks state={state} />
+                      <RecordMarks record={state.record} />
                     </Box>
                     <Box
                       component="span"

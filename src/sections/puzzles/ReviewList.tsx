@@ -79,8 +79,10 @@ export function ReviewList({ cards, mistakes, currentId }: ReviewListProps) {
                     Your <MoveText san={mine.playedSan} side={mine.ownerSide} />{" "}
                     against {mine.opponent}
                   </>
-                ) : (
+                ) : card.rating && card.rating > 0 ? (
                   `Puzzle rated ${card.rating}`
+                ) : (
+                  "Puzzle"
                 )
               }
               meta={`Missed ${card.lapses} ${

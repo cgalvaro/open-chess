@@ -18,7 +18,6 @@ import {
   LadderGame,
   LadderResult,
   LadderState,
-  MatchOutcome,
   PlayerColor,
   resultPoints,
 } from "./match";
@@ -61,8 +60,6 @@ export interface RecordedLadderGame {
   ratingEvent?: RatingEvent;
   ratingBefore: Glicko2Rating;
   ratingAfter: Glicko2Rating;
-  /** Set when this game decided the match. */
-  matchOutcome?: MatchOutcome;
   /** True when this game beat the bot for the first time. */
   newlyBeaten: boolean;
   /** Ladder state after this game. */
@@ -70,17 +67,6 @@ export interface RecordedLadderGame {
   /** False when a record with this id already existed (nothing written). */
   created: boolean;
 }
-
-/** Whether a game decided the match, from the bot's ladder state before and after it. */
-const matchOutcomeOf = (
-  before: { matchesWon: number; matchesLost: number },
-  after: { matchesWon: number; matchesLost: number }
-): MatchOutcome | undefined =>
-  after.matchesWon > before.matchesWon
-    ? "won"
-    : after.matchesLost > before.matchesLost
-      ? "lost"
-      : undefined;
 
 const scoreOf = (result: LadderResult): Score => resultPoints(result) as Score;
 
@@ -106,7 +92,7 @@ export const buildLadderGame = (
 /**
  * Stores a finished ladder game and the resulting play rating change.
  * Returns what the result screen needs: the rating before and after, whether
- * the match was decided and the new ladder state.
+ * the bot was beaten and the new ladder state.
  */
 export const recordLadderGame = async (
   finished: FinishedLadderGame
@@ -138,7 +124,7 @@ export const recordLadderGame = async (
         }
       : ratingBefore;
     // Replay the ladder up to this game, so a result screen rebuilt after a
-    // reload still shows the match line and the match outcome this game made.
+    // reload still shows the record and whether this game beat the bot.
     const upTo = existingGames.filter((r) => r.data.at <= previous.data.at);
     const without = upTo.filter((r) => r.id !== id);
     const ladderBefore = deriveLadderState(without);
@@ -151,7 +137,6 @@ export const recordLadderGame = async (
       ratingEvent: event,
       ratingBefore,
       ratingAfter,
-      matchOutcome: matchOutcomeOf(botPrev, botNext),
       newlyBeaten: botPrev.status !== "beaten" && botNext.status === "beaten",
       ladder: ladderAfter,
       created: false,
@@ -182,9 +167,7 @@ export const recordLadderGame = async (
       deviceId: "",
     },
   ]);
-  const botBefore = before.bots.find((b) => b.bot.id === bot.id)!;
   const botAfter = ladder.bots.find((b) => b.bot.id === bot.id)!;
-  const matchOutcome = matchOutcomeOf(botBefore, botAfter);
 
   return {
     id,
@@ -196,7 +179,6 @@ export const recordLadderGame = async (
       volatility: current.volatility,
     },
     ratingAfter: after,
-    matchOutcome,
     newlyBeaten: !wasBeaten && botAfter.status === "beaten",
     ladder,
     created: true,

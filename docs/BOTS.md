@@ -1,6 +1,6 @@
 # Bots and the ladder
 
-The bot engines, the ladder roster, the match rules and the recording of results live in `src/lib/bots`. This is library code only; the UI is built on top of it. Import everything from `@/lib/bots`.
+The bot engines, the ladder roster, the ladder rules and the recording of results live in `src/lib/bots`. This is library code only; the UI is built on top of it. Import everything from `@/lib/bots`.
 
 ## The interface
 
@@ -235,20 +235,19 @@ npx tsx scripts/calibration/placeQuality.ts q*.json m*.json
 
 Each entry also has a one-line `description` and the `habit` the player has to beat. Ids are stored with every game: never rename them.
 
-## Match rules
+## Ladder rules
 
-Pure functions in `match.ts`:
+Pure functions in `match.ts`. Every ladder game stands alone:
 
-- Best of three against the current bot. A win is 1, a draw 0.5.
-- In the first three games a match ends when one side has 2 points, or after game three when the scores differ.
-- Tied 1.5 to 1.5 after three games: one more game, repeated until a game is decisive.
-- Winning a match beats the bot and unlocks the next. Losing starts a new match.
+- Winning one ladder game against the current bot beats it and unlocks the next. A draw or a loss unlocks nothing: the player meets the current bot again.
+- Each bot keeps a record, `wins`, `draws` and `losses`, counted from every stored game against it (ladder and friendly games alike).
 - Colours alternate game by game against each bot; the first game is with White.
-- `deriveLadderState(records)` computes everything from the stored games, sorted by time then id, so two devices always agree: per bot `status` (`locked`, `current`, `beaten`), `playable`, `record`, `matchesWon`, `matchesLost`, the open `match` (results, scores, `phase`), `nextColor`, `beatenAt`; plus `currentId`, `beaten` and `complete`.
+- `deriveLadderState(records)` computes everything from the stored games, sorted by time then id, so two devices always agree: per bot `status` (`locked`, `current`, `beaten`), `playable`, `record`, `gameNumber` (the next game against the bot), `nextColor`, `beatenAt` (end of the first won game); plus `currentId`, `beaten` and `complete`.
+- Games stored under the earlier best-of-three rules read the same way, with nothing migrated: a bot is beaten as soon as any stored game against it was won. Bots beaten then stay beaten, and a bot with an earlier win in an unfinished or lost match is now beaten too.
 
 ## Recording results
 
-`recordLadderGame({ botId, playerColor, result, at?, reason?, plies?, gameUid?, id? })` writes one immutable record to `ladderGames` and one immutable `ratingEvents` record (kind `"play"`, source `"ladder"`, ref the game record id, opponent the bot's Elo with deviation 60). It returns the rating before and after, whether this game decided the match, whether the bot was newly beaten and the new ladder state. Pass a stable `id` (for example the saved game uid) to make it idempotent.
+`recordLadderGame({ botId, playerColor, result, at?, reason?, plies?, gameUid?, id? })` writes one immutable record to `ladderGames` and one immutable `ratingEvents` record (kind `"play"`, source `"ladder"`, ref the game record id, opponent the bot's Elo with deviation 60). It returns the rating before and after, whether the bot was newly beaten and the new ladder state. Pass a stable `id` (for example the saved game uid) to make it idempotent.
 
 Hooks for the UI, re-rendering on sync, import and other tabs:
 
@@ -259,7 +258,7 @@ Hooks for the UI, re-rendering on sync, import and other tabs:
 
 - Random numbers: the bots (book choice, thinking delay, Maia sampling) use the seeded generator of `src/lib/rng.ts` (mulberry32), which moved there from the Daro folder when B1f removed the TypeScript engine; same sequence as before.
 
-- `npx vitest run src/lib/bots`: every bot plays a legal move in 30 varied positions (Daro at three levels, in process on the committed WebAssembly build: `createInlineDaroEngine` in `testing.ts`, Stockfish through a fake engine, Maia through a stub session and, separately, the real model), encoding, masking, sampling, book, thinking delay, asset cache, worker client, match rules, recording with fake-indexeddb and the hooks.
+- `npx vitest run src/lib/bots`: every bot plays a legal move in 30 varied positions (Daro at three levels, in process on the committed WebAssembly build: `createInlineDaroEngine` in `testing.ts`, Stockfish through a fake engine, Maia through a stub session and, separately, the real model), encoding, masking, sampling, book, thinking delay, asset cache, worker client, ladder rules, recording with fake-indexeddb and the hooks.
 - `scripts/maia/reference-maia2.py`: the Python reference from the MIT Maia-2 code (writes `src/lib/bots/maia/maia2.reference.json`).
 - `scripts/maia/validate-maia2.ts`: legality, Stockfish loss by rating and timing over about 210 positions (needs `STOCKFISH_PATH`).
 - `scripts/maia/calibratePredict.ts`: Maia as a player for the calibration script.

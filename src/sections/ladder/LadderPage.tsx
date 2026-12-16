@@ -43,10 +43,10 @@ export default function LadderPage() {
         title="Play"
         description={
           loading
-            ? "Ten opponents from 600 to 2200. Win a best of three to unlock the next."
+            ? "Ten opponents from 600 to 2200. Win a game to unlock the next."
             : ladder.complete
               ? "You beat all ten opponents. Friendly games keep your rating honest."
-              : `Ten opponents from 600 to 2200. Win a best of three to unlock the next; ${ladder.beaten} beaten so far.`
+              : `Ten opponents from 600 to 2200. Win a game to unlock the next; ${ladder.beaten} beaten so far.`
         }
         actions={
           <Button

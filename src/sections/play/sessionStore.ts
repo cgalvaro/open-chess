@@ -101,16 +101,11 @@ export const finalizeSession = async (
     outcome.ratingAfter = recorded.ratingAfter.rating;
     // A repeat call (created false) keeps what the first call saw, unless that
     // call never got to save it (a reload before the result screen): then the
-    // replayed ladder fills the match line in.
-    if (recorded.created || (!outcome.matchOutcome && !outcome.matchResults)) {
-      outcome.matchOutcome = recorded.matchOutcome;
+    // replayed ladder fills the record in.
+    if (recorded.created || !outcome.record) {
       outcome.newlyBeaten = recorded.newlyBeaten;
       const bot = recorded.ladder.bots.find((b) => b.bot.id === session.botId);
-      if (bot && !recorded.matchOutcome) {
-        outcome.matchResults = bot.match.results;
-        outcome.playerScore = bot.match.playerScore;
-        outcome.botScore = bot.match.botScore;
-      }
+      if (bot) outcome.record = bot.record;
     }
   }
 

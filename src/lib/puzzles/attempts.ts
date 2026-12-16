@@ -9,8 +9,11 @@ export interface PuzzleAttempt {
   v: 1;
   puzzleId: string;
   source: PuzzleSource;
-  /** Puzzle rating at the time (Lichess) or 0 for unrated puzzles. */
-  rating: number;
+  /**
+   * Puzzle rating (Lichess puzzles only). Absent for the owner's own mistakes,
+   * which have no rating. Older records stored 0 there; `attemptsOf` drops it.
+   */
+  rating?: number;
   solved: boolean;
   /** Why a failed attempt failed. */
   failure?: "wrong" | "hint" | "solution";
@@ -35,8 +38,22 @@ const isAttempt = (a: unknown): a is PuzzleAttempt => {
   return !!d && typeof d.puzzleId === "string" && typeof d.at === "string";
 };
 
+/** A usable puzzle rating, or undefined for missing, zero or invalid values. */
+export const validPuzzleRating = (r: unknown): number | undefined =>
+  typeof r === "number" && Number.isFinite(r) && r > 0 ? r : undefined;
+
+/** Attempts with an unusable rating (old records stored 0) lose that field. */
 export const attemptsOf = (list: readonly AttemptLike[]): PuzzleAttempt[] =>
-  list.map(unwrap).filter(isAttempt);
+  list
+    .map(unwrap)
+    .filter(isAttempt)
+    .map((a) => {
+      if (validPuzzleRating(a.rating) !== undefined) return a;
+      if (!("rating" in a)) return a;
+      const { rating: _unused, ...rest } = a;
+      void _unused;
+      return rest;
+    });
 
 /** Every puzzle id the owner has tried, to keep them out of new picks. */
 export const attemptedIds = (list: readonly AttemptLike[]): Set<string> =>

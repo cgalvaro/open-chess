@@ -29,6 +29,7 @@ import {
   puzzleCardsOf,
   puzzleLoader,
   puzzleRating,
+  validPuzzleRating,
   puzzleRatingEvent,
   schedulePuzzleCard,
   targetRating,
@@ -100,7 +101,9 @@ export const pickNextPuzzle = async (ctx: PickContext): Promise<PickResult> => {
       const puzzle =
         card.source === "mine"
           ? ctx.mistakes.find((m) => m.id === card.puzzleId)
-          : await findLichessPuzzle(card.puzzleId, card.rating);
+          : validPuzzleRating(card.rating) === undefined
+            ? undefined
+            : await findLichessPuzzle(card.puzzleId, card.rating as number);
       if (puzzle) return { kind: "puzzle", puzzle, card };
     }
     return { kind: "none" };
@@ -177,7 +180,9 @@ export const recordPuzzleResult = async (
     v: 1,
     puzzleId: puzzle.id,
     source,
-    rating: puzzle.rating,
+    ...(validPuzzleRating(puzzle.rating) !== undefined
+      ? { rating: puzzle.rating }
+      : {}),
     solved,
     ...(input.failure ? { failure: input.failure } : {}),
     first,

@@ -25,7 +25,6 @@ const session = (over: Partial<PlaySession> = {}): PlaySession => ({
   playerName: "daro",
   playerRating: 812.4,
   moves: [],
-  matchNumber: 1,
   gameNumber: 2,
   startedAt: "2026-12-15T10:00:00.000Z",
   ...over,
@@ -101,7 +100,7 @@ describe("detectEnd", () => {
 });
 
 describe("pgnHeaders", () => {
-  it("names the ladder match and game", () => {
+  it("names the ladder opponent and the game number", () => {
     const h = Object.fromEntries(
       pgnHeaders(session(), {
         result: "win",
@@ -110,10 +109,10 @@ describe("pgnHeaders", () => {
       })
     );
     expect(h).toMatchObject({
-      Event: "Open Chess ladder, Pip match 1",
+      Event: "Open Chess ladder, Pip",
       Site: "Open Chess",
       Date: "2026.12.15",
-      Round: "1.2",
+      Round: "2",
       White: "daro",
       Black: "Pip",
       Result: "1-0",

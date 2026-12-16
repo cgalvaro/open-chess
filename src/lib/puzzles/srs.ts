@@ -17,8 +17,8 @@ export interface PuzzleCard {
   kind: typeof PUZZLE_CARD_KIND;
   puzzleId: string;
   source: PuzzleSource;
-  /** Puzzle rating, so the right band file can be loaded again. */
-  rating: number;
+  /** Puzzle rating, so the right band file can be loaded again (Lichess only). */
+  rating?: number;
   /** 1..PUZZLE_SRS_INTERVALS_DAYS.length; the interval index plus one. */
   box: number;
   /** ISO time from which the card is due (local midnight). */
@@ -51,7 +51,7 @@ export const localMidnightAfter = (now: Date, days: number): Date =>
 export interface CardResult {
   puzzleId: string;
   source: PuzzleSource;
-  rating: number;
+  rating?: number;
   /** Clean solve: no wrong move, no hint, no shown solution. */
   solved: boolean;
 }
@@ -73,7 +73,7 @@ export const schedulePuzzleCard = (
       kind: PUZZLE_CARD_KIND,
       puzzleId: result.puzzleId,
       source: result.source,
-      rating: result.rating,
+      ...(result.rating && result.rating > 0 ? { rating: result.rating } : {}),
       box: 1,
       due: localMidnightAfter(now, PUZZLE_SRS_INTERVALS_DAYS[0]).toISOString(),
       lapses: (existing?.lapses ?? 0) + 1,

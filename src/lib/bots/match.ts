@@ -1,17 +1,17 @@
-// Ladder match rules as pure functions over stored game results.
+// Ladder rules as pure functions over stored game results.
 //
 // Rules:
-// - The player meets each bot in best-of-three matches. Draws count half.
-// - Within the first three games a match ends as soon as one side has 2
-//   points, or after game three when the scores differ.
-// - Tied after three games (1.5 to 1.5): one more game, again and again,
-//   until a game is decisive (the decider is replayed).
-// - Winning a match beats the bot and unlocks the next one. Losing a match
-//   starts a new match against the same bot.
+// - Every ladder game stands alone. Winning one game against the current bot
+//   beats it and unlocks the next. Draws and losses unlock nothing: the
+//   player simply meets the current bot again.
+// - A per-bot record (wins, draws, losses) counts every stored game against
+//   the bot, ladder and friendly alike.
 // - Colours alternate game by game against each bot; the first game ever
 //   against a bot is played with White.
 // - Ladder state is derived from all stored ladder games (any device, any
-//   order), never kept as a running counter.
+//   order), never kept as a running counter. Games from the best-of-three
+//   era are read the same way: a bot is beaten when any stored game against
+//   it was won, so earlier progress stays and nothing is migrated.
 
 import type { StoredRecord } from "@/lib/storage/types";
 import { LADDER, LadderBot } from "./ladder";
@@ -41,73 +41,6 @@ export interface LadderGame {
 export const resultPoints = (result: LadderResult): number =>
   result === "win" ? 1 : result === "draw" ? 0.5 : 0;
 
-export type MatchOutcome = "won" | "lost";
-
-export interface MatchState {
-  /** 1 for the first match against this bot. */
-  number: number;
-  results: LadderResult[];
-  playerScore: number;
-  botScore: number;
-  /** "decider" once the match was tied after three games. */
-  phase: "regular" | "decider";
-  /** Set when the match is over. */
-  outcome?: MatchOutcome;
-}
-
-const emptyMatch = (number: number): MatchState => ({
-  number,
-  results: [],
-  playerScore: 0,
-  botScore: 0,
-  phase: "regular",
-});
-
-/** Outcome of a match from its results so far, or undefined if still open. */
-export const matchOutcome = (
-  results: readonly LadderResult[]
-): MatchOutcome | undefined => {
-  let player = 0;
-  let bot = 0;
-  for (let i = 0; i < results.length; i++) {
-    const p = resultPoints(results[i]);
-    player += p;
-    bot += 1 - p;
-    const games = i + 1;
-    if (games <= 3) {
-      if (player >= 2 && player > bot) return "won";
-      if (bot >= 2 && bot > player) return "lost";
-      if (games === 3 && player !== bot) return player > bot ? "won" : "lost";
-    } else if (player !== bot) {
-      return player > bot ? "won" : "lost";
-    }
-  }
-  return undefined;
-};
-
-/** Adds one game to an open match and returns the new match state. */
-export const addToMatch = (
-  match: MatchState,
-  result: LadderResult
-): MatchState => {
-  const results = [...match.results, result];
-  const p = resultPoints(result);
-  const playerScore = match.playerScore + p;
-  const botScore = match.botScore + (1 - p);
-  const outcome = matchOutcome(results);
-  return {
-    number: match.number,
-    results,
-    playerScore,
-    botScore,
-    phase:
-      results.length > 3 || (results.length === 3 && !outcome)
-        ? "decider"
-        : "regular",
-    outcome,
-  };
-};
-
 export interface GameRecord {
   wins: number;
   draws: number;
@@ -124,13 +57,11 @@ export interface BotLadderState {
   playable: boolean;
   /** All games against this bot. */
   record: GameRecord;
-  matchesWon: number;
-  matchesLost: number;
-  /** The match in progress, or a fresh one when the last match ended. */
-  match: MatchState;
+  /** Number of the next game against this bot (1 for the first). */
+  gameNumber: number;
   /** Colour the player gets in the next game against this bot. */
   nextColor: PlayerColor;
-  /** When the bot was first beaten (ISO). */
+  /** When the bot was first beaten, the end of the first won game (ISO). */
   beatenAt?: string;
 }
 
@@ -189,9 +120,7 @@ export const deriveLadderState = (
   for (const bot of roster) {
     perBot.set(bot.id, {
       record: { wins: 0, draws: 0, losses: 0, games: 0 },
-      matchesWon: 0,
-      matchesLost: 0,
-      match: emptyMatch(1),
+      gameNumber: 1,
       nextColor: "white",
     });
   }
@@ -200,21 +129,13 @@ export const deriveLadderState = (
     const s = perBot.get(game.botId);
     if (!s) continue;
     s.record.games++;
-    if (game.result === "win") s.record.wins++;
-    else if (game.result === "draw") s.record.draws++;
+    if (game.result === "win") {
+      s.record.wins++;
+      s.beatenAt ??= game.at;
+    } else if (game.result === "draw") s.record.draws++;
     else s.record.losses++;
     s.nextColor = game.playerColor === "white" ? "black" : "white";
-    const match = addToMatch(s.match, game.result);
-    if (match.outcome === "won") {
-      s.matchesWon++;
-      s.beatenAt ??= game.at;
-      s.match = emptyMatch(match.number + 1);
-    } else if (match.outcome === "lost") {
-      s.matchesLost++;
-      s.match = emptyMatch(match.number + 1);
-    } else {
-      s.match = match;
-    }
+    s.gameNumber = s.record.games + 1;
   }
 
   let currentId: string | undefined;
@@ -222,7 +143,7 @@ export const deriveLadderState = (
   let previousBeaten = true;
   const bots = roster.map((bot): BotLadderState => {
     const s = perBot.get(bot.id)!;
-    const isBeaten = s.matchesWon > 0;
+    const isBeaten = s.record.wins > 0;
     let status: BotStatus;
     if (isBeaten) status = "beaten";
     else if (previousBeaten && currentId === undefined) {
@@ -236,11 +157,3 @@ export const deriveLadderState = (
 
   return { bots, currentId, beaten, complete: beaten === roster.length };
 };
-
-/** "1.5 to 0.5", for a status line. */
-export const formatMatchScore = (
-  match: Pick<MatchState, "playerScore" | "botScore">
-) => `${formatPoints(match.playerScore)} to ${formatPoints(match.botScore)}`;
-
-const formatPoints = (x: number) =>
-  Number.isInteger(x) ? String(x) : `${Math.floor(x)}.5`;

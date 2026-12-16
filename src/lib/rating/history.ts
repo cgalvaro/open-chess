@@ -53,6 +53,11 @@ export interface RatingHistoryOptions extends Partial<Glicko2Options> {
   periodDays?: number;
   /** Deviation above which a rating is shown as provisional. Default 110. */
   provisionalDeviation?: number;
+  /**
+   * Largest rating change one result may cause, in points. The change is cut
+   * to this size when Glicko-2 would move the rating further. Unset: no cap.
+   */
+  maxRatingChange?: number;
 }
 
 const DAY_MS = 86_400_000;
@@ -179,7 +184,13 @@ export const createRatingEvent = (
     if (elapsed > 0)
       start = inflateDeviation(before, elapsed / periodDays, options);
   }
-  const after = rateGame(start, result.opponent, result.score, options);
+  let after = rateGame(start, result.opponent, result.score, options);
+  const cap = options.maxRatingChange;
+  if (cap !== undefined && cap >= 0) {
+    const change = after.rating - before.rating;
+    if (Math.abs(change) > cap)
+      after = { ...after, rating: before.rating + Math.sign(change) * cap };
+  }
   const event: RatingEvent = {
     kind: result.kind,
     at,

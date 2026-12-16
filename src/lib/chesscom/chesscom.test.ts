@@ -337,3 +337,21 @@ describe("getChessComAccountSummary", () => {
     ).rejects.toMatchObject({ code: "not-found" });
   });
 });
+
+describe("getChessComAccountSummary tactics", () => {
+  const url = "https://api.chess.com/pub/player/casey_rook/stats";
+  it("reads the tactics peak and lowest", async () => {
+    const { fetch } = fakeFetch({
+      [url]: {
+        body: {
+          tactics: {
+            highest: { rating: 1830, date: 1700000000 },
+            lowest: { rating: 1010, date: 1600000000 },
+          },
+        },
+      },
+    });
+    const s = await getChessComAccountSummary({ username: OWNER, fetch });
+    expect(s.tactics).toEqual({ highest: 1830, lowest: 1010 });
+  });
+});

@@ -20,7 +20,7 @@ const game = (
 const player = { name: "You", rating: 812 };
 
 describe("ladderSession", () => {
-  it("starts game 1 of match 1 with White against the current bot", () => {
+  it("starts game 1 with White against the current bot", () => {
     const state = deriveLadderState([]);
     const s = ladderSession(state.bots[0], player, "u", "2026-12-15T10:00:00Z");
     expect(s).toMatchObject({
@@ -30,29 +30,39 @@ describe("ladderSession", () => {
       opponentName: "Pip",
       opponentElo: 600,
       playerColor: "white",
-      matchNumber: 1,
       gameNumber: 1,
       moves: [],
     });
   });
 
-  it("alternates colours and counts games inside the match", () => {
+  it("alternates colours and counts games against the bot", () => {
     const state = deriveLadderState([
-      game("pip", "win", "white", "2026-12-15T10:00:00Z"),
+      game("pip", "draw", "white", "2026-12-15T10:00:00Z"),
     ]);
     const s = ladderSession(state.bots[0], player, "u", "t");
+    expect(s.mode).toBe("ladder");
     expect(s.playerColor).toBe("black");
     expect(s.gameNumber).toBe(2);
+    // A draw or a loss keeps the bot current; the colours keep alternating.
+    const again = deriveLadderState([
+      game("pip", "draw", "white", "2026-12-15T10:00:00Z"),
+      game("pip", "loss", "black", "2026-12-15T11:00:00Z"),
+    ]);
+    const t = ladderSession(again.bots[0], player, "u", "t");
+    expect(t).toMatchObject({
+      mode: "ladder",
+      playerColor: "white",
+      gameNumber: 3,
+    });
   });
 
   it("makes a friendly game against a beaten bot", () => {
     const state = deriveLadderState([
       game("pip", "win", "white", "2026-12-15T10:00:00Z"),
-      game("pip", "win", "black", "2026-12-15T11:00:00Z"),
     ]);
     const s = ladderSession(state.bots[0], player, "u", "t");
     expect(s.mode).toBe("friendly");
-    expect(s.matchNumber).toBeUndefined();
+    expect(s.gameNumber).toBeUndefined();
     expect(ladderSession(state.bots[1], player, "u", "t").mode).toBe("ladder");
   });
 });

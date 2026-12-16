@@ -19,6 +19,8 @@ export interface ChessComAccountSummary {
   suggestedPlayRating?: number;
   /** Which class the suggestion came from. */
   suggestedFrom?: ChessComTimeClass;
+  /** Tactics trainer ratings (peak and lowest), when the account has used it. */
+  tactics?: { highest?: number; lowest?: number };
 }
 
 interface StatsBlock {
@@ -54,6 +56,17 @@ export const getChessComAccountSummary = async (
         draw: Number(rec.draw) || 0,
       };
     }
+  }
+  const tac = data?.tactics as
+    | { highest?: { rating?: unknown }; lowest?: { rating?: unknown } }
+    | undefined;
+  const highest = num(tac?.highest?.rating);
+  const lowest = num(tac?.lowest?.rating);
+  if (highest !== undefined || lowest !== undefined) {
+    summary.tactics = {
+      ...(highest !== undefined ? { highest } : {}),
+      ...(lowest !== undefined ? { lowest } : {}),
+    };
   }
   const from = CLASSES.find((c) => summary.ratings[c] !== undefined);
   if (from) {

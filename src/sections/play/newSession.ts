@@ -66,8 +66,7 @@ export const ladderSession = (
     moves: [],
     ...(ladder
       ? {
-          matchNumber: state.match.number,
-          gameNumber: state.match.results.length + 1,
+          gameNumber: state.gameNumber,
         }
       : {}),
     startedAt: now,

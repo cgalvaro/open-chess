@@ -42,14 +42,7 @@ export {
   ladderIndex,
 } from "./ladder";
 export type { CreateBotOptions, LadderBot } from "./ladder";
-export {
-  addToMatch,
-  deriveLadderState,
-  formatMatchScore,
-  matchOutcome,
-  resultPoints,
-  sortLadderGames,
-} from "./match";
+export { deriveLadderState, resultPoints, sortLadderGames } from "./match";
 export type {
   BotLadderState,
   BotStatus,
@@ -57,8 +50,6 @@ export type {
   LadderGame,
   LadderResult,
   LadderState,
-  MatchOutcome,
-  MatchState,
   PlayerColor,
 } from "./match";
 export {

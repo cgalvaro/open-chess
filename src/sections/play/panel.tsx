@@ -24,8 +24,8 @@ import {
 } from "@/components/ui";
 import { getLadderBot, MAIA_DOWNLOAD_MB, useLadderState } from "@/lib/bots";
 import { BotMark } from "@/sections/ladder/BotMark";
-import { colorWord, matchLine, signed } from "@/sections/ladder/labels";
-import { MatchStrip } from "@/sections/ladder/MatchStrip";
+import { colorWord, recordLine, signed } from "@/sections/ladder/labels";
+import { RecordMarks } from "@/sections/ladder/RecordMarks";
 import { recapActions } from "./endActions";
 import PlayMoves from "./moves";
 import { ENGINE_NAMES, substituteEngines } from "./newSession";
@@ -40,7 +40,7 @@ const MB = 1_000_000;
 function GameHeader({ session }: { session: PlaySession }) {
   const context =
     session.mode === "ladder"
-      ? `Ladder match ${session.matchNumber ?? 1}, game ${session.gameNumber ?? 1}`
+      ? `Ladder game ${session.gameNumber ?? 1}`
       : session.mode === "friendly"
         ? "Friendly game, rated"
         : "Custom game, not rated";
@@ -212,7 +212,7 @@ function EngineBlock({
   return null;
 }
 
-/** Whose move, check, the match so far, the habit to beat, take back and resign. */
+/** Whose move, check, your record against the bot, the habit to beat, take back and resign. */
 function InGame({
   session,
   controller,
@@ -277,7 +277,7 @@ function InGame({
         </Box>
       )}
 
-      {session.mode === "ladder" && botState && (
+      {session.mode !== "custom" && botState && (
         <Box
           sx={{
             display: "flex",
@@ -286,11 +286,7 @@ function InGame({
             flexWrap: "wrap",
           }}
         >
-          <MatchStrip
-            results={botState.match.results}
-            size={26}
-            label={`Match ${botState.match.number}: ${matchLine(botState.match, session.opponentName)}`}
-          />
+          <RecordMarks record={botState.record} size={26} />
           <Box
             component="span"
             sx={{
@@ -299,7 +295,7 @@ function InGame({
               fontWeight: 500,
             }}
           >
-            {matchLine(botState.match, session.opponentName)}
+            {recordLine(botState.record)}
           </Box>
         </Box>
       )}
@@ -361,7 +357,7 @@ function InGame({
         <DialogContent>
           <DialogContentText>
             {session.mode === "ladder"
-              ? `It counts as a loss in your match against ${session.opponentName} and for your rating.`
+              ? `It counts as a loss against ${session.opponentName} in your record and for your rating.`
               : session.mode === "friendly"
                 ? "It counts as a loss for your rating. The ladder does not change."
                 : "The game is saved as a loss. Custom games are not rated."}
@@ -392,7 +388,7 @@ function InGame({
   );
 }
 
-/** The end: result, rating change, match state and what to do next. */
+/** The end: result, rating change, record and what to do next. */
 function Recap({
   session,
   controller,
@@ -412,7 +408,7 @@ function Recap({
     !!reviewHref
   );
 
-  const { matchText, next, nextBot } = recapActions(session);
+  const { statusText, record, next, nextBot } = recapActions(session);
 
   const ratingDelta =
     outcome?.ratingAfter !== undefined && outcome.ratingBefore !== undefined
@@ -443,7 +439,7 @@ function Recap({
           </Box>
         </Box>
 
-        {(session.mode !== "custom" || matchText) && (
+        {session.mode !== "custom" && (
           <Box
             sx={{
               display: "flex",
@@ -451,53 +447,51 @@ function Recap({
               gap: "var(--space-md) var(--space-2xl)",
             }}
           >
-            {session.mode !== "custom" && (
-              <Box sx={{ display: "grid", gap: "4px" }}>
+            <Box sx={{ display: "grid", gap: "4px" }}>
+              <Box
+                sx={{
+                  fontSize: "var(--text-xs)",
+                  color: "var(--color-muted)",
+                }}
+              >
+                Play rating
+              </Box>
+              {outcome?.ratingAfter !== undefined ? (
                 <Box
                   sx={{
-                    fontSize: "var(--text-xs)",
-                    color: "var(--color-muted)",
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: "var(--space-xs)",
+                    fontVariantNumeric: "tabular-nums",
                   }}
                 >
-                  Play rating
-                </Box>
-                {outcome?.ratingAfter !== undefined ? (
                   <Box
+                    component="span"
                     sx={{
-                      display: "flex",
-                      alignItems: "baseline",
-                      gap: "var(--space-xs)",
-                      fontVariantNumeric: "tabular-nums",
+                      fontFamily: "var(--font-display)",
+                      fontSize: "var(--text-xl)",
+                      fontWeight: 600,
+                      color: "var(--color-ink)",
                     }}
                   >
+                    {Math.round(outcome.ratingAfter)}
+                  </Box>
+                  {ratingDelta !== undefined && (
                     <Box
                       component="span"
-                      sx={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "var(--text-xl)",
-                        fontWeight: 600,
-                        color: "var(--color-ink)",
-                      }}
+                      sx={{ fontWeight: 600, color: "var(--color-ink-2)" }}
                     >
-                      {Math.round(outcome.ratingAfter)}
+                      {signed(ratingDelta)}
                     </Box>
-                    {ratingDelta !== undefined && (
-                      <Box
-                        component="span"
-                        sx={{ fontWeight: 600, color: "var(--color-ink-2)" }}
-                      >
-                        {signed(ratingDelta)}
-                      </Box>
-                    )}
-                  </Box>
-                ) : (
-                  <Meta style={{ margin: 0 }}>
-                    {controller.finalizing ? "Saving" : "Not recorded"}
-                  </Meta>
-                )}
-              </Box>
-            )}
-            {matchText && (
+                  )}
+                </Box>
+              ) : (
+                <Meta style={{ margin: 0 }}>
+                  {controller.finalizing ? "Saving" : "Not recorded"}
+                </Meta>
+              )}
+            </Box>
+            {(statusText || record) && (
               <Box sx={{ display: "grid", gap: "4px", minWidth: 0 }}>
                 <Box
                   sx={{
@@ -505,7 +499,7 @@ function Recap({
                     color: "var(--color-muted)",
                   }}
                 >
-                  Match {session.matchNumber ?? 1}
+                  {session.mode === "ladder" ? "Ladder" : "Record"}
                 </Box>
                 <Box
                   sx={{
@@ -517,11 +511,26 @@ function Recap({
                     color: "var(--color-ink)",
                   }}
                 >
-                  {outcome?.matchOutcome === "won" && nextBot && (
-                    <BotMark botId={nextBot.id} size={28} />
-                  )}
-                  {matchText}
+                  {session.end?.result === "win" &&
+                    session.mode === "ladder" &&
+                    nextBot && <BotMark botId={nextBot.id} size={28} />}
+                  {statusText ?? (record ? recordLine(record) : null)}
                 </Box>
+                {statusText && record && (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "var(--space-sm)",
+                      flexWrap: "wrap",
+                      fontSize: "var(--text-sm)",
+                      color: "var(--color-ink-2)",
+                    }}
+                  >
+                    {recordLine(record)}
+                    <RecordMarks record={record} />
+                  </Box>
+                )}
               </Box>
             )}
           </Box>

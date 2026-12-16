@@ -2,42 +2,12 @@
 // labels.test.ts.
 
 import { Chess } from "chess.js";
-import {
-  BOOK_LINES,
-  formatMatchScore,
-  LadderBot,
-  MatchState,
-  PlayerColor,
-} from "@/lib/bots";
-
-/** "You lead 1 to 0", "Mara leads 1.5 to 0.5", "Level at 1 to 1", "New match". */
-export const matchLine = (
-  match: Pick<MatchState, "results" | "playerScore" | "botScore" | "phase">,
-  botName: string
-): string => {
-  if (match.results.length === 0) return "New match";
-  const score = formatMatchScore(match);
-  if (match.playerScore > match.botScore) return `You lead ${score}`;
-  if (match.botScore > match.playerScore) {
-    const bot = formatMatchScore({
-      playerScore: match.botScore,
-      botScore: match.playerScore,
-    });
-    return `${botName} leads ${bot}`;
-  }
-  return match.phase === "decider"
-    ? `Level at ${score}, the next game decides`
-    : `Level at ${score}`;
-};
-
-/** Number of the next game inside the open match. */
-export const nextGameNumber = (match: Pick<MatchState, "results">) =>
-  match.results.length + 1;
+import { BOOK_LINES, LadderBot, PlayerColor } from "@/lib/bots";
 
 export const colorWord = (color: PlayerColor) =>
   color === "white" ? "White" : "Black";
 
-/** "3 W, 1 D, 2 L" style counts, or undefined with no game. */
+/** "3 won, 1 drawn, 2 lost", or undefined with no game. */
 export const recordWords = (record: {
   wins: number;
   draws: number;
@@ -47,6 +17,12 @@ export const recordWords = (record: {
   record.games === 0
     ? undefined
     : `${record.wins} won, ${record.draws} drawn, ${record.losses} lost`;
+
+/** The record as a status line: "Your record: 2 won, 1 drawn, 1 lost". */
+export const recordLine = (record: Parameters<typeof recordWords>[0]) => {
+  const words = recordWords(record);
+  return words ? `Your record: ${words}` : "No games against them yet";
+};
 
 /** "15 Dec", or "15 Dec 2025" outside the current year. */
 export const shortDate = (iso: string | undefined, now = new Date()) => {

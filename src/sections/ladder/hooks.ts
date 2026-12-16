@@ -5,15 +5,15 @@
 import { useMemo } from "react";
 import {
   BotLadderState,
+  GameRecord,
   LadderBot,
-  LadderResult,
   PlayerColor,
   useLadderState,
 } from "@/lib/bots";
 import { useRecord } from "@/lib/storage";
 import { CURRENT_SESSION_ID, playSessions } from "@/sections/play/sessionStore";
 import { isPlaySession, PlaySession } from "@/sections/play/session";
-import { matchLine, nextGameNumber } from "./labels";
+import { recordLine } from "./labels";
 
 /** Link that starts (or resumes) a ladder or friendly game against a bot. */
 export const ladderGameHref = (botId: string) =>
@@ -38,9 +38,10 @@ export const useGameInProgress = (): {
 
 export interface NextLadderGame {
   bot: LadderBot;
-  /** Game number inside the open match (1 for a new match). */
+  /** Number of the game against this bot (1 for the first). */
   gameNumber: number;
-  matchNumber: number;
+  /** Wins, draws and losses against this bot so far. */
+  record: GameRecord;
   /** The owner's colour in that game. */
   color: PlayerColor;
   /** Where the primary action goes. */
@@ -68,8 +69,8 @@ export const useNextLadderGame = (): NextLadderGameView => {
     const s = progress.session;
     return {
       bot: current.bot,
-      gameNumber: nextGameNumber(current.match),
-      matchNumber: current.match.number,
+      gameNumber: current.gameNumber,
+      record: current.record,
       color: current.nextColor,
       href: s ? RESUME_HREF : ladderGameHref(current.bot.id),
       resume: s
@@ -91,11 +92,9 @@ export interface LadderSummaryView {
   complete: boolean;
   current?: {
     bot: LadderBot;
-    /** "You lead 1 to 0", "New match". */
-    matchText: string;
-    results: LadderResult[];
-    playerScore: number;
-    botScore: number;
+    /** "Your record: 1 won, 0 drawn, 2 lost", "No games against them yet". */
+    recordText: string;
+    record: GameRecord;
   };
   /** Every rung, weakest first, for a compact ladder drawing. */
   rungs: Pick<BotLadderState, "bot" | "status" | "beatenAt">[];
@@ -114,10 +113,8 @@ export const useLadderOverview = (): LadderSummaryView => {
       complete: ladder.complete,
       current: current && {
         bot: current.bot,
-        matchText: matchLine(current.match, current.bot.name),
-        results: current.match.results,
-        playerScore: current.match.playerScore,
-        botScore: current.match.botScore,
+        recordText: recordLine(current.record),
+        record: current.record,
       },
       rungs: ladder.bots.map(({ bot, status, beatenAt }) => ({
         bot,

@@ -3,44 +3,27 @@ import { getLadderBot, LADDER } from "@/lib/bots";
 import {
   botMarkPiece,
   favouriteLine,
-  matchLine,
-  nextGameNumber,
+  recordLine,
   recordWords,
   shortDate,
   signed,
   unlockHint,
 } from "./labels";
 
-describe("matchLine", () => {
-  const m = (
-    results: ("win" | "draw" | "loss")[],
-    playerScore: number,
-    botScore: number,
-    phase: "regular" | "decider" = "regular"
-  ) => ({ results, playerScore, botScore, phase });
-
-  it("names a new match", () => {
-    expect(matchLine(m([], 0, 0), "Pip")).toBe("New match");
-  });
-  it("says who leads, from either side", () => {
-    expect(matchLine(m(["win"], 1, 0), "Pip")).toBe("You lead 1 to 0");
-    expect(matchLine(m(["draw", "loss"], 0.5, 1.5), "Mara")).toBe(
-      "Mara leads 1.5 to 0.5"
+describe("recordLine", () => {
+  it("names a first game", () => {
+    expect(recordLine({ wins: 0, draws: 0, losses: 0, games: 0 })).toBe(
+      "No games against them yet"
     );
   });
-  it("says level and the decider", () => {
-    expect(matchLine(m(["win", "loss"], 1, 1), "Pip")).toBe("Level at 1 to 1");
-    expect(
-      matchLine(m(["win", "loss", "draw"], 1.5, 1.5, "decider"), "Pip")
-    ).toBe("Level at 1.5 to 1.5, the next game decides");
+  it("writes the record in words", () => {
+    expect(recordLine({ wins: 2, draws: 1, losses: 1, games: 4 })).toBe(
+      "Your record: 2 won, 1 drawn, 1 lost"
+    );
   });
 });
 
 describe("small labels", () => {
-  it("counts the next game", () => {
-    expect(nextGameNumber({ results: [] })).toBe(1);
-    expect(nextGameNumber({ results: ["win", "draw"] })).toBe(3);
-  });
   it("writes a record or nothing", () => {
     expect(recordWords({ wins: 0, draws: 0, losses: 0, games: 0 })).toBe(
       undefined

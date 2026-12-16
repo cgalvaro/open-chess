@@ -32,7 +32,7 @@ function Ladder() {
     <p>
       {ladder.bots
         .slice(0, 3)
-        .map((b) => `${b.bot.id}:${b.status}:${b.match.playerScore}`)
+        .map((b) => `${b.bot.id}:${b.status}:${b.record.wins}`)
         .join(" ")}
     </p>
   );
@@ -72,12 +72,12 @@ describe("ladder hooks", () => {
         `${pip.id}:current:0 ${mara.id}:locked:0 ${theo.id}:locked:0`
     );
     await act(() =>
-      recordLadderGame({ botId: pip.id, playerColor: "white", result: "win" })
+      recordLadderGame({ botId: pip.id, playerColor: "white", result: "loss" })
     );
     await waitFor(
       () =>
         container.textContent ===
-        `${pip.id}:current:1 ${mara.id}:locked:0 ${theo.id}:locked:0`
+        `${pip.id}:current:0 ${mara.id}:locked:0 ${theo.id}:locked:0`
     );
     await act(() =>
       recordLadderGame({ botId: pip.id, playerColor: "black", result: "win" })
@@ -85,7 +85,7 @@ describe("ladder hooks", () => {
     await waitFor(
       () =>
         container.textContent ===
-        `${pip.id}:beaten:0 ${mara.id}:current:0 ${theo.id}:locked:0`
+        `${pip.id}:beaten:1 ${mara.id}:current:0 ${theo.id}:locked:0`
     );
   });
 

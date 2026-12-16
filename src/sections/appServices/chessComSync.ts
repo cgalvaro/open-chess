@@ -5,6 +5,7 @@
  * It never throws, does nothing offline and backs off after errors. The one
  * network host is api.chess.com.
  */
+import { seedPuzzleRating } from "@/sections/puzzles/seed";
 import {
   ChessComClientOptions,
   ChessComStore,
@@ -193,6 +194,11 @@ const run = async (manual: boolean): Promise<ChessComSyncStatus> => {
       const summary = await getChessComAccountSummary({ username });
       ratings = summary.ratings;
       ratingsAt = new Date().toISOString();
+      try {
+        await seedPuzzleRating(summary.tactics, username);
+      } catch {
+        // The seed is a nicety; the puzzle rating still starts at 1000.
+      }
     } catch {
       // The games arrived; the ratings stay as they were.
     }

@@ -2,10 +2,10 @@
 // storage lives in sessionStore.ts, React in useBotGame.ts. See docs/PLAY.md.
 
 import { Chess, DEFAULT_POSITION } from "chess.js";
-import type { LadderResult, PlayerColor } from "@/lib/bots";
+import type { GameRecord, LadderResult, PlayerColor } from "@/lib/bots";
 
 /**
- * - ladder: the current opponent; counts for the match and the rating.
+ * - ladder: the current opponent; counts for the ladder and the rating.
  * - friendly: a beaten opponent again; counts for the rating only.
  * - custom: any bot or Stockfish, any colour or position; not rated.
  */
@@ -27,13 +27,10 @@ export interface SessionOutcome {
   savedGameId?: number;
   ratingBefore?: number;
   ratingAfter?: number;
-  /** "won" or "lost" when this game decided the ladder match. */
-  matchOutcome?: "won" | "lost";
+  /** True when this ladder game beat the bot for the first time. */
   newlyBeaten?: boolean;
-  /** Results of the match after this game (open match only). */
-  matchResults?: LadderResult[];
-  playerScore?: number;
-  botScore?: number;
+  /** Record against this bot with this game counted. */
+  record?: GameRecord;
 }
 
 export interface PlaySession {
@@ -55,8 +52,7 @@ export interface PlaySession {
   startFen?: string;
   /** Moves from the start, in UCI. */
   moves: string[];
-  /** Ladder games: the match and the game inside it. */
-  matchNumber?: number;
+  /** Ladder games: the number of this game against the bot. */
   gameNumber?: number;
   startedAt: string;
   end?: SessionEnd;
@@ -143,8 +139,8 @@ export const pgnHeaders = (
   let event = "Open Chess";
   let round = "-";
   if (session.mode === "ladder") {
-    event = `Open Chess ladder, ${session.opponentName} match ${session.matchNumber ?? 1}`;
-    round = `${session.matchNumber ?? 1}.${session.gameNumber ?? 1}`;
+    event = `Open Chess ladder, ${session.opponentName}`;
+    round = String(session.gameNumber ?? 1);
   } else if (session.mode === "friendly") {
     event = `Open Chess friendly game against ${session.opponentName}`;
   } else {

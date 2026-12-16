@@ -44,15 +44,15 @@ const record = <T>(
 ): StoredRecord<T> => ({ collection, id, data, updatedAt, deviceId });
 
 describe("puzzle rating", () => {
-  it("starts at 1000 with a wide deviation", () => {
+  it("starts at 1000 with a calm deviation", () => {
     const r = puzzleRating([]);
     expect(r.rating).toBe(1000);
-    expect(r.deviation).toBe(350);
+    expect(r.deviation).toBe(200);
     expect(r.provisional).toBe(true);
     expect(puzzleRatingHistory([])).toEqual([]);
   });
 
-  it("goes up after a solve and down after a failure, by large steps at first", () => {
+  it("goes up after a solve and down after a failure, by capped steps", () => {
     const at = "2026-12-01T10:00:00.000Z";
     const up = puzzleRatingEvent(
       puzzleRating([]),
@@ -60,7 +60,8 @@ describe("puzzle rating", () => {
       true,
       at
     );
-    expect(up.after.rating).toBeGreaterThan(1100);
+    expect(up.after.rating).toBeGreaterThan(1020);
+    expect(up.after.rating).toBeLessThanOrEqual(1032);
     expect(up.event.kind).toBe("puzzle");
     expect(up.event.ref).toBe("p1");
     const down = puzzleRatingEvent(
@@ -69,7 +70,8 @@ describe("puzzle rating", () => {
       false,
       at
     );
-    expect(down.after.rating).toBeLessThan(900);
+    expect(down.after.rating).toBeLessThan(980);
+    expect(down.after.rating).toBeGreaterThanOrEqual(968);
   });
 
   it("folds stored events and draws a history that starts at 1000", () => {

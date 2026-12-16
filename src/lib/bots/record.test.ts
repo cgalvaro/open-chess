@@ -55,8 +55,13 @@ describe("recordLadderGame", () => {
       r.ratingAfter.rating,
       6
     );
-    expect(r.matchOutcome).toBeUndefined();
-    expect(r.ladder.bots[0].match.results).toEqual(["win"]);
+    expect(r.newlyBeaten).toBe(true);
+    expect(r.ladder.bots[0].record).toEqual({
+      wins: 1,
+      draws: 0,
+      losses: 0,
+      games: 1,
+    });
   });
 
   it("loses rating for a loss and half-counts a draw", async () => {
@@ -75,37 +80,25 @@ describe("recordLadderGame", () => {
     expect(draw.ratingBefore.rating).toBeCloseTo(loss.ratingAfter.rating, 6);
   });
 
-  it("reports the decided match and a newly beaten bot", async () => {
-    await recordLadderGame({
+  it("one win beats the bot; a second win is not a new unlock", async () => {
+    const first = await recordLadderGame({
       botId: pip.id,
       playerColor: "white",
       result: "win",
     });
-    const second = await recordLadderGame({
-      botId: pip.id,
-      playerColor: "black",
-      result: "win",
-    });
-    expect(second.matchOutcome).toBe("won");
-    expect(second.newlyBeaten).toBe(true);
-    expect(second.ladder.currentId).toBe(mara.id);
+    expect(first.newlyBeaten).toBe(true);
+    expect(first.ladder.currentId).toBe(mara.id);
 
-    // Beating it again is a won match but not a new unlock.
-    await recordLadderGame({
-      botId: pip.id,
-      playerColor: "white",
-      result: "win",
-    });
     const again = await recordLadderGame({
       botId: pip.id,
       playerColor: "black",
       result: "win",
     });
-    expect(again.matchOutcome).toBe("won");
     expect(again.newlyBeaten).toBe(false);
+    expect(again.ladder.bots[0].record.wins).toBe(2);
   });
 
-  it("reports a lost match", async () => {
+  it("a loss or a draw beats nothing and the bot stays current", async () => {
     await recordLadderGame({
       botId: pip.id,
       playerColor: "white",
@@ -114,10 +107,15 @@ describe("recordLadderGame", () => {
     const r = await recordLadderGame({
       botId: pip.id,
       playerColor: "black",
-      result: "loss",
+      result: "draw",
     });
-    expect(r.matchOutcome).toBe("lost");
-    expect(r.ladder.bots[0].match.number).toBe(2);
+    expect(r.newlyBeaten).toBe(false);
+    expect(r.ladder.currentId).toBe(pip.id);
+    expect(r.ladder.bots[0].record).toMatchObject({
+      losses: 1,
+      draws: 1,
+      games: 2,
+    });
   });
 
   it("is idempotent with a stable id", async () => {
@@ -139,40 +137,38 @@ describe("recordLadderGame", () => {
     expect(await ratingEvents.list()).toHaveLength(1);
   });
 
-  it("replays the match line and outcome for a game that was already recorded", async () => {
+  it("replays the record and the unlock for a game that was already recorded", async () => {
     await recordLadderGame({
       id: "g1",
       botId: pip.id,
       playerColor: "white",
-      result: "win",
+      result: "loss",
       at: "2026-12-10T10:00:00.000Z",
     });
-    const decider = {
+    const winning = {
       id: "g2",
       botId: pip.id,
       playerColor: "black" as const,
       result: "win" as const,
       at: "2026-12-10T11:00:00.000Z",
     };
-    const first = await recordLadderGame(decider);
+    const first = await recordLadderGame(winning);
     // The page reloaded before the result screen saved: the call repeats.
-    const again = await recordLadderGame(decider);
+    const again = await recordLadderGame(winning);
     expect(again.created).toBe(false);
-    expect(again.matchOutcome).toBe(first.matchOutcome);
-    expect(again.matchOutcome).toBe("won");
+    expect(first.newlyBeaten).toBe(true);
     expect(again.newlyBeaten).toBe(true);
 
-    // The first game of the match replays as an unfinished match line.
+    // The first game replays as it was: a loss, nothing unlocked.
     const one = await recordLadderGame({
       id: "g1",
       botId: pip.id,
       playerColor: "white",
-      result: "win",
+      result: "loss",
     });
-    expect(one.matchOutcome).toBeUndefined();
     expect(one.newlyBeaten).toBe(false);
     const bot = one.ladder.bots.find((b) => b.bot.id === pip.id)!;
-    expect(bot.match.results).toEqual(["win"]);
+    expect(bot.record).toMatchObject({ losses: 1, games: 1 });
   });
 
   it("rejects an unknown bot without writing", async () => {
@@ -206,7 +202,9 @@ describe("recordLadderGame", () => {
       playerColor: "black",
       result: "win",
     });
-    expect(r.matchOutcome).toBe("won");
+    // A win from the best-of-three era already beat the bot.
+    expect(r.newlyBeaten).toBe(false);
     expect(r.ladder.bots[0].status).toBe("beaten");
+    expect(r.ladder.bots[0].record.games).toBe(2);
   });
 });

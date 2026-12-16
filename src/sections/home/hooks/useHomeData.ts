@@ -456,7 +456,7 @@ export const useHomeData = (): HomeData => {
               : `Play ${n.bot.name}`,
             meta: n.resume
               ? `${plural(n.resume.moves, "move", "moves")} played`
-              : `Game ${n.gameNumber} of match ${n.matchNumber}, you have ${n.color}`,
+              : `Game ${n.gameNumber}, you have ${n.color}`,
             state: n.resume ? "going" : "todo",
             chip: n.resume ? "In progress" : "To do",
             href: n.href,

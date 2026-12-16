@@ -1,7 +1,8 @@
-import { Box } from "@mui/material";
+import { Box, Tooltip } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useAtomValue } from "jotai";
 import { Panel, Sparkline } from "@/components/ui";
+import { isProvisionalPuzzleRating } from "@/lib/puzzles";
 import type { PuzzleProgress } from "./hooks";
 import { puzzleSessionAtom } from "./states";
 
@@ -71,6 +72,7 @@ export function RatingPanel({ progress, lastDelta }: RatingPanelProps) {
   const session = useAtomValue(puzzleSessionAtom);
   const { rating, history, today, loading } = progress;
   const value = Math.round(rating.rating);
+  const provisional = isProvisionalPuzzleRating(rating);
   const recent = history.slice(-30).map((r) => Math.round(r));
   const trend =
     recent.length >= 2 ? recent[recent.length - 1] - recent[0] : undefined;
@@ -97,7 +99,27 @@ export function RatingPanel({ progress, lastDelta }: RatingPanelProps) {
             Puzzle rating
           </Small>
           <Figure aria-live="polite">
-            {loading ? "–" : value}
+            {loading ? (
+              "–"
+            ) : provisional ? (
+              <Tooltip
+                title="Provisional: the rating is still settling and may move a lot. The ? goes away after a few more puzzles."
+                enterTouchDelay={0}
+                leaveTouchDelay={4000}
+                arrow
+              >
+                <span
+                  tabIndex={0}
+                  role="note"
+                  aria-label={`${value}, provisional rating, still settling`}
+                  style={{ cursor: "help" }}
+                >
+                  {value}?
+                </span>
+              </Tooltip>
+            ) : (
+              value
+            )}
             {rounded !== undefined && rounded !== 0 && (
               <Delta sign={rounded}>
                 {rounded > 0 ? `+${rounded}` : `−${Math.abs(rounded)}`}
@@ -109,7 +131,7 @@ export function RatingPanel({ progress, lastDelta }: RatingPanelProps) {
               ? "Loading"
               : rating.games === 0
                 ? "Starting point, set by your first puzzles"
-                : rating.provisional
+                : provisional
                   ? `Provisional, ${rating.games} rated so far`
                   : `${rating.games} rated puzzles`}
           </Small>

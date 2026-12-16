@@ -139,6 +139,10 @@ await ratingEvents.add(event);
 
 Because each event stores a delta, events recorded offline on two devices merge as a union and sum. The result is close to, though not exactly, what a single device would have computed; that is the accepted trade-off.
 
+### Puzzle rating
+
+`src/lib/puzzles/rating.ts`: starts at 1000 with deviation 200, one puzzle moves it at most 32 points (`maxRatingChange` option of `createRatingEvent`), and it is shown as provisional ("1150?") while the deviation is above 110. When the linked chess.com account has a tactics rating (`summary.tactics`) and the owner has fewer than 10 rated puzzles, `seedPuzzleRating` (`src/sections/puzzles/seed.ts`, called by the chess.com sync) writes one `ratingEvents` record with id `puzzle-seed`, source `seed`: rating 75% of the way from the lowest to the highest tactics rating (highest minus 100 if only that is known), deviation 150. The seed is not counted as a rated puzzle. Puzzle attempts and retry cards never store rating 0: the owner's own mistakes have no rating, so the field is absent; old records with 0 are read as unrated.
+
 ## Saved games
 
 Saved games stay in the original Chesskit IndexedDB database `games`, now version 2, through `src/lib/storage/games.ts`. `useGameDatabase()` keeps its API (`addGame` with an optional PGN that keeps variations, `setGameEval`, `getGame`, `deleteGame`, `games`, `isReady`, `gameFromUrl`) and uses one shared connection.

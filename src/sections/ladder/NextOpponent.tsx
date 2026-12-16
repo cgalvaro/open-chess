@@ -15,8 +15,8 @@ import type { BotLadderState } from "@/lib/bots";
 import type { PlaySession } from "@/sections/play/session";
 import { BotMark, SideTile } from "./BotMark";
 import { ladderGameHref, RESUME_HREF } from "./hooks";
-import { colorWord, favouriteLine, matchLine, nextGameNumber } from "./labels";
-import { MatchStrip } from "./MatchStrip";
+import { colorWord, favouriteLine, recordLine } from "./labels";
+import { RecordMarks } from "./RecordMarks";
 
 const Fact = ({
   label,
@@ -40,13 +40,12 @@ interface Props {
 }
 
 /**
- * The lead of the Play page: who is next, what they like to do, how the
- * match stands, the colour of the next game and the one action.
+ * The lead of the Play page: who is next, what they like to do, your
+ * record against them, the colour of the next game and the one action.
  */
 export function NextOpponent({ state, inProgress }: Props) {
   const router = useRouter();
-  const { bot, match, nextColor } = state;
-  const gameNumber = nextGameNumber(match);
+  const { bot, record, nextColor, gameNumber } = state;
   const botColor = nextColor === "white" ? "black" : "white";
   const line = favouriteLine(bot, botColor);
   const href = inProgress ? RESUME_HREF : ladderGameHref(bot.id);
@@ -54,11 +53,6 @@ export function NextOpponent({ state, inProgress }: Props) {
     ? `Resume against ${inProgress.opponentName}`
     : `Play game ${gameNumber}`;
   useKeyboardShortcut("p", () => router.push(href));
-
-  const matchLabel = `Match ${match.number}${
-    match.phase === "decider" ? ", decider" : ""
-  }`;
-  const summary = matchLine(match, bot.name);
 
   return (
     <Panel as="section" tone="tint" aria-labelledby="next-opponent-title">
@@ -162,7 +156,7 @@ export function NextOpponent({ state, inProgress }: Props) {
                 gap: "var(--space-lg) var(--space-2xl)",
               }}
             >
-              <Fact label={matchLabel}>
+              <Fact label={`Against ${bot.name}`}>
                 <Box
                   sx={{
                     display: "flex",
@@ -171,10 +165,7 @@ export function NextOpponent({ state, inProgress }: Props) {
                     flexWrap: "wrap",
                   }}
                 >
-                  <MatchStrip
-                    results={match.results}
-                    label={`${matchLabel}: ${summary}`}
-                  />
+                  <RecordMarks record={record} size={30} />
                   <Box
                     component="span"
                     sx={{
@@ -183,7 +174,7 @@ export function NextOpponent({ state, inProgress }: Props) {
                       fontWeight: 500,
                     }}
                   >
-                    {summary}
+                    {recordLine(record)}
                   </Box>
                 </Box>
               </Fact>

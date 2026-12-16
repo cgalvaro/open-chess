@@ -9,7 +9,7 @@ import {
   WeekStrip,
 } from "@/components/ui";
 import { BotMark } from "@/sections/ladder/BotMark";
-import { MatchStrip } from "@/sections/ladder/MatchStrip";
+import { RecordMarks } from "@/sections/ladder/RecordMarks";
 import { HomeData, RatingStat } from "./hooks";
 import { Block, RowsSkeleton } from "./parts";
 
@@ -217,13 +217,9 @@ export function Progress({ data }: { data: HomeData }) {
               <Next>
                 <div className="who">
                   <span className="name">{ladder.current.bot.name}</span> is
-                  next. {ladder.current.matchText}.
+                  next. {ladder.current.recordText}.
                 </div>
-                <MatchStrip
-                  results={ladder.current.results}
-                  size={22}
-                  label={`Match against ${ladder.current.bot.name}: ${ladder.current.matchText}`}
-                />
+                <RecordMarks record={ladder.current.record} size={22} />
               </Next>
             ) : ladder.complete ? (
               <Note>You beat every bot on the ladder.</Note>
