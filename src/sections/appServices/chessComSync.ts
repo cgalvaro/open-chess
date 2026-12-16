@@ -5,11 +5,17 @@
  * It never throws, does nothing offline and backs off after errors. The one
  * network host is api.chess.com.
  */
-import { getChessComAccountSummary, syncChessComGames } from "@/lib/chesscom";
+import {
+  ChessComClientOptions,
+  ChessComStore,
+  getChessComAccountSummary,
+  syncChessComGames,
+} from "@/lib/chesscom";
 import { isOnline, subscribeOnline } from "@/lib/offline";
 import { getAccountUsername } from "@/sections/settings/accountsStore";
 import {
   ChessComSyncStatus,
+  addedWords,
   describeChessComError,
   shouldAutoSync,
   SyncTrigger,
@@ -180,6 +186,7 @@ const run = async (manual: boolean): Promise<ChessComSyncStatus> => {
     });
     failures = 0;
     addedThisSession += result.added;
+    const older = first && result.fetched >= 100;
     let ratings = before.ratings;
     let ratingsAt = before.ratingsAt;
     try {
@@ -197,6 +204,11 @@ const run = async (manual: boolean): Promise<ChessComSyncStatus> => {
       addedThisSession,
       ratings,
       ratingsAt,
+      ...(older
+        ? {
+            message: `${addedWords(result.added)}, the newest 100. Older games can be imported with Import full history.`,
+          }
+        : {}),
     };
     writeStored(next);
     setStatus(next);
@@ -278,3 +290,116 @@ export const startChessComAutoSync = (): (() => void) => {
     stopOnline();
   };
 };
+
+/* ------------------------------------------------------------------ */
+/* Full history                                                        */
+/* ------------------------------------------------------------------ */
+
+let fullController: AbortController | null = null;
+
+export interface FullImportOptions {
+  /** Test seams: the library's own fetch, sleep and store. */
+  fetch?: ChessComClientOptions["fetch"];
+  sleep?: ChessComClientOptions["sleep"];
+  store?: ChessComStore;
+}
+
+const runFull = async (
+  options: FullImportOptions
+): Promise<ChessComSyncStatus> => {
+  const username = linkedUsername();
+  if (!username) {
+    refreshChessComStatus();
+    return getChessComStatus();
+  }
+  const before = getChessComStatus();
+  if (!isOnline()) {
+    setStatus({
+      ...before,
+      phase: "offline",
+      username,
+      message: "Offline. Import the full history when you are back online.",
+    });
+    return getChessComStatus();
+  }
+  const controller = new AbortController();
+  fullController = controller;
+  setStatus({
+    ...before,
+    phase: "syncing",
+    username,
+    message: "Reading your whole chess.com history, one month at a time.",
+    errorCode: undefined,
+  });
+  try {
+    const result = await syncChessComGames({
+      ...options,
+      username,
+      limit: 1000,
+      signal: controller.signal,
+    });
+    failures = 0;
+    addedThisSession += result.added;
+    const next: ChessComSyncStatus = {
+      ...before,
+      phase: "ok",
+      username,
+      lastSyncAt: new Date().toISOString(),
+      lastAdded: result.added,
+      addedThisSession,
+      errorCode: undefined,
+      message: `Added ${result.added} game${result.added === 1 ? "" : "s"}, ${result.skippedExisting} already saved.`,
+    };
+    writeStored(next);
+    setStatus(next);
+  } catch (error) {
+    if (controller.signal.aborted) {
+      setStatus({
+        ...before,
+        phase: isOnline() ? "idle" : "offline",
+        username,
+        message: "Import cancelled. Nothing was added.",
+      });
+    } else {
+      const { code, message } = describeChessComError(error);
+      setStatus({
+        ...before,
+        phase: !isOnline() ? "offline" : "error",
+        username,
+        errorCode: code,
+        message,
+      });
+    }
+  } finally {
+    fullController = null;
+  }
+  return getChessComStatus();
+};
+
+/**
+ * Imports the whole history (up to the library's 1000 games), newest first.
+ * Shares the run slot with Sync now, so only one chess.com import runs at a
+ * time. Never throws.
+ */
+export const importFullChessComHistory = (
+  options: FullImportOptions = {}
+): Promise<ChessComSyncStatus> => {
+  if (running) return running;
+  running = runFull(options)
+    .catch((error) => {
+      console.error("chess.com full import failed", error);
+      return getChessComStatus();
+    })
+    .finally(() => {
+      running = null;
+    });
+  return running;
+};
+
+/** Cancels a running full import. Nothing is saved from a cancelled run. */
+export const cancelChessComImport = () => {
+  fullController?.abort();
+};
+
+/** Whether the running import is the full-history one. */
+export const isFullImportRunning = () => fullController !== null;

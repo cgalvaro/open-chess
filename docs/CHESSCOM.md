@@ -6,6 +6,11 @@ The app can pull the owner's latest chess.com games on its own, and the GitHub r
 
 The username is entered in Settings and read from the accounts store (`getAccountUsername("chesscom")` in `src/sections/settings/accountsStore.ts`). It is never hardcoded.
 
+Settings, Accounts, shows the username field (a plain name or a pasted profile link such as `https://www.chess.com/member/<name>`) and, once a name is linked:
+
+- Sync now: the newest games. The first automatic run reads the newest 100 games; later runs the last 14 days. After the first run the status says older games can be imported with "Import full history".
+- Import full history: `importFullChessComHistory()` in `src/sections/appServices/chessComSync.ts` runs `syncChessComGames` with no `sinceDays` and `limit: 1000`, reading monthly archives one request at a time. It shares the run slot of Sync now (only one import at a time, and the button is disabled while another runs or when offline), shows the "Importing" state, offers Cancel (nothing is saved from a cancelled run), and ends with "Added N games, M already saved." Failures show a plain sentence for each `ChessComError` code. Games already saved or deleted are skipped, so it is safe to repeat.
+
 Library, `src/lib/chesscom` (import from `@/lib/chesscom`):
 
 - `syncChessComGames({ username, sinceDays?, limit?, fetch?, signal?, store? })` reads the newest monthly archives, one request at a time, and stores the games that are new. It returns `{ added, addedUids, skippedExisting, skippedDeleted, skippedVariant, fetched, monthsFetched, username }`. Default limit is 100 games, at most 1000.

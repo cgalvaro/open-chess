@@ -275,7 +275,7 @@ export default function SyncSettings() {
           disabled={connected}
           autoComplete="off"
           spellCheck={false}
-          helperText="Created on the first sync"
+          helperText="Default open-chess. Created on the first sync"
         />
         <TextField
           id={`${ids}-token`}

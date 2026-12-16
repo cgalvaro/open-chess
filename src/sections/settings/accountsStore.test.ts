@@ -36,3 +36,23 @@ describe("account usernames", () => {
     expect(isMyName(undefined)).toBe(false);
   });
 });
+
+describe("usernameFromInput", () => {
+  it("accepts plain names and profile links", async () => {
+    const { usernameFromInput } = await import("./accountsStore");
+    expect(usernameFromInput("  some_player ")).toBe("some_player");
+    expect(usernameFromInput("https://www.chess.com/member/some_player")).toBe(
+      "some_player"
+    );
+    expect(usernameFromInput("chess.com/member/Some_Player/")).toBe(
+      "Some_Player"
+    );
+    expect(
+      usernameFromInput("https://www.chess.com/stats/live/rapid/some_player")
+    ).toBe("some_player");
+    expect(usernameFromInput("https://lichess.org/@/SomePlayer?x=1")).toBe(
+      "SomePlayer"
+    );
+    expect(usernameFromInput("@SomePlayer")).toBe("SomePlayer");
+  });
+});

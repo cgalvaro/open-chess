@@ -43,8 +43,23 @@ export const getAccountUsername = (site: AccountSite): string | undefined => {
   }
 };
 
+/**
+ * Accepts a plain username or a pasted profile link
+ * (chess.com/member/<name>, chess.com/stats/live/rapid/<name>,
+ * lichess.org/@/<name>) and returns the bare username.
+ */
+export const usernameFromInput = (input: string): string => {
+  const raw = (input ?? "").trim();
+  const link = raw.match(
+    /^(?:https?:\/\/)?(?:www\.)?(?:chess\.com\/(?:member|stats\/[a-z]+(?:\/[a-z]+)?)|lichess\.org\/@)\/([^/?#\s]+)/i
+  );
+  const name = link ? link[1] : raw;
+  return name.replace(/^@/, "").trim();
+};
+
 /** Sets the owner's name in this browser only, without telling anyone. */
-export const setLocalAccountUsername = (site: AccountSite, name: string) => {
+export const setLocalAccountUsername = (site: AccountSite, input: string) => {
+  const name = usernameFromInput(input);
   const list = parseUsernameList(localStorage.getItem(keyFor(site)));
   const next = name.trim()
     ? withPrimaryUsername(list, name)

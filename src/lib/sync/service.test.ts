@@ -70,11 +70,11 @@ describe("sync service", () => {
     expect(first.lastSyncAt).toBeTruthy();
     const files = api.files();
     expect(
-      [...files.keys()].filter((p) => p.startsWith("progress/"))
+      [...files.keys()].filter((p) => p.startsWith("open-chess/"))
     ).toHaveLength(2);
 
     // Another device adds a record to the same file.
-    const path = "progress/records/activity.json";
+    const path = "open-chess/records/activity.json";
     const remote = parseRecordsFile("activity", files.get(path)!.content);
     remote.push({
       collection: "activity",

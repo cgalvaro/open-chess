@@ -20,7 +20,7 @@ export const DEFAULT_SYNC_CONFIG: SyncConfig = {
   owner: "",
   repo: "",
   branch: "main",
-  folder: "progress",
+  folder: "open-chess",
   token: "",
   includeEvals: false,
 };

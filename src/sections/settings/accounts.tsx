@@ -7,7 +7,10 @@ import {
   ChessComPhase,
 } from "@/sections/appServices/chessComPolicy";
 import {
+  cancelChessComImport,
+  importFullChessComHistory,
   isAutoImportEnabled,
+  isFullImportRunning,
   refreshChessComStatus,
   setAutoImportEnabled,
   syncChessComNow,
@@ -63,7 +66,8 @@ function UsernameRow({
             id={id}
             size="small"
             value={value}
-            placeholder="Username"
+            placeholder="Username or profile link"
+            helperText="Username or profile link"
             autoComplete="off"
             spellCheck={false}
             onChange={(e) => setValue(e.target.value)}
@@ -113,41 +117,69 @@ function ChessComImport({ username }: { username: string }) {
             ? "Importing your recent games."
             : "Not imported yet.";
   const chip = CIP_OF(auto, chessCom.phase);
+  const offline = chessCom.phase === "offline";
   return (
-    <SettingRow
-      label="Import automatically"
-      description={`Pulls ${username}'s recent games from api.chess.com when the app starts and when you come back to the tab. Turn it off to import only with Sync now.`}
-      control={
-        <>
-          <StatusChip label={chip.label} variant={chip.variant} size="sm" />
-          <Switch
-            checked={auto}
-            onChange={(e) => {
-              setAuto(e.target.checked);
-              setAutoImportEnabled(e.target.checked);
-            }}
-            slotProps={{
-              input: { "aria-label": "Import chess.com games automatically" },
-            }}
-          />
-          <Button
-            variant="outlined"
-            onClick={() => void syncChessComNow(true)}
-            disabled={busy}
-          >
-            {busy ? "Importing" : "Sync now"}
-          </Button>
-        </>
-      }
-    >
-      <Feedback tone={chessCom.phase === "error" ? "error" : "neutral"}>
-        {result}
-        {ratings.length > 0 &&
-          ` On chess.com you are ${ratings
-            .map((c) => `${chessCom.ratings?.[c]} ${c}`)
-            .join(", ")}.`}
-      </Feedback>
-    </SettingRow>
+    <>
+      <SettingRow
+        label="Import automatically"
+        description={`Pulls ${username}'s recent games from api.chess.com when the app starts and when you come back to the tab. Turn it off to import only with Sync now.`}
+        control={
+          <>
+            <StatusChip label={chip.label} variant={chip.variant} size="sm" />
+            <Switch
+              checked={auto}
+              onChange={(e) => {
+                setAuto(e.target.checked);
+                setAutoImportEnabled(e.target.checked);
+              }}
+              slotProps={{
+                input: { "aria-label": "Import chess.com games automatically" },
+              }}
+            />
+            <Button
+              variant="outlined"
+              onClick={() => void syncChessComNow(true)}
+              disabled={busy}
+            >
+              {busy ? "Importing" : "Sync now"}
+            </Button>
+          </>
+        }
+      >
+        <Feedback tone={chessCom.phase === "error" ? "error" : "neutral"}>
+          {chessCom.phase === "ok" && chessCom.message
+            ? chessCom.message
+            : result}
+          {ratings.length > 0 &&
+            ` On chess.com you are ${ratings
+              .map((c) => `${chessCom.ratings?.[c]} ${c}`)
+              .join(", ")}.`}
+        </Feedback>
+      </SettingRow>
+      <SettingRow
+        label="Import full history"
+        description={`Reads every month of ${username}'s games on api.chess.com, newest first, up to 1000 games. Games already saved or deleted are skipped. It can take a minute.`}
+        control={
+          busy && isFullImportRunning() ? (
+            <Button variant="outlined" onClick={cancelChessComImport}>
+              Cancel
+            </Button>
+          ) : (
+            <Button
+              variant="outlined"
+              onClick={() => void importFullChessComHistory()}
+              disabled={offline || busy}
+            >
+              Import full history
+            </Button>
+          )
+        }
+      >
+        {offline && (
+          <Feedback>Offline. Try again when you are back online.</Feedback>
+        )}
+      </SettingRow>
+    </>
   );
 }
 

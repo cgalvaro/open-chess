@@ -171,7 +171,7 @@ Import merges with the merge rule; it never overwrites newer local data and neve
 
 ## GitHub sync
 
-Opt-in and off by default. The owner creates a fine-grained personal access token limited to one repository with Contents read and write, and enters owner, repository, branch (default `main`), folder (default `progress`) and the token in Settings. The token and settings are stored only in this browser (`localStorage` key `chessdaro-sync-config`); they are never exported, synced or logged, and Disconnect removes them.
+Opt-in and off by default. The owner creates a fine-grained personal access token limited to one repository with Contents read and write, and enters owner, repository, branch (default `main`), folder (default `open-chess`) and the token in Settings. The token and settings are stored only in this browser (`localStorage` key `chessdaro-sync-config`); they are never exported, synced or logged, and Disconnect removes them.
 
 ### Repository layout
 

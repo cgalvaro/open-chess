@@ -12,7 +12,7 @@ import {
 import { StoredRecord } from "@/lib/storage/types";
 
 /*
- * Repository layout, relative to the sync folder (default "progress"):
+ * Repository layout, relative to the sync folder (default "open-chess"):
  *
  *   records/<collection>.json   every record of one collection
  *   games/<uid>.json            one saved game (PGN and metadata, plus the
