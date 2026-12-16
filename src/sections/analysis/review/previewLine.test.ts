@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildPreviewLine, firstMoveOnly, previewBoard } from "./previewLine";
+import {
+  buildPreviewLine,
+  buildWhyLine,
+  firstMoveOnly,
+  previewBoard,
+} from "./previewLine";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
@@ -50,5 +55,27 @@ describe("firstMoveOnly", () => {
     expect(one.sans).toEqual(["e4"]);
     expect(one.baseFen).toBe(START);
     expect(line.ucis).toHaveLength(3);
+  });
+});
+
+describe("buildWhyLine", () => {
+  it("plays the move, then the reply line", () => {
+    const line = buildWhyLine(START, "f2f3", ["e7e5", "g2g4", "d8h4"])!;
+    expect(line.sans).toEqual(["f3", "e5", "g4", "Qh4#"]);
+    expect(line.baseFen).toBe(START);
+    expect(line.startPly).toBe(0);
+  });
+
+  it("stops at the first illegal reply", () => {
+    const line = buildWhyLine(START, "e2e4", ["e7e5", "e7e5", "g1f3"])!;
+    expect(line.ucis).toEqual(["e2e4", "e7e5"]);
+  });
+
+  it("keeps just the played move when the reply is empty", () => {
+    expect(buildWhyLine(START, "e2e4", [])?.sans).toEqual(["e4"]);
+  });
+
+  it("returns nothing when the played move is illegal", () => {
+    expect(buildWhyLine(START, "e7e5", ["e2e4"])).toBeUndefined();
   });
 });

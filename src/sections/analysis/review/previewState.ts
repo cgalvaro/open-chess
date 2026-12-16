@@ -8,8 +8,13 @@ export interface BestLinePreview {
   line: PreviewLine;
   /** Moves played from the start of the line, 1 to line.ucis.length. */
   step: number;
-  /** "best" is the one best move; "line" the whole line, played on. */
-  mode: "best" | "line";
+  /**
+   * "best" is the one best move; "line" the best line, played on; "why" the
+   * played move followed by the engine's reply.
+   */
+  mode: "best" | "line" | "why";
+  /** For "why": the played move, its glyph (such as "?") and side. */
+  played?: { san: string; glyph: string; side: "w" | "b" };
 }
 
 export const bestLinePreviewAtom = atom<BestLinePreview | undefined>(undefined);

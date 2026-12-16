@@ -35,7 +35,12 @@ import {
 } from "../reviewText";
 import MovesClassificationsRecap from "../panelBody/classificationTab/movesClassificationsRecap";
 import { useJumpToClassification } from "./useJumpToClassification";
-import { buildPreviewLine, firstMoveOnly, previewBoard } from "./previewLine";
+import {
+  buildPreviewLine,
+  buildWhyLine,
+  firstMoveOnly,
+  previewBoard,
+} from "./previewLine";
 import {
   bestLinePreviewAtom,
   previewBoardAtom,
@@ -70,6 +75,13 @@ const ERRORS = [
   MoveClassification.Blunder,
 ];
 
+/** The annotation after a played move that was not the best. */
+const GLYPH: Partial<Record<MoveClassification, string>> = {
+  [MoveClassification.Inaccuracy]: "?!",
+  [MoveClassification.Mistake]: "?",
+  [MoveClassification.Blunder]: "??",
+};
+
 const ERROR_BY_QUALITY = {
   inaccuracy: MoveClassification.Inaccuracy,
   mistake: MoveClassification.Mistake,
@@ -92,6 +104,18 @@ const NARROW_COLUMNS = {
     gridTemplateColumns: "minmax(0, 1fr) 4.5rem repeat(3, 1.9rem)",
   },
 };
+
+/** A star before the best move: a shape and a word, not only a colour. */
+function BestStar() {
+  return (
+    <Box
+      component="span"
+      sx={{ display: "inline-flex", color: "var(--color-accent)" }}
+    >
+      <UiIcon name="star" size={16} title="best move" fill="currentColor" />
+    </Box>
+  );
+}
 
 const evaluationOf = (line?: LineEval) =>
   line && (line.cp !== undefined || line.mate !== undefined)
@@ -134,6 +158,38 @@ export function ReviewVerdict() {
     [lastMove, position.lastEval]
   );
 
+  // The engine's reply to the played move: the PV of the position after it.
+  const whyLine = useMemo(
+    () =>
+      lastMove && playedUci && position.eval
+        ? buildWhyLine(
+            lastMove.before,
+            playedUci,
+            position.eval.lines[0]?.pv ?? []
+          )
+        : undefined,
+    [lastMove, playedUci, position.eval]
+  );
+  const whyReady = !!whyLine && whyLine.ucis.length > 1;
+  const whyEvalLines = useMemo(
+    () => position.eval?.lines.slice(0, 1) ?? [],
+    [position.eval]
+  );
+  const playedInfo = useMemo(
+    () =>
+      lastMove
+        ? {
+            san: lastMove.san,
+            glyph:
+              (position.eval?.moveClassification &&
+                GLYPH[position.eval.moveClassification]) ||
+              "",
+            side: (lastMove.color === "b" ? "b" : "w") as "w" | "b",
+          }
+        : undefined,
+    [lastMove, position.eval?.moveClassification]
+  );
+
   const evalLines = useMemo(
     () => position.lastEval?.lines.slice(0, 1) ?? [],
     [position.lastEval]
@@ -145,17 +201,28 @@ export function ReviewVerdict() {
   );
 
   const showStep = useCallback(
-    (step: number, mode: "best" | "line" = preview?.mode ?? "line") => {
-      const line = mode === "best" ? bestOnly : bestLine;
+    (step: number, mode: "best" | "line" | "why" = preview?.mode ?? "line") => {
+      const line =
+        mode === "best" ? bestOnly : mode === "why" ? whyLine : bestLine;
       if (!line) return;
       const clamped = Math.max(1, Math.min(step, line.ucis.length));
       setPreviewBoard(previewBoard(line, clamped));
-      setPreviewPosition({ eval: { lines: evalLines } });
-      setPreview({ line, step: clamped, mode });
+      setPreviewPosition({
+        eval: { lines: mode === "why" ? whyEvalLines : evalLines },
+      });
+      setPreview({
+        line,
+        step: clamped,
+        mode,
+        played: mode === "why" ? playedInfo : undefined,
+      });
     },
     [
       bestLine,
       bestOnly,
+      whyLine,
+      whyEvalLines,
+      playedInfo,
       evalLines,
       preview?.mode,
       setPreview,
@@ -188,13 +255,24 @@ export function ReviewVerdict() {
     setPlaying(!reducedMotion && bestLine.ucis.length > 1);
   }, [preview?.mode, bestLine, closePreview, showStep, reducedMotion]);
 
+  const toggleWhy = useCallback(() => {
+    if (preview?.mode === "why") {
+      closePreview();
+      return;
+    }
+    if (!whyReady || !whyLine) return;
+    showStep(1, "why");
+    setPlaying(!reducedMotion);
+  }, [preview?.mode, whyReady, whyLine, closePreview, showStep, reducedMotion]);
+
   const keys = useMemo(
     () => ({
       n: () => jump(ERRORS),
       b: playedBest ? () => {} : toggleBest,
       s: toggleShow,
+      w: playedBest ? () => {} : toggleWhy,
     }),
-    [jump, toggleBest, toggleShow, playedBest]
+    [jump, toggleBest, toggleShow, toggleWhy, playedBest]
   );
   useBoardKeys(keys);
 
@@ -223,9 +301,9 @@ export function ReviewVerdict() {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
       const act =
-        e.key === "ArrowRight" && preview.mode === "line"
+        e.key === "ArrowRight" && preview.mode !== "best"
           ? () => showStep(step + 1)
-          : e.key === "ArrowLeft" && preview.mode === "line"
+          : e.key === "ArrowLeft" && preview.mode !== "best"
             ? () => showStep(step - 1)
             : e.key === "Escape"
               ? closePreview
@@ -400,6 +478,7 @@ export function ReviewVerdict() {
                       color: "var(--color-ink-2)",
                     }}
                   >
+                    <BestStar />
                     <span>Best move</span>
                     {before && <EvalChip {...before} size="sm" />}
                   </Box>
@@ -414,6 +493,7 @@ export function ReviewVerdict() {
                     aria-label={`Best move ${bestSan}, show on the board`}
                     sx={{ ...HIT_44, minHeight: 44, gap: "var(--space-xs)" }}
                   >
+                    <BestStar />
                     <span aria-hidden>Best</span>
                     <MoveText
                       san={bestSan}
@@ -437,12 +517,36 @@ export function ReviewVerdict() {
                   }
                   sx={{ ...HIT_44, minHeight: 44 }}
                 >
-                  Show
+                  {playedBest ? "Show line" : "Show best"}
                   <KeyHint
                     keys={["S"]}
                     tone={preview?.mode === "line" ? "onAccent" : "subtle"}
                   />
                 </Button>
+                {!playedBest && (
+                  <Button
+                    variant={preview?.mode === "why" ? "contained" : "outlined"}
+                    onClick={toggleWhy}
+                    disabled={!whyReady}
+                    aria-pressed={preview?.mode === "why"}
+                    aria-keyshortcuts="W"
+                    aria-label={`Show why: your move ${lastMove.san}${playedInfo?.glyph ?? ""}, then the engine's reply`}
+                    sx={{ ...HIT_44, minHeight: 44, gap: "var(--space-xs)" }}
+                  >
+                    <span aria-hidden>
+                      {position.eval ? "Why" : "Finding the reply…"}
+                      {position.eval && playedInfo?.glyph
+                        ? ` ${playedInfo.glyph}`
+                        : position.eval
+                          ? " ?"
+                          : ""}
+                    </span>
+                    <KeyHint
+                      keys={["W"]}
+                      tone={preview?.mode === "why" ? "onAccent" : "subtle"}
+                    />
+                  </Button>
+                )}
               </>
             ) : !position.lastEval ? (
               <Box
@@ -456,7 +560,7 @@ export function ReviewVerdict() {
               </Box>
             ) : null}
           </Box>
-          {preview?.mode === "line" && (
+          {(preview?.mode === "line" || preview?.mode === "why") && (
             <Box
               sx={{
                 display: "grid",

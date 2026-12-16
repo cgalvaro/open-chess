@@ -55,6 +55,19 @@ export function buildPreviewLine(
   return { baseFen: fen, ucis, sans, startPly: plyOfFen(fen) };
 }
 
+/**
+ * The "why" line: the played move, then the engine's best reply line from the
+ * position after it (`replyPv`). Starts at `fen`, the position before the move.
+ */
+export function buildWhyLine(
+  fen: string,
+  playedUci: string,
+  replyPv: string[],
+  max = PREVIEW_MAX_PLIES
+): PreviewLine | undefined {
+  return buildPreviewLine(fen, [playedUci, ...replyPv], undefined, max);
+}
+
 /** The board after the first `count` moves of the line. */
 export function previewBoard(line: PreviewLine, count: number): Chess {
   const board = new Chess(line.baseFen);

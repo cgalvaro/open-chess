@@ -1,6 +1,6 @@
 import { Box, Button } from "@mui/material";
 import { useAtom } from "jotai";
-import { KeyHint } from "@/components/ui";
+import { KeyHint, MoveText } from "@/components/ui";
 import { bestLinePreviewAtom } from "./previewState";
 
 /**
@@ -26,12 +26,20 @@ export default function PreviewBar({ compact = false }: { compact?: boolean }) {
     >
       <Box sx={{ minWidth: 0 }}>
         <Box sx={{ fontWeight: 600, color: "var(--color-ink)" }}>
-          {preview.mode === "best"
-            ? "Preview: best move"
-            : "Preview: best line"}
+          {preview.mode === "best" ? (
+            "Preview: best move"
+          ) : preview.mode === "why" && preview.played ? (
+            <>
+              Your move{" "}
+              <MoveText san={preview.played.san} side={preview.played.side} />
+              {preview.played.glyph || "?"}, then the engine&apos;s reply
+            </>
+          ) : (
+            "Best line"
+          )}
         </Box>
         <Box sx={{ fontSize: "var(--text-sm)", color: "var(--color-ink-2)" }}>
-          {preview.mode === "line" ? (
+          {preview.mode !== "best" ? (
             <span role="status" aria-live="polite">
               Move {preview.step} of {preview.line.ucis.length}
               {compact ? "" : ". "}
