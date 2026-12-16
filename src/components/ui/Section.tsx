@@ -35,7 +35,9 @@ const Header = styled("div")({
   display: "flex",
   alignItems: "baseline",
   justifyContent: "space-between",
-  gap: "var(--space-md)",
+  flexWrap: "wrap",
+  columnGap: "var(--space-md)",
+  rowGap: "var(--space-xs)",
   marginBottom: "var(--space-md)",
 });
 
@@ -44,6 +46,8 @@ const TitleWrap = styled("div")({
   alignItems: "baseline",
   gap: "var(--space-sm)",
   minWidth: 0,
+  flexShrink: 0,
+  maxWidth: "100%",
   "& .sub": {
     fontSize: "var(--text-sm)",
     color: "var(--color-muted)",
@@ -53,15 +57,15 @@ const TitleWrap = styled("div")({
   },
 });
 
+// The note sits right of the title when both fit; otherwise it wraps onto
+// its own line under the title (phones) instead of squeezing the title.
 const Note = styled("div")({
   fontSize: "var(--text-sm)",
   color: "var(--color-muted)",
-  whiteSpace: "nowrap",
   textAlign: "right",
-  overflow: "hidden",
-  textOverflow: "ellipsis",
   minWidth: 0,
-  flex: "none",
+  flex: "0 1 auto",
+  "@media (max-width: 599px)": { flexBasis: "100%", textAlign: "left" },
 });
 
 const Body = styled("div", {
