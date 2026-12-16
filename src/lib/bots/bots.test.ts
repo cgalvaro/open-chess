@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DaroBot } from "./daroBot";
 import { createLadderBot, LADDER } from "./ladder";
 import { MaiaBot, maiaRatingFor } from "./maiaBot";
+import { engineEloFor } from "./scale";
 import { isLegalUci, START_FEN } from "./position";
 import { StockfishBot } from "./stockfishBot";
 import {
@@ -65,7 +66,7 @@ describe("StockfishBot", () => {
     expect(engine.calls.length).toBeGreaterThan(0);
     for (const call of engine.calls) {
       expect(call.moveTimeMs).toBe(200);
-      expect(call.elo).toBe(2000);
+      expect(call.elo).toBe(engineEloFor(2000));
     }
   });
 
@@ -77,6 +78,19 @@ describe("StockfishBot", () => {
     });
     await bot.getMove({ fen: positions[12].fen, elo: 900 });
     expect(engine.calls[0].elo).toBe(1320);
+    await bot.getMove({ fen: positions[12].fen, elo: 5000 });
+    expect(engine.calls[1].elo).toBe(3190);
+  });
+
+  it("converts its chess.com label to UCI_Elo", async () => {
+    const engine = fakeStockfish();
+    const bot = new StockfishBot({
+      createEngine: async () => engine,
+      thinking,
+    });
+    await bot.getMove({ fen: positions[12].fen, elo: 1800 });
+    expect(engine.calls[0].elo).toBe(engineEloFor(1800));
+    expect(engine.calls[0].elo).toBe(2320);
   });
 
   it("passes the game as start position plus moves", async () => {
@@ -98,7 +112,8 @@ describe("MaiaBot (stub model)", () => {
     const bot = new MaiaBot({ client, thinking });
     await playAll(bot, 1300);
     expect(client.queries.length).toBeGreaterThan(0);
-    for (const q of client.queries) expect(q.eloSelf).toBe(maiaRatingFor(1300));
+    for (const q of client.queries)
+      expect(q.eloSelf).toBe(maiaRatingFor(engineEloFor(1300)));
   });
 
   it("maps app Elo to Maia's range", () => {
@@ -112,7 +127,14 @@ describe("MaiaBot (stub model)", () => {
     }
   });
 
-  it("asks Maia-2 for the measured request of each Maia rung (A15d)", () => {
+  it("asks Maia-2 for the measured request of each Maia rung", () => {
+    // Chess.com labels through the engine scale (scale.ts) to the A15d map.
+    expect(maiaRatingFor(engineEloFor(1050))).toBe(1508);
+    expect(maiaRatingFor(engineEloFor(1125))).toBe(1915);
+    expect(maiaRatingFor(engineEloFor(1200))).toBe(2000);
+  });
+
+  it("maps engine Elo to the measured requests (A15d)", () => {
     expect(maiaRatingFor(1272)).toBe(1100);
     expect(maiaRatingFor(1300)).toBe(1213);
     expect(maiaRatingFor(1450)).toBe(1819);

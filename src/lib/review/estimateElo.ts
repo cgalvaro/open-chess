@@ -1,13 +1,22 @@
-// Estimated playing strength per player from the average centipawn loss (the
-// public "estimate your Elo from ACPL" model), adjusted towards a known rating.
+// Estimated playing strength per player from the average centipawn loss,
+// adjusted towards a known rating. The output is on the chess.com rapid scale
+// (docs/BOTS.md, "Chess.com scale"): elo = 3100 x e^(CPL_DECAY x cpl), with
+// CPL_DECAY fitted on 154 rated players of 79 chess.com rapid games (ratings
+// 760 to 1180) reviewed at depth 14. The earlier constant, -0.01 (the public
+// "estimate your Elo from ACPL" model), read about 300 points too high with a
+// known rating and 700 without one on those games.
 import { ceilsNumber } from "@/lib/math";
 import type { EstimatedElo, PositionEval } from "@/types/eval";
 
 const SCORE_CAP = 1000;
+/** Rating of a game without any loss (kept from the public model). */
 const ELO_CEILING = 3100;
-const CPL_DECAY = -0.01;
-const DEVIATION_DECAY = -0.005;
-const EXPECTED_CPL_SCALE = -100;
+/** Fitted: median error 0 on the chess.com games (bootstrap 95%: -0.0167 to -0.0222). */
+const CPL_DECAY = -0.0183;
+/** Half the cpl slope: a known rating moves half as far as the cpl alone would. */
+const DEVIATION_DECAY = CPL_DECAY / 2;
+/** Expected cpl at a rating is the inverse of eloFromCpl. */
+const EXPECTED_CPL_SCALE = 1 / CPL_DECAY;
 
 const positionScore = (position: PositionEval): number => {
   const line = position.lines[0];

@@ -1,0 +1,146 @@
+{
+ "daro-375": {
+  "playable": 93,
+  "lo": 73,
+  "hi": 104,
+  "trunc": 70,
+  "full": 152,
+  "games": 40
+ },
+ "daro-475": {
+  "playable": 226,
+  "lo": 163,
+  "hi": 248,
+  "trunc": 165,
+  "full": 355,
+  "games": 40
+ },
+ "daro-600": {
+  "playable": 393,
+  "lo": 324,
+  "hi": 423,
+  "trunc": 335,
+  "full": 557,
+  "games": 40
+ },
+ "daro-725": {
+  "playable": 481,
+  "lo": 438,
+  "hi": 562,
+  "trunc": 462,
+  "full": 679,
+  "games": 40
+ },
+ "daro-850": {
+  "playable": 625,
+  "lo": 496,
+  "hi": 748,
+  "trunc": 553,
+  "full": 894,
+  "games": 40
+ },
+ "daro-1000": {
+  "playable": 681,
+  "lo": 620,
+  "hi": 758,
+  "trunc": 640,
+  "full": 862,
+  "games": 40
+ },
+ "daro-1150": {
+  "playable": 761,
+  "lo": 655,
+  "hi": 841,
+  "trunc": 709,
+  "full": 935,
+  "games": 40
+ },
+ "daro-1300": {
+  "playable": 948,
+  "lo": 857,
+  "hi": 1016,
+  "trunc": 929,
+  "full": 1042,
+  "games": 80
+ },
+ "daro-1500": {
+  "playable": 1043,
+  "lo": 988,
+  "hi": 1122,
+  "trunc": 1015,
+  "full": 1118,
+  "games": 80
+ },
+ "daro-1650": {
+  "playable": 1261,
+  "lo": 1191,
+  "hi": 1377,
+  "trunc": 1260,
+  "full": 1357,
+  "games": 40
+ },
+ "daro-1800": {
+  "playable": 1388,
+  "lo": 1296,
+  "hi": 1516,
+  "trunc": 1397,
+  "full": 1468,
+  "games": 40
+ },
+ "daro-2000": {
+  "playable": 1545,
+  "lo": 1450,
+  "hi": 1681,
+  "trunc": 1540,
+  "full": 1630,
+  "games": 40
+ },
+ "maia-1000": {
+  "playable": 730,
+  "lo": 653,
+  "hi": 856,
+  "trunc": 685,
+  "full": 816,
+  "games": 40
+ },
+ "maia-1100": {
+  "playable": 1072,
+  "lo": 950,
+  "hi": 1186,
+  "trunc": 1045,
+  "full": 1166,
+  "games": 40
+ },
+ "maia-1300": {
+  "playable": 1075,
+  "lo": 867,
+  "hi": 1199,
+  "trunc": 1018,
+  "full": 1142,
+  "games": 40
+ },
+ "maia-1500": {
+  "playable": 1183,
+  "lo": 996,
+  "hi": 1283,
+  "trunc": 1121,
+  "full": 1269,
+  "games": 40
+ },
+ "maia-1900": {
+  "playable": 1134,
+  "lo": 953,
+  "hi": 1275,
+  "trunc": 1135,
+  "full": 1158,
+  "games": 40
+ },
+ "maia-2000": {
+  "playable": 1016,
+  "lo": 927,
+  "hi": 1121,
+  "trunc": 1032,
+  "full": 1068,
+  "games": 40
+ }
+}

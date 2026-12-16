@@ -10,6 +10,7 @@ import { playBotMove } from "./base";
 import { createMaiaClient, MaiaClient } from "./maia/client";
 import { DEFAULT_SAMPLING, sampleMove, SamplingOptions } from "./maia/sampling";
 import { OPENING_PLIES, OpeningExplorer } from "./opening";
+import { engineEloFor } from "./scale";
 import {
   BotCommonOptions,
   BotEngine,
@@ -27,8 +28,8 @@ export const MAIA_MIN_RATING = 1100;
 export const MAIA_MAX_RATING = 2000;
 
 /**
- * App Elo (Stockfish UCI_Elo scale, like the rest of the ladder) to the
- * Maia-2 rating requested, clamped to Maia's range. Measured (A15d) with
+ * Engine-scale Elo (Stockfish UCI_Elo; the bot converts its chess.com label
+ * with engineEloFor first, scale.ts) to the Maia-2 rating requested, clamped to Maia's range. Measured (A15d) with
  * native Stockfish 17 at 100 ms per move, 200 games per request (a 40 game
  * run plus a 160 game run, +-46 to +-53 at 95%), sampling with the bots'
  * rule (docs/BOTS.md):
@@ -115,8 +116,10 @@ export class MaiaBot implements BotEngine {
       const [prediction] = await client.predict([
         {
           fen: game.fen,
-          eloSelf: maiaRatingFor(request.elo),
-          eloOppo: maiaRatingFor(request.opponentElo ?? request.elo),
+          eloSelf: maiaRatingFor(engineEloFor(request.elo)),
+          eloOppo: maiaRatingFor(
+            engineEloFor(request.opponentElo ?? request.elo)
+          ),
         },
       ]);
       const uci = sampleMove(prediction.policy, rng, sampling);

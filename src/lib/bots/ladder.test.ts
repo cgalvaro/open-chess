@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { DARO_MIN_ELO } from "@/lib/engines/daro";
+import { DARO_MAX_ELO, DARO_MIN_ELO } from "@/lib/engines/daro";
 import { LADDER, getLadderBot, ladderIndex } from "./ladder";
+import { MAIA_ELO_MAP } from "./maiaBot";
+import { chessComFor, engineEloFor } from "./scale";
 import { STOCKFISH_MIN_ELO } from "./stockfishBot";
 
 describe("ladder roster", () => {
@@ -26,12 +28,17 @@ describe("ladder roster", () => {
     expect(kinds.slice(firstStockfish).every((k) => k === "stockfish")).toBe(
       true
     );
-    // Maia-2 reaches about 1275 to 1635 on the app's scale (A15d): its rungs
-    // stay inside that range plus 60 and Daro fills the rest.
-    for (const b of LADDER.filter((x) => x.engine === "maia"))
-      expect(b.elo).toBeGreaterThanOrEqual(1275 - 60);
-    for (const b of LADDER.filter((x) => x.engine === "maia"))
-      expect(b.elo).toBeLessThanOrEqual(1635 + 60);
+    // Maia-2 reaches about 1275 to 1635 on the engine scale (A15d), chess.com
+    // 975 to 1230: its rungs stay inside that range plus 60 and Daro fills
+    // the rest.
+    const low = chessComFor(MAIA_ELO_MAP[0][0]);
+    const high = chessComFor(1634);
+    expect(low).toBeGreaterThan(950);
+    expect(high).toBeLessThan(1260);
+    for (const b of LADDER.filter((x) => x.engine === "maia")) {
+      expect(b.elo).toBeGreaterThanOrEqual(low - 60);
+      expect(b.elo).toBeLessThanOrEqual(high + 60);
+    }
     expect(
       kinds.slice(firstMaia, lastMaia + 1).every((k) => k === "maia")
     ).toBe(true);
@@ -39,8 +46,10 @@ describe("ladder roster", () => {
 
   it("keeps every Elo inside its engine's range", () => {
     for (const b of LADDER) {
-      if (b.engine === "daro")
-        expect(b.elo).toBeGreaterThanOrEqual(DARO_MIN_ELO);
+      if (b.engine === "daro") {
+        expect(engineEloFor(b.elo)).toBeGreaterThanOrEqual(DARO_MIN_ELO);
+        expect(engineEloFor(b.elo)).toBeLessThanOrEqual(DARO_MAX_ELO);
+      }
       if (b.engine === "stockfish")
         expect(b.elo).toBeGreaterThanOrEqual(STOCKFISH_MIN_ELO);
     }
@@ -57,6 +66,25 @@ describe("ladder roster", () => {
       expect(Object.keys(b.repertoire.white ?? {}).length).toBeGreaterThan(0);
       expect(Object.keys(b.repertoire.black ?? {}).length).toBeGreaterThan(0);
     }
+  });
+
+  it("labels the bots on the chess.com rapid scale", () => {
+    // Re-anchored in C-elo (docs/BOTS.md, "Chess.com scale"): Pip's 600 now
+    // plays Daro's engine level 852, which plays like chess.com 600; the level
+    // it used to play (600) reads about chess.com 390.
+    expect(LADDER.map((b) => [b.id, b.elo])).toEqual([
+      ["pip", 600],
+      ["mara", 800],
+      ["theo", 900],
+      ["ines", 1000],
+      ["bruno", 1050],
+      ["lucia", 1125],
+      ["viktor", 1200],
+      ["nadia", 1500],
+      ["kasper", 1800],
+      ["sable", 2200],
+    ]);
+    expect(engineEloFor(600)).toBe(852);
   });
 
   it("looks bots up by id", () => {

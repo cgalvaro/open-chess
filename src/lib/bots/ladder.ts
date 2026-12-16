@@ -1,16 +1,20 @@
-// The bot ladder: ten named opponents from about 600 to 2200, weakest first.
+// The bot ladder: ten named opponents from 600 to 2200, weakest first.
+//
+// Every Elo is a chess.com rapid rating (the scale of the player's play
+// rating, which starts from their chess.com rapid rating). Each bot converts
+// its label to the engine scale it was calibrated on (scale.ts, measured in
+// docs/BOTS.md "Chess.com scale").
 //
 // Engines by range:
-// - Daro (the app's own engine) for the lowest rungs. It is calibrated down
-//   to about 400 and answers instantly.
-// - Maia-2 for the human middle (about 1300 to 1600): it plays the moves
-//   real players of that rating play, typical mistakes included. Measured,
-//   it only reaches about 1275 to 1635 on the app's scale (docs/BOTS.md), so
-//   Ines (1150) and Nadia (1800) are Daro too.
-// - Stockfish with UCI_LimitStrength for the top, where Maia gets less
-//   human and Stockfish's floor of 1320 is no longer a problem.
+// - Daro (the app's own engine) for the lowest rungs. It answers instantly
+//   and covers any label from about 100 to 1700.
+// - Maia-2 for the human middle: it plays the moves real players play,
+//   typical mistakes included. Measured, it only reaches about chess.com 975
+//   to 1230 whatever rating it is asked for (docs/BOTS.md), so its three
+//   rungs sit there and Ines and Nadia are Daro.
+// - Stockfish with UCI_LimitStrength for the top; its floor (UCI_Elo 1320)
+//   is chess.com 1020.
 //
-// Every Elo is on the app's scale (Stockfish UCI_Elo, see docs/BOTS.md).
 // Personalities are real parameters: the engine, the Elo, the opening
 // repertoire and how long the bot stays in book, the sampling temperature
 // (Maia), the search time (Stockfish and Daro) and the thinking pace.
@@ -28,7 +32,7 @@ export interface LadderBot {
   /** Stable id, stored with every game. Never rename. */
   id: string;
   name: string;
-  /** Strength on the app's scale; also the opponent rating for Glicko-2. */
+  /** Chess.com rapid rating; also the opponent rating for Glicko-2. */
   elo: number;
   engine: BotEngineKind;
   /** One line about who this is. */
@@ -82,7 +86,7 @@ const ROSTER: LadderBot[] = [
   {
     id: "theo",
     name: "Theo",
-    elo: 1000,
+    elo: 900,
     engine: "daro",
     description: "Sets up the London System and waits for you to overreach.",
     habit:
@@ -97,7 +101,7 @@ const ROSTER: LadderBot[] = [
   {
     id: "ines",
     name: "Ines",
-    elo: 1150,
+    elo: 1000,
     engine: "daro",
     description:
       "A club gambiteer who would rather be a pawn down and attacking.",
@@ -113,7 +117,7 @@ const ROSTER: LadderBot[] = [
   {
     id: "bruno",
     name: "Bruno",
-    elo: 1300,
+    elo: 1050,
     engine: "maia",
     description:
       "A careful defender who trades pieces and heads for the endgame.",
@@ -130,7 +134,7 @@ const ROSTER: LadderBot[] = [
   {
     id: "lucia",
     name: "Lucia",
-    elo: 1450,
+    elo: 1125,
     engine: "maia",
     description: "Plays the Dragon and throws her pawns at your king.",
     habit:
@@ -146,7 +150,7 @@ const ROSTER: LadderBot[] = [
   {
     id: "viktor",
     name: "Viktor",
-    elo: 1600,
+    elo: 1200,
     engine: "maia",
     description: "A positional player from the Queen's Gambit school.",
     habit:
@@ -162,7 +166,7 @@ const ROSTER: LadderBot[] = [
   {
     id: "nadia",
     name: "Nadia",
-    elo: 1800,
+    elo: 1500,
     engine: "daro",
     description:
       "A strong tournament player with the Ruy Lopez and the Najdorf.",
@@ -178,7 +182,7 @@ const ROSTER: LadderBot[] = [
   {
     id: "kasper",
     name: "Kasper",
-    elo: 2000,
+    elo: 1800,
     engine: "stockfish",
     description: "A calculating machine that prefers flank openings.",
     habit:

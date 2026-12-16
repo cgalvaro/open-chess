@@ -1,7 +1,8 @@
 // Bot on the app's own engine (src/lib/engines/daro, the Rust build in a Web
 // Worker). A 330 kB download, answers in milliseconds, calibrated from about
-// 400 to 2350 on the Stockfish UCI_Elo scale. Used for the lowest rungs of
-// the ladder.
+// 400 to 2350 on the engine scale (Stockfish UCI_Elo). The bot takes a
+// chess.com rapid label and plays the Daro level that matches it
+// (engineEloFor, scale.ts). Used for the lowest rungs of the ladder.
 
 import {
   createDaroEngine,
@@ -10,6 +11,7 @@ import {
   DaroEngine,
 } from "@/lib/engines/daro";
 import { playBotMove } from "./base";
+import { engineEloFor } from "./scale";
 import {
   BotAbortedError,
   BotCommonOptions,
@@ -62,7 +64,10 @@ export class DaroBot implements BotEngine {
   async getMove(request: BotMoveRequest) {
     await this.load();
     const engine = this.engine!;
-    const elo = Math.min(DARO_MAX_ELO, Math.max(DARO_MIN_ELO, request.elo));
+    const elo = Math.min(
+      DARO_MAX_ELO,
+      Math.max(DARO_MIN_ELO, engineEloFor(request.elo))
+    );
     const onAbort = () => engine.stop();
     request.signal?.addEventListener("abort", onAbort, { once: true });
     try {

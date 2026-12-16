@@ -68,8 +68,8 @@ describe("customSession", () => {
     expect(s).toMatchObject({
       mode: "custom",
       engine: "stockfish",
-      opponentName: "Stockfish 1320",
-      opponentElo: 1320,
+      opponentName: "Stockfish 1020",
+      opponentElo: 1020,
       playerColor: "black",
     });
     expect(s.botId).toBeUndefined();
@@ -87,7 +87,7 @@ describe("customSession", () => {
     expect(s).toMatchObject({
       botId: "bruno",
       engine: "maia",
-      opponentElo: 1300,
+      opponentElo: 1050,
       playerColor: "black",
       startFen: fen,
     });
@@ -95,9 +95,9 @@ describe("customSession", () => {
 
   it("clamps Elo and offers stand-ins by strength", () => {
     expect(clampStockfishElo(undefined)).toBe(1500);
-    expect(clampStockfishElo(5000)).toBe(3190);
-    expect(substituteEngines(1150)).toEqual(["daro"]);
-    expect(substituteEngines(1450)).toEqual(["daro", "stockfish"]);
+    expect(clampStockfishElo(5000)).toBe(2670);
+    expect(substituteEngines(1000)).toEqual(["daro"]);
+    expect(substituteEngines(1050)).toEqual(["daro", "stockfish"]);
   });
 });
 

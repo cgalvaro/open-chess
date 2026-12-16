@@ -126,7 +126,9 @@ export function CustomGameDialog({ open, onClose, playableIds }: Props) {
                 <MenuItem value="stockfish">
                   <Box sx={{ display: "grid" }}>
                     <span>Stockfish</span>
-                    <Meta style={{ margin: 0 }}>Any strength from 1320</Meta>
+                    <Meta
+                      style={{ margin: 0 }}
+                    >{`Any strength from ${STOCKFISH_FLOOR}`}</Meta>
                   </Box>
                 </MenuItem>
                 {bots.map((b) => (

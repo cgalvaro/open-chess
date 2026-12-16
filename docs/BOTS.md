@@ -10,13 +10,15 @@ Every bot implements `BotEngine` (`src/lib/bots/types.ts`):
 - `getMove({ fen, history?, startFen?, elo, opponentElo?, seed?, signal? })` returns `{ uci, thinkMs, source }` where source is `"book"`, `"explorer"` (moves database), `"engine"` or `"forced"`. `history` is the UCI moves from the start, so repetitions count and the book can follow the game. It throws `BotGameOverError` when there is no legal move and `BotAbortedError` when the signal aborts.
 - `dispose()` stops workers. The bot can be loaded again.
 
+Every `elo` a bot receives is a chess.com rapid rating (the ladder labels and the player's play rating, see "Chess.com scale"); each bot converts it to the engine scale with `engineEloFor` (`scale.ts`) before asking its engine.
+
 All three bots share one pipeline (`base.ts`): resolve the game, answer a forced move or a book move directly, otherwise ask the engine, check the move is legal with chess.js, then wait the human thinking delay.
 
 Three implementations:
 
-- `DaroBot`: the app's own engine (`src/lib/engines/daro`) in its Web Worker. Since B1f the engine is the Rust build compiled to WebAssembly (`public/engines/daro/daro_bg.wasm`, 330 kB, `rust/README.md`); the worker loads it on the bot's first move (`load()` waits for it), the service worker caches it by content hash and fetches it in the background after the first visit, so the Daro rungs work offline. If the binary cannot be loaded, `load()` rejects with "Daro WebAssembly failed to load: ..." and the game shows the engine error with a retry. Calibrated from about 400 to 2350 (rechecked through the WebAssembly build in B1f, `src/lib/engines/daro/README.md`).
+- `DaroBot`: the app's own engine (`src/lib/engines/daro`) in its Web Worker. Since B1f the engine is the Rust build compiled to WebAssembly (`public/engines/daro/daro_bg.wasm`, 330 kB, `rust/README.md`); the worker loads it on the bot's first move (`load()` waits for it), the service worker caches it by content hash and fetches it in the background after the first visit, so the Daro rungs work offline. If the binary cannot be loaded, `load()` rejects with "Daro WebAssembly failed to load: ..." and the game shows the engine error with a retry. Its levels are calibrated from about 400 to 2350 on the engine scale (rechecked through the WebAssembly build in B1f, `src/lib/engines/daro/README.md`); the bot plays level `engineEloFor(label)`, so labels from about chess.com 100 to 1700 are in reach.
 - `MaiaBot`: Maia-2 rapid in its own Web Worker, sampling from the policy (rule below). Plies 1 to 10 always come from the book or the moves database (see "Opening book"). Pass `opponentElo` (the player's rating) so Maia sees the real matchup.
-- `StockfishBot`: the existing `UciEngine` wrapper on Stockfish 18 lite (WASM, one thread) with `UCI_LimitStrength` and `UCI_Elo`. It searches with `go movetime` (default 300 ms) instead of a fixed depth 16, so it answers quickly on phones. `UCI_Elo` starts at 1320.
+- `StockfishBot`: the existing `UciEngine` wrapper on Stockfish 18 lite (WASM, one thread) with `UCI_LimitStrength` and `UCI_Elo`. It searches with `go movetime` (default 300 ms) instead of a fixed depth 16, so it answers quickly on phones. `UCI_Elo` is `engineEloFor(label)`, clamped to 1320 to 3190, which is chess.com 1020 to 2670 (`STOCKFISH_MIN_ELO`, `STOCKFISH_MAX_ELO`; the raw range is `STOCKFISH_MIN_UCI_ELO`, `STOCKFISH_MAX_UCI_ELO`). Custom games against Stockfish take chess.com labels too.
 
 `createLadderBot(bot)` builds the right one for a ladder entry. All Maia bots share one worker and one copy of the model (`getSharedMaiaClient`, `disposeSharedMaiaClient`).
 
@@ -71,7 +73,7 @@ The rule removes only the one-in-fifty moves; the typical mistakes of a rating s
 
 ### Elo scale: measured for Maia-2 (A15d)
 
-App Elo is the Stockfish UCI_Elo scale, the scale the Daro levels use. `maiaRatingFor(appElo)` maps it to the rating requested from Maia-2.
+In this section "app Elo" is the engine scale (Stockfish UCI_Elo at 100 ms per move), the scale the Daro levels use; since C-elo the labels are chess.com rapid and `MaiaBot` asks for `maiaRatingFor(engineEloFor(label))` (see "Chess.com scale"). `maiaRatingFor(engineElo)` maps the engine scale to the rating requested from Maia-2.
 
 Measured on 2026-12-16 with native Stockfish 17 (official Linux AVX2 build) as anchor at `UCI_LimitStrength` and `UCI_Elo`, 100 ms per move, 1 thread, the 20 fixed openings of `match.ts` with both colours, Maia-2 moves sampled with the bots' rule (`scripts/maia/calibratePredict.ts`, nucleus and floor, temperature 1; the book and explorer rule is not applied). First the documented 40 games per request (4 shards), then, because the games take about 6 s each, 160 more per request with other seeds; the table pools both, 200 games. Elo difference is from the score (`eloFromScore`), error bars are the 95% margin of `eloMargin` (trinomial). Raw games, with moves: `parity/a15d/` (40 games) and `parity/a15d/g160/` (160 games, plus the extra requests 1200 and 1800).
 
@@ -96,9 +98,9 @@ The map in `maiaBot.ts` (`MAIA_ELO_MAP`, `MAIA_MIN_RATING` 1100, `MAIA_MAX_RATIN
 |---|---|---|---|
 | Request | 1100 | 1900 | 2000 |
 
-It follows the line up to 1900 and steps to the 2000 bucket from 1552, halfway between the measured 1470 (request 1900) and 1634 (request 2000). The rungs ask for: Bruno (1300) 1213, measured request 1200 at 1274; Lucia (1450) 1819, measured 1800 at 1465; Viktor (1600) 2000, measured 1634. Each is within 35 points of its label, inside the error bars of about 50.
+It follows the line up to 1900 and steps to the 2000 bucket from 1552, halfway between the measured 1470 (request 1900) and 1634 (request 2000). Before C-elo the rungs asked for: Bruno (then 1300) 1213, Lucia (1450) 1819, Viktor (1600) 2000, each within 35 points of its label on this scale. Their chess.com labels and requests since C-elo are in "Chess.com scale".
 
-Rung changes: Ines (1150) and Nadia (1800) are out of Maia-2's reach (1275 and 1634 at most, 125 and 166 away), so they play on Daro, whose levels are calibrated (1150: about 1225 +-76, 1800 in the Daro calibration tables). Their ids, names, Elo, repertoires and personalities are unchanged; `sampling` was dropped from both since it only applies to Maia. The ladder is now Daro (Pip, Mara, Theo, Ines), Maia-2 (Bruno, Lucia, Viktor), Daro (Nadia), Stockfish (Kasper, Sable). `ladder.test.ts` pins the shape.
+Rung changes (A15d, labels of the time): Ines (1150) and Nadia (1800) are out of Maia-2's reach (1275 and 1634 at most, 125 and 166 away), so they play on Daro, whose levels are calibrated (1150: about 1225 +-76, 1800 in the Daro calibration tables). Their ids, names, Elo, repertoires and personalities are unchanged; `sampling` was dropped from both since it only applies to Maia. The ladder is now Daro (Pip, Mara, Theo, Ines), Maia-2 (Bruno, Lucia, Viktor), Daro (Nadia), Stockfish (Kasper, Sable). `ladder.test.ts` pins the shape.
 
 Reproduce (a native Stockfish, development tool, not shipped; each match can be split with `--shard 0/4` to `--shard 3/4`):
 
@@ -111,6 +113,104 @@ npx tsx $C --a maia:1100 --b sf-elo:1320 --games 40 --out /tmp/maia2-1100.json
 npx tsx $C --summarize /tmp/maia2-*.json
 ```
 
+## Chess.com scale (C-elo)
+
+Since C-elo every rating the player sees is meant to read like a chess.com rapid rating: the ladder labels, the play rating (it starts from the player's chess.com rapid rating, `src/sections/ladder/seed.ts`) and the review's "played like" estimate (`src/lib/review/estimateElo.ts`). Before, the labels were on the engine scale and the estimate on the public "Elo from ACPL" curve; both read far above chess.com at club level.
+
+### The review estimate
+
+Data: 79 of the owner's rated chess.com rapid games (10 minutes), both players, so 154 rated player-games with at least 10 plies (ratings 760 to 1180, mean 930; 34 player-games have chess.com accuracies). No game, name or rating is stored in the repository; only the fitted constants below. Every position was evaluated by native Stockfish 17 at depth 14, MultiPV 3, one thread (the app reviews with Stockfish 18 Lite at depth 14), parsed with the app's `parseEvaluationResults`, and fed to the app's `computeAccuracy` and `computeEstimatedElo`.
+
+Before (the public model, `3100 x e^(-0.01 x cpl)`, the known rating moved by `e^(-0.005 x deviation)`):
+
+| Path | Bias (estimate minus chess.com rating) | MAE |
+|---|---|---|
+| With both ratings known (what the app does for imported games) | +299 | 305 |
+| Without ratings | +729 | 740 |
+
+Fit: the form is kept and only the slope is refitted. The ceiling (3100 for a game without loss) stays as the anchor at the top, because 154 players inside 760 to 1180 cannot identify a slope on their own (correlation of loss and rating inside that band: -0.10). The slope minimises the absolute error of the cpl-only estimate: `CPL_DECAY = -0.0183` (bootstrap over games, 95%: -0.0167 to -0.0222). The rating adjustment keeps its design, half the cpl slope (`-0.00915`), and the expected loss at a rating is the inverse of the curve. A typical game at 66 cpl now reads 926 (before: 1602).
+
+After, leave-one-game-out cross-validation (the slope refitted without the game it predicts):
+
+| Path | Bias | Median error | MAE | 10th to 90th percentile |
+|---|---|---|---|---|
+| With ratings | +17 | -22 | 200 | -287 to +338 |
+| Without ratings | +99 | -43 | 414 | -485 to +803 |
+
+The owner's games and their opponents' read alike (cpl-only bias +71 and +124). Expect one game's estimate to land within about 300 of the player's rating four times in five with ratings known, and to scatter twice as wide without them: one game is a small sample of moves. Outside 760 to 1180 the curve is an extrapolation. Games reviewed before this change keep their stored estimate until they are analysed again.
+
+Accuracy (not changed): the app's accuracy (the Lichess formula) read 5.8 points above chess.com's on average over the 34 player-games that have both (MAE 6.3, correlation 0.87).
+
+### Bot labels
+
+Method: play quality, measured exactly as the review measures a person. Each Daro level, and Maia-2 at six requests, played itself 40 games (80 at 1300 and 1500) from the 20 openings of `match.ts`, like a chess.com pairing of two equal ratings. Native Stockfish 17 evaluated every position at depth 14, MultiPV 3 (`scripts/calibration/daroQuality.ts`). Each player's average loss over the moves played from positions within 10 pawns (`|eval| < 1000`) was read as `3100 x e^(-0.0179 x loss)`, the slope fitted the same way on the 154 chess.com players, and the level placed at the median over its players (`scripts/calibration/placeQuality.ts`; 95% bootstrap interval over players). Restricting to playable positions matters: Daro's weak levels play long won endgames to mate where every move loses nothing, while the chess.com games end near the decisive moment. Two other readings agree with it: cutting each game at the first position beyond 10 pawns gives values 0 to 70 lower, the whole game (the review's own number) 60 to 270 higher, most at the weak levels.
+
+| Player | Engine scale | Chess.com (95%) |
+|---|---|---|
+| Daro 375 | 375 | 93 (74 to 104) |
+| Daro 475 | 475 | 226 (153 to 249) |
+| Daro 600 | 600 | 393 (311 to 430) |
+| Daro 725 | 725 | 481 (438 to 562) |
+| Daro 850 | 850 | 625 (492 to 740) |
+| Daro 1000 | 1000 | 681 (631 to 758) |
+| Daro 1150 | 1150 | 761 (657 to 842) |
+| Daro 1300 (80 games) | 1300 | 948 (858 to 1022) |
+| Daro 1500 (80 games) | 1500 | 1043 (985 to 1124) |
+| Daro 1650 | 1650 | 1261 (1204 to 1377) |
+| Daro 1800 | 1800 | 1388 (1301 to 1535) |
+| Daro 2000 | 2000 | 1545 (1451 to 1664) |
+| Maia-2 below 1100 | about 990 | 730 (654 to 842) |
+| Maia-2 1100 | 1275 | 1072 (957 to 1170) |
+| Maia-2 1300 | 1355 | 1075 (893 to 1167) |
+| Maia-2 1500 | 1337 | 1183 (1012 to 1281) |
+| Maia-2 1900 | 1444 | 1134 (951 to 1287) |
+| Maia-2 2000 | 1634 | 1016 (927 to 1121) |
+
+The engine-scale column is the level itself for Daro and the A15d match result for Maia-2. A line through four knots, fitted to all 18 points with equal weight, is the map in `scale.ts` (`CHESSCOM_ENGINE_MAP`, residual spread 80; Maia-2 sits 20 above it on average, Daro 10 below):
+
+| Chess.com rapid | 100 | 375 | 1000 | 1480 | 2680 |
+|---|---|---|---|---|---|
+| Engine scale | 375 | 600 | 1300 | 2000 | 3200 |
+
+Above engine 2000 nothing was measured; the last segment keeps the offset (slope 1), an assumption. The old Pip (Daro 600, labelled 600) played like about chess.com 390, the old Theo (1000) like 680: the weak rungs were 200 to 300 points weaker than their labels, which is what the owner felt.
+
+Cross-checks:
+
+- Lichess to chess.com. Maia-2 learned from Lichess ratings. The ChessGoals survey (chessgoals.com/rating-comparison) could not be fetched from this sandbox; secondhand summaries put Lichess rapid 300 to 400 above chess.com rapid at club level, the gap shrinking with rating. With 350, the request 1100 would be chess.com 750 and 1500 about 1150. Sampled with the bots' rule, Maia-2 1100 plays like about 1070 and 1500 like 1180: Maia-2 is flat (all requests from 1100 to 2000 within 1000 to 1200), as it is on the engine scale, so it serves only as a chess.com 1000 to 1200 player, not as a ladder of anchors.
+- Two independent routes meet at the middle: Maia-2 1100 to 1500 beats Stockfish like engine 1275 to 1355 and plays like chess.com 1070 to 1180; Daro 1300 plays like 950. Both put engine 1300 at about chess.com 1000 to 1100.
+- Consistency with the player: a player rated R on chess.com rapid starts the play rating at R and should score about 50% against the rung labelled R, more against the rungs below and less above. This could not be measured here; it follows from the scale above, and the play rating moves with the same numbers (the bots are rated opponents at their labels, deviation 60).
+
+The ladder now (label, engine, what the engine is asked for):
+
+| Bot | Label | Engine | Engine scale | Request |
+|---|---|---|---|---|
+| Pip | 600 | Daro | 852 | Daro level 852 |
+| Mara | 800 | Daro | 1076 | level 1076 |
+| Theo | 900 | Daro | 1188 | level 1188 |
+| Ines | 1000 | Daro | 1300 | level 1300 |
+| Bruno | 1050 | Maia-2 | 1373 | Maia 1508 (measured 1500: chess.com 1025 by match, 1183 by quality) |
+| Lucia | 1125 | Maia-2 | 1482 | Maia 1915 (measured 1900: 1099 by match, 1134 by quality) |
+| Viktor | 1200 | Maia-2 | 1592 | Maia 2000 (measured: 1229 by match, 1016 by quality) |
+| Nadia | 1500 | Daro | 2020 | level 2020 |
+| Kasper | 1800 | Stockfish | 2320 | UCI_Elo 2320 |
+| Sable | 2200 | Stockfish | 2720 | UCI_Elo 2720 |
+
+Ids, names, order, engines, repertoires and personalities are unchanged; the labels moved so Maia-2's rungs sit where it can play (chess.com 975 to 1230), and every Daro and Stockfish label now asks its engine for the matching strength. A Maia rung's stand-ins (Daro, or Stockfish from 1020) play the same label. `ladder.test.ts` pins the labels and `scale.test.ts` the map.
+
+Error bars: each placement is good to about +-100 (95%), the map to about +-80 around the points, and the chess.com reading of a cpl rests on 154 players in one rating band; read the labels as +-150 below 700 and above 1300.
+
+Compute: about 62 minutes on 4 cores (the review of the 79 games 5 minutes, 760 self-play games with Stockfish evaluation the rest). Raw games, with moves and evaluations, engine against engine only: `parity/c-elo/daro-quality/`, `parity/c-elo/maia-quality/`, and the summary `parity/c-elo/placement.json` (with the two other readings).
+
+Reproduce:
+
+```sh
+export STOCKFISH_PATH=/path/to/stockfish
+export MAIA_PREDICT=scripts/maia/calibratePredict.ts
+npx tsx scripts/calibration/daroQuality.ts --elo 600 --games 40 --shard 0/4 --out q600-0.json
+npx tsx scripts/calibration/daroQuality.ts --maia --elo 1500 --games 40 --shard 0/4 --out m1500-0.json
+npx tsx scripts/calibration/placeQuality.ts q*.json m*.json
+```
+
 ## Download and offline
 
 - The model (93.2 MB) and the onnxruntime-web WebAssembly binary (14.8 MB), 108 MB together (`MAIA_DOWNLOAD_MB`), are downloaded only when a Maia bot is loaded, with progress, then stored with the Cache Storage API (`chessdaro-maia-model-<hash>` and `chessdaro-maia-ort-<version>`), so later loads work offline. Old caches are deleted when the model or runtime changes. `isMaiaCached()` tells the UI whether a download is needed and `MAIA_DOWNLOAD_MB` gives its size.
@@ -120,17 +220,17 @@ npx tsx $C --summarize /tmp/maia2-*.json
 
 ## The ladder
 
-`ladder.ts` has ten opponents. Daro plays the bottom and, because Maia-2 cannot reach them, Ines and Nadia; Maia-2 the middle three; Stockfish the top.
+`ladder.ts` has ten opponents, labelled on the chess.com rapid scale ("Chess.com scale"). Daro plays the bottom four and Nadia; Maia-2 the middle three, where it can reach; Stockfish the top.
 
 - Pip, 600, Daro: early queen sorties (Wayward Queen, Bc4 and Qf3), leaves the book at ply 4, fast.
 - Mara, 800, Daro: Italian with the Ng5 attack on f7.
-- Theo, 1000, Daro: London System, Caro-Kann and Slav; slow and solid.
-- Ines, 1150, Daro: King's Gambit, Vienna, Scandinavian, Dutch.
-- Bruno, 1300, Maia-2 (0.85): Queen's Gambit, Caro-Kann, Slav; trades down.
-- Lucia, 1450, Maia-2 (1.05): Dragon and King's Indian as Black, open games as White.
-- Viktor, 1600, Maia-2 (0.9): Queen's Gambit, French, Nimzo; deliberate pace.
-- Nadia, 1800, Daro: Ruy Lopez and Najdorf, long book (ply 16).
-- Kasper, 2000, Stockfish (250 ms): English, Reti, King's Indian.
+- Theo, 900, Daro: London System, Caro-Kann and Slav; slow and solid.
+- Ines, 1000, Daro: King's Gambit, Vienna, Scandinavian, Dutch.
+- Bruno, 1050, Maia-2 (0.85): Queen's Gambit, Caro-Kann, Slav; trades down.
+- Lucia, 1125, Maia-2 (1.05): Dragon and King's Indian as Black, open games as White.
+- Viktor, 1200, Maia-2 (0.9): Queen's Gambit, French, Nimzo; deliberate pace.
+- Nadia, 1500, Daro: Ruy Lopez and Najdorf, long book (ply 16).
+- Kasper, 1800, Stockfish (250 ms): English, Reti, King's Indian.
 - Sable, 2200, Stockfish (400 ms): Najdorf, Grunfeld, Nimzo.
 
 Each entry also has a one-line `description` and the `habit` the player has to beat. Ids are stored with every game: never rename them.
@@ -166,7 +266,8 @@ Hooks for the UI, re-rendering on sync, import and other tabs:
 
 ## Known limits
 
-- The Elo labels carry about ±50 points of measurement error (the Maia-2 map: 200 games per point, see "Elo scale"; Daro and Stockfish labels about ±110 from 40 games).
+- The labels are chess.com-rapid-like, good to about ±100 to ±150 ("Chess.com scale"); the review's estimate for one game scatters about ±300 around the player's rating. Both rest on one player's games (chess.com rapid 760 to 1180) and are extrapolated outside that band; more games from other ratings would tighten them.
+- The Stockfish rungs (1800, 2200) sit above every measured point; their UCI_Elo assumes the chess.com to engine offset stays constant up there.
 - In production the service worker's runtime cache also stores same-origin files fetched from the Maia worker, so the model may be kept twice (once in the Maia cache, once in the service worker's). Excluding `maia/` from the service worker's runtime caching would avoid that.
 - Turbopack also copies the onnxruntime WebAssembly file (14.8 MB) and the runtime bundle into `_next/static/media` because the runtime references them. They are never requested at run time but make the export larger.
 - In vitest the StockfishBot runs on a fake engine. The real path (the existing `UciEngine` with its `getEngineNextMove(fen, elo, depth, { moveTimeMs, moves })` option) was checked in headless Chrome only: Kasper and Sable played legal moves in 250 and 410 ms from a static export under `/sub`, next to Theo on the Daro worker. Since B1f `scripts/parity/daro-play.ts --bot <id> [--offline]` plays Pip, Mara, Theo, Kasper and Sable in the served build, online or offline after one visit.

@@ -7,10 +7,10 @@
     "bestMove": ["e2e4","e7e6","g1f3","d7d6","f1c4"],
     "classification": [null,"opening","opening","opening","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":1596.8306130916724,"white":1357.331714492409},
-     "both": {"black":1843.8611686374247,"white":1752.3077085027533},
-     "noRatings": {"black":2833.1866743408073,"white":2047.0548701854468},
-     "whiteOnly": {"black":2258.2595098467873,"white":1919.5569192742905}
+     "blackOnly": {"black":1538.289058629524,"white":1142.5879234769923},
+     "both": {"black":1776.2632041824234,"white":1475.0746664013686},
+     "noRatings": {"black":2629.2591421103416,"white":1450.5635143060729},
+     "whiteOnly": {"black":2175.4692495640143,"white":1615.8633375848747}
     },
     "lines": [
      [
@@ -48,10 +48,10 @@
     "bestMove": ["e2e4","e7e6","g1f3","d7d6","f1c4"],
     "classification": [null,"opening","opening","opening","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":1596.8306130916724,"white":1357.331714492409},
-     "both": {"black":1843.8611686374247,"white":1752.3077085027533},
-     "noRatings": {"black":2833.1866743408073,"white":2047.0548701854468},
-     "whiteOnly": {"black":2258.2595098467873,"white":1919.5569192742905}
+     "blackOnly": {"black":1538.289058629524,"white":1142.5879234769923},
+     "both": {"black":1776.2632041824234,"white":1475.0746664013686},
+     "noRatings": {"black":2629.2591421103416,"white":1450.5635143060729},
+     "whiteOnly": {"black":2175.4692495640143,"white":1615.8633375848747}
     },
     "lines": [
      [
@@ -89,10 +89,10 @@
     "bestMove": ["e2e4","e7e6","g1f3","d7d6","f1c4"],
     "classification": [null,"opening","opening","opening","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":1596.8306130916724,"white":1357.331714492409},
-     "both": {"black":1843.8611686374247,"white":1752.3077085027533},
-     "noRatings": {"black":2833.1866743408073,"white":2047.0548701854468},
-     "whiteOnly": {"black":2258.2595098467873,"white":1919.5569192742905}
+     "blackOnly": {"black":1538.289058629524,"white":1142.5879234769923},
+     "both": {"black":1776.2632041824234,"white":1475.0746664013686},
+     "noRatings": {"black":2629.2591421103416,"white":1450.5635143060729},
+     "whiteOnly": {"black":2175.4692495640143,"white":1615.8633375848747}
     },
     "lines": [
      [
@@ -130,10 +130,10 @@
     "bestMove": ["e2e4","g8f6","e2e3","e7e5","b4b5","c6b4","c1b2","e7e6","d1c2","c2a1","e2e4","d7d5","d1b3","c7c6","c1b2","e7e6","f4e5","e5e4","f3f2","f5e4","a7a8","f5e4","a7a8","d5e4","e4d6"],
     "classification": [null,"opening","okay","okay","okay","mistake","best","excellent","blunder","blunder","perfect","inaccuracy","okay","best","best","okay","inaccuracy","blunder","best","okay","blunder","blunder","blunder","blunder","blunder"],
     "estimatedElo": {
-     "blackOnly": {"black":483.3669407419447,"white":439.560813327434},
-     "both": {"black":558.1440667094554,"white":567.470569887513},
-     "noRatings": {"black":259.6039993358075,"white":214.68189845897257},
-     "whiteOnly": {"black":683.5840832000504,"white":621.6328636954055}
+     "blackOnly": {"black":172.70346987941642,"white":145.14395991571942},
+     "both": {"black":199.420789649727,"white":187.38004651872606},
+     "noRatings": {"black":33.14054278710055,"white":23.407521222239975},
+     "whiteOnly": {"black":244.23958937236407,"white":205.26455660934727}
     },
     "lines": [
      [
@@ -270,10 +270,10 @@
     "bestMove": ["e2e4","d7d5","d2d4","c7c6","d2d4","b7c6","d2d4","e7e5","g1e2","e7e5","f2f4","f8g7","e3e4","f5g4","a2a4","a7a5","e3e4","h2g4","b4c3","h2f1","b1c3","c3a1","b1c3","c3b4","b4c3","c3a1","b4c3","h2f1","g2f3","f3g5","a1g1","f5g4","h1h6","h8h7","g2g4","d6d5","b2c2","c2b1","a2b3","c7d6","a2b3","b3d5","a2b3","d8b6","b3c4","b8b1","b1b3","d8b6","e3e4","b6b2","e1a5","b6a6","e3d4","d4d5","e3d4","d4c4","a5a4","c6c5","g3g4","a8b8","e4e5","d8d7","b6e3","h7b7","a2a3","c6c5","a4b3","c6c5","e4e5","e7b7","b4a5","a5b5","b4a5"],
     "classification": [null,"opening","excellent","inaccuracy","inaccuracy","okay","best","excellent","excellent","excellent","inaccuracy","okay","excellent","blunder","excellent","excellent","okay","okay","excellent","inaccuracy","mistake","mistake","inaccuracy","inaccuracy","inaccuracy","inaccuracy","inaccuracy","best","okay","inaccuracy","excellent","best","excellent","inaccuracy","best","excellent","okay","inaccuracy","inaccuracy","okay","best","okay","excellent","excellent","excellent","okay","okay","okay","best","excellent","okay","okay","inaccuracy","inaccuracy","inaccuracy","inaccuracy","inaccuracy","forced","excellent","excellent","excellent","excellent","excellent","inaccuracy","inaccuracy","best","excellent","excellent","excellent","excellent","okay","okay","okay"],
     "estimatedElo": {
-     "blackOnly": {"black":974.1929749324153,"white":882.7113931661142},
-     "both": {"black":1124.9011526397446,"white":1139.5755084133027},
-     "noRatings": {"black":1054.502169341855,"white":865.7548929169582},
-     "whiteOnly": {"black":1377.7169175180143,"white":1248.3424238767682}
+     "blackOnly": {"black":622.7225515015322,"white":519.9032536357641},
+     "both": {"black":719.0580654797204,"white":671.192214323455},
+     "noRatings": {"black":430.8704179428649,"white":300.3326590456152},
+     "whiteOnly": {"black":880.6626779290451,"white":735.2542324135968}
     },
     "lines": [
      [
@@ -639,10 +639,10 @@
     "bestMove": ["e2e4","g8f6","c2c4","e7e6","b1c3","e7e6","e2e3","d7d5","e2e4","a7a5","a2a4","c8b7","d1h5","d8c7","c7d8","b5c4","c7d8","d8c7","c7d8","d8c7","c4e5","a6c4","c4e5","a6c4","g1h2","e7e6","h2h1","f6d5","h2h1","f6d5","c2c3","b7d5","h2h1","g4e3","c2c4","h6g5","g5h6","a7a5","f1f7","b8c6","h3g3","g8f8","b1a2","e7e6","a1f1","g8f7","h1f1","a8a7","h1f1","h8g8","c4d6","a8g8","a7a8","f7e6","a7a8","a8a4","a4a8","h8g8","a4a5","a5a4","g4f4","a5a4","a4a8","e8f7","a8b8"],
     "classification": [null,"opening","opening","excellent","mistake","excellent","excellent","okay","inaccuracy","mistake","mistake","okay","mistake","blunder","blunder","inaccuracy","best","blunder","blunder","blunder","perfect","inaccuracy","mistake","mistake","blunder","forced","okay","excellent","okay","okay","excellent","inaccuracy","okay","excellent","okay","excellent","okay","best","excellent","okay","okay","best","inaccuracy","best","inaccuracy","mistake","forced","blunder","blunder","blunder","blunder","inaccuracy","mistake","mistake","mistake","blunder","blunder","blunder","mistake","blunder","excellent","okay","blunder","best","inaccuracy"],
     "estimatedElo": {
-     "blackOnly": {"black":448.9312809405102,"white":492.36168419740306},
-     "both": {"black":518.3811917972942,"white":635.6362010690592},
-     "noRatings": {"black":223.9325500076525,"white":269.35558673967023},
-     "whiteOnly": {"black":634.8847060795956,"white":696.3045713848261}
+     "blackOnly": {"black":150.856286622773,"white":178.63001329685704},
+     "both": {"black":174.1938353812107,"white":230.6103555438456},
+     "noRatings": {"black":25.28624357068028,"white":35.454090722705914},
+     "whiteOnly": {"black":213.34300651116857,"white":252.62098745130152}
     },
     "lines": [
      [
@@ -974,10 +974,10 @@
     "bestMove": ["e2e4","e7e5","e2e3","f5e4","a2a3","e7e6","b4b5","a5b4","d4d5","g7g6","h5d5","h7g6","b1d2","d7d5","d2e4","g8f6","h1h2","e7f6","h1h2","h2h1","h1h2","h2h1","e1d2","h2h1","f1d3","e7f6","f6d8","d8f6","f6d8","d8d6","g5d8","d8d6","c2c3","b3b2","d1c1","c8g4","c2b3","d8e7","g5d8","d7f6","g5d8","a5a2","d3g6","d8g5","c6b7","h1g1","f6e7","h1g1","c6b7","h4e4","e4e7","h4e4","e4e7","e7e4","e4e7","e7e4","e1f1","e7e4","b5c6","e7e4","b5c6","e8f8","e4e7","d8c8","f2f3","e7c5","f2f1","c5d4","c6d7","c3c6","f2g1","h8b2","c1e1","h8d4"],
     "classification": [null,"opening","opening","inaccuracy","best","okay","okay","mistake","best","inaccuracy","forced","mistake","forced","best","okay","best","mistake","mistake","splendid","inaccuracy","mistake","mistake","excellent","best","best","excellent","okay","okay","inaccuracy","inaccuracy","okay","okay","excellent","excellent","excellent","excellent","excellent","best","inaccuracy","inaccuracy","mistake","inaccuracy","mistake","mistake","inaccuracy","okay","blunder","blunder","blunder","blunder","blunder","blunder","blunder","mistake","blunder","blunder","blunder","inaccuracy","blunder","blunder","blunder","best","excellent","blunder","best","blunder","best","inaccuracy","blunder","blunder","blunder","blunder","blunder","perfect"],
     "estimatedElo": {
-     "blackOnly": {"black":345.09910355227765,"white":375.63349276959},
-     "both": {"black":398.4861206660121,"white":484.94075392478203},
-     "noRatings": {"black":132.32599030287292,"white":156.77835654475732},
-     "whiteOnly": {"black":488.0438326064282,"white":531.22597995633}
+     "blackOnly": {"black":93.22050829470099,"white":108.8661689592079},
+     "both": {"black":107.64177111587874,"white":140.54561978147174},
+     "noRatings": {"black":9.655625740802684,"white":13.168714159838675},
+     "whiteOnly": {"black":131.83370712167977,"white":153.96001262571272}
     },
     "lines": [
      [
@@ -1352,10 +1352,10 @@
     "bestMove": ["e2e4","e7e5","e2e4","g8f6","e2e4","e7e5","d2d4","e7e5","d2d4","a7a6","d2d4","g8f6","a2a4","g8f6","e4g2","f5e4","e4c6","f5e4","e4a8","c5d6","e4a8","g6f5","b4a5","d8f6","e2e4","d8f6","c3b4","b4d6","h2g2","h7g7","h2g2","h7g7","h2g2","d8e7","h2g2","e7g7","e5f6","e7g7","f4e5","f6e4","a1a5","a5e5","a1a4","c8b7","g2g4","d8h4","f2f1","d7d6"],
     "classification": [null,"opening","okay","excellent","inaccuracy","inaccuracy","okay","excellent","best","inaccuracy","inaccuracy","mistake","mistake","blunder","inaccuracy","blunder","blunder","blunder","blunder","mistake","best","blunder","best","best","okay","excellent","blunder","blunder","blunder","blunder","blunder","blunder","blunder","inaccuracy","mistake","mistake","mistake","blunder","mistake","best","mistake","inaccuracy","inaccuracy","best","inaccuracy","okay","best","okay"],
     "estimatedElo": {
-     "blackOnly": {"black":546.6559100176946,"white":635.837319432643},
-     "both": {"black":631.2238736056316,"white":820.8624496865972},
-     "noRatings": {"black":332.0363155080821,"white":449.21010753698755},
-     "whiteOnly": {"black":773.08820189843,"white":899.2097606045976}
+     "blackOnly": {"black":216.31715525096732,"white":285.23148449761123},
+     "both": {"black":249.78153562896006,"white":368.2322630910892},
+     "noRatings": {"black":51.99234628430121,"white":90.39666638745675},
+     "whiteOnly": {"black":305.9186547298843,"white":403.378233792333}
     },
     "lines": [
      [
@@ -1608,10 +1608,10 @@
     "bestMove": ["e2e4","e7e5","c1b2","f8g7","c1b2","g5f4","c1b2","d8g5","g1f3","d8g5","g1f3","g5h4","f1b5","b5b6","f1b5","b5b6","f1b5","b5b6","e4d5","d5b3","c1d2","e6e5","e4e5","h8h5","h5h8","h8h5","h5h8","c8d7","h8g7","e7f7","h8g7","c8d7","e1d2","e7f7","h8g7","e7f8","h7c7","f8e7","f2e1","b7b6","a7e3","c6a7","a7e3","c6a7","g1e2","c8e6","f1d3","f7g7","c4d5","f7g7","f2e1","f8g7","g1h3","a7c8","d5b7","a7b5","h1f1","f1h3","h1f1","f1h3","h1f1","f1c4","e1g2","g2h1","b1d2","h1g2","e3e4","c8b6"],
     "classification": [null,"opening","inaccuracy","excellent","okay","mistake","mistake","okay","mistake","inaccuracy","best","inaccuracy","blunder","inaccuracy","inaccuracy","mistake","mistake","mistake","inaccuracy","mistake","mistake","best","excellent","mistake","mistake","okay","okay","best","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","best","inaccuracy","excellent","best","excellent","okay","okay","okay","best","excellent","excellent","excellent","excellent","best","excellent","excellent","okay","okay","okay","excellent","okay","okay","okay","okay","okay","okay","okay","okay","best","excellent","okay","best"],
     "estimatedElo": {
-     "blackOnly": {"black":806.6559852908589,"white":895.5103005093328},
-     "both": {"black":931.4461005022005,"white":1156.0988267432817},
-     "noRatings": {"black":722.9931984506294,"white":891.0429981314618},
-     "whiteOnly": {"black":1140.7838345677646,"white":1266.4428122251045}
+     "blackOnly": {"black":440.87345981662475,"white":533.7813888782026},
+     "both": {"black":509.07682140737984,"white":689.1088098802479},
+     "noRatings": {"black":215.96600841186782,"white":316.58063456971445},
+     "whiteOnly": {"black":623.4892261630204,"white":754.8808794939014}
     },
     "lines": [
      [
@@ -1963,10 +1963,10 @@
     "bestMove": ["e2e4","d7d5","f1g2","d7d5","d2d4","f8b4","c3d5","d8h4","d2c3","c8b7","g1f3","d8h4","f1g2","c8b7","e2e3","c8b7","f1g2","c8b7","d2f4","c8b7","f1g2","a6c5","d3c3","b4c6","c4d5","e7c6","f2f5","d5e7","f5f6","f6a1","f5e5","e5a1","g4f5","f5e5"],
     "classification": [null,"opening","mistake","inaccuracy","okay","mistake","best","blunder","blunder","best","mistake","mistake","mistake","mistake","inaccuracy","mistake","inaccuracy","okay","inaccuracy","best","okay","mistake","mistake","best","blunder","blunder","blunder","perfect","blunder","blunder","blunder","blunder","blunder","blunder"],
     "estimatedElo": {
-     "blackOnly": {"black":420.8761361188887,"white":353.06720803314016},
-     "both": {"black":485.98590096746005,"white":455.8078056014337},
-     "noRatings": {"black":196.81857994929487,"white":138.50717043146295},
-     "whiteOnly": {"black":595.2087397785173,"white":499.3124340296698}
+     "blackOnly": {"black":134.05302785060803,"white":97.19709097532396},
+     "both": {"black":154.7911034304659,"white":125.4809048824123},
+     "noRatings": {"black":19.966904751017665,"white":10.496971660072676},
+     "whiteOnly": {"black":189.57961006350808,"white":137.45744428051475}
     },
     "lines": [
      [
@@ -2149,10 +2149,10 @@
     "bestMove": ["e2e4","g8f6","g1f3","d7d5","f1g2","c8b7","f1g2","c8b7","f1g2","d8c7","f1g2","c7g3",null],
     "classification": [null,"opening","opening","okay","okay","okay","inaccuracy","excellent","inaccuracy","blunder","best","blunder","perfect"],
     "estimatedElo": {
-     "blackOnly": {"black":1320.5136608565376,"white":554.1540648956637},
-     "both": {"black":1524.7978351282006,"white":715.4098215246833},
-     "noRatings": {"black":1937.5070316763724,"white":341.2074751559861},
-     "whiteOnly": {"black":1867.4883284822613,"white":783.6921942196279}
+     "blackOnly": {"black":1086.5100797270436,"white":221.77782154863928},
+     "both": {"black":1254.5937740153008,"white":286.3139364720134},
+     "noRatings": {"black":1311.6712814982966,"white":54.650446812066754},
+     "whiteOnly": {"black":1536.557290405058,"white":313.6412030676457}
     },
     "lines": [
      [
@@ -2225,10 +2225,10 @@
     "bestMove": ["e2e4","e7e5","e2e4","c8b7","e2e4","e7e5","e2e3","f8g7","g1f3","f8g7","d4d5","f8h6","d4d5","f8g7","f1g2","g2h1","g1f3","e4h1","g1f3","b8d7","g1f3","e4h1","c5b6","d8d7","h4h5","h6f5","h4h5","d8b6","b6a7","d8d5","b4c5","c5e5","g1e2","d8d1","f1e1","f8g7","a7a8q","e8d7","a8c8","e8d7","c8c4","f8g7","b8f8","f8g7","h1h4","h4h1","h1h4","d7c6","h1h4","d8c8","b7b8","f8e7","e7e4","d8e8","b2e2","h6g4","b2e2","g4e3","b2e2","e3c4","b2e2","f5b1","h2b2","e8d7","e2d2","d8c8","d2d4","c8d8","g1f3","f5b1","a4a5","f8b4","b4b5","f5g4","a4a5","h3g4","b4b5","h2f1"],
     "classification": [null,"opening","inaccuracy","inaccuracy","okay","inaccuracy","excellent","excellent","excellent","okay","mistake","blunder","excellent","okay","blunder","blunder","okay","inaccuracy","okay","inaccuracy","best","okay","okay","inaccuracy","excellent","excellent","excellent","excellent","okay","best","inaccuracy","okay","best","okay","inaccuracy","best","blunder","blunder","blunder","perfect","forced","okay","inaccuracy","inaccuracy","okay","blunder","blunder","okay","okay","best","okay","inaccuracy","inaccuracy","okay","best","inaccuracy","best","mistake","best","blunder","inaccuracy","mistake","inaccuracy","excellent","excellent","best","best","blunder","perfect","excellent","okay","excellent","inaccuracy","inaccuracy","excellent","best","excellent","okay"],
     "estimatedElo": {
-     "blackOnly": {"black":769.4257812049237,"white":717.3182939009835},
-     "both": {"black":888.4563638002018,"white":926.0539354028089},
-     "noRatings": {"black":657.7955919808969,"white":571.7172608500199},
-     "whiteOnly": {"black":1088.1323750195168,"white":1014.4412597731008}
+     "blackOnly": {"black":404.3517985055955,"white":355.6534658083614},
+     "both": {"black":466.90523942902973,"white":459.1466500322442},
+     "noRatings": {"black":181.66708550523305,"white":140.5437641572214},
+     "whiteOnly": {"black":571.8397974165662,"white":502.96995485118043}
     },
     "lines": [
      [
@@ -2625,10 +2625,10 @@
     "bestMove": ["e2e4","e7e5","a2a3","a7a6","c1b2","a7a6","b5a6","a6c5","b5a6","d7d5","c1a3","c8b7","b7a8q","c1d2","c8d8","c1d2","d1c1","c1b2","b1d2","c8b7","b1c3","a8b8","b1c3","c7c6","f1g2","a8b8","g1f3","d7c6","b1d2","d7c6","f1g2","b7b2","d2c3","d7f5","a1b1","b1a1","g1h3","b1a1","h3g2","e8d7","h1h4","a1a3","e3f3"],
     "classification": [null,"opening","inaccuracy","okay","okay","inaccuracy","blunder","blunder","blunder","perfect","mistake","excellent","okay","okay","inaccuracy","inaccuracy","excellent","mistake","mistake","excellent","excellent","excellent","okay","excellent","okay","blunder","best","okay","okay","inaccuracy","okay","best","best","inaccuracy","mistake","mistake","blunder","blunder","perfect","inaccuracy","best","excellent","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":681.8595484505292,"white":566.0221545524264},
-     "both": {"black":787.3435876948595,"white":730.7314593886629},
-     "noRatings": {"black":516.591604236844,"white":355.97897716018997},
-     "whiteOnly": {"black":964.295021052333,"white":800.4762075716816}
+     "blackOnly": {"black":324.1424954098047,"white":230.54697743429966},
+     "both": {"black":374.28751396129564,"white":297.6348680404999},
+     "noRatings": {"black":116.74261925610588,"white":59.05767644899053},
+     "whiteOnly": {"black":458.4067131500046,"white":326.0426622517105}
     },
     "lines": [
      [
@@ -2856,10 +2856,10 @@
     "bestMove": ["e2e4","e7e5","d2d4","e7e5","b1c3","c8b7","d2d4","a7a6","b5a4","c8a6","a6c8","c8a6","d2d4","c8b7","d2d4","d7d5","d3e2","h5g4","d3e2","d7d5","d3e2","a6b4","g1f3","d8e7","d3e2"],
     "classification": [null,"opening","inaccuracy","excellent","mistake","okay","excellent","mistake","best","blunder","blunder","blunder","okay","okay","okay","inaccuracy","inaccuracy","inaccuracy","okay","okay","inaccuracy","inaccuracy","inaccuracy","inaccuracy","inaccuracy"],
     "estimatedElo": {
-     "blackOnly": {"black":937.9463428313003,"white":806.9615946773503},
-     "both": {"black":1083.0471470381526,"white":1041.7829390714523},
-     "noRatings": {"black":977.4926022562346,"white":723.5411280935691},
-     "whiteOnly": {"black":1326.4564388102694,"white":1141.216031506929}
+     "blackOnly": {"black":580.9783988487948,"white":441.1791712276431},
+     "both": {"black":670.8560699374189,"white":569.5598609527508},
+     "noRatings": {"black":375.0398888098991,"white":216.2656234723445},
+     "whiteOnly": {"black":821.6275310977709,"white":623.9215673866548}
     },
     "lines": [
      [
@@ -2997,10 +2997,10 @@
     "bestMove": ["e2e4","d7d5","e2e4","d7d5","e2e4","d7d5","d2d4","h6g7","e2e3","d8e7","d2d4","e7e8","e2e3","g5f4","f4g5","g5f4","f4g5","d8c7","c7d8","g5f4","c7d8","a7a8","b8a7","g7c3","d3d4","g7b2","e1d1","b4c3","c3b4","f4e3","d3e4","d5e6","f1d3","b7c6","f1d3","g7a1","e1d2","a1c3","e1d1","f4f3","h3g4","g8f6","h1h5","e4e3","h1h5","d5c5","h1h5","b7b5","e2d1","b7b5","f3f4","b7b5","e2f2","g8h6","e2d2","h8h6","h6h8","g7d4","e2f2","b5b4","g6g7","b4a3","b6b7","b7a6","a6c4","h8d8","b6a6","a3a2","b3c4","g7e5","d2d3","g7f8","d2c3","a2a1","b6a6","a1a2","b6a6","a2a1","c6g2"],
     "classification": [null,"opening","mistake","inaccuracy","inaccuracy","inaccuracy","inaccuracy","mistake","blunder","blunder","inaccuracy","excellent","okay","mistake","blunder","blunder","blunder","blunder","blunder","inaccuracy","best","blunder","blunder","perfect","mistake","blunder","excellent","mistake","blunder","excellent","okay","best","okay","mistake","excellent","blunder","best","inaccuracy","best","best","blunder","perfect","inaccuracy","blunder","blunder","excellent","okay","okay","okay","okay","excellent","okay","okay","blunder","best","blunder","blunder","okay","inaccuracy","excellent","best","inaccuracy","best","mistake","blunder","excellent","mistake","excellent","excellent","best","excellent","excellent","okay","best","best","excellent","forced","excellent","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":620.6554374992544,"white":631.16729153454},
-     "both": {"black":716.671167828399,"white":814.8334695947051},
-     "noRatings": {"black":428.01463566376776,"white":442.63572211449684},
-     "whiteOnly": {"black":877.7393372720524,"white":892.6053438144397}
+     "blackOnly": {"black":272.8919902799914,"white":281.409440453864},
+     "both": {"black":315.10852809569155,"white":363.2980254477877},
+     "noRatings": {"black":82.74448706552771,"white":87.9903035295076},
+     "whiteOnly": {"black":385.92755371695074,"white":397.9730472696784}
     },
     "lines": [
      [
@@ -3392,10 +3392,10 @@
     "bestMove": ["e2e4","g8f6","e2e4","e7e5","f1g2","c8b7","f1g2","d7d5","f1g2","b8c6","f1g2","h6g5","h3g5","d7d5","c1f4","c8b7","h1h2","c8b7","h2h8","e7e5","h2h8","d7e6","e6c7","e8d8","c7a8","b8d7","g5f6","g7f6","d1d2","g7h6","h6h7","f6g7"],
     "classification": [null,"opening","okay","inaccuracy","inaccuracy","inaccuracy","inaccuracy","okay","mistake","excellent","okay","mistake","best","excellent","blunder","excellent","okay","best","excellent","excellent","excellent","okay","okay","best","excellent","best","excellent","best","excellent","excellent","excellent","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":984.1477880660932,"white":1370.1165345209777},
-     "both": {"black":1136.3959807246674,"white":1768.812840187722},
-     "noRatings": {"black":1076.1631875059823,"white":2085.7992424086374},
-     "whiteOnly": {"black":1391.7951492625516,"white":1937.6373851511914}
+     "blackOnly": {"black":634.4167525543573,"white":1162.3595662039318},
+     "both": {"black":732.5613657313328,"white":1500.5997474042351},
+     "noRatings": {"black":447.20512880179626,"white":1501.199734606436},
+     "whiteOnly": {"black":897.2007756590681,"white":1643.8246628797078}
     },
     "lines": [
      [
@@ -3568,10 +3568,10 @@
     "bestMove": ["e2e4","e7e5","e2e4","d7d5","d2d4","d7d5","h3g5","c6b5","b5g5","b8a6","a6a4","g5g4","h1h2","g5g4","b2b4","d7d5","b3c2","h6g4","b3c2","d7e6","h3f4","h7h8","g5h7","h7f7","d2d4","d7d5","d2d4","e6e5","b2a3","a3c1","c1a3"],
     "classification": [null,"opening","okay","inaccuracy","okay","okay","mistake","blunder","blunder","blunder","blunder","inaccuracy","blunder","best","excellent","excellent","okay","okay","excellent","blunder","okay","inaccuracy","blunder","blunder","excellent","excellent","excellent","okay","okay","inaccuracy","mistake"],
     "estimatedElo": {
-     "blackOnly": {"black":531.7159457741923,"white":461.63571154430974},
-     "both": {"black":613.9726888502928,"white":595.9691409419077},
-     "noRatings": {"black":314.13538554504873,"white":236.78614463669018},
-     "whiteOnly": {"black":751.9599018439,"white":652.8514841417169}
+     "blackOnly": {"black":205.6212896083116,"white":158.76038880116155},
+     "both": {"black":237.4310138129534,"white":204.95878062143774},
+     "noRatings": {"black":46.977905266872376,"white":28.005401169217762},
+     "whiteOnly": {"black":290.7924164767202,"white":224.52109501022835}
     },
     "lines": [
      [
@@ -3739,10 +3739,10 @@
     "bestMove": ["e2e4","d7d5","d2d4","d5d4","d2d4","e7e5","g1h3","h3f5","d5e7","h3f5","g1h3","a6b5","h1h3","d5g2","d3c4","h3g2","g1h3","h3g2","h1h3","g8f6","d2b4","b8c6","d2g2","a8a3","d2d5","g8f6","a5a8","g8f6","a5a8","e8d8","e1g1","g8f6","c1e3","d8c8","c8b8","d7c7","e1e2","e7e5","h1d1","f7f5","h1d1","g8e7","b7b6","g8e7","h1f1","f7f6","h1f1"],
     "classification": [null,"opening","best","inaccuracy","inaccuracy","inaccuracy","blunder","blunder","inaccuracy","mistake","okay","blunder","best","inaccuracy","blunder","perfect","inaccuracy","mistake","mistake","okay","inaccuracy","excellent","okay","excellent","okay","okay","inaccuracy","inaccuracy","inaccuracy","blunder","forced","excellent","blunder","blunder","blunder","best","okay","best","best","okay","okay","okay","okay","excellent","okay","okay","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":644.1618342423019,"white":728.3459030455531},
-     "both": {"black":743.8140168029521,"white":940.2905175912765},
-     "noRatings": {"black":461.04940966045194,"white":589.4308383147136},
-     "whiteOnly": {"black":910.9824023485928,"white":1030.0366541859007}
+     "blackOnly": {"black":292.10237430788317,"white":365.7229490326139},
+     "both": {"black":337.2907688751703,"white":472.14629697639253},
+     "noRatings": {"black":94.80421897366965,"white":148.61475049901324},
+     "whiteOnly": {"black":413.0951393475906,"white":517.2103545930067}
     },
     "lines": [
      [
@@ -3985,10 +3985,10 @@
     "bestMove": ["e2e4","e7e5","c2c4","e7e5","c3c4","d6d5","e2e4","d6d5","c1b2","d6d5","d2e1","f6e6","d2e1","d7e5","d2d1","a7a5","d2e1","e5g4","d2e1","e5g4","f2e3","g7g6","h2h1","a7a5","a4a5","a7a5","a1b1","e8d8","b5c7","d7c5","c5d6","d7c5","h4g5","g5g4","h1h4","a7a6","a3c5","e7e8","c5f8","e6d7","c5f8","f8e7","c7a8","f5f6","c7a8","b7a6","a6c7","d3e5","f1d3","f5d3","a1f1","f5g4","a1f1","b6c5","d3c4","a8d8","d2d3","d3c4","d2d3","d3f1","h1f1","f1d3","h4f3","f1e2","h4f3","f1g2","b2c2","f1g2","f5h4","h8h5","h5h8"],
     "classification": [null,"opening","inaccuracy","inaccuracy","excellent","excellent","inaccuracy","mistake","okay","excellent","okay","blunder","best","excellent","excellent","excellent","excellent","okay","okay","excellent","blunder","best","excellent","excellent","inaccuracy","inaccuracy","inaccuracy","okay","inaccuracy","okay","blunder","mistake","mistake","mistake","excellent","excellent","blunder","best","okay","okay","okay","blunder","excellent","okay","best","blunder","mistake","mistake","mistake","best","blunder","mistake","okay","blunder","best","mistake","inaccuracy","inaccuracy","mistake","mistake","best","okay","okay","okay","okay","okay","excellent","excellent","okay","inaccuracy","inaccuracy"],
     "estimatedElo": {
-     "blackOnly": {"black":879.6203224537497,"white":801.1608922936139},
-     "both": {"black":1015.6980599066757,"white":1034.2942644952802},
-     "noRatings": {"black":859.7021240818207,"white":713.1764170452218},
-     "whiteOnly": {"black":1243.970989753088,"white":1133.0125995245594}
+     "blackOnly": {"black":516.5764121145779,"white":435.3929401512486},
+     "both": {"black":596.4910611827252,"white":562.0898687540229},
+     "noRatings": {"black":296.50132172574473,"white":210.63001370394304},
+     "whiteOnly": {"black":730.5493680144693,"white":615.738600923393}
     },
     "lines": [
      [
@@ -4356,10 +4356,10 @@
     "bestMove": ["e2e4","d7d5","e2e4","d7d5","e2e4","d7d5","e2e4","a5a4","a4c3","a6a4","g1f3","d7d5","h3g4","d7d5","g4g5","d7d5","h1h5","h5h1","g1e2","h1g1","c4f7","e8f7","d1f3","h1g1","e1e2","g1d1","e2f1","f1d1","e2d1","d1c1","b1c3","d1c1","a3a4","e7e5","f4e3","d7d6","a1b1","d7d5","f4e3","e8e6","b2a3","e8e6","b2a3","a3b2","g5g4","a3b2","h5h4","a3b2","h4h3","a6c5","g4g3","a6c5","h5h6","a6c5"],
     "classification": [null,"opening","inaccuracy","okay","inaccuracy","okay","inaccuracy","blunder","blunder","blunder","blunder","mistake","blunder","best","excellent","excellent","inaccuracy","blunder","best","blunder","blunder","splendid","forced","blunder","perfect","forced","blunder","blunder","perfect","inaccuracy","excellent","excellent","best","okay","okay","excellent","excellent","best","excellent","excellent","excellent","okay","okay","excellent","excellent","excellent","okay","forced","excellent","excellent","excellent","inaccuracy","inaccuracy","forced"],
     "estimatedElo": {
-     "blackOnly": {"black":767.9009030101489,"white":707.605820546422},
-     "both": {"black":886.6955861277326,"white":913.5151862185754},
-     "noRatings": {"black":655.1908853820026,"white":556.3399969679723},
-     "whiteOnly": {"black":1085.9758715954995,"white":1000.7057482308925}
+     "blackOnly": {"black":402.8865155072664,"white":346.8905839631402},
+     "both": {"black":465.2132763619811,"white":447.8338182151359},
+     "noRatings": {"black":180.3528270862075,"white":133.70341915809828},
+     "whiteOnly": {"black":569.7675743276143,"white":490.5773685001957}
     },
     "lines": [
      [
@@ -4626,10 +4626,10 @@
     "bestMove": ["e2e4","g8f6","g1f3","g8f6","b1c3","e7e5","e4e5","c7c6","e4e5","f6g8","c3e4","d5e4","c2c3","c8d7","a2a4","c6a5","g1e2","e7e6","c2c3","c6a5","c4b3","e7e6","a2a4","a5a4","g2g4","e8f7","d4d5","e7e6","d4d5","e7e6","d4d5","e7e6","e5e6","d7c6","g2h3","h3e6","b3b4","d8d5","e2d4","d2b4","b2b3","b4d2","a1d1","g7g5","e1d1","f7e8","g3e4","e8d8","f2f4","e8b8","g3e4","g7g5","h5f4","g7g5","h5f4","g8g7","b3b4","g7h7","e5e6","g7h7","a1e1","g7h7","f1d1","d7e8","d5a5","c6d5","c4d5","e6g4","e5e6","f7f4","d1e1","d7e8","d4e4","e7d6","e6e7","h8g8","d4f4","h8g8","f4f7","c8c1",null],
     "classification": [null,"opening","opening","opening","opening","best","inaccuracy","inaccuracy","inaccuracy","best","okay","best","best","inaccuracy","best","okay","inaccuracy","okay","excellent","okay","okay","best","inaccuracy","mistake","best","mistake","best","inaccuracy","blunder","blunder","blunder","best","mistake","okay","mistake","mistake","best","perfect","inaccuracy","blunder","perfect","best","excellent","okay","excellent","okay","okay","okay","okay","excellent","excellent","excellent","excellent","okay","okay","inaccuracy","best","excellent","okay","excellent","excellent","excellent","excellent","excellent","excellent","okay","best","best","excellent","best","okay","okay","excellent","excellent","best","excellent","excellent","best","excellent","okay","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1258.3115692419476,"white":1118.1167512150705},
-     "both": {"black":1452.9730464525176,"white":1443.4825188571697},
-     "noRatings": {"black":1759.2755614312582,"white":1389.0945214974931},
-     "whiteOnly": {"black":1779.5212869129339,"white":1581.2558738848963}
+     "blackOnly": {"black":994.6874596379317,"white":801.3195664742358},
+     "both": {"black":1148.5661451630097,"white":1034.499111981621},
+     "noRatings": {"black":1099.3368248455133,"white":713.4589417938413},
+     "whiteOnly": {"black":1406.7004957424037,"white":1133.2369987027932}
     },
     "lines": [
      [
@@ -5042,10 +5042,10 @@
     "bestMove": ["e2e4","d7d5","d2d4","e7e5","g1e2","e7e5","e3e4","e5e4","c2c4","c8g4","c2c4","e5e4","f3e5","b7c6","f3e5","d8h4","f2f4","h4h2",null],
     "classification": [null,"opening","okay","inaccuracy","excellent","excellent","best","okay","okay","inaccuracy","inaccuracy","excellent","best","inaccuracy","best","inaccuracy","best","blunder","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1529.1124431803748,"white":860.4390167308964},
-     "both": {"black":1765.6669613827917,"white":1110.8219940752822},
-     "noRatings": {"black":2597.9831820989507,"white":822.6170016809242},
-     "whiteOnly": {"black":2162.491555539145,"white":1216.844527055804}
+     "blackOnly": {"black":1421.0141373175027,"white":496.148896830815},
+     "both": {"black":1640.845789405048,"white":640.5254715549761},
+     "noRatings": {"black":2243.645753840229,"white":273.51525314048297},
+     "whiteOnly": {"black":2009.617465318316,"white":701.660498854588}
     },
     "lines": [
      [
@@ -5149,10 +5149,10 @@
     "bestMove": ["e2e4","d7d5","g1f3","b8c6","d2d4","g8f6","f3e5","g8f6","f3g5","d7d5","d1h5","h7h6","e1d1","h7h6","c4f7","g8h8","d2d3","d7d5","h1f1","c6d4","f2g1","d4c2","f2g1","f5g6","g5e6","f5g6","g5f7","h8h7","f7d8","a8d8","h5e8","g8h7","f2e3","e7c8","e8e7","a8d8","d8e6","h7h8","d8e6","a8g8","e7g7","g6h5","d1c3","e5e4","d1e3",null],
     "classification": [null,"opening","opening","best","best","opening","okay","okay","okay","best","mistake","best","okay","okay","best","best","best","best","best","okay","best","inaccuracy","inaccuracy","blunder","mistake","blunder","blunder","best","excellent","best","inaccuracy","best","forced","best","excellent","best","excellent","excellent","excellent","best","excellent","best","excellent","excellent","excellent","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1069.171911413243,"white":1326.5558743015692},
-     "both": {"black":1234.573381728845,"white":1712.5762696611991},
-     "noRatings": {"black":1270.1428623944973,"white":1955.2783196044456},
-     "whiteOnly": {"black":1512.0374176289736,"white":1876.033308682978}
+     "blackOnly": {"black":738.2972575004898,"white":1095.6251852147232},
+     "both": {"black":852.5122407197402,"white":1414.4460320073463},
+     "noRatings": {"black":605.6476004808271,"white":1333.7717183075513},
+     "whiteOnly": {"black":1044.1099946200538,"white":1549.4479962081955}
     },
     "lines": [
      [
@@ -5369,10 +5369,10 @@
     "bestMove": ["e2e4","g8f6","c2c4","g8f6","c1f4","a7a6","e2e3","a7a6","d4e5","f6e4","f4g5","f7f6","e5f6","g7f6","g5h4","f6g5","g5h4","h5g7","d5h5","e8e7","e3c5","e7e6","h5d5",null],
     "classification": [null,"opening","opening","opening","opening","opening","excellent","excellent","mistake","best","inaccuracy","best","best","best","best","okay","mistake","okay","blunder","perfect","forced","best","forced","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1013.105937633535,"white":1563.2559566994478},
-     "both": {"black":1169.8339716206594,"white":2018.1547620521685},
-     "noRatings": {"black":1140.4262676314713,"white":2715.2990957292295},
-     "whiteOnly": {"black":1432.748157122056,"white":2210.7777754248873}
+     "blackOnly": {"black":668.9946592408133,"white":1479.6170405632547},
+     "both": {"black":772.488493198211,"white":1910.177385622063},
+     "noRatings": {"black":497.28206010303546,"white":2432.5184296946263},
+     "whiteOnly": {"black":946.1013202535254,"white":2092.4944858828962}
     },
     "lines": [
      [
@@ -5493,10 +5493,10 @@
     "bestMove": ["e2e4","g8f6","g1f3","d7d5","c1f4","d7d5","c1g5","b8d7","e2e4","f8b4","e2e3","c7d6","e2e3","f6e4","e2e3","d6b4","e2e3","d6b4","g5f3","h6g5","h2h4","e6e5","a5b6","a7a5","h2h4","c6b4","c3e4","e4d2","f1d1","c6b4","e3e4","a7a6","a1d1","d2c4","b5c4","c4b2","e4d5","d6b4","b5c4","b4c4","c3e2","b6b5","h2h4","a4a3","c3b1","e6f5","f1e1","a3b2","h2h4","a8a1","h2h4","h8g7","h3g3","a8a1","g3d3","c4e2","h2h3","a1d1","c2d3","a1d1","g1f2","b2b1q","e2g3","d1f1","f2g3","b1e1","g3h2","f1h1",null],
     "classification": [null,"opening","opening","opening","excellent","excellent","best","opening","okay","inaccuracy","okay","okay","excellent","okay","okay","mistake","inaccuracy","best","okay","blunder","perfect","okay","inaccuracy","best","excellent","excellent","excellent","mistake","perfect","excellent","excellent","okay","excellent","best","best","excellent","okay","okay","best","best","best","excellent","excellent","excellent","best","excellent","excellent","excellent","best","excellent","excellent","excellent","best","best","excellent","excellent","excellent","excellent","excellent","best","best","forced","best","excellent","best","best","best","forced","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1494.139132196353,"white":1303.7264713535778},
-     "both": {"black":1725.2832603606366,"white":1683.1036371873895},
-     "noRatings": {"black":2480.5019404005234,"white":1888.5585690089463},
-     "whiteOnly": {"black":2113.0318248244494,"white":1843.7476574130483}
+     "blackOnly": {"black":1362.1027173580082,"white":1061.3668542807618},
+     "both": {"black":1572.8207410611335,"white":1370.2187169486483},
+     "noRatings": {"black":2061.4709029267447,"white":1251.6662215176},
+     "whiteOnly": {"black":1926.3041362329418,"white":1500.9993999771218}
     },
     "lines": [
      [
@@ -5839,10 +5839,10 @@
     "bestMove": ["e2e4","g8f6","g1f3","d7d5","e2e4","d7d5","e3g5","e7e6","e3f4","h7h5","g2g3","e6f5","g5e6","e6c8","g5e6","f7e6","e2e4","h6h5","e4e5","g7g5","d1h5","d5e4","d1h5","e8d7","h5g6","d8e8","c2c3","c6d4","c2c3","b4a2","c2c3","b7b5","f4d2","c8b8","h5e8",null],
     "classification": [null,"opening","opening","okay","inaccuracy","inaccuracy","best","excellent","okay","inaccuracy","okay","inaccuracy","inaccuracy","inaccuracy","blunder","perfect","best","best","okay","best","inaccuracy","excellent","best","best","best","inaccuracy","inaccuracy","blunder","inaccuracy","inaccuracy","mistake","mistake","mistake","blunder","blunder","perfect"],
     "estimatedElo": {
-     "blackOnly": {"black":875.5863042423765,"white":1176.734253825021},
-     "both": {"black":1011.0399769061713,"white":1519.1573893253724},
-     "noRatings": {"black":851.8348624186929,"white":1538.559449027921},
-     "whiteOnly": {"black":1238.266026487704,"white":1664.1535410683286}
+     "blackOnly": {"black":512.249274601963,"white":879.8643462187332},
+     "both": {"black":591.4945131672675,"white":1135.8999866089434},
+     "noRatings": {"black":291.55479925581915,"white":860.1791863854651},
+     "whiteOnly": {"black":724.4298714578757,"white":1244.3160914710688}
     },
     "lines": [
      [
@@ -6030,10 +6030,10 @@
     "bestMove": ["e2e4","e7e6","e4e5","f6d5","d2d4","e4c5","d3e4","a7a6","f1b5","b7e4","g1f3","e7e6","e5e6","e4f3","b1d2","e4f3","d1f3","c6e5","f3e4","d4c2","c1g5","c7c6","g4e4","a7a5","f1d1","c2b4","d1d7","d8d7","d1d7","e8d7","g4d1","f8d6","d1c2","a7b7","c3b5","a7b7","c3b5","h8d8","d3c2","a8b8","e4c6","d8d5","e4c6","d8d6","c3b5","b8c8","a3b4","a5b4","b5b4","a8a5","c5f8","c8d7","b1d1","d7c6","f8a8","c6b5","d1b1","b5c4","a8e4",null],
     "classification": [null,"opening","opening","best","opening","excellent","blunder","best","excellent","best","best","best","okay","okay","excellent","okay","best","best","okay","excellent","best","okay","okay","okay","best","best","okay","excellent","best","best","best","best","excellent","best","okay","okay","okay","inaccuracy","best","excellent","inaccuracy","okay","okay","best","okay","okay","forced","best","best","excellent","okay","best","forced","best","forced","best","forced","best","forced","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1213.9540804017224,"white":1419.0970625487485},
-     "both": {"black":1401.753430207558,"white":1832.0464299677228},
-     "noRatings": {"black":1637.427232582213,"white":2237.596081038319},
-     "whiteOnly": {"black":1716.7903246022747,"white":2006.9063121802608}
+     "blackOnly": {"black":931.4603870014573,"white":1239.5281684825331},
+     "both": {"black":1075.5578103495288,"white":1600.223984562611},
+     "noRatings": {"black":964.0205028365608,"white":1707.1445338462927},
+     "whiteOnly": {"black":1317.283912110753,"white":1752.9575468114813}
     },
     "lines": [
      [
@@ -6323,10 +6323,10 @@
     "bestMove": ["e2e4","d7d5","d2d4","d5d4","d2d4","e7e5","d3d4","e7e6","c1f4","e7e6","e2e3","f8b4","f4d6","d6f4","f3d4","d6f4","f4d6","e6f5","f4d6","d6f4","e3f4","g7g6","e1f1","e8g8","c3b1","c6c5","e2g1","d4c3","d1c2","c6c5","d3e4","a8d8","d3e4","c5d4","c3d4","d7c7","e2f3","c7f4","e2f3","e4d2","g2g3","f8e8","g2g3","c8c1","g2g3","f4e3","f2e3","a8c8","f3e4","f8e8","b2c3","a8c8","f3b7","c8e8","b7a8","b8a8","e3f4","g6g5","d4d5","a8d8","d4d5","c8d8","g1h2","c8d8","h5h6","h7g6","g1h2","c8c4","g1h2","g8g7","a3a8","g8g7","a8a7","g7f6","h1h7","d4d1","h7d7","g8f8","g7h7","d4d7","a7d7","h8g8","g1h2","g8h8","g1f2","f8g8","g1h2","e8d8","f4g5","e8d8","g1f2"],
     "classification": [null,"opening","best","opening","okay","okay","excellent","best","excellent","best","best","okay","okay","excellent","blunder","best","inaccuracy","excellent","best","okay","best","best","okay","best","okay","okay","excellent","okay","excellent","excellent","inaccuracy","okay","excellent","blunder","perfect","inaccuracy","best","mistake","perfect","best","blunder","inaccuracy","inaccuracy","inaccuracy","mistake","inaccuracy","best","best","excellent","okay","blunder","perfect","excellent","best","excellent","best","excellent","splendid","excellent","okay","okay","excellent","excellent","excellent","excellent","excellent","excellent","excellent","best","excellent","excellent","best","best","best","inaccuracy","best","excellent","excellent","excellent","excellent","best","best","best","okay","okay","excellent","excellent","excellent","excellent","excellent","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1247.6265921130516,"white":1381.9081235697074},
-     "both": {"black":1440.635097609212,"white":1784.035716191406},
-     "noRatings": {"black":1729.524570386253,"white":2121.855624431055},
-     "whiteOnly": {"black":1764.4104473436037,"white":1954.3132103058351}
+     "blackOnly": {"black":979.2850293973604,"white":1180.7314640895252},
+     "both": {"black":1130.7809506718731,"white":1524.3177655872776},
+     "noRatings": {"black":1065.554632001988,"white":1549.0297669899933},
+     "whiteOnly": {"black":1384.918170002682,"white":1669.8064500360476}
     },
     "lines": [
      [
@@ -6791,10 +6791,10 @@
     "bestMove": ["e2e4","g8f6","g1f3","d7d5","c1f4","e7e6","c1f4","e7e6","f1d3","b8d7","b5d3","b8d7","d1e2","e8g8","d1e2","b8d7","c3e2","a7a5","f3h4","d8c7","a5b6","a7b6","a1a8","d6h2","a1a8","d8a8","c2d3","a8a6","g5f3","a8a6","d1c2","f8b8","h2h3","d8b8","b3a2","b5b4","c3e2","b5b4","d1a1","d8a8","b3c2","g7g5","e1c1","d8c8","e1a1","e8c8","c2a4","c7b7","g1f1","d6f8","c1a1","c8a8","f3e1","d5e4","d3e4","f6e4","d2b4","a7b6","d4c5","c5c4","d4c5","c5c4","a3c5","c5c4","d4c5","e4c5","b4c5","e4c5","c1c5","e4c5","e2c3","d5d6","c3e4","c5d7","e5d7","b6d7","e3c1","d6d2","a7a8","f7f5","c3e4","d2d1","g1h2","g8g7","b7d7","e1e4","d7d2","e4d4","c7c3","e6e5","h2g1"],
     "classification": [null,"opening","opening","okay","opening","excellent","excellent","excellent","best","okay","excellent","best","okay","excellent","excellent","okay","best","excellent","excellent","excellent","okay","best","best","mistake","mistake","best","best","best","excellent","best","excellent","excellent","excellent","excellent","excellent","inaccuracy","inaccuracy","best","best","okay","excellent","excellent","excellent","excellent","excellent","excellent","best","best","excellent","excellent","excellent","okay","excellent","okay","best","best","best","best","inaccuracy","excellent","excellent","okay","inaccuracy","inaccuracy","okay","best","excellent","best","excellent","best","best","best","best","excellent","best","best","best","excellent","best","excellent","excellent","best","excellent","forced","best","best","best","okay","best","excellent","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":1539.1695537084727,"white":1538.4856303454967},
-     "both": {"black":1777.2799123241261,"white":1986.1764082358427},
-     "noRatings": {"black":2632.269905625711,"white":2629.9311497550893},
-     "whiteOnly": {"black":2176.7144576462665,"white":2175.7472439507214}
+     "blackOnly": {"black":1438.1642365772013,"white":1436.99500521666},
+     "both": {"black":1660.6490182534797,"white":1855.1525745957886},
+     "noRatings": {"black":2298.129301521872,"white":2294.394050019588},
+     "whiteOnly": {"black":2033.8713682874265,"white":2032.2178254397975}
     },
     "lines": [
      [
@@ -7258,10 +7258,10 @@
     "bestMove": ["e2e4","g8f6","d2d4","c8f5","c2c4","e7e6","e2e3","f8b4","c1g5","f8e7","e2e3","e6d5","d1b3","h7h6","a2a3","b4c3","d3c3","h7h6","e2e3","d8d6","e5c6","d6c6","g5f6","c8f5","d3d2","c6f6","g3c7","f5e4","c7f4","f5e4","c7f4","f6e6","e2e3","b6b5","f1a6","g6f6","g3g6","f5g6","f2f3","c8c7","e1d2","h5h4","e1d2","c8c7","c3c4","f8c8","f1e1","e4g6","f1e1","f8c8","f2e2","f8a8","a6e2","a8c8","b5a6","c8a8","a6b5","a8c8","b5a6","c8b8","a6b5"],
     "classification": [null,"opening","opening","opening","opening","best","best","excellent","opening","best","excellent","okay","best","inaccuracy","okay","best","best","okay","okay","inaccuracy","best","best","best","best","best","excellent","perfect","best","inaccuracy","okay","okay","best","inaccuracy","best","okay","okay","mistake","best","best","excellent","excellent","excellent","excellent","mistake","best","inaccuracy","inaccuracy","excellent","excellent","okay","inaccuracy","mistake","best","excellent","best","best","best","best","best","best","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":1464.9983720649814,"white":1455.2641995454107},
-     "both": {"black":1691.6344089481609,"white":1878.7380030570812},
-     "noRatings": {"black":2384.689144614495,"white":2353.1043227539394},
-     "whiteOnly": {"black":2071.820566628802,"white":2058.054367833146}
+     "blackOnly": {"black":1313.8815848364372,"white":1297.949612143935},
+     "both": {"black":1517.1397733772185,"white":1675.6457440166118},
+     "noRatings": {"black":1918.094243302565,"white":1871.85910629399},
+     "whiteOnly": {"black":1858.109156627946,"white":1835.5779447708512}
     },
     "lines": [
      [
@@ -7579,10 +7579,10 @@
     "bestMove": ["e2e4","g8f6","g1f3","d7d5","c2c4","c7c5","e2e3","e7e6","e2e3","a7a6","f4g3","h5g3","g3h4","f5g4","d3f5","b4c3","h2g3","e6f5","d1d3","d8d7","b2c3","g7g6","a1b1","f6e6","f3e5","d5c4","d3c4","g7g6","c1b1","a7a6","d1d3","e8e7","d1d3","b7b6","c1d2","c6e5","c5e5","f6g6","d4e5","c8d8","d1d4","h8h6","d7e7","h4g3","f2g3","g7g6","d7d4","g7g6","g3g4","f5g4","f1f2","h2g2","d4e4","f7e6","f5f6","g2g5","f6f7","e8f8","b2c3","g2d2","f1d1","d7c6","f6f7","e8f8","e4e6","c6b5","d1d5","g2h2","e6e8","c7c6","c2c4","d2d5","c2c4","b5a5","f5d5","c7c6","f5d5","c7c5","d5c5","f8f1","d1a1",null],
     "classification": [null,"opening","opening","opening","opening","opening","excellent","okay","okay","best","excellent","best","excellent","excellent","excellent","best","excellent","best","best","best","excellent","best","okay","inaccuracy","okay","excellent","best","best","okay","excellent","okay","okay","okay","inaccuracy","okay","okay","best","best","okay","best","excellent","excellent","inaccuracy","inaccuracy","best","best","excellent","best","best","best","okay","okay","best","mistake","perfect","best","mistake","okay","okay","okay","mistake","perfect","best","perfect","best","perfect","best","excellent","okay","okay","mistake","excellent","best","best","best","excellent","excellent","perfect","best","excellent","excellent","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1384.2324494764043,"white":1521.5478133332836},
-     "both": {"black":1598.3739546524346,"white":1964.3097804993731},
-     "noRatings": {"black":2128.999415759385,"white":2572.3419425103302},
-     "whiteOnly": {"black":1957.6003035264614,"white":2151.7935534150565}
+     "blackOnly": {"black":1184.3682948314977,"white":1408.1759130261778},
+     "both": {"black":1367.5907076812464,"white":1817.9472865602702},
+     "noRatings": {"black":1558.5869531134103,"white":2203.2882244745656},
+     "whiteOnly": {"black":1674.9497053954003,"white":1991.4614744087364}
     },
     "lines": [
      [
@@ -7987,10 +7987,10 @@
     "bestMove": ["e2e4","d7d5","e2e4","d7d5","e2e4","a7a6","e2e4","e7e6","a1c1","a7a6","c3b5","e7e6","c3b5","e4c3","b2c3","b4a2","c1a1","a2c1","d1c1","e7e6","c3c4","f8d6","f3e5","d8d7","f3e5","a8b8","e3f4","d8d6","f3e5","d6b6","e5c6","e7f7","e2a6","a7a5","c3c4","c2a4","f1e1","f6f5","g4h5","f7g8","h5d1","c2a4","b7b5","c2a4","c3c4","f7g7","b7b2","c2e4","f3e4","d5e4","b2a2","d5e4","g1g2","c8b8","g1g2","d6b6","c3c4","b6b1","g3g4","b1a2","e2a2","b8b2","a2a1","a3a2","f4f5","e4e3","a1a2","a8a2","c4c5","e4e3","e5d3","e6d5","d5d6","a2f2","g2h1","b3b1",null],
     "classification": [null,"opening","okay","okay","best","excellent","excellent","excellent","okay","best","okay","okay","inaccuracy","blunder","best","best","perfect","okay","best","best","best","excellent","best","okay","inaccuracy","okay","excellent","best","best","best","okay","best","perfect","okay","okay","mistake","mistake","best","best","best","okay","inaccuracy","excellent","inaccuracy","inaccuracy","mistake","best","best","splendid","best","excellent","excellent","okay","okay","best","inaccuracy","best","okay","best","excellent","best","best","best","best","best","excellent","excellent","best","best","okay","best","best","excellent","okay","best","best","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1506.2147948726974,"white":1343.2956853108085},
-     "both": {"black":1739.2270345542977,"white":1734.1872727470138},
-     "noRatings": {"black":2520.7588981037798,"white":2004.936997971817},
-     "whiteOnly": {"black":2130.109390755978,"white":1899.7069764438068}
+     "blackOnly": {"black":1382.3158870209436,"white":1121.0586134719358},
+     "both": {"black":1596.1608989532763,"white":1447.2804466997284},
+     "noRatings": {"black":2123.108012789442,"white":1396.4137942662435},
+     "whiteOnly": {"black":1954.8898749088135,"white":1585.416295387189}
     },
     "lines": [
      [
@@ -8380,10 +8380,10 @@
     "bestMove": ["e2e4","g8f6","g1f3","d7d5","c2c4","e7e6","e2e3","e7e6","c1f4","c6e5","f2f4","e8g8","b5c6","d7c6","e3e4","c6c5","c3a4","c6c5","c3a4","c6c5","c1g5","c5d4","e5g4","d8d7","c6e5","e6d5","c6d4","e6d5","c6e7","d6e7","f6d4","c7c5","d4e5","e7f8","f2f4","c8b7","e2d3","d6e5","e5d6","d6e5","f4e5","d7d5","c3d5","e8e5","c2c4","h7h6","d1b1","b2b1","f1b1","h7h5","d5c3","g7g5","f4d3","e5e1","f4d3","e5d5","b5c5","e2d2","g2h3","g4f3","h3h4","a7a6","h4h5","e2e4","c5c7","e4g4","g1f2","g4h4","f2g3","d7f5","f2g3","h4g4","d3f4","a4a2","g3f4","f5h3","c5b3","a2a3","g3f4","h3f5","h2h4","g7g5","f2e3","d5e4","c5c7","f8f7","d3c5","a7a5","c2d3","f7e6","c2d3"],
     "classification": [null,"opening","opening","opening","opening","okay","okay","okay","best","excellent","okay","okay","excellent","best","okay","excellent","okay","inaccuracy","inaccuracy","inaccuracy","best","best","inaccuracy","excellent","best","mistake","inaccuracy","mistake","perfect","best","perfect","best","best","best","inaccuracy","best","mistake","okay","inaccuracy","mistake","best","best","best","best","best","okay","inaccuracy","best","perfect","best","best","okay","excellent","okay","mistake","best","okay","best","excellent","best","excellent","best","excellent","okay","best","okay","best","best","best","excellent","best","best","excellent","okay","best","best","best","excellent","best","okay","excellent","excellent","inaccuracy","okay","best","okay","best","inaccuracy","inaccuracy","excellent","okay"],
     "estimatedElo": {
-     "blackOnly": {"black":1443.427939096949,"white":1430.1775189519287},
-     "both": {"black":1666.727018386901,"white":1846.3512376736874},
-     "noRatings": {"black":2314.982461517407,"white":2272.6752619061044},
-     "whiteOnly": {"black":2041.3153677791515,"white":2022.5764439029217}
+     "blackOnly": {"black":1278.6959862714073,"white":1257.296940531358},
+     "both": {"black":1476.510943770982,"white":1623.1633706384957},
+     "noRatings": {"black":1816.7371392295634,"white":1756.4395518550148},
+     "whiteOnly": {"black":1808.349205937065,"white":1778.0863852296452}
     },
     "lines": [
      [
@@ -8850,10 +8850,10 @@
     "bestMove": ["e2e4","g8f6","g1f3","d7d5","c1f4","e7e6","c1f4","e7e6","e2e3","a7a6","f4g3","e7e6","d4e5","h5f6","g2g4","e7e6","d3e2","c7c6","f1e1","c7c6","c3b5","h7g6","e2b5","f6d7","f2f4","g6g5","e5f3","g6g5","e3e4","g6g5","f2f3","d7f6","e1f1","b7b5","f2f3","c7d7","h2h4","d6e7","e3e4","d8b6","d1b1","c6c5","c3a4","b6d8","h3h4","a3e7","g5g4","c6c5","h3h4","b7b6","h3h4","f6h4","h3h4","c7a7","a6c5","d6d8","b3b4","b5a4","a6c5","c8a8","a6c5","f8b8","e2e1","f8b8","d1a1","d6b8","g1h2","b8b1","e2a2","a8a2","a1a2","b8b1","h3h4","b5b1","c5d3","b1c1","a6a7","f6e7","g4e2","b1b6","a5a2","b6b5","c5e6","e7c5","d4c5","b2b5","a6c6","c5a3","c6c8","b7c8","d5e6"],
     "classification": [null,"opening","opening","okay","opening","excellent","excellent","best","okay","best","excellent","excellent","mistake","inaccuracy","best","inaccuracy","okay","okay","excellent","excellent","excellent","excellent","best","okay","best","best","okay","okay","inaccuracy","inaccuracy","okay","okay","okay","okay","okay","okay","best","excellent","excellent","okay","best","inaccuracy","excellent","best","best","okay","best","best","inaccuracy","inaccuracy","mistake","inaccuracy","inaccuracy","mistake","inaccuracy","inaccuracy","inaccuracy","okay","best","inaccuracy","best","best","excellent","excellent","inaccuracy","best","best","best","inaccuracy","best","best","best","excellent","excellent","best","excellent","excellent","inaccuracy","best","mistake","perfect","excellent","mistake","inaccuracy","best","okay","inaccuracy","best","best","best","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1399.679133700032,"white":1384.828566769304},
-     "both": {"black":1616.2102492416316,"white":1787.8059921499334},
-     "noRatings": {"black":2176.7796414614136,"white":2130.8335103781387},
-     "whiteOnly": {"black":1979.44521384921,"white":1958.443340686845}
+     "blackOnly": {"black":1208.6662326572123,"white":1185.301846082465},
+     "both": {"black":1395.6475495701045,"white":1530.218103368765},
+     "noRatings": {"black":1623.1934021841978,"white":1561.044962585},
+     "whiteOnly": {"black":1709.312178606224,"white":1676.269946235689}
     },
     "lines": [
      [
@@ -9321,10 +9321,10 @@
     "bestMove": ["e2e4","d7d5","d2d4","g8f6","e2e4","c8f5","d1d3","e7e6","f1d3","e7e6","d1d3","e7e6","e3e4","b7b6","e3e4","f8d6","b3a4","e8g8","c1d2","c7c5","b3a4","f6h5","e5f7","b6c5","h2h3","f6h5","f4e5","b8d7","c3b5","b8d7","e5g3","b8d7","d1c1","g4f6","d1c1","e6e5","d1c1","e6e5","d6f4","d8c8","a4c5","a7b6","d6c7","d8a8","c7b6","a5a2","b3a2","e8b8","b5a6","a6b5","b5a6","a8a6","b6c7","b8b2","c5c2","f6d7","c5c8","g8h7","e5g3","a6a7","e1e2","a7b7","e1d1","g7g5","f2f4","a7b7","f2f4","b3b2","h1h2","b2e2","g1f1","f7f6","g1h2","f7f6","e8c8","b7b3","c8c7","d7f8","d1a1","h7h6","h4f6","e2c2","c7c2","c2c1","c7c1","f8g6","h2g3","e2d2","c1c7","d2d3","h4f6"],
     "classification": [null,"opening","best","opening","okay","okay","excellent","excellent","excellent","best","excellent","excellent","best","excellent","best","okay","best","excellent","best","okay","okay","excellent","inaccuracy","inaccuracy","best","okay","excellent","best","okay","excellent","okay","best","best","excellent","best","inaccuracy","okay","inaccuracy","inaccuracy","excellent","mistake","inaccuracy","best","best","best","best","best","inaccuracy","mistake","mistake","okay","perfect","best","best","okay","okay","best","perfect","best","best","best","excellent","excellent","best","excellent","okay","best","excellent","best","okay","best","excellent","excellent","okay","perfect","best","best","best","best","inaccuracy","mistake","mistake","excellent","mistake","perfect","best","best","best","best","best","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":1486.7259503297098,"white":1405.132928057878},
-     "both": {"black":1716.7232552681203,"white":1814.0188098586084},
-     "noRatings": {"black":2455.948945981976,"white":2193.7761616805615},
-     "whiteOnly": {"black":2102.548002488304,"white":1987.1580437964694}
+     "blackOnly": {"black":1349.7608985558932,"white":1217.298587709514},
+     "both": {"black":1558.569636245752,"white":1571.5257191869186},
+     "noRatings": {"black":2024.2827591893472,"white":1646.4620573773082},
+     "whiteOnly": {"black":1908.8501686986394,"white":1721.5201721964092}
     },
     "lines": [
      [
@@ -9791,10 +9791,10 @@
     "bestMove": ["e2e4","g8f6","c2c4","c8f5","c2c4","e7e6","c1f4","e6f5","e2e3","e6g4","c3b5","e6d7","f3e5","e7e6","d1e2","f8b4","f3e5","c6e7","e5d7","f6d7","f4g5","c7d6","b5a6","e8g8","b5a6","d8c7","c3d1","d7b8","c3a4","c7d7","a2a4","d7c6","e1e3","d5e4","c3e4","e7d5","e4c3","f8d8","e3f3","c6c4","e3h3","e7f5","e3h3","c4d3","c3b5","f5d4","f2f4","d4c2","e1d1","c2d4","c1c2","d4d3","h3c3","d4c3","g1f1","d8c8","h2h3","c8c5","e2d3","g7g5","d3c3","d8c8","c2c3","g7g6","c3c8","d5d7","c3c7","d4a4","c7f7","h8h7","f7e7","a4b4","e7a7","h6h5","e7a7","b1b4","e7a7","h6h5","e7a7","h7g6","h2h4","g6f6","e7e8","g7g6","g2g3","b5b3","f3g4","b5b4","f3e3","f5b5","g2g3"],
     "classification": [null,"opening","opening","opening","opening","okay","okay","best","excellent","best","mistake","inaccuracy","best","inaccuracy","best","best","excellent","best","best","best","best","excellent","best","excellent","best","okay","excellent","okay","excellent","okay","best","mistake","best","best","best","best","inaccuracy","best","best","mistake","best","inaccuracy","best","best","okay","inaccuracy","best","excellent","best","excellent","okay","best","inaccuracy","best","best","best","best","excellent","inaccuracy","best","excellent","okay","mistake","best","okay","excellent","okay","best","best","best","best","best","best","okay","okay","okay","excellent","okay","best","best","best","excellent","best","excellent","excellent","excellent","okay","excellent","excellent","best","okay"],
     "estimatedElo": {
-     "blackOnly": {"black":1446.478394649634,"white":1441.825020950721},
-     "both": {"black":1670.2493810558879,"white":1861.3880980957674},
-     "noRatings": {"black":2324.777495764647,"white":2309.8437678217188},
-     "whiteOnly": {"black":2045.6293633931746,"white":2039.0484991973815}
+     "blackOnly": {"black":1283.6455698878697,"white":1276.0986126573878},
+     "both": {"black":1482.2262306376642,"white":1647.4362249801507},
+     "noRatings": {"black":1830.8288323252823,"white":1809.3640769178999},
+     "whiteOnly": {"black":1815.3489742155662,"white":1804.6759649455687}
     },
     "lines": [
      [
@@ -10262,10 +10262,10 @@
     "bestMove": ["e2e4","e7e6","d2d4","e7e6","g1f3","g8f6","g1f3","g7g6","d2d3","e8f7","g1e2","g8f6","d2d3","f7e8","d2d4","f8e7","b2b4","c6d4","d2d4","e6b3","e4d5","d5b3","b2b4","a2b1","b2b4","a5c6","e2e4","g8f6","e4f5","f7e8","f3g5","h8g8","b4a5","d8d7","d2d4","d8d7","d4e5","d8e8","f3e5","d6e5","f1e1","d8e8","c3d4","e5d4","d4e5","c7b6","b6c8","c7b6","c1b2","d8d4","g3h4","h4h3","d2b4","g5g4","d2e3","h6g5","a5b6","e5f4","f4g5","e5f4","f4g5","b6a5","g5g6","h4g3","f7f6","h4g3","g7g8","e6d7","h3h4","h4g3","g2f3","h4g3","g3h4","c2c4","g1h2","b7b5","h4h5","b7b5","h2g3","e7f6","h2g3","b5b4","g1f1","e7f6","h6h7","e7f6","g6g7","e4e3","h8e5","b5b4","h4f6"],
     "classification": [null,"opening","opening","inaccuracy","okay","okay","okay","excellent","okay","blunder","best","inaccuracy","okay","excellent","okay","inaccuracy","okay","inaccuracy","mistake","mistake","blunder","blunder","inaccuracy","okay","best","best","okay","best","blunder","mistake","blunder","blunder","best","best","okay","best","okay","inaccuracy","excellent","best","best","inaccuracy","mistake","best","inaccuracy","mistake","blunder","blunder","perfect","excellent","excellent","excellent","excellent","okay","okay","excellent","best","okay","inaccuracy","mistake","inaccuracy","best","excellent","okay","excellent","okay","excellent","excellent","best","okay","excellent","excellent","okay","best","okay","best","excellent","excellent","best","excellent","best","okay","mistake","inaccuracy","blunder","perfect","excellent","excellent","okay","excellent","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":887.3331656772806,"white":962.5190466337664},
-     "both": {"black":1024.6040841293216,"white":1242.6067460066724},
-     "noRatings": {"black":874.8446076787382,"white":1029.381016814194},
-     "whiteOnly": {"black":1254.878597244263,"white":1361.207489791894}
+     "blackOnly": {"black":524.8956128904094,"white":609.1346906883965},
+     "both": {"black":606.0972467974631,"white":786.389504211122},
+     "noRatings": {"black":306.12822714622064,"white":412.27230155560954},
+     "whiteOnly": {"black":742.3144945797551,"white":861.4465408834707}
     },
     "lines": [
      [
@@ -10732,10 +10732,10 @@
     "bestMove": ["e2e4","d7d5","g1f3","d7d5","d2d4","d6d5","d3d4","d6d5","c2c4","f7f5","e4g3","f6e4","f1d3","c7c6","d4d5","d8h4","f3e4","b7c6","c6d7","e6d7","d7e6","e6d7","d4e5","h7h5","g1f3","d5e4","d4e5","d8e8","g1f3","a8a6","e3d4","d5e4","e3d4","d5e4","e4d5","d5e4","e3d4","d4c3","c3d4","e7c5","h1f1","e7c5","e2d3","e7c5","e2d3","f7f6","e3e4","e7c5","d4b5","b5a4","d4b5","f8c5","e3e4","f7f5","e3e4","e8d8","c7b5","d8c7","e2c4","c7b7","e2b5","g7g5","f2f3","e7d6","c3b4","b4d6","h4g5","g5h4","c3b4","d8d7","f7g6","c7d7","h4g5","b8f8","f2f3","b6b5","f2f3","b8f8","h6f6","d6f4","g3f4","f8f4","f2g3","b6b5","e3f4","e8d7","e3f4","b6b5","f4e5","b5b4","g3f4"],
     "classification": [null,"opening","opening","okay","inaccuracy","inaccuracy","inaccuracy","inaccuracy","okay","okay","okay","blunder","best","okay","mistake","mistake","blunder","mistake","blunder","best","inaccuracy","inaccuracy","best","okay","okay","excellent","okay","okay","excellent","okay","okay","okay","excellent","excellent","okay","okay","okay","excellent","okay","excellent","excellent","okay","okay","okay","excellent","excellent","excellent","excellent","inaccuracy","okay","okay","best","excellent","excellent","excellent","excellent","best","okay","best","excellent","excellent","excellent","excellent","excellent","okay","okay","okay","excellent","okay","okay","best","splendid","forced","best","excellent","excellent","excellent","excellent","best","excellent","best","best","excellent","excellent","excellent","excellent","okay","best","best","okay","okay"],
     "estimatedElo": {
-     "blackOnly": {"black":1014.0068766027633,"white":1126.0179428018541},
-     "both": {"black":1170.8742863334742,"white":1453.6829133341057},
-     "noRatings": {"black":1142.4554953307686,"white":1408.7960083463556},
-     "whiteOnly": {"black":1434.0222772312093,"white":1592.4298461858345}
+     "blackOnly": {"black":670.0837761280924,"white":811.7123891785042},
+     "both": {"black":773.7460970543101,"white":1047.9161883995266},
+     "noRatings": {"black":498.902518922315,"white":732.0855586065283},
+     "whiteOnly": {"black":947.641564126525,"white":1147.9346695225086}
     },
     "lines": [
      [
@@ -11199,10 +11199,10 @@
     "bestMove": ["e2e4","e7e6","e4e5","e7e5","d1g4","b8c6","g4e2","b8c6","g4e2","h7h5","g4g5","c8g4","d3e2","d6d5","a4b5","a6b5","b5c6","c6e5","b5c6","g7g6","c6d7","e8d7","b1a3","a6a5","d3c2","a5a4","d3b5","e7e6","d3b5","e7e6","d3c4","c4d3","c2b4","d3c2","c2b4","d3c2","c2e1","g7g5","a4a5","g7g6","d2c3","g7g6","c1d2","g7g6","f1g1","g7g6","a4a5","e7e5","a4a5","d6e5","a4a5","d6e5","a4a5","f7f5","d3c4","e7e6","d3c4","d7c6","a5a7","f7f5","d2e3","f6f5","a5a7","f6f5","a5a7","e7e8","a7h7","d8c8","a7h7","h7d7","d1d7","d7b7","d2e3","h6g5","d1d7","d7b7","h4f6","f8d6","d6d8","f8d6","h4f6","a7g7","h4f6","e5f4","f4e5","e5e4","h4f6","g7g2","h4f6","e6e5","c1b3"],
     "classification": [null,"opening","opening","inaccuracy","blunder","best","okay","inaccuracy","best","okay","okay","blunder","perfect","excellent","okay","best","okay","excellent","mistake","best","blunder","perfect","best","excellent","best","excellent","excellent","excellent","excellent","excellent","excellent","inaccuracy","best","mistake","mistake","mistake","mistake","inaccuracy","okay","okay","mistake","best","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","okay","okay","best","best","okay","excellent","best","excellent","excellent","okay","excellent","okay","inaccuracy","okay","inaccuracy","best","excellent","excellent","best","inaccuracy","best","inaccuracy","inaccuracy","mistake","mistake","okay","okay","blunder","blunder","blunder","perfect","inaccuracy","best","inaccuracy","inaccuracy","inaccuracy","excellent","inaccuracy","excellent","best","best"],
     "estimatedElo": {
-     "blackOnly": {"black":901.1439085609532,"white":855.9573253562406},
-     "both": {"black":1040.5513563725158,"white":1105.0361553896544},
-     "noRatings": {"black":902.2892710405686,"white":814.0699364788991},
-     "whiteOnly": {"black":1274.4099371368002,"white":1210.5064583313954}
+     "blackOnly": {"black":539.9425492201658,"white":491.4299518140415},
+     "both": {"black":623.471952278391,"white":634.4333397344321},
+     "noRatings": {"black":323.93106273152347,"white":268.3371083777236},
+     "whiteOnly": {"black":763.5940760094608,"white":694.9869028117741}
     },
     "lines": [
      [
@@ -11669,10 +11669,10 @@
     "bestMove": ["e2e4","g8f6","e2e4","d7d5","f1d3","d7d5","g1f3","d7d5","f4c7","f6g6","e5f6","a3b2","b2a3","e6e5","d1f3","d7d6","e4e5","d7d5","e2e4","e4c3","e2d2","a6b5","d4d5","c3d1","f1e2","d7d5","d4d5","d7d5","g2g4","b5c4","d4d5","d7d5","c2c3","b8d7","e2b2","c8d7","e2b2","a8b8","g2g4","c8d7","g2g4","e8h8","c1d2","h5h4","c1d2","a7c6","e5e1","a7c6","e5e3","c8e6","a4a5","a8b8","h1b1","b6b5","d2e3","d7d6","h2f2","f7e6","d2b2","f7e6","a4a5","d7d6","a4a5","d7d6","g2b2","d7d6","a4a5","c7d6","f2e2","b6b5","a5b6","b6b5","a5b6","b6b5","g1f1","c7c6","a2a3","d7c6","c2h2","e8e3","h1g1","g7g8","a2a4","e4e1","e1b1","c7c6","c1h1","c7c6","g2f2","g7e7","c1c3"],
     "classification": [null,"opening","opening","opening","opening","okay","inaccuracy","inaccuracy","inaccuracy","mistake","blunder","perfect","okay","best","okay","excellent","okay","excellent","okay","inaccuracy","best","blunder","excellent","excellent","excellent","best","okay","inaccuracy","okay","okay","best","excellent","best","best","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","okay","excellent","excellent","excellent","best","okay","best","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","okay","okay","okay","okay","excellent","excellent","excellent","excellent","best","excellent","best","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","best","okay"],
     "estimatedElo": {
-     "blackOnly": {"black":1293.9343551100915,"white":1200.5725592304825},
-     "both": {"black":1494.1066964730326,"white":1549.9325092710922},
-     "noRatings": {"black":1860.295683704632,"white":1601.5271888635893},
-     "whiteOnly": {"black":1829.899513817176,"white":1697.8659958767244}
+     "blackOnly": {"black":1046.8239785295737,"white":912.7567449702752},
+     "both": {"black":1208.7682115964085,"white":1178.3638908027888},
+     "noRatings": {"black":1217.6004911383168,"white":925.6943060985911},
+     "whiteOnly": {"black":1480.4326678538846,"white":1290.8329678844837}
     },
     "lines": [
      [
@@ -12140,10 +12140,10 @@
     "bestMove": ["e2e4","g8f6","d2d4","d7d5","e2e4","d7d5","e2e4","d7d5","f3e5","g8f6","e5f3","d6e5","b1a3","c8d7","b5d7","c8d7","d2d3","d7a4","b1c3","g8f6","d1c2","g8f6","a5a6","d8c7","a5a6","g8e7","b2b4","c7a5","e1e2","c7a5","a3b5","a8b8","a3b5","a8b8","d2d3","g8e7","f2f4","g8e7","f2f4","c8d7","d2d4","c8d7","c1a3","c8d7","a3f8","c8d7","c1c3","c8d7","a3f8","f7f6","a3b2","b4a3","b3b4","a3a2","b3b4","a3a2","b3b4","a3a2","b3b4","e8c8","c3c1","a2a1q","e1e2","e8c8","e2d1","e8c8","b3b4","e8c8","b3b4","d6c5","d1d2","c5d4","c1d2","d8b8","b3b4","c5d4","d2d3","e8d8","d3c3","h8b8","e3d2","b6b5","f3f4","g8d8","e3d3","c7b6","g4f5","f5g4","e4f5","g8d8","f5e6"],
     "classification": [null,"opening","opening","okay","okay","inaccuracy","okay","best","blunder","perfect","excellent","blunder","best","excellent","blunder","perfect","best","mistake","best","okay","mistake","best","okay","blunder","best","excellent","okay","okay","excellent","excellent","okay","excellent","inaccuracy","okay","best","excellent","excellent","excellent","best","excellent","excellent","excellent","okay","best","blunder","mistake","inaccuracy","perfect","blunder","blunder","okay","blunder","perfect","okay","okay","okay","okay","okay","okay","okay","excellent","okay","best","best","inaccuracy","best","okay","okay","okay","inaccuracy","best","excellent","excellent","excellent","excellent","excellent","inaccuracy","best","excellent","excellent","excellent","okay","excellent","okay","okay","okay","inaccuracy","okay","inaccuracy","okay","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":933.968529714576,"white":877.3334949669135},
-     "both": {"black":1078.453964090699,"white":1132.632671692268},
-     "noRatings": {"black":969.2191272191187,"white":855.2378459898437},
-     "whiteOnly": {"black":1320.8309615520125,"white":1240.7369273063966}
+     "blackOnly": {"black":576.4773654341905,"white":514.121392747916},
+     "both": {"black":665.6587242303124,"white":663.7278640138804},
+     "noRatings": {"black":369.2512809532723,"white":293.68978497895205},
+     "whiteOnly": {"black":815.2621085981431,"white":727.0774463302474}
     },
     "lines": [
      [
@@ -12609,10 +12609,10 @@
     "bestMove": ["e2e4","e7e6","e4e5","e7e5","e4e5","d7d5","d3e4","f8e7","d1d4","e8g8","d2c3","b7b6","h2h4","c8d7","g1h3","d8d7","g1e2","d8h4","g1e2","d7e6","e1g1","d8d7","a2a4","d8h4","d1d3","d8h4","e1g1","d8h4","f4e5","d6e5","d1e2","d6e5","c1b1","b1a2","d1f3","h4g4","g3f5","g4g3","e1d2","g3e5","e5d6","d6e5","g2g3","h2f4","e5d6","f4e5","e5d6","f4f3","g1e1","f4f3","b3b1","f7g6","d3d2","d6e5","d4c4","d1e2","b3b2","c7d6","c4b5","d1c2","h5h6","d1e2","a3a4","f8c8","c4b4","d6d5","c4b5","g4f5","a3a4","e7f6","a3a4","e4d5","a3a4","e4d5","b5a4","d5c4","a4b4","d5c5","c3c4","d5a5","c4d5","e6d5","b4b5","c2g2","b3c2","e5e6","g6g7","d5e5","g7g8q","c6c5","g7g8q"],
     "classification": [null,"opening","opening","opening","okay","inaccuracy","blunder","best","excellent","okay","okay","inaccuracy","excellent","okay","excellent","okay","excellent","okay","inaccuracy","best","best","excellent","excellent","excellent","okay","okay","excellent","excellent","okay","best","inaccuracy","mistake","mistake","mistake","okay","blunder","perfect","okay","best","best","excellent","okay","okay","okay","best","excellent","excellent","okay","excellent","excellent","excellent","okay","excellent","okay","excellent","best","okay","okay","best","forced","excellent","excellent","okay","okay","excellent","excellent","okay","best","excellent","excellent","excellent","okay","excellent","excellent","best","best","excellent","forced","excellent","best","inaccuracy","best","best","excellent","okay","best","blunder","perfect","excellent","excellent","okay"],
     "estimatedElo": {
-     "blackOnly": {"black":1136.8292415300368,"white":1198.4401040913863},
-     "both": {"black":1312.69733724001,"white":1547.1795215243408},
-     "noRatings": {"black":1435.9785826641769,"white":1595.8429812161921},
-     "whiteOnly": {"black":1607.7193314740973,"white":1694.850248897862}
+     "blackOnly": {"black":826.0313638521659,"white":909.7920681824353},
+     "both": {"black":953.8188605582434,"white":1174.5365095273914},
+     "noRatings": {"black":758.1420156305217,"white":919.6906748085254},
+     "whiteOnly": {"black":1168.184757705278,"white":1286.6402817630674}
     },
     "lines": [
      [
@@ -13067,10 +13067,10 @@
     "bestMove": ["e2e4","g8f6","c2c4","c8h3","g2h3","e7e6","c2c4","d8d7","f1g2","f8h6","e2e3","d8d7","g5h4","h6g5","c2c4","g8f6","c2c4","c6a5","c2c4","e8g8","f3g2","e6d5","a4a5","g5e7","d2f3","d5d7","e1e2","d5d6","c2c4","c6d4","e2e3","d4e2","e1e2","d5c6","d2e4","d5g5","g1f1","g5c1","h1g2","c1g5","e2e4","c1g5","c4e3","c1g5","b5a6","c1f4","g2f1","c7b6","e2d2","h5d1","c4b2","h5f3","e4e3","c8c4","c4e3","h6h3","h3h4","h6h3","h3h4","h6h3","h3h4","h6h3","g2h1","c1d1",null],
     "classification": [null,"opening","opening","inaccuracy","best","best","okay","okay","okay","best","excellent","best","inaccuracy","blunder","perfect","okay","excellent","okay","okay","excellent","okay","inaccuracy","excellent","okay","excellent","excellent","excellent","best","excellent","okay","best","inaccuracy","best","best","splendid","okay","best","excellent","best","best","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","okay","okay","excellent","excellent","okay","excellent","excellent","excellent","excellent","best","best","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1546.9759850622709,"white":1315.5710078947989},
-     "both": {"black":1786.2940028111773,"white":1698.3948681099544},
-     "noRatings": {"black":2659.038553732648,"white":1923.0300853481526},
-     "whiteOnly": {"black":2187.754418740542,"white":1860.498361629667}
+     "blackOnly": {"black":1451.5406148940497,"white":1079.079429883696},
+     "both": {"black":1676.0947294975088,"white":1393.08555372485},
+     "noRatings": {"black":2341.07795187444,"white":1293.7915733312475},
+     "whiteOnly": {"black":2052.788423918547,"white":1526.0487646193505}
     },
     "lines": [
      [
@@ -13393,10 +13393,10 @@
     "bestMove": ["e2e4","e7e6","d2d4","d7d5","e4e5","b7c6","d1e2","c6c5","g1f3","c6c5","d2d4","a6b5","a2a4","h7h5","a2a4","f5e6","h4h5","e6g4","f2f3","d5d4","d2d4","g8f6","d2d4","f8h6","g1h3","g8h6","g1f3","f7f6","e1c1","e7f6","h4h5","e8d7","a1e1","d6f4","d1e1","d6f4","g1e2","d6f4","h4g5","g5h4","h4g5","g5h4","h4g5","g5h4","h4g5","g5h4","h4g5","e8d8","g1g5","g5h4","h4g5","g5h4","e2d4","g5h4","h4g5","f5f4","d4e5","f5f4","g3f5","a4a3","g3f5","g7g6","d3d4","c6c5","f3f4","a4a3","e5e6","a4a3","a2a3","b5c4","a2a3","a5b5","b1d1","a4a3","b1d1","f8e7","g2f3","a4b3","a2b3","b3b2","a2b3","c4b3","a1c1","f8g7","b1c1","f8g7","a1c1","f7e6","e6d7","e8d7","a1c1"],
     "classification": [null,"opening","opening","opening","best","okay","best","okay","inaccuracy","okay","excellent","blunder","excellent","excellent","okay","inaccuracy","best","inaccuracy","best","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","best","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","excellent","okay","excellent","excellent","okay","blunder","best","mistake","inaccuracy","mistake","best","mistake","inaccuracy","best","inaccuracy","inaccuracy","okay","excellent","inaccuracy","best","inaccuracy","best","mistake","mistake","blunder","okay","okay","best","inaccuracy","inaccuracy","best","excellent","okay","excellent","excellent","okay","excellent","blunder","perfect","mistake"],
     "estimatedElo": {
-     "blackOnly": {"black":1074.3195286878845,"white":1081.265277915041},
-     "both": {"black":1240.5173381672441,"white":1395.9074713990963},
-     "noRatings": {"black":1282.402721911287,"white":1299.0384458052122},
-     "whiteOnly": {"black":1519.3172477926778,"white":1529.140020550565}
+     "blackOnly": {"black":744.8151575313053,"white":753.6510106269154},
+     "both": {"black":860.0384633944253,"white":972.9592710034775},
+     "noRatings": {"black":616.3884654315368,"white":631.0998286877455},
+     "whiteOnly": {"black":1053.3276972418253,"white":1065.8234805247735}
     },
     "lines": [
      [
@@ -13864,10 +13864,10 @@
     "bestMove": ["a7a6","b5a4","b7b5","e1g1","f8e7","a4b3","f8e7","c2c3","f8e7","f1e1","c8e6","d2d4"],
     "classification": [null,"opening","best","excellent","opening","excellent","perfect","opening","best","best","excellent","excellent"],
     "estimatedElo": {
-     "blackOnly": {"black":1661.9985066660495,"white":1659.2308162043266},
-     "both": {"black":1919.1105704327997,"white":2142.0577728911653},
-     "noRatings": {"black":3069.154484622421,"white":3058.9410016023066},
-     "whiteOnly": {"black":2350.420828770958,"white":2346.506723383539}
+     "blackOnly": {"black":1655.1155049704423,"white":1650.0750932155775},
+     "both": {"black":1911.1627646692164,"white":2130.2377853385274},
+     "noRatings": {"black":3043.785927548403,"white":3025.275348055996},
+     "whiteOnly": {"black":2340.6867944231935,"white":2333.5585757595186}
     },
     "lines": [
      [
@@ -13940,10 +13940,10 @@
     "bestMove": ["e2e4","e7e6","g1f3","g8f6","d2d4","a7a6","b5a4","g8f6","e1g1","f8e7","f1e1"],
     "classification": [null,"opening","opening","opening","opening","opening","opening","best","best","opening","opening"],
     "estimatedElo": {
-     "blackOnly": {"black":1635.618136301145,"white":1638.8926459919348},
-     "both": {"black":1888.6491425698005,"white":2115.8013080495243},
-     "noRatings": {"black":2972.496319774702,"white":2984.4101167627186},
-     "whiteOnly": {"black":2313.113351220485,"white":2317.7442072353224}
+     "blackOnly": {"black":1607.3563293357831,"white":1613.2500323986178},
+     "both": {"black":1856.0152188513262,"white":2082.6968362494745},
+     "noRatings": {"black":2870.660410506447,"white":2891.750741149046},
+     "whiteOnly": {"black":2273.1451205128997,"white":2281.4800753169607}
     },
     "lines": [
      [
@@ -14011,10 +14011,10 @@
     "bestMove": ["e2e4","e7e6","g1f3","g8f6","d2d4","g8f6","b1c3","g8f6","d2d3","a7a6","c2c3","a7a5","b1d2","h7h6","g5h4","a7a5","h4g3","c8g4","h2h3","g4h5","h3g4","h5h4","f3g5","g8g7","b2b4","h5g3","g4g3","g8g7","b2b4","c5b6","b1d2","g8g7","g3g4","g8g7","g3g4"],
     "classification": [null,"opening","opening","opening","opening","opening","opening","excellent","best","best","excellent","opening","opening","okay","best","best","excellent","best","best","best","blunder","best","excellent","inaccuracy","mistake","excellent","best","best","okay","inaccuracy","best","okay","okay","inaccuracy","best"],
     "estimatedElo": {
-     "blackOnly": {"black":1385.3626886060417,"white":1464.553195114572},
-     "both": {"black":1599.6790423839238,"white":1890.7300447711996},
-     "noRatings": {"black":2132.4775322019564,"white":2383.240068133668},
-     "whiteOnly": {"black":1959.1987030323191,"white":2071.190991347877}
+     "blackOnly": {"black":1186.1385925319146,"white":1313.1510379891276},
+     "both": {"black":1369.6348713890093,"white":1695.2707003956248},
+     "noRatings": {"black":1563.24973410399,"white":1915.9618317465813},
+     "whiteOnly": {"black":1677.453284412768,"white":1857.0760073685317}
     },
     "lines": [
      [
@@ -14202,10 +14202,10 @@
     "bestMove": ["e2e4","e7e6","g1f3","g8f6","f1c4","e5d4","d4e5","b8d7","d1f3","d6e5","f3b3","d8d7","f3b3","f8c5","b3b7","c7c6","c1g5","a7a6","c3b5","e7b4","c4b5","b8d7","e1c1","e7c5","d1d7","f6d7","h1d1","e7e6","b5d7","f6d7","b3b8","d7b8","d1d8",null],
     "classification": [null,"opening","opening","opening","opening","opening","okay","best","okay","best","best","okay","inaccuracy","best","excellent","okay","best","best","inaccuracy","perfect","inaccuracy","best","best","perfect","okay","best","okay","perfect","best","best","best","splendid","forced","perfect"],
     "estimatedElo": {
-     "blackOnly": {"black":1100.9195640722328,"white":1448.701816924024},
-     "both": {"black":1271.2324133464583,"white":1870.2660035223903},
-     "noRatings": {"black":1346.6932072855502,"white":2331.9299492877426},
-     "whiteOnly": {"black":1556.9353785928272,"white":2048.773757328499}
+     "blackOnly": {"black":778.9094706815462,"white":1287.2586962006812},
+     "both": {"black":899.4071851446793,"white":1661.8438308819705},
+     "noRatings": {"black":674.1110705748961,"white":1841.1499454936422},
+     "whiteOnly": {"black":1101.5443372986913,"white":1820.4587064497114}
     },
     "lines": [
      [
@@ -14380,10 +14380,10 @@
     "bestMove": ["e2e4","e7e6","e4d5","c7c5","d2d4","e7f6","f6g7","f8g7","g7h8q","e8d7","h8g8","d6f8","d2d4","h4h7","h7h4","h4h7","h7h4","h4h7","h7h4","h4h7","h7h4","h4h7","h7h4","h4h7"],
     "classification": [null,"opening","opening","inaccuracy","inaccuracy","inaccuracy","mistake","best","blunder","best","excellent","best","excellent","inaccuracy","inaccuracy","okay","okay","okay","okay","inaccuracy","inaccuracy","inaccuracy","inaccuracy","inaccuracy"],
     "estimatedElo": {
-     "blackOnly": {"black":494.2536288565148,"white":699.2041387337503},
-     "both": {"black":570.7149313365164,"white":902.6686616383718},
-     "noRatings": {"black":271.42961070870393,"white":543.2071418026728},
-     "whiteOnly": {"black":698.9801851810015,"white":988.8239758646688}
+     "blackOnly": {"black":179.88813182205772,"white":339.3904032947596},
+     "both": {"black":207.71692266296782,"white":438.151126607741},
+     "noRatings": {"black":35.95526663381111,"white":127.98427316508845},
+     "whiteOnly": {"black":254.4002357327131,"white":479.97051127872334}
     },
     "lines": [
      [
@@ -14516,10 +14516,10 @@
     "bestMove": ["c6c7","d5d2","b6b5","d6d5","b5b4","a1b2","b4c3","d4d3","b3c2","d3f3","c2c3","d4d2","c2b3","a1b1"],
     "classification": [null,"perfect","excellent","perfect","best","best","mistake","perfect","best","perfect","excellent","excellent","excellent","perfect"],
     "estimatedElo": {
-     "blackOnly": {"black":1173.1441645901011,"white":1661.9985066660495},
-     "both": {"black":1354.6301984486672,"white":2145.6308459130687},
-     "noRatings": {"black":1529.1858121242294,"white":3069.154484622421},
-     "whiteOnly": {"black":1659.0763881821756,"white":2350.420828770958}
+     "blackOnly": {"black":874.9581677235119,"white":1655.1155049704423},
+     "both": {"black":1010.3146673296627,"white":2136.744928933401},
+     "noRatings": {"black":850.6131058512059,"white":3043.785927548403},
+     "whiteOnly": {"black":1237.3777073037038,"white":2340.6867944231935}
     },
     "lines": [
      [
@@ -14859,8 +14859,8 @@
     "n1": {"accuracy":{"black":"NaN","white":"NaN"},"elo":null,"eloNoRatings":null},
     "n12": {
      "accuracy": {"black":97.00246349310218,"white":98.1922356685057},
-     "elo": {"black":1981.6645514001768,"white":2154.092534167654},
-     "eloNoRatings": {"black":2804.9959959114744,"white":2900.071653598015}
+     "elo": {"black":1901.1085702555167,"white":2095.312842458861},
+     "eloNoRatings": {"black":2581.581282784982,"white":2743.959942358144}
     },
     "n2": {
      "accuracy": {"black":"NaN","white":100},
@@ -14869,33 +14869,33 @@
     },
     "n25": {
      "accuracy": {"black":90.90505495316327,"white":96.69969492040443},
-     "elo": {"black":1678.141907766899,"white":2095.6620903691214},
-     "eloNoRatings": {"black":2011.5430447168058,"white":2744.8747481314217}
+     "elo": {"black":1402.4205024402784,"white":1992.4755694819992},
+     "eloNoRatings": {"black":1404.845189760602,"white":2481.2243093641355}
     },
     "n3": {
      "accuracy": {"black":5,"white":10.863347249043183},
-     "elo": {"black":14.03694037777408,"white":17.175056870677945},
+     "elo": {"black":0.22128417428830147,"white":0.3028578120879579},
      "eloNoRatings": {"black":0.14073978226370304,"white":0.1843641115693885}
     },
     "n4": {
      "accuracy": {"black":25.761332463305756,"white":38.34659920186762},
-     "elo": {"black":44.33136557482411,"white":286.7062433794141},
-     "eloNoRatings": {"black":1.4037642669490706,"white":51.37529374545989}
+     "elo": {"black":1.8151941887459744,"white":52.29800104222919},
+     "eloNoRatings": {"black":0.0023535213877551057,"white":1.709425570633129}
     },
     "n41": {
      "accuracy": {"black":94.16288992461864,"white":89.32377598341125},
-     "elo": {"black":1868.1285868036146,"white":1875.64550661268},
-     "eloNoRatings": {"black":2492.7888691663347,"white":2198.77879154771}
+     "elo": {"black":1706.5387118651813,"white":1626.4510486771596},
+     "eloNoRatings": {"black":2080.195982210337,"white":1653.3393835893953}
     },
     "n5": {
      "accuracy": {"black":79.3368170835825,"white":92.94663746535667},
-     "elo": {"black":1634.6638290354986,"white":2005.1179167351052},
-     "eloNoRatings": {"black":1908.6613099692838,"white":2512.81116250758}
+     "elo": {"black":1336.6442394672197,"white":1837.7699821414656},
+     "eloNoRatings": {"black":1276.1555877863586,"white":2110.874067037652}
     },
     "n80": {
      "accuracy": {"black":92.50487765068675,"white":95.11193539998786},
-     "elo": {"black":1726.5352613389994,"white":1981.6956564698896},
-     "eloNoRatings": {"black":2129.231434747805,"white":2454.448546794767}
+     "elo": {"black":1477.3140909227338,"white":1798.6751576362865},
+     "eloNoRatings": {"black":1558.8978023134744,"white":2454.448546794767}
     },
     "n9": {
      "accuracy": {"black":90.23114875475034,"white":83.37288719120588},

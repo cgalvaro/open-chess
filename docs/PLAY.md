@@ -14,7 +14,7 @@ The screens on top of `src/lib/bots` (see `docs/BOTS.md`).
 
 - Ladder: counts for the match and the rating. No take back.
 - Friendly: a beaten bot again. Recorded through `recordLadderGame`, so it counts for the rating and the record against that bot; the bot stays beaten.
-- Custom: any reached bot, or Stockfish from 1320, any colour and start position. Not rated, take back allowed, saved to Games.
+- Custom: any reached bot, or Stockfish from 1020 (chess.com-like, UCI_Elo 1320), any colour and start position. Not rated, take back allowed, saved to Games.
 
 Resign asks for confirmation. Draws by agreement are not offered; stalemate, insufficient material, threefold repetition and the fifty-move rule are detected.
 
@@ -28,7 +28,7 @@ All through `src/lib/storage`:
 
 ## Engines
 
-`usePlayController.ts` creates the bot with `createOpponent` (the ladder bot, or a stand-in engine), loads it, and asks for a move on the bot's turn with the UCI history, the start FEN, `opponentElo` (the owner's rating) and a seed from the session uid and ply, so a reload replays the same choice. Moves are played through the board handle, so they animate. The thinking delay comes from the bot library. A Maia bot downloads its model once with progress; the owner can cancel and play Daro, or Stockfish from 1320, at the same Elo instead.
+`usePlayController.ts` creates the bot with `createOpponent` (the ladder bot, or a stand-in engine), loads it, and asks for a move on the bot's turn with the UCI history, the start FEN, `opponentElo` (the owner's rating) and a seed from the session uid and ply, so a reload replays the same choice. Moves are played through the board handle, so they animate. The thinking delay comes from the bot library. A Maia bot downloads its model once with progress; the owner can cancel and play Daro, or Stockfish from 1020, at the same Elo instead.
 
 ## Hooks for other screens
 

@@ -1,10 +1,12 @@
 // Bot on Stockfish (the app's WASM build, through UciEngine) with
 // UCI_LimitStrength and UCI_Elo. Searches by move time, not a fixed depth,
 // so it answers quickly on phones. UCI_Elo starts at 1320, so this bot is for
-// the top of the ladder.
+// the top of the ladder. Its Elo is a chess.com rapid label like every bot's;
+// UCI_Elo is engineEloFor(label) (scale.ts).
 
 import { EngineName } from "@/types/enums";
 import { playBotMove } from "./base";
+import { chessComFor, engineEloFor } from "./scale";
 import {
   BotAbortedError,
   BotCommonOptions,
@@ -13,8 +15,17 @@ import {
   ProgressListener,
 } from "./types";
 
-export const STOCKFISH_MIN_ELO = 1320;
-export const STOCKFISH_MAX_ELO = 3190;
+/** UCI_Elo range of Stockfish. */
+export const STOCKFISH_MIN_UCI_ELO = 1320;
+export const STOCKFISH_MAX_UCI_ELO = 3190;
+/**
+ * The same range as chess.com rapid labels, which the bot takes, rounded
+ * inwards to tens (1020 to 2670 with the current map).
+ */
+export const STOCKFISH_MIN_ELO =
+  Math.ceil(chessComFor(STOCKFISH_MIN_UCI_ELO) / 10) * 10;
+export const STOCKFISH_MAX_ELO =
+  Math.floor(chessComFor(STOCKFISH_MAX_UCI_ELO) / 10) * 10;
 
 /** The part of UciEngine the bot uses, so tests can pass a fake. */
 export interface StockfishLike {
@@ -82,8 +93,9 @@ export class StockfishBot implements BotEngine {
 
   async getMove(request: BotMoveRequest) {
     const engine = await this.start();
-    const elo = Math.round(
-      Math.min(STOCKFISH_MAX_ELO, Math.max(STOCKFISH_MIN_ELO, request.elo))
+    const elo = Math.min(
+      STOCKFISH_MAX_UCI_ELO,
+      Math.max(STOCKFISH_MIN_UCI_ELO, engineEloFor(request.elo))
     );
     const onAbort = () => void engine.stopAllCurrentJobs();
     request.signal?.addEventListener("abort", onAbort, { once: true });

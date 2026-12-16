@@ -178,5 +178,5 @@ Caveats:
 
 - Within about 150 Elo means within the margins above, on this scale. The bottom labels (375 to 575) are an extrapolation from self-play and the least certain.
 - Stockfish's `UCI_Elo` was measured at a much longer time control by its authors; at 100 ms per move it may play weaker than its label, which would make every Daro label here too high by the same amount.
-- Human rating pools (Lichess, Chess.com, FIDE) do not match each other or the engine scale, especially at the bottom. If the app shows Daro bots next to human ratings, a single offset can be applied on top of these labels once real games against the owner exist.
+- Human rating pools (Lichess, Chess.com, FIDE) do not match each other or the engine scale, especially at the bottom. The ladder labels are chess.com rapid ratings since C-elo: `src/lib/bots/scale.ts` converts them to these engine levels (measured by play quality against chess.com rapid games, `docs/BOTS.md` "Chess.com scale"; level 600 plays like about chess.com 390, 1300 like 950, 2000 like 1545). The levels here keep their engine-scale numbers.
 - Weak levels mostly lose by hanging material and missing mates in two, and win by catching hung pieces. That matches beginners, but their games have more checkmates and fewer resignations than human games.

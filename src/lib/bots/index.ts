@@ -19,7 +19,10 @@ export {
   StockfishBot,
   STOCKFISH_MIN_ELO,
   STOCKFISH_MAX_ELO,
+  STOCKFISH_MIN_UCI_ELO,
+  STOCKFISH_MAX_UCI_ELO,
 } from "./stockfishBot";
+export { CHESSCOM_ENGINE_MAP, chessComFor, engineEloFor } from "./scale";
 export type { StockfishBotOptions, StockfishLike } from "./stockfishBot";
 export {
   MAIA_DOWNLOAD_MB,
