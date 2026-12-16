@@ -1,6 +1,6 @@
 // In-memory stand-in for a GitHub folder, used by the sync engine tests.
 import { hashString } from "./encoding";
-import { SyncError, SyncRemote } from "./remote";
+import { RemoteChange, SyncError, SyncRemote } from "./remote";
 
 export interface FakeRepo {
   files: Map<string, { content: string; sha: string }>;
@@ -13,8 +13,8 @@ export const createFakeRepo = (): FakeRepo => ({
 });
 
 export interface FakeRemoteHooks {
-  /** Called before a write; throw to simulate a failure. */
-  beforeWrite?: (path: string, sha: string | null) => void;
+  /** Called before a commit; throw to simulate a failure. */
+  beforeCommit?: (changes: RemoteChange[]) => void;
   /** Called before a read. */
   beforeRead?: (path: string) => void;
 }
@@ -23,8 +23,13 @@ let shaCounter = 0;
 
 export class FakeRemote implements SyncRemote {
   reads = 0;
+  /** Files written by successful commits. */
   writes = 0;
+  /** Commit calls, successful or not. */
+  commitCalls = 0;
   lists = 0;
+  /** Messages of successful commits. */
+  messages: string[] = [];
 
   constructor(
     readonly repo: FakeRepo,
@@ -43,17 +48,30 @@ export class FakeRemote implements SyncRemote {
     return f ? { ...f } : null;
   }
 
-  async write(path: string, content: string, sha: string | null) {
-    this.writes++;
-    this.hooks.beforeWrite?.(path, sha);
-    const existing = this.repo.files.get(path);
-    if ((existing?.sha ?? null) !== sha) {
-      throw new SyncError("conflict", `sha mismatch for ${path}`, 409);
+  async commit(changes: RemoteChange[], message: string) {
+    this.commitCalls++;
+    this.hooks.beforeCommit?.(changes);
+    const stale = changes
+      .filter((c) => (this.repo.files.get(c.path)?.sha ?? null) !== c.sha)
+      .map((c) => c.path);
+    if (stale.length) {
+      throw new SyncError(
+        "conflict",
+        `sha mismatch for ${stale.join(", ")}`,
+        409,
+        stale
+      );
     }
-    const newSha = `${hashString(content)}-${++shaCounter}`;
-    this.repo.files.set(path, { content, sha: newSha });
+    const shas = new Map<string, string>();
+    for (const c of changes) {
+      const newSha = `${hashString(c.content)}-${++shaCounter}`;
+      this.repo.files.set(c.path, { content: c.content, sha: newSha });
+      shas.set(c.path, newSha);
+    }
+    this.writes += changes.length;
     this.repo.commits++;
-    return newSha;
+    this.messages.push(message);
+    return shas;
   }
 
   /** Simulates another device writing directly to the repo. */

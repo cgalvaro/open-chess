@@ -48,6 +48,10 @@ export interface SyncOptions {
   deviceLabel?: string;
   /** Attempts per file when the remote changed underneath (sha conflict). */
   maxAttempts?: number;
+  /** Most files written in one commit. */
+  maxFilesPerCommit?: number;
+  /** Rough cap on the characters written in one commit. */
+  maxBytesPerCommit?: number;
   /** Parallel file operations. */
   concurrency?: number;
 }
@@ -88,6 +92,35 @@ const isNewerGame = (a: PortableGame, b: PortableGame) =>
   compareGameVersions(a, b) > 0 ||
   (!!a.eval && !a.deleted && timeOf(a.evalUpdatedAt) > timeOf(b.evalUpdatedAt));
 
+/** Defaults that keep one commit request a reasonable size. */
+export const MAX_FILES_PER_COMMIT = 300;
+export const MAX_BYTES_PER_COMMIT = 3_000_000;
+
+/** Splits writes into commits of at most `maxFiles` files and about `maxBytes` characters. */
+export const chunkWrites = <T extends { content: string }>(
+  writes: T[],
+  maxFiles: number,
+  maxBytes: number
+): T[][] => {
+  const chunks: T[][] = [];
+  let current: T[] = [];
+  let bytes = 0;
+  for (const w of writes) {
+    if (
+      current.length &&
+      (current.length >= maxFiles || bytes + w.content.length > maxBytes)
+    ) {
+      chunks.push(current);
+      current = [];
+      bytes = 0;
+    }
+    current.push(w);
+    bytes += w.content.length;
+  }
+  if (current.length) chunks.push(current);
+  return chunks;
+};
+
 const runPool = async <T>(
   items: T[],
   concurrency: number,
@@ -112,6 +145,8 @@ const runPool = async <T>(
  * deletes travel as tombstones. Remote data is never overwritten without
  * first reading and merging it, and every write carries the sha it replaces,
  * so a concurrent change on another device causes a re-read, merge and retry.
+ * All the writes of a run go to the remote as a few batched commits (one for
+ * most runs) instead of one commit per file.
  */
 export const runSync = async (
   remote: SyncRemote,
@@ -121,6 +156,8 @@ export const runSync = async (
 ): Promise<SyncResult> => {
   const maxAttempts = options.maxAttempts ?? 4;
   const concurrency = options.concurrency ?? 4;
+  const maxFiles = options.maxFilesPerCommit ?? MAX_FILES_PER_COMMIT;
+  const maxBytes = options.maxBytesPerCommit ?? MAX_BYTES_PER_COMMIT;
   const state: SyncState = { files: { ...previous.files } };
   const result: SyncResult = { state, pulled: 0, pushed: 0, errors: [] };
   const label = options.deviceLabel ? ` from ${options.deviceLabel}` : "";
@@ -202,95 +239,146 @@ export const runSync = async (
     };
   });
 
-  const syncFile = async <T>(job: FileJob<T>) => {
-    let localItems = job.local;
-    let knownSha: string | null = listing.get(job.path) ?? null;
-    let forceRead = false;
+  interface PendingWrite {
+    job: FileJob<unknown>;
+    path: string;
+    content: string;
+    /** Sha the merge was based on; null when the file did not exist. */
+    sha: string | null;
+    /** Hash remembered after the write (see below). */
+    localForm: string;
+  }
 
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      const remembered = state.files[job.path];
-      const localContent = job.serialise(localItems);
-      const localHash = hashString(localContent);
+  /**
+   * Reads (when needed) and merges one file, applies remote wins locally and
+   * returns the write it needs, or null when the remote is already right.
+   */
+  const prepareFile = async <T>(
+    job: FileJob<T>,
+    forceRead: boolean
+  ): Promise<PendingWrite | null> => {
+    const localItems = job.local;
+    const knownSha = forceRead ? null : (listing.get(job.path) ?? null);
+    const remembered = state.files[job.path];
+    const localHash = hashString(job.serialise(localItems));
 
-      // Nothing changed on either side since the last run.
-      if (
-        !forceRead &&
-        knownSha &&
-        remembered?.sha === knownSha &&
-        remembered.hash === localHash
-      ) {
-        return;
-      }
-      if (!knownSha && !forceRead && localItems.length === 0) return;
+    // Nothing changed on either side since the last run.
+    if (
+      !forceRead &&
+      knownSha &&
+      remembered?.sha === knownSha &&
+      remembered.hash === localHash
+    ) {
+      return null;
+    }
+    if (!knownSha && !forceRead && localItems.length === 0) return null;
 
-      let remoteItems: T[] = [];
-      let remoteHash: string | null = null;
-      let sha: string | null = null;
-      if (knownSha || forceRead) {
-        const file = await remote.read(job.path);
-        if (file) {
-          sha = file.sha;
-          remoteItems = job.parse(file.content);
-          remoteHash = hashString(file.content);
-        }
-      }
-
-      const merged = job.merge(localItems, remoteItems);
-      const applied = await job.applyIncoming(merged, localItems);
-      result.pulled += applied;
-      localItems = merged;
-
-      const content = job.serialise(merged, remoteItems);
-      const hash = hashString(content);
-      // The remembered hash is the one the pre-read check computes, which
-      // does not know about the remote file.
-      const localForm = hashString(job.serialise(merged));
-      if (sha && hash === remoteHash) {
-        state.files[job.path] = { sha, hash: localForm };
-        return;
-      }
-      if (merged.length === 0) return;
-
-      try {
-        const newSha = await remote.write(
-          job.path,
-          content,
-          sha,
-          `Sync ${job.path}${label}`
-        );
-        state.files[job.path] = { sha: newSha, hash: localForm };
-        result.pushed++;
-        return;
-      } catch (error) {
-        if (error instanceof SyncError && error.kind === "conflict") {
-          forceRead = true;
-          knownSha = null;
-          continue;
-        }
-        throw error;
+    let remoteItems: T[] = [];
+    let remoteHash: string | null = null;
+    let sha: string | null = null;
+    if (knownSha || forceRead) {
+      const file = await remote.read(job.path);
+      if (file) {
+        sha = file.sha;
+        remoteItems = job.parse(file.content);
+        remoteHash = hashString(file.content);
       }
     }
-    throw new SyncError(
-      "conflict",
-      `${job.path} kept changing on the remote; will retry later.`
-    );
+
+    const merged = job.merge(localItems, remoteItems);
+    const applied = await job.applyIncoming(merged, localItems);
+    result.pulled += applied;
+    job.local = merged;
+
+    const content = job.serialise(merged, remoteItems);
+    // The remembered hash is the one the pre-read check computes, which
+    // does not know about the remote file.
+    const localForm = hashString(job.serialise(merged));
+    if (sha && hashString(content) === remoteHash) {
+      state.files[job.path] = { sha, hash: localForm };
+      return null;
+    }
+    if (merged.length === 0) return null;
+    return {
+      job: job as FileJob<unknown>,
+      path: job.path,
+      content,
+      sha,
+      localForm,
+    };
   };
 
   const jobs = [...recordJobs, ...gameJobs] as FileJob<unknown>[];
+  const attempts = new Map<string, number>();
+  let todo = jobs.map((job) => ({ job, forceRead: false }));
+  let carried: PendingWrite[] = [];
 
-  let fatal: unknown = null;
-  await runPool(jobs, concurrency, async (job) => {
-    if (fatal) return;
-    try {
-      await syncFile(job);
-    } catch (error) {
-      if (isFatalSyncError(error)) {
-        fatal = fatal ?? error;
-        return;
+  // Each round prepares the files still to do, then commits every pending
+  // write in as few commits as possible. A commit that finds stale shas
+  // writes nothing; its stale files are read and merged again next round and
+  // the others are carried over unchanged.
+  while (todo.length || carried.length) {
+    const writes = carried;
+    carried = [];
+    let fatal: unknown = null;
+    await runPool(todo, concurrency, async ({ job, forceRead }) => {
+      if (fatal) return;
+      try {
+        const write = await prepareFile(job, forceRead);
+        if (write) writes.push(write);
+      } catch (error) {
+        if (isFatalSyncError(error)) {
+          fatal = fatal ?? error;
+          return;
+        }
+        result.errors.push({
+          path: job.path,
+          message: describeSyncError(error),
+        });
       }
-      result.errors.push({ path: job.path, message: describeSyncError(error) });
+    });
+    if (fatal) throw fatal;
+    todo = [];
+
+    writes.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+    for (const chunk of chunkWrites(writes, maxFiles, maxBytes)) {
+      const n = chunk.length;
+      try {
+        const shas = await remote.commit(
+          chunk.map(({ path, content, sha }) => ({ path, content, sha })),
+          `Sync ${n} file${n === 1 ? "" : "s"}${label}`
+        );
+        for (const w of chunk) {
+          const sha = shas.get(w.path);
+          if (sha) state.files[w.path] = { sha, hash: w.localForm };
+          result.pushed++;
+        }
+      } catch (error) {
+        if (isFatalSyncError(error)) throw error;
+        if (error instanceof SyncError && error.kind === "conflict") {
+          const stale = new Set(error.paths ?? chunk.map((w) => w.path));
+          for (const w of chunk) {
+            if (!stale.has(w.path)) {
+              carried.push(w);
+              continue;
+            }
+            const n = (attempts.get(w.path) ?? 1) + 1;
+            attempts.set(w.path, n);
+            if (n > maxAttempts) {
+              result.errors.push({
+                path: w.path,
+                message: `${w.path} kept changing on the remote; will retry later.`,
+              });
+            } else {
+              todo.push({ job: w.job, forceRead: true });
+            }
+          }
+          continue;
+        }
+        const message = describeSyncError(error);
+        for (const w of chunk) result.errors.push({ path: w.path, message });
+      }
     }
-  });
-  if (fatal) throw fatal;
+  }
   return result;
 };

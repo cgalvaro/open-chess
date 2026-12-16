@@ -114,6 +114,8 @@ describe("sync engine", () => {
 
     const result = await sync(a, remote);
     expect(result).toMatchObject({ pushed: 3, pulled: 0, errors: [] });
+    expect(repo.commits).toBe(1);
+    expect(remote.messages).toEqual(["Sync 3 files from A"]);
     expect([...repo.files.keys()].sort()).toEqual([
       "games/g1.json",
       "records/activity.json",
@@ -219,8 +221,8 @@ describe("sync engine", () => {
     a.put("activity", "d3", { n: 3 });
     let raced = false;
     const remoteB = new FakeRemote(repo, {
-      beforeWrite: (path) => {
-        if (!raced && path === "records/activity.json") {
+      beforeCommit: (changes) => {
+        if (!raced && changes.some((c) => c.path === "records/activity.json")) {
           raced = true;
           pushActivityFrom(a, repo);
         }
@@ -236,7 +238,7 @@ describe("sync engine", () => {
     expect(b.get("activity", "d3")).toEqual({ n: 3 });
   });
 
-  it("keeps going when one file fails and retries it next time", async () => {
+  it("reports every file of a failed commit and retries them next time", async () => {
     const repo = createFakeRepo();
     const a = new Device("A");
     a.put("activity", "d1", 1);
@@ -244,23 +246,144 @@ describe("sync engine", () => {
     a.addGame("g1");
     let fail = true;
     const flaky = new FakeRemote(repo, {
-      beforeWrite: (path) => {
-        if (fail && path === "records/srsCards.json") {
+      beforeCommit: () => {
+        if (fail)
           throw new SyncError("server", "GitHub had a problem (502).", 502);
-        }
       },
     });
     const first = await sync(a, flaky);
-    expect(first.pushed).toBe(2);
-    expect(first.errors).toEqual([
-      { path: "records/srsCards.json", message: "GitHub had a problem (502)." },
+    expect(first.pushed).toBe(0);
+    expect(first.errors.map((e) => e.path).sort()).toEqual([
+      "games/g1.json",
+      "records/activity.json",
+      "records/srsCards.json",
     ]);
-    expect(repo.files.has("records/srsCards.json")).toBe(false);
+    expect(first.errors[0].message).toBe("GitHub had a problem (502).");
+    expect(repo.files.size).toBe(0);
 
     fail = false;
     const second = await sync(a, flaky);
-    expect(second).toMatchObject({ pushed: 1, errors: [] });
+    expect(second).toMatchObject({ pushed: 3, errors: [] });
+    expect(repo.commits).toBe(1);
     expect(remoteRecords(repo, "srsCards")).toHaveLength(1);
+  });
+
+  it("stops the run when a commit hits a fatal error", async () => {
+    const a = new Device("A");
+    a.put("activity", "d1", 1);
+    const remote = new FakeRemote(createFakeRepo(), {
+      beforeCommit: () => {
+        throw new SyncError("rate-limited", "GitHub rate limit reached.", 403);
+      },
+    });
+    await expect(sync(a, remote)).rejects.toMatchObject({
+      kind: "rate-limited",
+    });
+    expect(a.get("activity", "d1")).toBe(1);
+  });
+
+  it("writes a whole import in one commit, chunked when it is very large", async () => {
+    const repo = createFakeRepo();
+    const a = new Device("A");
+    for (let i = 0; i < 250; i++) a.addGame(`g${i}`);
+    a.put("activity", "d1", 1);
+    const remote = new FakeRemote(repo);
+    const one = await sync(a, remote);
+    expect(one).toMatchObject({ pushed: 251, errors: [] });
+    expect(repo.commits).toBe(1);
+    expect(remote.messages).toEqual(["Sync 251 files from A"]);
+
+    const repo2 = createFakeRepo();
+    const b = new Device("B");
+    for (let i = 0; i < 250; i++) b.addGame(`g${i}`);
+    const remote2 = new FakeRemote(repo2);
+    const res = await runSync(remote2, b, emptySyncState(), {
+      includeEvals: false,
+      maxFilesPerCommit: 100,
+    });
+    expect(res).toMatchObject({ pushed: 250, errors: [] });
+    expect(repo2.commits).toBe(3);
+
+    const repo3 = createFakeRepo();
+    const remote3 = new FakeRemote(repo3);
+    const bytes = await runSync(remote3, b, emptySyncState(), {
+      includeEvals: false,
+      maxBytesPerCommit: 2000,
+    });
+    expect(bytes.pushed).toBe(250);
+    expect(repo3.commits).toBeGreaterThan(10);
+    expect(repo3.files.size).toBe(250);
+  });
+
+  it("re-merges only the stale files of a conflicting commit and keeps the rest", async () => {
+    const repo = createFakeRepo();
+    const a = new Device("A");
+    const b = new Device("B");
+    a.put("activity", "d1", 1);
+    await sync(a, new FakeRemote(repo));
+
+    b.put("activity", "d2", 2);
+    b.put("srsCards", "c1", { box: 1 });
+    b.addGame("gb");
+    a.put("activity", "d3", 3);
+    let raced = false;
+    const remoteB = new FakeRemote(repo, {
+      beforeCommit: () => {
+        if (!raced) {
+          raced = true;
+          pushActivityFrom(a, repo);
+        }
+      },
+    });
+    const result = await sync(b, remoteB);
+    expect(result.errors).toEqual([]);
+    expect(remoteB.commitCalls).toBe(2);
+    // The retry carried the untouched files and re-read only the stale one.
+    expect(remoteB.messages).toEqual(["Sync 3 files from B"]);
+    expect(
+      remoteRecords(repo, "activity")
+        .map((r) => r.id)
+        .sort()
+    ).toEqual(["d1", "d2", "d3"]);
+    expect(remoteRecords(repo, "srsCards")).toHaveLength(1);
+    expect(repo.files.has("games/gb.json")).toBe(true);
+
+    // A pulls everything and both end in the same state.
+    await sync(a, new FakeRemote(repo));
+    for (const d of [a, b]) {
+      expect(d.get("activity", "d2")).toBe(2);
+      expect(d.get("activity", "d3")).toBe(3);
+      expect(d.get("srsCards", "c1")).toEqual({ box: 1 });
+      expect(d.games.has("gb")).toBe(true);
+    }
+  });
+
+  it("commits tombstones like any other change", async () => {
+    const repo = createFakeRepo();
+    const a = new Device("A");
+    for (let i = 0; i < 5; i++) a.put("srsCards", `c${i}`, { box: i });
+    a.addGame("g1");
+    await sync(a, new FakeRemote(repo));
+    const commits = repo.commits;
+    a.remove("srsCards", "c1");
+    a.remove("srsCards", "c2");
+    a.games.set("g1", {
+      ...a.games.get("g1")!,
+      pgn: "",
+      deleted: true,
+      updatedAt: new Date(a.clock + 1000).toISOString(),
+    });
+    const res = await sync(a, new FakeRemote(repo));
+    expect(res).toMatchObject({ pushed: 2, errors: [] });
+    expect(repo.commits).toBe(commits + 1);
+    const cards = remoteRecords(repo, "srsCards");
+    expect(cards.filter((r) => r.deleted).map((r) => r.id)).toEqual([
+      "c1",
+      "c2",
+    ]);
+    expect(
+      parseGameFile("g1", repo.files.get("games/g1.json")!.content).deleted
+    ).toBe(true);
   });
 
   it("stops on fatal errors without touching local data", async () => {
@@ -333,9 +456,9 @@ describe("sync engine", () => {
     const a = new Device("A");
     a.put("activity", "d1", 1);
     const remote = new FakeRemote(repo, {
-      beforeWrite: (path) => {
+      beforeCommit: () => {
         new FakeRemote(repo).forceWrite(
-          path,
+          "records/activity.json",
           '{"format":"chess.daro-records","schemaVersion":1,"collection":"activity","records":[]}'
         );
       },
@@ -346,6 +469,7 @@ describe("sync engine", () => {
     });
     expect(result.errors).toHaveLength(1);
     expect(result.errors[0].message).toMatch(/kept changing/);
+    expect(remote.commitCalls).toBe(3);
     expect(a.get("activity", "d1")).toBe(1);
   });
 });

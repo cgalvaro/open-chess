@@ -19,6 +19,6 @@ export {
 } from "./service";
 export { runSync, emptySyncState } from "./engine";
 export type { SyncLocal, SyncState, SyncResult, SyncOptions } from "./engine";
-export type { SyncRemote, SyncErrorKind } from "./remote";
+export type { RemoteChange, SyncRemote, SyncErrorKind } from "./remote";
 export { SyncError, describeSyncError } from "./remote";
 export { GitHubRemote } from "./github";

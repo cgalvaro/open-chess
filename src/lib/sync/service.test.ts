@@ -72,6 +72,8 @@ describe("sync service", () => {
     expect(
       [...files.keys()].filter((p) => p.startsWith("open-chess/"))
     ).toHaveLength(2);
+    // Both files went up in one commit.
+    expect(api.history()[0].message).toMatch(/^Sync 2 files from device /);
 
     // Another device adds a record to the same file.
     const path = "open-chess/records/activity.json";
@@ -83,9 +85,8 @@ describe("sync service", () => {
       updatedAt: "2026-12-02T08:00:00.000Z",
       deviceId: "other",
     });
-    files.set(path, {
-      content: serialiseRecordsFile("activity", remote),
-      sha: "f".repeat(40),
+    api.commitFiles("main", {
+      [path]: serialiseRecordsFile("activity", remote),
     });
 
     const second = await syncNow();
@@ -119,7 +120,7 @@ describe("sync service", () => {
     const [a, b] = await Promise.all([syncNow(), syncNow()]);
     expect(a.phase).toBe("ok");
     expect(b.phase).toBe("ok");
-    const puts = api.calls.filter((c) => c.method === "PUT");
-    expect(puts).toHaveLength(1);
+    const refUpdates = api.calls.filter((c) => c.method === "PATCH");
+    expect(refUpdates).toHaveLength(1);
   });
 });

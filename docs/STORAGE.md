@@ -180,19 +180,30 @@ Inside the folder:
 - `records/<collection>.json`: every record of one collection, one record per line, sorted by id: `{"format":"chess.daro-records","schemaVersion":1,"collection":"…","records":[…]}`.
 - `games/<uid>.json`: one saved game: `{"format":"chess.daro-game","schemaVersion":1,"game":{…}}` with PGN and metadata always, and the engine evaluation only when "Also sync engine evaluations" is on.
 
-The branch is created from the default branch if missing, and the folder appears with the first write. An empty repository works: the first write creates the branch.
+The branch is created from the default branch if missing, and the folder appears with the first write. An empty repository works: the first write creates the branch. The layout and file formats do not depend on how files are committed, so devices on older versions read them unchanged.
 
 ### How a sync runs
 
-`runSync(remote, local, state, options)` in `src/lib/sync/engine.ts` is a pure function over two interfaces, `SyncRemote` (list, read, write with sha) and `SyncLocal` (list and apply records and games). For each file:
+`runSync(remote, local, state, options)` in `src/lib/sync/engine.ts` is a pure function over two interfaces, `SyncRemote` (list, read, and `commit(changes, message)` that writes a batch of files in one commit) and `SyncLocal` (list and apply records and games). A run has two phases.
+
+Prepare, per file and in parallel:
 
 1. If the remote sha and the local content are what the last run saw, skip it (no request).
 2. Otherwise read the remote file, merge it with local data, apply remote wins locally through `putMany` and `mergeGames`.
-3. If the merged content differs from the remote, write it with the sha that was read. If GitHub answers that the sha is stale, read again, merge and retry (up to 4 times).
+3. If the merged content differs from the remote, queue a write that carries the sha that was read (null for a new file).
 
-One file failing (server error, unreadable content) does not stop the others; it is reported and retried next time. Bad token, missing repository, missing permission, rate limit and offline stop the run with a clear message. Local data is never deleted and a remote file is never written without first reading and merging it.
+Commit: every queued write goes to the remote in as few commits as possible, one for most runs, with the message `Sync <n> files from device <id>`. Batches are split at 300 files or about 3 MB of content per commit (`maxFilesPerCommit`, `maxBytesPerCommit`), committed one after another. A commit is all or nothing. If any of its files changed on the remote since it was read, nothing is written and the remote names the stale files: those are read and merged again and the rest are carried over unchanged into the next commit. A file that stays stale after 4 attempts is reported and retried next run. Because the merge rule is deterministic, commutative and idempotent, re-reading and re-merging always ends in the same state whatever the order of devices.
 
-The GitHub client (`src/lib/sync/github.ts`) calls the REST API with `fetch`: `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`, `Authorization: Bearer <token>`, UTF-8 safe base64, Git trees to list the folder in one request, and the blob API for files over 1 MB. Reads run in parallel but writes go through a queue one at a time, because GitHub documents that parallel Contents API commits to one branch conflict.
+One file failing (unreadable content) does not stop the others; a commit that fails for another non-fatal reason (server error) reports each of its files, and all of them are retried next time. Bad token, missing repository, missing permission, rate limit and offline stop the run with a clear message. Local data is never deleted and a remote file is never written without first reading and merging it. The engine never deletes remote files: deletes are tombstones, written like any other change.
+
+The GitHub client (`src/lib/sync/github.ts`) calls the REST API with `fetch`: `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`, `Authorization: Bearer <token>`, UTF-8 safe base64.
+
+- Reads: the branch ref, its commit, then Git trees (walking down to the folder, then one recursive listing; for a truncated tree, the Contents API on `records/` and `games/`). Files are read with the Contents API, and through the blob API when over 1 MB.
+- Writes use the Git Data API, which a fine-grained token with Contents read and write may use. One commit: read the branch ref and its commit; check that every change's sha still matches the file at that head (skipped when the head is the one this client last listed or committed); create one tree with `base_tree` set to the head's tree, text files up to 512 KB inline as `content` and bigger ones uploaded first with `POST /git/blobs`; create one commit with the head as parent; move the branch with `PATCH /git/refs/heads/<branch>` and `force: false`. If the branch moved in between, GitHub refuses the update (not a fast forward); the client reads the new head, checks the shas again and rebuilds the commit on it, up to 5 times, then reports a conflict. New file shas are the git blob shas computed locally (SHA-1 of `blob <size>\0<bytes>`), which is what GitHub stores for inline content.
+- An empty repository has no branch, and GitHub refuses the Git Data API there, so the first file goes through the Contents API (`PUT /contents/...`, which creates the branch) and the rest of the batch follows in one Git Data commit. `list()` on an empty repository returns no files.
+- Commits run one at a time through a queue. A 403 or 429 rate limit that says how long to wait (`retry-after`, or `x-ratelimit-reset` with no requests left) is waited out and retried twice when the wait is at most a minute; a longer one stops the run as "rate limited".
+
+A whole import of 1,000 games is about four commits of a few requests each, instead of 1,000 Contents API commits that would run into GitHub's limits on content creation.
 
 Safety rules the layers enforce: collection names must match `^[a-zA-Z][a-zA-Z0-9_-]{0,63}$` and game uids `^[A-Za-z0-9_-]{1,80}$`, because both become file names in the repository; records and games that break this are counted as invalid on import and sync. A device that does not sync evaluations keeps the evaluation already present in a remote game file instead of stripping it. Records without a `deviceId` (older exports) are accepted with an empty one.
 

@@ -33,3 +33,24 @@ export const hashString = (text: string): string => {
   const n = 4294967296 * (2097151 & h2) + (h1 >>> 0);
   return `${n.toString(16)}-${text.length.toString(16)}`;
 };
+
+/** Number of UTF-8 bytes in a string. */
+export const utf8Length = (text: string): number =>
+  new TextEncoder().encode(text).length;
+
+/**
+ * The git blob sha of a text file: SHA-1 of `blob <bytes>\0<bytes>`. This is
+ * the sha GitHub gives a file written as inline tree content, so a batched
+ * commit knows every new file sha without asking for it.
+ */
+export const gitBlobSha = async (text: string): Promise<string> => {
+  const body = new TextEncoder().encode(text);
+  const header = new TextEncoder().encode(`blob ${body.length}\0`);
+  const all = new Uint8Array(header.length + body.length);
+  all.set(header, 0);
+  all.set(body, header.length);
+  const digest = await crypto.subtle.digest("SHA-1", all);
+  return [...new Uint8Array(digest)]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+};

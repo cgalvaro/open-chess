@@ -1,5 +1,5 @@
-import { base64ToUtf8, utf8ToBase64 } from "./encoding";
-import { SyncError, SyncRemote } from "./remote";
+import { base64ToUtf8, gitBlobSha, utf8Length, utf8ToBase64 } from "./encoding";
+import { RemoteChange, SyncError, SyncRemote } from "./remote";
 
 export const GITHUB_API = "https://api.github.com";
 export const GITHUB_API_VERSION = "2022-11-28";
@@ -16,6 +16,22 @@ export interface GitHubTarget {
 export interface GitHubRemoteOptions {
   fetch?: typeof fetch;
   apiBase?: string;
+  /** Waits before retrying a rate-limited request (tests replace it). */
+  sleep?: (ms: number) => Promise<void>;
+  /** Longest wait for a rate limit before giving up with "rate-limited". */
+  maxRateLimitWaitMs?: number;
+}
+
+/** Files up to this many UTF-8 bytes go inline in the tree; larger ones as blobs. */
+export const INLINE_CONTENT_LIMIT = 512 * 1024;
+/** Tries when the branch moves between reading the head and updating it. */
+const REF_ATTEMPTS = 5;
+/** Retries of one request after a short rate-limit wait. */
+const RATE_LIMIT_RETRIES = 2;
+
+interface Head {
+  commit: string;
+  tree: string;
 }
 
 const NAME_RE = /^[A-Za-z0-9_.-]{1,100}$/;
@@ -66,14 +82,25 @@ export class GitHubRemote implements SyncRemote {
   private readonly target: GitHubTarget;
   private readonly fetchImpl: typeof fetch;
   private readonly apiBase: string;
+  private readonly sleep: (ms: number) => Promise<void>;
+  private readonly maxWaitMs: number;
   private prepared: Promise<void> | null = null;
   /** Tail of the write queue. */
   private writeQueue: Promise<unknown> = Promise.resolve();
+  /** Folder files at the last head this instance listed or committed. */
+  private known: { commit: string; files: Map<string, string> } | null = null;
 
   constructor(target: GitHubTarget, options: GitHubRemoteOptions = {}) {
     this.target = normaliseTarget(target);
     this.fetchImpl = options.fetch ?? ((...args) => fetch(...args));
     this.apiBase = options.apiBase ?? GITHUB_API;
+    this.sleep =
+      options.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+    this.maxWaitMs = options.maxRateLimitWaitMs ?? 60_000;
+  }
+
+  private refPath() {
+    return `heads/${encodePath(this.target.branch)}`;
   }
 
   private repoUrl(suffix = "") {
@@ -90,6 +117,26 @@ export class GitHubRemote implements SyncRemote {
     init: RequestInit = {},
     allow: number[] = []
   ): Promise<{ status: number; body: unknown }> {
+    for (let attempt = 0; ; attempt++) {
+      const { res, body } = await this.send(url, init);
+      if (res.ok || allow.includes(res.status))
+        return { status: res.status, body };
+      const error = this.toError(res, body);
+      const wait = this.rateLimitWait(res);
+      if (
+        error.kind === "rate-limited" &&
+        attempt < RATE_LIMIT_RETRIES &&
+        wait !== null &&
+        wait <= this.maxWaitMs
+      ) {
+        await this.sleep(wait);
+        continue;
+      }
+      throw error;
+    }
+  }
+
+  private async send(url: string, init: RequestInit) {
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
       throw new SyncError(
         "offline",
@@ -122,9 +169,21 @@ export class GitHubRemote implements SyncRemote {
     } catch {
       // Keep the raw text.
     }
-    if (res.ok || allow.includes(res.status))
-      return { status: res.status, body };
-    throw this.toError(res, body);
+    return { res, body };
+  }
+
+  /**
+   * How long GitHub asks us to wait, in ms: `retry-after` (secondary limits)
+   * or the primary limit's reset time. Null when it does not say.
+   */
+  private rateLimitWait(res: Response): number | null {
+    const retryAfter = Number(res.headers.get("retry-after"));
+    if (retryAfter > 0) return retryAfter * 1000;
+    if (res.headers.get("x-ratelimit-remaining") === "0") {
+      const reset = Number(res.headers.get("x-ratelimit-reset"));
+      if (reset > 0) return Math.max(1000, reset * 1000 - Date.now());
+    }
+    return null;
   }
 
   private toError(res: Response, body: unknown): SyncError {
@@ -270,41 +329,38 @@ export class GitHubRemote implements SyncRemote {
     return `Connected to ${info.full_name ?? `${this.target.owner}/${this.target.repo}`} (${visibility}).${warning}`;
   }
 
-  async list(): Promise<Map<string, string>> {
-    await this.prepare();
-    const files = new Map<string, string>();
-    const { folder, branch } = this.target;
-    const ref = `ref=${encodeURIComponent(branch)}`;
+  /** The branch head, or null when the branch (or the repository) is empty. */
+  private async head(): Promise<Head | null> {
+    const ref = await this.request(
+      this.repoUrl(`/git/ref/${this.refPath()}`),
+      {},
+      [404, 409]
+    );
+    if (ref.status !== 200) return null;
+    const commit = (ref.body as { object?: { sha?: string } }).object?.sha;
+    if (!commit) return null;
+    const res = await this.request(this.repoUrl(`/git/commits/${commit}`));
+    const tree = (res.body as { tree?: { sha?: string } }).tree?.sha;
+    if (!tree)
+      throw new SyncError(
+        "unknown",
+        "GitHub returned a commit without a tree."
+      );
+    return { commit, tree };
+  }
 
-    let treeSha: string | null = null;
-    if (!folder) {
-      const res = await this.request(
-        this.repoUrl(`/branches/${encodeURIComponent(branch)}`),
-        {},
-        [404]
-      );
-      if (res.status === 404) return files;
-      treeSha =
-        (res.body as { commit?: { commit?: { tree?: { sha?: string } } } })
-          .commit?.commit?.tree?.sha ?? null;
-    } else {
-      const parts = folder.split("/");
-      const name = parts.pop() as string;
-      const parent = parts.join("/");
-      const res = await this.request(
-        this.repoUrl(
-          `/contents${parent ? `/${encodePath(parent)}` : ""}?${ref}`
-        ),
-        {},
-        [404]
-      );
-      if (res.status === 404 || !Array.isArray(res.body)) return files;
-      const entry = (res.body as ContentFile[]).find(
-        (e) => e.name === name && e.type === "dir"
-      );
-      treeSha = entry?.sha ?? null;
+  /** Every file under the folder at one commit: path to blob sha. */
+  private async folderFiles(head: Head): Promise<Map<string, string>> {
+    const files = new Map<string, string>();
+    let treeSha = head.tree;
+    for (const segment of this.target.folder.split("/").filter(Boolean)) {
+      const res = await this.request(this.repoUrl(`/git/trees/${treeSha}`));
+      const entry = (
+        res.body as { tree?: { path: string; type: string; sha: string }[] }
+      ).tree?.find((e) => e.path === segment && e.type === "tree");
+      if (!entry) return files;
+      treeSha = entry.sha;
     }
-    if (!treeSha) return files;
 
     const tree = await this.request(
       this.repoUrl(`/git/trees/${treeSha}?recursive=1`)
@@ -322,7 +378,9 @@ export class GitHubRemote implements SyncRemote {
     // Very large folders: list the two known sub folders directly.
     for (const dir of ["records", "games"]) {
       const res = await this.request(
-        this.repoUrl(`/contents/${encodePath(this.fullPath(dir))}?${ref}`),
+        this.repoUrl(
+          `/contents/${encodePath(this.fullPath(dir))}?ref=${head.commit}`
+        ),
         {},
         [404]
       );
@@ -332,6 +390,18 @@ export class GitHubRemote implements SyncRemote {
       }
     }
     return files;
+  }
+
+  async list(): Promise<Map<string, string>> {
+    await this.prepare();
+    const head = await this.head();
+    if (!head) {
+      this.known = null;
+      return new Map();
+    }
+    const files = await this.folderFiles(head);
+    this.known = { commit: head.commit, files };
+    return new Map(files);
   }
 
   async read(path: string): Promise<{ content: string; sha: string } | null> {
@@ -360,46 +430,187 @@ export class GitHubRemote implements SyncRemote {
   }
 
   /**
-   * GitHub documents that the Contents API must be used serially: parallel
-   * commits to one branch conflict with each other even for different files.
-   * Reads stay parallel; writes go through this queue one at a time.
+   * Writes many files in one commit with the Git Data API: read the branch
+   * head, check that every change's sha still matches the file at that head,
+   * create one tree on top of the head's tree (text inline, big files as
+   * blobs), one commit, and move the branch with force=false. When the branch
+   * moved in between, the ref update fails and the whole thing is redone on
+   * the new head; a file that changed there is a conflict for the caller.
+   * Commits go through a queue one at a time.
    */
-  write(
-    path: string,
-    content: string,
-    sha: string | null,
+  commit(
+    changes: RemoteChange[],
     message: string
-  ): Promise<string> {
-    const run = this.writeQueue.then(() =>
-      this.doWrite(path, content, sha, message)
-    );
+  ): Promise<Map<string, string>> {
+    const run = this.writeQueue.then(() => this.doCommit(changes, message));
     this.writeQueue = run.catch(() => undefined);
     return run;
   }
 
-  private async doWrite(
+  /** One file, one commit. Kept for callers outside the engine. */
+  async write(
     path: string,
     content: string,
     sha: string | null,
     message: string
   ): Promise<string> {
+    const shas = await this.commit([{ path, content, sha }], message);
+    return shas.get(path) as string;
+  }
+
+  private async doCommit(
+    changes: RemoteChange[],
+    message: string
+  ): Promise<Map<string, string>> {
     await this.prepare();
-    const body: Record<string, string> = {
-      message,
-      content: utf8ToBase64(content),
-      branch: this.target.branch,
-    };
-    if (sha) body.sha = sha;
-    const res = await this.request(
-      this.repoUrl(`/contents/${encodePath(this.fullPath(path))}`),
-      { method: "PUT", body: JSON.stringify(body) }
+    const result = new Map<string, string>();
+    if (!changes.length) return result;
+    const newShas = new Map<string, string>();
+    for (const c of changes) newShas.set(c.path, await gitBlobSha(c.content));
+    /** Blobs created for big files, kept across retries. */
+    const blobs = new Map<string, string>();
+    let pending = changes;
+
+    for (let attempt = 0; attempt < REF_ATTEMPTS; attempt++) {
+      const head = await this.head();
+      if (!head) {
+        // Empty repository or missing branch: the Git Data API refuses to
+        // work on an empty repository, so the first file goes through the
+        // Contents API, which creates the branch; the rest follow in a batch.
+        const [first, ...rest] = pending;
+        result.set(first.path, await this.putContents(first, message));
+        this.known = null;
+        pending = rest;
+        if (!pending.length) return result;
+        continue;
+      }
+
+      const current =
+        this.known?.commit === head.commit
+          ? this.known.files
+          : await this.folderFiles(head);
+      const stale = pending
+        .filter((c) => (current.get(c.path) ?? null) !== c.sha)
+        .map((c) => c.path);
+      if (stale.length) {
+        this.known = { commit: head.commit, files: current };
+        throw new SyncError(
+          "conflict",
+          stale.length === 1
+            ? `${stale[0]} changed on GitHub.`
+            : `${stale.length} files changed on GitHub.`,
+          409,
+          stale
+        );
+      }
+
+      const entries: Record<string, string>[] = [];
+      for (const c of pending) {
+        const entry = {
+          path: this.fullPath(c.path),
+          mode: "100644",
+          type: "blob",
+        };
+        if (utf8Length(c.content) <= INLINE_CONTENT_LIMIT) {
+          entries.push({ ...entry, content: c.content });
+          continue;
+        }
+        let sha = blobs.get(c.path);
+        if (!sha) {
+          const res = await this.request(this.repoUrl("/git/blobs"), {
+            method: "POST",
+            body: JSON.stringify({
+              content: utf8ToBase64(c.content),
+              encoding: "base64",
+            }),
+          });
+          sha = (res.body as { sha?: string }).sha;
+          if (!sha)
+            throw new SyncError(
+              "unknown",
+              `GitHub did not confirm the upload of ${c.path}.`
+            );
+          blobs.set(c.path, sha);
+          newShas.set(c.path, sha);
+        }
+        entries.push({ ...entry, sha });
+      }
+
+      const tree = await this.request(this.repoUrl("/git/trees"), {
+        method: "POST",
+        body: JSON.stringify({ base_tree: head.tree, tree: entries }),
+      });
+      const treeSha = (tree.body as { sha?: string }).sha;
+      const commit = await this.request(this.repoUrl("/git/commits"), {
+        method: "POST",
+        body: JSON.stringify({
+          message,
+          tree: treeSha,
+          parents: [head.commit],
+        }),
+      });
+      const commitSha = (commit.body as { sha?: string }).sha;
+      if (!treeSha || !commitSha)
+        throw new SyncError("unknown", "GitHub did not confirm the commit.");
+
+      const update = await this.request(
+        this.repoUrl(`/git/refs/${this.refPath()}`),
+        {
+          method: "PATCH",
+          body: JSON.stringify({ sha: commitSha, force: false }),
+        },
+        [409, 422] // Not a fast forward: the branch moved meanwhile.
+      );
+      if (update.status === 409 || update.status === 422) continue;
+
+      const files = new Map(current);
+      for (const c of pending) {
+        const sha = newShas.get(c.path) as string;
+        files.set(c.path, sha);
+        result.set(c.path, sha);
+      }
+      this.known = { commit: commitSha, files };
+      return result;
+    }
+    throw new SyncError(
+      "conflict",
+      "The branch kept changing on GitHub; will retry later."
     );
-    const newSha = (res.body as { content?: { sha?: string } }).content?.sha;
-    if (!newSha)
+  }
+
+  /** Creates one file with the Contents API (only for an empty branch). */
+  private async putContents(change: RemoteChange, message: string) {
+    if (change.sha !== null) {
+      throw new SyncError(
+        "conflict",
+        `${change.path} changed on GitHub.`,
+        409,
+        [change.path]
+      );
+    }
+    const res = await this.request(
+      this.repoUrl(`/contents/${encodePath(this.fullPath(change.path))}`),
+      {
+        method: "PUT",
+        body: JSON.stringify({
+          message,
+          content: utf8ToBase64(change.content),
+          branch: this.target.branch,
+        }),
+      }
+    ).catch((error) => {
+      if (error instanceof SyncError && error.kind === "conflict")
+        throw new SyncError(error.kind, error.message, error.status, [
+          change.path,
+        ]);
+      throw error;
+    });
+    const sha = (res.body as { content?: { sha?: string } }).content?.sha;
+    if (!sha)
       throw new SyncError(
         "unknown",
-        `GitHub did not confirm the write of ${path}.`
+        `GitHub did not confirm the write of ${change.path}.`
       );
-    return newSha;
+    return sha;
   }
 }

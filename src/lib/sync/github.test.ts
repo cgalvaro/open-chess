@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GitHubRemote, normaliseTarget } from "./github";
-import { FakeGitHubApi } from "./fakeGitHubApi";
-import { base64ToUtf8, utf8ToBase64 } from "./encoding";
+import { fakeBlobSha, FakeGitHubApi } from "./fakeGitHubApi";
+import { base64ToUtf8, gitBlobSha, utf8ToBase64 } from "./encoding";
 import { emptySyncState, runSync, SyncLocal } from "./engine";
 import { StoredRecord } from "@/lib/storage/types";
 import { PortableGame } from "@/lib/storage/games";
@@ -29,6 +29,18 @@ describe("encoding", () => {
     expect(utf8ToBase64("é")).toBe("w6k=");
     const big = "♞".repeat(100_000);
     expect(base64ToUtf8(utf8ToBase64(big))).toBe(big);
+  });
+
+  it("computes git blob shas", async () => {
+    // `printf hello | git hash-object --stdin`
+    expect(await gitBlobSha("hello")).toBe(
+      "b6fc4c620b67d95f953a5c1c1230aaab5db5a1b0"
+    );
+    // The empty blob.
+    expect(await gitBlobSha("")).toBe(
+      "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    );
+    expect(await gitBlobSha("Zoë ♞")).toBe(fakeBlobSha("Zoë ♞"));
   });
 });
 
@@ -223,6 +235,194 @@ describe("GitHubRemote", () => {
   });
 });
 
+describe("GitHubRemote batched commits", () => {
+  it("writes many files in one commit with the Git Data API", async () => {
+    const api = new FakeGitHubApi();
+    const remote = remoteFor(api);
+    await remote.list();
+    const changes = Array.from({ length: 50 }, (_, i) => ({
+      path: `games/g${i}.json`,
+      content: `{"n":${i},"name":"Zoë"}`,
+      sha: null,
+    }));
+    const shas = await remote.commit(changes, "Sync 50 files from device x");
+    expect(api.history().map((c) => c.message)).toEqual([
+      "Sync 50 files from device x",
+      "init",
+    ]);
+    expect(api.calls.filter((c) => c.method === "PUT")).toHaveLength(0);
+    const tree = api.calls.find((c) => c.url.endsWith("/git/trees"))!;
+    expect((tree.body as { tree: unknown[] }).tree).toHaveLength(50);
+    expect(api.files().get("progress/games/g7.json")?.content).toBe(
+      '{"n":7,"name":"Zoë"}'
+    );
+    expect(api.files().has("README.md")).toBe(true);
+    // The returned shas are the ones GitHub stores.
+    const listed = await remote.list();
+    for (const [path, sha] of shas) expect(listed.get(path)).toBe(sha);
+  });
+
+  it("rejects stale files without writing and names them", async () => {
+    const api = new FakeGitHubApi();
+    const remote = remoteFor(api);
+    const first = await remote.write("records/a.json", "1", null, "m");
+    api.commitFiles("main", { "progress/records/a.json": "other" });
+    const commits = api.history().length;
+    const error = await remote
+      .commit(
+        [
+          { path: "records/a.json", content: "2", sha: first },
+          { path: "records/b.json", content: "b", sha: null },
+        ],
+        "m"
+      )
+      .catch((e) => e);
+    expect(error).toMatchObject({
+      kind: "conflict",
+      paths: ["records/a.json"],
+    });
+    expect(api.history().length).toBe(commits);
+    expect(api.files().has("progress/records/b.json")).toBe(false);
+  });
+
+  it("redoes the commit on the new head when the branch moves during the commit", async () => {
+    const api = new FakeGitHubApi();
+    const remote = remoteFor(api);
+    await remote.list();
+    let raced = false;
+    api.onRequest = (call) => {
+      if (!raced && call.method === "PATCH") {
+        raced = true;
+        // Another device commits an unrelated file just before our ref update.
+        api.commitFiles("main", { "progress/games/other.json": "{}" });
+      }
+    };
+    await remote.commit(
+      [{ path: "games/mine.json", content: "{}", sha: null }],
+      "m"
+    );
+    expect(raced).toBe(true);
+    const patches = api.calls.filter((c) => c.method === "PATCH");
+    expect(patches).toHaveLength(2);
+    expect(
+      patches.every((c) => (c.body as { force: boolean }).force === false)
+    ).toBe(true);
+    expect(api.files().has("progress/games/other.json")).toBe(true);
+    expect(api.files().has("progress/games/mine.json")).toBe(true);
+  });
+
+  it("surfaces a conflict when the branch keeps moving", async () => {
+    const api = new FakeGitHubApi();
+    const remote = remoteFor(api);
+    let n = 0;
+    api.onRequest = (call) => {
+      if (call.method === "PATCH")
+        api.commitFiles("main", { [`progress/games/o${n++}.json`]: "{}" });
+    };
+    await expect(
+      remote.commit([{ path: "games/a.json", content: "{}", sha: null }], "m")
+    ).rejects.toMatchObject({ kind: "conflict", paths: undefined });
+    expect(api.files().has("progress/games/a.json")).toBe(false);
+  });
+
+  it("starts an empty repository with one Contents write, then batches", async () => {
+    const api = new FakeGitHubApi({ empty: true });
+    const remote = remoteFor(api);
+    expect(await remote.list()).toEqual(new Map());
+    const shas = await remote.commit(
+      [
+        { path: "records/a.json", content: "a", sha: null },
+        { path: "records/b.json", content: "b", sha: null },
+        { path: "games/g.json", content: "g", sha: null },
+      ],
+      "Sync 3 files"
+    );
+    expect(api.calls.filter((c) => c.method === "PUT")).toHaveLength(1);
+    expect(api.history()).toHaveLength(2);
+    expect([...api.files().keys()].sort()).toEqual([
+      "progress/games/g.json",
+      "progress/records/a.json",
+      "progress/records/b.json",
+    ]);
+    expect(await remote.list()).toEqual(shas);
+  });
+
+  it("uploads files over the inline limit as blobs", async () => {
+    const api = new FakeGitHubApi();
+    api.largeFileLimit = 10;
+    const remote = remoteFor(api);
+    const big = "♞".repeat(200_000); // 600 KB of UTF-8
+    const shas = await remote.commit(
+      [
+        { path: "records/big.json", content: big, sha: null },
+        { path: "records/small.json", content: "s", sha: null },
+      ],
+      "m"
+    );
+    const blobPosts = api.calls.filter(
+      (c) => c.method === "POST" && c.url.endsWith("/git/blobs")
+    );
+    expect(blobPosts).toHaveLength(1);
+    expect(api.history()).toHaveLength(2);
+    expect(await remote.read("records/big.json")).toEqual({
+      content: big,
+      sha: shas.get("records/big.json"),
+    });
+  });
+
+  it("lists huge folders through the contents API when the tree is truncated", async () => {
+    const api = new FakeGitHubApi();
+    const remote = remoteFor(api);
+    await remote.commit(
+      [
+        { path: "records/a.json", content: "a", sha: null },
+        { path: "games/g.json", content: "g", sha: null },
+      ],
+      "m"
+    );
+    api.truncateTrees = true;
+    const listed = await remoteFor(api).list();
+    expect([...listed.keys()].sort()).toEqual([
+      "games/g.json",
+      "records/a.json",
+    ]);
+  });
+
+  it("waits and retries when GitHub asks to slow down", async () => {
+    const api = new FakeGitHubApi();
+    const waits: number[] = [];
+    const remote = new GitHubRemote(target(api), {
+      fetch: api.fetch as typeof fetch,
+      sleep: async (ms) => {
+        waits.push(ms);
+      },
+    });
+    api.failNext = {
+      match: (c) => c.url.endsWith("/git/trees"),
+      status: 403,
+      headers: { "retry-after": "3" },
+      body: { message: "You have exceeded a secondary rate limit." },
+    };
+    await remote.commit(
+      [{ path: "records/a.json", content: "a", sha: null }],
+      "m"
+    );
+    expect(waits).toEqual([3000]);
+    expect(api.files().has("progress/records/a.json")).toBe(true);
+
+    // A long wait is not done in the background: it is reported.
+    api.failNext = {
+      match: () => true,
+      status: 429,
+      headers: { "retry-after": "3600" },
+      body: { message: "Too many requests" },
+    };
+    await expect(remote.list()).rejects.toMatchObject({
+      kind: "rate-limited",
+    });
+  });
+});
+
 describe("sync over the fake GitHub API", () => {
   class MemoryLocal implements SyncLocal {
     records: StoredRecord[] = [];
@@ -287,4 +487,63 @@ describe("sync over the fake GitHub API", () => {
       "progress/records/activity.json",
     ]);
   });
+
+  it("two devices racing on the same branch end in the same merged state", async () => {
+    const api = new FakeGitHubApi();
+    const rec = (id: string, device: string): StoredRecord => ({
+      collection: "activity",
+      id,
+      data: { device },
+      updatedAt: "2026-12-03T10:00:00Z",
+      deviceId: device,
+    });
+    const a = new MemoryLocal();
+    const b = new MemoryLocal();
+    a.records = [rec("a1", "A")];
+    b.records = [rec("b1", "B")];
+    const opts = { includeEvals: false };
+    await runSync(remoteFor(api), a, emptySyncState(), opts);
+
+    // B lists and reads, then A commits a new record before B's commit.
+    a.records = [...a.records, rec("a2", "A")];
+    b.games = [
+      {
+        uid: "gb",
+        pgn: "1. d4 *",
+        white: { name: "B" },
+        black: { name: "Bot" },
+        updatedAt: "2026-12-03T10:00:00Z",
+      },
+    ];
+    let raced = false;
+    const remoteB = remoteFor(api);
+    api.onRequest = async (call) => {
+      if (!raced && call.method === "POST" && call.url.endsWith("/git/trees")) {
+        raced = true;
+        api.onRequest = null;
+        await runSync(remoteFor(api), a, emptySyncState(), opts);
+      }
+    };
+    const rb = await runSync(remoteB, b, emptySyncState(), opts);
+    expect(raced).toBe(true);
+    expect(rb.errors).toEqual([]);
+    // B's commit was redone on top of A's: A's write was not lost.
+    expect(
+      parseRecords(api.files().get("progress/records/activity.json")!.content)
+    ).toEqual(["a1", "a2", "b1"]);
+    await runSync(remoteFor(api), a, emptySyncState(), opts);
+
+    const remoteIds = parseRecords(
+      api.files().get("progress/records/activity.json")!.content
+    );
+    expect(remoteIds).toEqual(["a1", "a2", "b1"]);
+    expect(a.records.map((r) => r.id).sort()).toEqual(["a1", "a2", "b1"]);
+    expect(b.records.map((r) => r.id).sort()).toEqual(["a1", "a2", "b1"]);
+    expect(a.games.map((g) => g.uid)).toEqual(["gb"]);
+  });
 });
+
+const parseRecords = (content: string) =>
+  (JSON.parse(content) as { records: { id: string }[] }).records
+    .map((r) => r.id)
+    .sort();

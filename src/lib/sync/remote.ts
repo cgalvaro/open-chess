@@ -9,15 +9,23 @@ export interface SyncRemote {
   /** Reads a file, or null when it does not exist. */
   read(path: string): Promise<{ content: string; sha: string } | null>;
   /**
-   * Creates (sha null) or updates (sha of the version being replaced) a file
-   * and returns the new sha. Throws SyncError "conflict" when the sha is stale.
+   * Writes every change in one commit, all or nothing, and returns the new
+   * sha of each path. Each change carries the sha of the version it replaces
+   * (null to create the file). When any of them is stale, nothing is written
+   * and SyncError "conflict" is thrown with `paths` naming the stale files
+   * (no `paths` when the remote could not tell which).
    */
-  write(
-    path: string,
-    content: string,
-    sha: string | null,
+  commit(
+    changes: RemoteChange[],
     message: string
-  ): Promise<string>;
+  ): Promise<Map<string, string>>;
+}
+
+export interface RemoteChange {
+  path: string;
+  content: string;
+  /** Sha of the version this replaces, null when the file must not exist yet. */
+  sha: string | null;
 }
 
 export type SyncErrorKind =
@@ -34,12 +42,20 @@ export type SyncErrorKind =
 export class SyncError extends Error {
   readonly kind: SyncErrorKind;
   readonly status?: number;
+  /** For "conflict": the files whose sha was stale, when known. */
+  readonly paths?: string[];
 
-  constructor(kind: SyncErrorKind, message: string, status?: number) {
+  constructor(
+    kind: SyncErrorKind,
+    message: string,
+    status?: number,
+    paths?: string[]
+  ) {
     super(message);
     this.name = "SyncError";
     this.kind = kind;
     this.status = status;
+    this.paths = paths;
   }
 }
 

@@ -75,13 +75,13 @@ describe("evaluations and devices with different settings", () => {
 });
 
 describe("GitHub writes", () => {
-  it("never sends two PUTs at the same time (GitHub requires serial writes)", async () => {
+  it("writes a run in one commit and never sends two writes at the same time", async () => {
     const api = new FakeGitHubApi();
     let inFlight = 0;
     let maxInFlight = 0;
     const slowFetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
-      const isPut = (init?.method ?? "GET").toUpperCase() === "PUT";
-      if (isPut) {
+      const isWrite = (init?.method ?? "GET").toUpperCase() !== "GET";
+      if (isWrite) {
         inFlight++;
         maxInFlight = Math.max(maxInFlight, inFlight);
         await new Promise((r) => setTimeout(r, 5));
@@ -89,7 +89,7 @@ describe("GitHub writes", () => {
       try {
         return await api.fetch(input, init);
       } finally {
-        if (isPut) inFlight--;
+        if (isWrite) inFlight--;
       }
     }) as typeof fetch;
     const remote = new GitHubRemote(
@@ -113,9 +113,26 @@ describe("GitHub writes", () => {
         deviceId: "A",
       });
     }
-    const r = await runSync(remote, d, d.state, { includeEvals: false });
+    const before = api.history().length;
+    const r = await runSync(remote, d, d.state, {
+      includeEvals: false,
+      deviceLabel: "device abc",
+    });
     expect(r.errors).toEqual([]);
     expect(r.pushed).toBe(8);
     expect(maxInFlight).toBe(1);
+    expect(api.history().length).toBe(before + 1);
+    expect(api.history()[0].message).toBe("Sync 8 files from device abc");
+    // Writes: one tree, one commit, one ref update. No Contents API PUT.
+    const writes = api.calls.filter((c) => c.method !== "GET");
+    expect(writes.map((c) => c.method)).toEqual(["POST", "POST", "PATCH"]);
+    // The remembered shas are the real ones: a second run reads nothing.
+    d.state = r.state;
+    const calls = api.calls.length;
+    const again = await runSync(remote, d, d.state, { includeEvals: false });
+    expect(again).toMatchObject({ pushed: 0, pulled: 0 });
+    expect(
+      api.calls.slice(calls).some((c) => c.url.includes("/contents/"))
+    ).toBe(false);
   });
 });
