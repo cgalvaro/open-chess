@@ -1,7 +1,14 @@
 import { useAtomValue } from "jotai";
+import type { BoardArrow, Square } from "@/components/board/types";
 import Board from "@/components/board";
 import { usePlayersData } from "@/hooks/usePlayersData";
-import { Color } from "@/types/enums";
+import { Color, MoveClassification } from "@/types/enums";
+import {
+  bestLinePreviewAtom,
+  previewBoardAtom,
+  previewPositionAtom,
+} from "../review/previewState";
+import PreviewBar from "../review/previewBar";
 import GraphTab from "../panelBody/graphTab";
 import {
   boardAtom,
@@ -12,6 +19,14 @@ import {
   showBestMoveArrowAtom,
   showPlayerMoveIconAtom,
 } from "../states";
+
+/** Moves that were the best themselves need no arrow to a better one. */
+const NO_ARROW: MoveClassification[] = [
+  MoveClassification.Best,
+  MoveClassification.Opening,
+  MoveClassification.Forced,
+  MoveClassification.Perfect,
+];
 
 /** Height of the evaluation graph under the board, and of its label row. */
 const GRAPH_HEIGHT = 64;
@@ -42,6 +57,49 @@ export default function BoardContainer({
   const showBestMoveArrow = useAtomValue(showBestMoveArrowAtom);
   const review = useAtomValue(gameEvalAtom);
   const showGraph = withGraph && !!review;
+  const preview = useAtomValue(bestLinePreviewAtom);
+  const position = useAtomValue(currentPositionAtom);
+
+  // The best move as an arrow under the verdict, unless the setting already
+  // draws it, and none on moves that were the best themselves.
+  const bestMove = position.lastEval?.bestMove;
+  const played = position.eval?.moveClassification;
+  const bestArrow: BoardArrow[] =
+    !preview &&
+    !showBestMoveArrow &&
+    bestMove &&
+    played &&
+    !NO_ARROW.includes(played)
+      ? [
+          {
+            from: bestMove.slice(0, 2) as Square,
+            to: bestMove.slice(2, 4) as Square,
+            kind: "best",
+          },
+        ]
+      : [];
+
+  if (preview) {
+    // The preview is a separate, frozen board: the game is left alone.
+    return (
+      <Board
+        id="AnalysisBoard"
+        gameAtom={previewBoardAtom}
+        currentPositionAtom={previewPositionAtom}
+        showEvaluationBar
+        whitePlayer={players.white}
+        blackPlayer={players.black}
+        boardOrientation={whiteAtBottom ? Color.White : Color.Black}
+        ariaLabel="Best line preview board"
+        interactive={false}
+        fit={fit}
+        compact={compact}
+        justify={justify}
+        below={<PreviewBar compact={compact} />}
+        belowHeight={compact ? 0 : GRAPH_HEIGHT + GRAPH_LABEL_ROW}
+      />
+    );
+  }
 
   return (
     <Board
@@ -51,6 +109,7 @@ export default function BoardContainer({
       currentPositionAtom={currentPositionAtom}
       showPlayerMoveIconAtom={showPlayerMoveIconAtom}
       showBestMoveArrow={showBestMoveArrow}
+      arrows={bestArrow}
       showEvaluationBar
       whitePlayer={players.white}
       blackPlayer={players.black}

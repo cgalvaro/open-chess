@@ -1,10 +1,11 @@
-import { Box, Button } from "@mui/material";
-import { useAtomValue } from "jotai";
-import { useMemo, useState } from "react";
+import { Box, Button, IconButton, useMediaQuery } from "@mui/material";
+import { useAtomValue, useSetAtom } from "jotai";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AccuracyBar,
   EvalChip,
   KeyHint,
+  MoveSequence,
   MoveText,
   Panel,
   QualityBadge,
@@ -19,7 +20,12 @@ import { assetPath } from "@/lib/assetPath";
 import { moveLineUciToSan } from "@/lib/chess";
 import { Color, MoveClassification } from "@/types/enums";
 import type { LineEval } from "@/types/eval";
-import { currentPositionAtom, gameAtom, gameEvalAtom } from "../states";
+import {
+  currentPositionAtom,
+  cursorAtom,
+  gameAtom,
+  gameEvalAtom,
+} from "../states";
 import { useBoardKeys } from "../hooks/useBoardKeys";
 import {
   buildReviewHeadline,
@@ -29,10 +35,33 @@ import {
 } from "../reviewText";
 import MovesClassificationsRecap from "../panelBody/classificationTab/movesClassificationsRecap";
 import { useJumpToClassification } from "./useJumpToClassification";
+import { buildPreviewLine, previewBoard } from "./previewLine";
+import {
+  bestLinePreviewAtom,
+  previewBoardAtom,
+  previewPositionAtom,
+} from "./previewState";
+
+/** The calm pace of the auto-played best line. */
+const PREVIEW_STEP_MS = 1300;
+
+const isTyping = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) ||
+    target.isContentEditable);
 
 /** A 44 px hit area around a 40 px button, without changing its look. */
 const HIT_44 = {
   "&::after": { content: '""', position: "absolute", inset: "-2px 0" },
+} as const;
+
+/** A 44 px square button for the line's previous and next move. */
+const PREVIEW_BUTTON = {
+  width: 44,
+  height: 44,
+  borderRadius: "var(--radius-sm)",
+  color: "var(--color-ink-2)",
+  "&:focus-visible": { outline: "2px solid var(--color-focus)" },
 } as const;
 
 const ERRORS = [
@@ -80,10 +109,105 @@ export function ReviewVerdict() {
   const position = useAtomValue(currentPositionAtom);
   const { jump, findNext } = useJumpToClassification();
 
-  const keys = useMemo(() => ({ n: () => jump(ERRORS) }), [jump]);
-  useBoardKeys(keys);
+  const cursor = useAtomValue(cursorAtom);
+  const preview = useAtomValue(bestLinePreviewAtom);
+  const setPreview = useSetAtom(bestLinePreviewAtom);
+  const setPreviewBoard = useSetAtom(previewBoardAtom);
+  const setPreviewPosition = useSetAtom(previewPositionAtom);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const [playing, setPlaying] = useState(false);
 
   const lastMove = position.lastMove;
+  const bestLine = useMemo(
+    () =>
+      lastMove && position.lastEval
+        ? buildPreviewLine(
+            lastMove.before,
+            position.lastEval.lines[0]?.pv ?? [],
+            position.lastEval.bestMove
+          )
+        : undefined,
+    [lastMove, position.lastEval]
+  );
+
+  const evalLines = useMemo(
+    () => position.lastEval?.lines.slice(0, 1) ?? [],
+    [position.lastEval]
+  );
+
+  const showStep = useCallback(
+    (step: number) => {
+      if (!bestLine) return;
+      const clamped = Math.max(1, Math.min(step, bestLine.ucis.length));
+      setPreviewBoard(previewBoard(bestLine, clamped));
+      setPreviewPosition({ eval: { lines: evalLines } });
+      setPreview({ line: bestLine, step: clamped });
+    },
+    [bestLine, evalLines, setPreview, setPreviewBoard, setPreviewPosition]
+  );
+  const closePreview = useCallback(() => {
+    setPlaying(false);
+    setPreview(undefined);
+  }, [setPreview]);
+  const togglePreview = useCallback(() => {
+    if (preview) {
+      closePreview();
+      return;
+    }
+    if (!bestLine) return;
+    showStep(1);
+    // Auto-play only for people who did not ask for less motion.
+    setPlaying(!reducedMotion && bestLine.ucis.length > 1);
+  }, [preview, bestLine, closePreview, showStep, reducedMotion]);
+
+  const keys = useMemo(
+    () => ({ n: () => jump(ERRORS), b: togglePreview }),
+    [jump, togglePreview]
+  );
+  useBoardKeys(keys);
+
+  // A different move on the board ends the preview; so does leaving the page.
+  useEffect(() => {
+    closePreview();
+  }, [cursor, closePreview]);
+  useEffect(() => closePreview, [closePreview]);
+
+  // Calm auto-play, stopping on the last move of the line.
+  const step = preview?.step ?? 0;
+  const total = preview?.line.ucis.length ?? 0;
+  useEffect(() => {
+    if (!playing || !preview) return;
+    if (step >= total) {
+      setPlaying(false);
+      return;
+    }
+    const t = setTimeout(() => showStep(step + 1), PREVIEW_STEP_MS);
+    return () => clearTimeout(t);
+  }, [playing, preview, step, total, showStep]);
+
+  // While previewing, the arrows step the line and Escape returns.
+  useEffect(() => {
+    if (!preview) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
+      const act =
+        e.key === "ArrowRight"
+          ? () => showStep(step + 1)
+          : e.key === "ArrowLeft"
+            ? () => showStep(step - 1)
+            : e.key === "Escape"
+              ? closePreview
+              : undefined;
+      if (!act) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setPlaying(false);
+      act();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [preview, step, showStep, closePreview]);
+
   const ply = position.currentMoveIdx;
   const classification = position.eval?.moveClassification;
 
@@ -119,6 +243,10 @@ export function ReviewVerdict() {
         )
       : undefined;
   const hasNextError = findNext(ERRORS) > 0;
+  const playedUci = lastMove
+    ? `${lastMove.from}${lastMove.to}${lastMove.promotion ?? ""}`
+    : undefined;
+  const playedBest = !!playedUci && position.lastEval?.bestMove === playedUci;
   const side = lastMove?.color === "b" ? "b" : "w";
 
   return (
@@ -210,6 +338,148 @@ export function ReviewVerdict() {
           }}
         >
           {swing}
+        </Box>
+      )}
+
+      {onMainLine && (
+        <Box
+          sx={{
+            display: "grid",
+            gap: "var(--space-xs)",
+            paddingLeft: "calc(24px + var(--space-sm))",
+            "@container review-panel (max-width: 399px)": { paddingLeft: 0 },
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              flexWrap: "wrap",
+              columnGap: "var(--space-sm)",
+              rowGap: "var(--space-xs)",
+              minHeight: 44,
+            }}
+          >
+            {bestLine && bestSan ? (
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "var(--space-xs)",
+                  fontSize: "var(--text-sm)",
+                  color: "var(--color-ink-2)",
+                }}
+              >
+                {playedBest ? (
+                  <span>Best move</span>
+                ) : (
+                  <>
+                    <span>Best was</span>
+                    <MoveText
+                      san={bestSan}
+                      side={side}
+                      style={{ fontWeight: 600, color: "var(--color-ink)" }}
+                    />
+                  </>
+                )}
+                {before && <EvalChip {...before} size="sm" />}
+              </Box>
+            ) : !position.lastEval ? (
+              <Box
+                role="status"
+                sx={{
+                  fontSize: "var(--text-sm)",
+                  color: "var(--color-muted)",
+                }}
+              >
+                Finding the best move…
+              </Box>
+            ) : null}
+            {bestLine && (
+              <Button
+                variant={preview ? "contained" : "outlined"}
+                size="medium"
+                onClick={togglePreview}
+                aria-pressed={!!preview}
+                aria-keyshortcuts="B"
+                sx={HIT_44}
+              >
+                {preview ? "Back to game" : "Show line"}
+                <KeyHint
+                  keys={[preview ? "Esc" : "B"]}
+                  tone={preview ? "onAccent" : "subtle"}
+                />
+              </Button>
+            )}
+          </Box>
+          {preview && (
+            <Box
+              sx={{
+                display: "grid",
+                gap: "var(--space-xs)",
+                paddingTop: "var(--space-xs)",
+              }}
+            >
+              <Box
+                role="status"
+                aria-live="polite"
+                sx={{
+                  fontSize: "var(--text-sm)",
+                  fontWeight: 600,
+                  color: "var(--color-ink)",
+                }}
+              >
+                Best line, move {step} of {total}
+              </Box>
+              <MoveSequence
+                moves={preview.line.sans}
+                startPly={preview.line.startPly}
+                emphasizeFirst={false}
+                clickable="all"
+                wrap
+                onMoveClick={(i) => {
+                  setPlaying(false);
+                  showStep(i + 1);
+                }}
+              />
+              <Box sx={{ display: "flex", gap: "var(--space-xs)" }}>
+                <IconButton
+                  aria-label="Previous move of the line"
+                  disabled={step <= 1}
+                  onClick={() => {
+                    setPlaying(false);
+                    showStep(step - 1);
+                  }}
+                  sx={PREVIEW_BUTTON}
+                >
+                  <UiIcon name="chevronLeft" size={18} />
+                </IconButton>
+                {!reducedMotion && (
+                  <Button
+                    variant="text"
+                    onClick={() => {
+                      if (step >= total) showStep(1);
+                      setPlaying((v) => !v);
+                    }}
+                    sx={{ minHeight: 44, minWidth: 44 }}
+                  >
+                    {playing ? "Pause" : step >= total ? "Replay" : "Play"}
+                  </Button>
+                )}
+                <IconButton
+                  aria-label="Next move of the line"
+                  disabled={step >= total}
+                  onClick={() => {
+                    setPlaying(false);
+                    showStep(step + 1);
+                  }}
+                  sx={PREVIEW_BUTTON}
+                >
+                  <UiIcon name="chevronRight" size={18} />
+                </IconButton>
+              </Box>
+            </Box>
+          )}
         </Box>
       )}
 
