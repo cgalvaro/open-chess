@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPreviewLine, previewBoard } from "./previewLine";
+import { buildPreviewLine, firstMoveOnly, previewBoard } from "./previewLine";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
@@ -39,5 +39,16 @@ describe("previewBoard", () => {
     const line = buildPreviewLine(START, ["e2e4", "e7e5"])!;
     expect(previewBoard(line, 0).fen()).toBe(START);
     expect(previewBoard(line, 2).history()).toEqual(["e4", "e5"]);
+  });
+});
+
+describe("firstMoveOnly", () => {
+  it("keeps just the first move and the start", () => {
+    const line = buildPreviewLine(START, ["e2e4", "e7e5", "g1f3"])!;
+    const one = firstMoveOnly(line);
+    expect(one.ucis).toEqual(["e2e4"]);
+    expect(one.sans).toEqual(["e4"]);
+    expect(one.baseFen).toBe(START);
+    expect(line.ucis).toHaveLength(3);
   });
 });

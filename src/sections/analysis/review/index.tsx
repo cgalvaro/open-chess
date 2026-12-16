@@ -35,7 +35,7 @@ import {
 } from "../reviewText";
 import MovesClassificationsRecap from "../panelBody/classificationTab/movesClassificationsRecap";
 import { useJumpToClassification } from "./useJumpToClassification";
-import { buildPreviewLine, previewBoard } from "./previewLine";
+import { buildPreviewLine, firstMoveOnly, previewBoard } from "./previewLine";
 import {
   bestLinePreviewAtom,
   previewBoardAtom,
@@ -118,6 +118,10 @@ export function ReviewVerdict() {
   const [playing, setPlaying] = useState(false);
 
   const lastMove = position.lastMove;
+  const playedUci = lastMove
+    ? `${lastMove.from}${lastMove.to}${lastMove.promotion ?? ""}`
+    : undefined;
+  const playedBest = !!playedUci && position.lastEval?.bestMove === playedUci;
   const bestLine = useMemo(
     () =>
       lastMove && position.lastEval
@@ -135,34 +139,62 @@ export function ReviewVerdict() {
     [position.lastEval]
   );
 
+  const bestOnly = useMemo(
+    () => (bestLine ? firstMoveOnly(bestLine) : undefined),
+    [bestLine]
+  );
+
   const showStep = useCallback(
-    (step: number) => {
-      if (!bestLine) return;
-      const clamped = Math.max(1, Math.min(step, bestLine.ucis.length));
-      setPreviewBoard(previewBoard(bestLine, clamped));
+    (step: number, mode: "best" | "line" = preview?.mode ?? "line") => {
+      const line = mode === "best" ? bestOnly : bestLine;
+      if (!line) return;
+      const clamped = Math.max(1, Math.min(step, line.ucis.length));
+      setPreviewBoard(previewBoard(line, clamped));
       setPreviewPosition({ eval: { lines: evalLines } });
-      setPreview({ line: bestLine, step: clamped });
+      setPreview({ line, step: clamped, mode });
     },
-    [bestLine, evalLines, setPreview, setPreviewBoard, setPreviewPosition]
+    [
+      bestLine,
+      bestOnly,
+      evalLines,
+      preview?.mode,
+      setPreview,
+      setPreviewBoard,
+      setPreviewPosition,
+    ]
   );
   const closePreview = useCallback(() => {
     setPlaying(false);
     setPreview(undefined);
   }, [setPreview]);
-  const togglePreview = useCallback(() => {
-    if (preview) {
+  // Best: the one best move. Show: the whole line, played on its own.
+  const toggleBest = useCallback(() => {
+    if (preview?.mode === "best") {
+      closePreview();
+      return;
+    }
+    if (!bestOnly) return;
+    setPlaying(false);
+    showStep(1, "best");
+  }, [preview?.mode, bestOnly, closePreview, showStep]);
+  const toggleShow = useCallback(() => {
+    if (preview?.mode === "line") {
       closePreview();
       return;
     }
     if (!bestLine) return;
-    showStep(1);
+    showStep(1, "line");
     // Auto-play only for people who did not ask for less motion.
     setPlaying(!reducedMotion && bestLine.ucis.length > 1);
-  }, [preview, bestLine, closePreview, showStep, reducedMotion]);
+  }, [preview?.mode, bestLine, closePreview, showStep, reducedMotion]);
 
   const keys = useMemo(
-    () => ({ n: () => jump(ERRORS), b: togglePreview }),
-    [jump, togglePreview]
+    () => ({
+      n: () => jump(ERRORS),
+      b: playedBest ? () => {} : toggleBest,
+      s: toggleShow,
+    }),
+    [jump, toggleBest, toggleShow, playedBest]
   );
   useBoardKeys(keys);
 
@@ -191,9 +223,9 @@ export function ReviewVerdict() {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
       const act =
-        e.key === "ArrowRight"
+        e.key === "ArrowRight" && preview.mode === "line"
           ? () => showStep(step + 1)
-          : e.key === "ArrowLeft"
+          : e.key === "ArrowLeft" && preview.mode === "line"
             ? () => showStep(step - 1)
             : e.key === "Escape"
               ? closePreview
@@ -243,10 +275,6 @@ export function ReviewVerdict() {
         )
       : undefined;
   const hasNextError = findNext(ERRORS) > 0;
-  const playedUci = lastMove
-    ? `${lastMove.from}${lastMove.to}${lastMove.promotion ?? ""}`
-    : undefined;
-  const playedBest = !!playedUci && position.lastEval?.bestMove === playedUci;
   const side = lastMove?.color === "b" ? "b" : "w";
 
   return (
@@ -361,29 +389,61 @@ export function ReviewVerdict() {
             }}
           >
             {bestLine && bestSan ? (
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "var(--space-xs)",
-                  fontSize: "var(--text-sm)",
-                  color: "var(--color-ink-2)",
-                }}
-              >
+              <>
                 {playedBest ? (
-                  <span>Best move</span>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "var(--space-xs)",
+                      fontSize: "var(--text-sm)",
+                      color: "var(--color-ink-2)",
+                    }}
+                  >
+                    <span>Best move</span>
+                    {before && <EvalChip {...before} size="sm" />}
+                  </Box>
                 ) : (
-                  <>
-                    <span>Best was</span>
+                  <Button
+                    variant={
+                      preview?.mode === "best" ? "contained" : "outlined"
+                    }
+                    onClick={toggleBest}
+                    aria-pressed={preview?.mode === "best"}
+                    aria-keyshortcuts="B"
+                    aria-label={`Best move ${bestSan}, show on the board`}
+                    sx={{ ...HIT_44, minHeight: 44, gap: "var(--space-xs)" }}
+                  >
+                    <span aria-hidden>Best</span>
                     <MoveText
                       san={bestSan}
                       side={side}
-                      style={{ fontWeight: 600, color: "var(--color-ink)" }}
+                      style={{ fontWeight: 600 }}
                     />
-                  </>
+                    {before && <EvalChip {...before} size="sm" />}
+                    <KeyHint
+                      keys={["B"]}
+                      tone={preview?.mode === "best" ? "onAccent" : "subtle"}
+                    />
+                  </Button>
                 )}
-                {before && <EvalChip {...before} size="sm" />}
-              </Box>
+                <Button
+                  variant={preview?.mode === "line" ? "contained" : "outlined"}
+                  onClick={toggleShow}
+                  aria-pressed={preview?.mode === "line"}
+                  aria-keyshortcuts="S"
+                  aria-label={
+                    playedBest ? "Show the continuation" : "Show the best line"
+                  }
+                  sx={{ ...HIT_44, minHeight: 44 }}
+                >
+                  Show
+                  <KeyHint
+                    keys={["S"]}
+                    tone={preview?.mode === "line" ? "onAccent" : "subtle"}
+                  />
+                </Button>
+              </>
             ) : !position.lastEval ? (
               <Box
                 role="status"
@@ -395,24 +455,8 @@ export function ReviewVerdict() {
                 Finding the best move…
               </Box>
             ) : null}
-            {bestLine && (
-              <Button
-                variant={preview ? "contained" : "outlined"}
-                size="medium"
-                onClick={togglePreview}
-                aria-pressed={!!preview}
-                aria-keyshortcuts="B"
-                sx={HIT_44}
-              >
-                {preview ? "Back to game" : "Show line"}
-                <KeyHint
-                  keys={[preview ? "Esc" : "B"]}
-                  tone={preview ? "onAccent" : "subtle"}
-                />
-              </Button>
-            )}
           </Box>
-          {preview && (
+          {preview?.mode === "line" && (
             <Box
               sx={{
                 display: "grid",
@@ -420,17 +464,6 @@ export function ReviewVerdict() {
                 paddingTop: "var(--space-xs)",
               }}
             >
-              <Box
-                role="status"
-                aria-live="polite"
-                sx={{
-                  fontSize: "var(--text-sm)",
-                  fontWeight: 600,
-                  color: "var(--color-ink)",
-                }}
-              >
-                Best line, move {step} of {total}
-              </Box>
               <MoveSequence
                 moves={preview.line.sans}
                 startPly={preview.line.startPly}

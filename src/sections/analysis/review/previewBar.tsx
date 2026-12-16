@@ -26,11 +26,18 @@ export default function PreviewBar({ compact = false }: { compact?: boolean }) {
     >
       <Box sx={{ minWidth: 0 }}>
         <Box sx={{ fontWeight: 600, color: "var(--color-ink)" }}>
-          Preview: best line
+          {preview.mode === "best"
+            ? "Preview: best move"
+            : "Preview: best line"}
         </Box>
         <Box sx={{ fontSize: "var(--text-sm)", color: "var(--color-ink-2)" }}>
-          Move {preview.step} of {preview.line.ucis.length}
-          {compact ? "" : ". Your game is unchanged."}
+          {preview.mode === "line" ? (
+            <span role="status" aria-live="polite">
+              Move {preview.step} of {preview.line.ucis.length}
+              {compact ? "" : ". "}
+            </span>
+          ) : null}
+          {compact ? "" : "Your game is unchanged."}
         </Box>
       </Box>
       <Button

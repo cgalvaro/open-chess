@@ -61,3 +61,12 @@ export function previewBoard(line: PreviewLine, count: number): Chess {
   for (const uci of line.ucis.slice(0, count)) board.move(uciMoveParams(uci));
   return board;
 }
+
+/** The line cut to its first move: the "Best" preview of one move. */
+export function firstMoveOnly(line: PreviewLine): PreviewLine {
+  return {
+    ...line,
+    ucis: line.ucis.slice(0, 1),
+    sans: line.sans.slice(0, 1),
+  };
+}
