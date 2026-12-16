@@ -1,0 +1,85 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-basics.discovered",
+  "courseId": "tactics-basics",
+  "title": "Discovered attacks",
+  "goal": "Learn the discovered attack: one piece moves out of the way and uncovers an attack by the piece behind it. When the moving piece also attacks something, the opponent cannot answer both.",
+  "side": "white",
+  "startFen": "4k3/1q6/8/8/4N3/8/8/4RK2 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Uncover a check and fork",
+      "steps": [
+        {
+          "fen": "4k3/1q6/8/8/4N3/8/8/4RK2 w - - 0 1",
+          "side": "white",
+          "san": "Nd6+",
+          "uci": "e4d6",
+          "text": "The knight jumps away and uncovers the rook's check on e8. The knight also gives check and attacks the queen on b7. A double check: the king must move.",
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "e8",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            },
+            {
+              "square": "b7",
+              "kind": "bad"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nc5+",
+              "uci": "e4c5",
+              "why": "A discovered check that hits the queen, but Black blocks with Qe7 and trades the queen for your rook.",
+              "refutation": [
+                {
+                  "san": "Qe7",
+                  "uci": "b7e7"
+                },
+                {
+                  "san": "Rxe7+",
+                  "uci": "e1e7"
+                },
+                {
+                  "san": "Kxe7",
+                  "uci": "e8e7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "4k3/1q6/3N4/8/8/8/8/4RK2 b - - 1 1",
+          "side": "black",
+          "san": "Kd7",
+          "uci": "e8d7",
+          "text": "The king has to move."
+        },
+        {
+          "fen": "8/1q1k4/3N4/8/8/8/8/4RK2 w - - 2 2",
+          "side": "white",
+          "san": "Nxb7",
+          "uci": "d6b7",
+          "text": "Take the queen. You are a rook and knight up."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Discovered attack: move one piece to uncover another.",
+    "The strongest is a discovered check: the opponent must deal with the check first.",
+    "In a double check, the king must move: no block or capture helps."
+  ],
+  "recall": [
+    "main"
+  ]
+}

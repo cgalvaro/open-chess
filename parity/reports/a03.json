@@ -1,0 +1,16 @@
+{
+ "adapter": "new",
+ "differences": 0,
+ "first": [],
+ "goldenRecordedAt": "f47ae20",
+ "item": "a03",
+ "passed": true,
+ "rules": [
+  {
+   "mode": "abs",
+   "path": "^\\$\\.math\\.(harmonic|harmonicEdge|standardDeviation|weighted|weightedLongerWeights|weightedZero)\\b",
+   "tol": 1e-9
+  }
+ ],
+ "strict": false
+}

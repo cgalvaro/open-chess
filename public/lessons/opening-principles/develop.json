@@ -1,0 +1,400 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "opening-principles.develop",
+  "courseId": "opening-principles",
+  "title": "Develop knights and bishops",
+  "goal": "Learn to bring out a new knight or bishop with almost every move, toward the centre, and to castle soon after. Then see how to punish an opponent who moves pawns instead of pieces.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "One new piece per move",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "A centre pawn first. It opens the way for your bishop on f1."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Knights come out first, toward the centre. Nf3 develops and attacks e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nh3",
+              "uci": "g1h3",
+              "why": "A knight on the edge controls few squares. It does not help the centre or attack anything.",
+              "refutation": [
+                {
+                  "san": "d5",
+                  "uci": "d7d5"
+                },
+                {
+                  "san": "exd5",
+                  "uci": "e4d5"
+                },
+                {
+                  "san": "Bxh3",
+                  "uci": "c8h3"
+                },
+                {
+                  "san": "gxh3",
+                  "uci": "g2h3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black develops and defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "Develop the bishop to an active square. From c4 it aims at f7, the weakest square near the black king.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bb5",
+              "uci": "f1b5",
+              "note": "Bb5 is the Spanish opening, also excellent."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "Bc5",
+          "uci": "f8c5",
+          "text": "Black also brings a bishop to an active square."
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Bring out your second knight. Each move a new piece: do not attack with one piece alone.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "d3",
+              "uci": "d2d3",
+              "note": "Protecting e4 first is also good."
+            },
+            {
+              "san": "c3",
+              "uci": "c2c3",
+              "note": "Preparing d4 is also good."
+            },
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "note": "Castling now is also good."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Ng5",
+              "uci": "f3g5",
+              "why": "The knight jumps forward alone and nothing defends it. The black queen takes it.",
+              "refutation": [
+                {
+                  "san": "Qxg5",
+                  "uci": "d8g5"
+                }
+              ]
+            },
+            {
+              "san": "Nxe5",
+              "uci": "f3e5",
+              "why": "The pawn on e5 is defended by the knight on c6. You give a knight for a pawn.",
+              "refutation": [
+                {
+                  "san": "Nxe5",
+                  "uci": "c6e5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops the last knight."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5",
+          "side": "white",
+          "san": "d3",
+          "uci": "d2d3",
+          "text": "Defend e4 with a pawn and open the way for the bishop on c1.",
+          "arrows": [
+            {
+              "from": "c1",
+              "to": "g5"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "note": "Castling first is also fine."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nxe5",
+              "uci": "f3e5",
+              "why": "e5 is still defended by the knight on c6. Taking it loses a piece for a pawn.",
+              "refutation": [
+                {
+                  "san": "Nxe5",
+                  "uci": "c6e5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Black does the same."
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. The king is safe and the rook on f1 can join the game.",
+          "alternatives": [
+            {
+              "san": "Na4",
+              "uci": "c3a4",
+              "note": "Chasing the bishop is also playable, but castling is simpler."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b kq - 1 6",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles too."
+        },
+        {
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 7",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "The last bishop comes out. It pins the knight on f6: if the knight moves, you take the queen. All your knights and bishops are now developed.",
+          "squares": [
+            {
+              "square": "f6",
+              "kind": "key"
+            },
+            {
+              "square": "d8",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punish",
+      "title": "Punish pawn moves instead of pieces",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "A centre pawn first."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "f6",
+          "uci": "f7f6",
+          "text": "Black defends e5 with a pawn instead of a piece. This blocks the knight on g8 and opens the black king.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+          "side": "white",
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "text": "Give the knight for a pawn! If Black takes it, your queen gets to the weak black king.",
+          "arrows": [
+            {
+              "from": "d1",
+              "to": "h5"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp2pp/5p2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+          "side": "black",
+          "san": "fxe5",
+          "uci": "f6e5",
+          "text": "Black takes the knight. That is a big error.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "rnbqkbnr/pppp2pp/8/4p3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+          "side": "white",
+          "san": "Qh5+",
+          "uci": "d1h5",
+          "text": "Check. If Black plays g6, Qxe5+ wins the rook on h8. So the king must walk out.",
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            },
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp2pp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KB1R b KQkq - 1 4",
+          "side": "black",
+          "san": "Ke7",
+          "uci": "e8e7",
+          "text": "The king steps forward."
+        },
+        {
+          "fen": "rnbq1bnr/ppppk1pp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KB1R w KQ - 2 5",
+          "side": "white",
+          "san": "Qxe5+",
+          "uci": "h5e5",
+          "text": "Take the pawn with check. The king cannot hide."
+        },
+        {
+          "fen": "rnbq1bnr/ppppk1pp/8/4Q3/4P3/8/PPPP1PPP/RNB1KB1R b KQ - 0 5",
+          "side": "black",
+          "san": "Kf7",
+          "uci": "e7f7",
+          "text": "The king runs to f7."
+        },
+        {
+          "fen": "rnbq1bnr/pppp1kpp/8/4Q3/4P3/8/PPPP1PPP/RNB1KB1R w KQ - 1 6",
+          "side": "white",
+          "san": "Bc4+",
+          "uci": "f1c4",
+          "text": "Develop with check. Now the bishop joins the attack.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Qd5+",
+              "uci": "e5d5",
+              "note": "Another check also keeps the attack going."
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1bnr/pppp1kpp/8/4Q3/2B1P3/8/PPPP1PPP/RNB1K2R b KQ - 2 6",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Black blocks with a pawn."
+        },
+        {
+          "fen": "rnbq1bnr/ppp2kpp/8/3pQ3/2B1P3/8/PPPP1PPP/RNB1K2R w KQ - 0 7",
+          "side": "white",
+          "san": "Bxd5+",
+          "uci": "c4d5",
+          "text": "Take it with check. You have three pawns for the knight, and the black king stands in the open with no defenders."
+        },
+        {
+          "fen": "rnbq1bnr/ppp2kpp/8/3BQ3/4P3/8/PPPP1PPP/RNB1K2R b KQ - 0 7",
+          "side": "black",
+          "san": "Kg6",
+          "uci": "f7g6",
+          "text": "The king hides on g6. White has a winning attack."
+        }
+      ],
+      "minEndEval": 200
+    }
+  ],
+  "takeaways": [
+    "Bring out knights and bishops first, one new piece per move.",
+    "Knights go toward the centre, bishops to open lines.",
+    "Pawn moves near your king, like f6, can cost the game."
+  ],
+  "recall": [
+    "main",
+    "punish"
+  ]
+}

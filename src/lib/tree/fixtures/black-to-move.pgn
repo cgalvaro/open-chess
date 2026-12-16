@@ -1,0 +1,14 @@
+[Event "Ruy Lopez from a position"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1/2-1/2"]
+[SetUp "1"]
+[FEN "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"]
+
+{Ruy Lopez, black to move.} 3... a6 $5 ( {The Berlin:} 3... Nf6 4. O-O Nxe4 $14
+( 4... Bc5 {Classical-ish.} ) 5. d4 ) ( 3... f5 $6 {Schliemann, sharp.} ) 4. Ba4
+( 4. Bxc6 dxc6 5. O-O f6 $10 ) 4... Nf6 5. O-O b5 6. Bb3 d6 7. c3 Be7 8. h3 O-O
+1/2-1/2

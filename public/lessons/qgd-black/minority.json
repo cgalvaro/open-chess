@@ -1,0 +1,215 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "qgd-black.minority",
+  "courseId": "qgd-black",
+  "title": "The Exchange and the minority attack",
+  "goal": "Learn the plan White uses in the Exchange Variation, the minority attack: two queenside pawns push against your three to create a weak pawn. You will see the warning signs and a simple answer: bring your pieces to the kingside.",
+  "side": "black",
+  "startFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Spot the minority attack",
+      "steps": [
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "side": "white",
+          "san": "cxd5",
+          "uci": "c4d5",
+          "text": "The Exchange Variation."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "exd5",
+          "uci": "e6d5",
+          "text": "Take back with the pawn. Your c8 bishop is now free.",
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "f5"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "White pins the f6 knight."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 1 5",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Guard d5 and give your queen the b6 square.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Be7",
+              "uci": "f8e7",
+              "note": "5...Be7 first is just as good."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pp3ppp/2p2n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+          "side": "white",
+          "san": "e3",
+          "uci": "e2e3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqkb1r/pp3ppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 6",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Break the pin.",
+          "alternatives": [
+            {
+              "san": "Bf5",
+              "uci": "c8f5",
+              "note": "6...Bf5, trading the light bishops, is a good option too."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PP3PPP/R2QK1NR b KQkq - 2 7",
+          "side": "black",
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "text": "Develop the knight."
+        },
+        {
+          "fen": "r1bqk2r/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PP3PPP/R2QK1NR w KQkq - 3 8",
+          "side": "white",
+          "san": "Qc2",
+          "uci": "d1c2",
+          "text": "White lines up queen and bishop on h7."
+        },
+        {
+          "fen": "r1bqk2r/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR b KQkq - 4 8",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle."
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR w KQ - 5 9",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R b KQ - 6 9",
+          "side": "black",
+          "san": "Re8",
+          "uci": "f8e8",
+          "text": "The rook takes the half-open e-file and frees f8 for the knight.",
+          "squares": [
+            {
+              "square": "e3",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R w KQ - 7 10",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 8 10",
+          "side": "black",
+          "san": "Nf8",
+          "uci": "d7f8",
+          "text": "The knight reroutes to g6, near your king.",
+          "squares": [
+            {
+              "square": "g6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 9 11",
+          "side": "white",
+          "san": "Rab1",
+          "uci": "a1b1",
+          "text": "Warning sign! The rook backs up b4 and b5: White's two queenside pawns will attack your three.",
+          "arrows": [
+            {
+              "from": "b2",
+              "to": "b4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "c6",
+              "kind": "bad"
+            },
+            {
+              "square": "b5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 10 11",
+          "side": "black",
+          "san": "Ne4",
+          "uci": "f6e4",
+          "text": "Do not wait. Use your pieces on the kingside: Ne4 is backed by d5 and trades off White's attackers.",
+          "arrows": [
+            {
+              "from": "d5",
+              "to": "e4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "good"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Ng6",
+              "uci": "f8g6",
+              "note": "11...Ng6 is also good."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Minority attack: White's a- and b-pawns push to b5 to leave you a weak c-pawn.",
+    "Signs: a rook on b1 and the b-pawn ready to go.",
+    "Answer with kingside play: Ne4, Ng6, Bd6."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Queens_Gambit_Declined",
+    "Queens_Gambit_Declined_Exchange_Variation"
+  ]
+}

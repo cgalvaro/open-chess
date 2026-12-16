@@ -1,0 +1,333 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "black-e5.ruy-lopez",
+  "courseId": "black-e5",
+  "title": "Against the Ruy Lopez: 3...a6",
+  "goal": "Play Black against 3.Bb5. You ask the bishop with a6, develop with Nf6 and Be7, and chase it with b5 at the right moment. You will also see why castling too early loses e5, and how to punish White for grabbing e5 in the Exchange Variation.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "a6, Nf6, Be7, b5",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Answer in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White attacks e5."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Defend e5 with a knight.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bb5",
+          "uci": "f1b5",
+          "text": "The Ruy Lopez. The bishop attacks your knight, the defender of e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "a6",
+          "uci": "a7a6",
+          "text": "Ask the bishop a question. If it takes on c6, you take back and e5 is still safe for now.",
+          "squares": [
+            {
+              "square": "b5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nf6",
+              "uci": "g8f6",
+              "note": "The Berlin, 3...Nf6, is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "side": "white",
+          "san": "Ba4",
+          "uci": "b5a4",
+          "text": "White keeps the bishop."
+        },
+        {
+          "fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop and attack e4.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Develop the bishop and get ready to castle."
+        },
+        {
+          "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6",
+          "side": "white",
+          "san": "Re1",
+          "uci": "f1e1",
+          "text": "White defends e4. Now Bxc6 and Nxe5 is a real threat."
+        },
+        {
+          "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 5 6",
+          "side": "black",
+          "san": "b5",
+          "uci": "b7b5",
+          "text": "Chase the bishop away from your knight on c6. Now e5 is safe.",
+          "squares": [
+            {
+              "square": "a4",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "O-O",
+              "uci": "e8g8",
+              "why": "White takes your knight on c6 and then wins the pawn on e5. Re1 guards e4, so you cannot win it back.",
+              "refutation": [
+                {
+                  "san": "Bxc6",
+                  "uci": "a4c6"
+                },
+                {
+                  "san": "dxc6",
+                  "uci": "d7c6"
+                },
+                {
+                  "san": "Nxe5",
+                  "uci": "f3e5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 0 7",
+          "side": "white",
+          "san": "Bb3",
+          "uci": "a4b3",
+          "text": "The bishop steps back to b3 and aims at f7."
+        },
+        {
+          "fen": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 b kq - 1 7",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Support e5 with a pawn and open the bishop on c8."
+        },
+        {
+          "fen": "r1bqk2r/2p1bppp/p1np1n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 w kq - 0 8",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "White prepares d4."
+        },
+        {
+          "fen": "r1bqk2r/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 b kq - 0 8",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. Your king is safe."
+        },
+        {
+          "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+          "side": "white",
+          "san": "h3",
+          "uci": "h2h3",
+          "text": "White stops Bg4."
+        },
+        {
+          "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
+          "side": "black",
+          "san": "Na5",
+          "uci": "c6a5",
+          "text": "Attack the bishop on b3. White must spend a move to keep it.",
+          "squares": [
+            {
+              "square": "b3",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/2p1bppp/p2p1n2/np2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 w - - 1 10",
+          "side": "white",
+          "san": "Bc2",
+          "uci": "b3c2",
+          "text": "The bishop steps back to c2."
+        },
+        {
+          "fen": "r1bq1rk1/2p1bppp/p2p1n2/np2p3/4P3/2P2N1P/PPBP1PP1/RNBQR1K1 b - - 2 10",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Gain space on the queenside. Plan: Qc7 to support e5, and Nc6 to put pressure on d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exchange",
+      "title": "If White grabs e5 in the Exchange",
+      "startFen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "steps": [
+        {
+          "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "side": "white",
+          "san": "Bxc6",
+          "uci": "b5c6",
+          "text": "White takes your knight: the Exchange Variation."
+        },
+        {
+          "fen": "r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+          "side": "black",
+          "san": "dxc6",
+          "uci": "d7c6",
+          "text": "Take back toward the centre with the d-pawn. It opens lines for your queen and your bishop on c8."
+        },
+        {
+          "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "side": "white",
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "text": "White grabs the e5 pawn. It looks free, but it is not.",
+          "opponentMistake": {
+            "minLoss": 40
+          }
+        },
+        {
+          "fen": "r1bqkbnr/1pp2ppp/p1p5/4N3/4P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "Qd4",
+          "uci": "d8d4",
+          "text": "A double attack: the queen hits the knight on e5 and the pawn on e4.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            },
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/1pp2ppp/p1p5/4N3/3qP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 6",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "e5f3",
+          "text": "The knight runs and attacks your queen."
+        },
+        {
+          "fen": "r1b1kbnr/1pp2ppp/p1p5/8/3qP3/5N2/PPPP1PPP/RNBQK2R b KQkq - 2 6",
+          "side": "black",
+          "san": "Qxe4+",
+          "uci": "d4e4",
+          "text": "Take e4 with check. You have won the pawn back."
+        },
+        {
+          "fen": "r1b1kbnr/1pp2ppp/p1p5/8/4q3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "Qe2",
+          "uci": "d1e2",
+          "text": "White blocks and offers a queen trade."
+        },
+        {
+          "fen": "r1b1kbnr/1pp2ppp/p1p5/8/4q3/5N2/PPPPQPPP/RNB1K2R b KQkq - 1 7",
+          "side": "black",
+          "san": "Qxe2+",
+          "uci": "e4e2",
+          "text": "Trade queens. You have two bishops and a free game."
+        },
+        {
+          "fen": "r1b1kbnr/1pp2ppp/p1p5/8/8/5N2/PPPPqPPP/RNB1K2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Kxe2",
+          "uci": "e1e2",
+          "text": "White's king takes back."
+        },
+        {
+          "fen": "r1b1kbnr/1pp2ppp/p1p5/8/8/5N2/PPPPKPPP/RNB4R b kq - 0 8",
+          "side": "black",
+          "san": "Bf5",
+          "uci": "c8f5",
+          "text": "Develop with a threat on c2. Your two bishops are strong in this open endgame.",
+          "squares": [
+            {
+              "square": "c2",
+              "kind": "key"
+            }
+          ]
+        }
+      ],
+      "minEndEval": 30
+    }
+  ],
+  "takeaways": [
+    "Against 3.Bb5, play a6, Nf6, Be7, then b5 when White plays Re1.",
+    "Do not castle before b5: Bxc6 and Nxe5 wins your e5 pawn.",
+    "In the Exchange, Nxe5 is met by Qd4, hitting e5 and e4."
+  ],
+  "recall": [
+    "main",
+    "exchange"
+  ],
+  "openingTags": [
+    "Ruy_Lopez",
+    "Ruy_Lopez_Morphy_Defense",
+    "Ruy_Lopez_Closed"
+  ]
+}

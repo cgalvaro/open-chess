@@ -1,0 +1,149 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "endgame-basics.opposition",
+  "courseId": "endgame-basics",
+  "title": "King and pawn: the opposition",
+  "goal": "Learn to win with king and pawn against king. Your king walks in front of the pawn, takes the opposition, and the pawn follows behind it to promotion.",
+  "side": "white",
+  "startFen": "8/8/4k3/8/4K3/8/4P3/8 b - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "King first, pawn second",
+      "steps": [
+        {
+          "fen": "8/8/4k3/8/4K3/8/4P3/8 b - - 0 1",
+          "side": "black",
+          "san": "Kd6",
+          "uci": "e6d6",
+          "text": "Black must move and gives way. Every black move loses here."
+        },
+        {
+          "fen": "8/8/3k4/8/4K3/8/4P3/8 w - - 1 2",
+          "side": "white",
+          "san": "Kf5",
+          "uci": "e4f5",
+          "text": "Go around the king. Your king in front of the pawn is worth more than pushing the pawn.",
+          "squares": [
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "8/8/3k4/5K2/8/8/4P3/8 b - - 2 2",
+          "side": "black",
+          "san": "Kd5",
+          "uci": "d6d5",
+          "text": "The king attacks your pawn's path."
+        },
+        {
+          "fen": "8/8/8/3k1K2/8/8/4P3/8 w - - 3 3",
+          "side": "white",
+          "san": "e4+",
+          "uci": "e2e4",
+          "text": "Now push with check. The pawn is safe: your king guards it from f5."
+        },
+        {
+          "fen": "8/8/8/3k1K2/4P3/8/8/8 b - - 0 3",
+          "side": "black",
+          "san": "Kd6",
+          "uci": "d5d6",
+          "text": "The king steps back. Black is lost whatever it plays."
+        },
+        {
+          "fen": "8/8/3k4/5K2/4P3/8/8/8 w - - 1 4",
+          "side": "white",
+          "san": "Kf6",
+          "uci": "f5f6",
+          "text": "Your king goes to the 6th rank, in front of the pawn. These are key squares: once your king stands there, the pawn will queen.",
+          "squares": [
+            {
+              "square": "d6",
+              "kind": "key"
+            },
+            {
+              "square": "e6",
+              "kind": "key"
+            },
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "8/8/3k1K2/8/4P3/8/8/8 b - - 2 4",
+          "side": "black",
+          "san": "Kd7",
+          "uci": "d6d7",
+          "text": "The king tries to block from the front, but every move loses."
+        },
+        {
+          "fen": "8/3k4/5K2/8/4P3/8/8/8 w - - 3 5",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "Now the pawn moves up behind the king. This is the simple plan; keeping the king active with Kf7 also wins.",
+          "alternatives": [
+            {
+              "san": "Kf7",
+              "uci": "f6f7",
+              "note": "Kf7, keeping the black king away, wins too."
+            }
+          ]
+        },
+        {
+          "fen": "8/3k4/5K2/4P3/8/8/8/8 b - - 0 5",
+          "side": "black",
+          "san": "Ke8",
+          "uci": "d7e8",
+          "text": "The king goes in front of the pawn."
+        },
+        {
+          "fen": "4k3/8/5K2/4P3/8/8/8/8 w - - 1 6",
+          "side": "white",
+          "san": "Ke6",
+          "uci": "f6e6",
+          "text": "Take the opposition: kings face each other with one square between, and Black must move away.",
+          "squares": [
+            {
+              "square": "e7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "4k3/8/4K3/4P3/8/8/8/8 b - - 2 6",
+          "side": "black",
+          "san": "Kf8",
+          "uci": "e8f8",
+          "text": "The king has to step aside."
+        },
+        {
+          "fen": "5k2/8/4K3/4P3/8/8/8/8 w - - 3 7",
+          "side": "white",
+          "san": "Kd7",
+          "uci": "e6d7",
+          "text": "Take e8 away from the king. The pawn now walks e6, e7 and e8 with your king's help.",
+          "arrows": [
+            {
+              "from": "e5",
+              "to": "e8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "In king and pawn endings, the king leads and the pawn follows.",
+    "Reach a key square on the 6th rank in front of the pawn and you win.",
+    "Opposition: kings face each other with one square between; the side not to move wins the standoff."
+  ],
+  "recall": [
+    "main"
+  ]
+}

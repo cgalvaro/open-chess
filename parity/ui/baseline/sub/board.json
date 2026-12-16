@@ -1,0 +1,203 @@
+{
+ "scenario": "board",
+ "base": "http://127.0.0.1:3481/sub",
+ "tag": "sub",
+ "data": {
+  "start": {
+   "placement": 32
+  },
+  "click": {
+   "placement": "bB@c8 bB@f8 bK@e8 bN@b8 bN@g8 bP@a7 bP@b7 bP@c7 bP@d7 bP@e5 bP@f7 bP@g7 bP@h7 bQ@d8 bR@a8 bR@h8 wB@c1 wB@f1 wK@e1 wN@b1 wN@g1 wP@a2 wP@b2 wP@c2 wP@d2 wP@e4 wP@f2 wP@g2 wP@h2 wQ@d1 wR@a1 wR@h1",
+   "moves": [
+    "1. e4",
+    "1... e5"
+   ]
+  },
+  "drag": {
+   "placement": "bB@c8 bB@f8 bK@e8 bN@b8 bN@g8 bP@a7 bP@b7 bP@c7 bP@d5 bP@e7 bP@f7 bP@g7 bP@h7 bQ@d8 bR@a8 bR@h8 wB@c1 wB@f1 wK@e1 wN@b1 wN@g1 wP@a2 wP@b2 wP@c2 wP@d4 wP@e2 wP@f2 wP@g2 wP@h2 wQ@d1 wR@a1 wR@h1",
+   "moves": [
+    "1. d4",
+    "1... d5"
+   ]
+  },
+  "illegal": {
+   "placement": true,
+   "moves": []
+  },
+  "captureAndVariation": {
+   "moves": [
+    "1. e4",
+    "1... d5",
+    "2. exd5",
+    "2. Nf3, variation"
+   ],
+   "placement": "bB@c8 bB@f8 bK@e8 bN@b8 bN@g8 bP@a7 bP@b7 bP@c7 bP@d5 bP@e7 bP@f7 bP@g7 bP@h7 bQ@d8 bR@a8 bR@h8 wB@c1 wB@f1 wK@e1 wN@b1 wN@f3 wP@a2 wP@b2 wP@c2 wP@d2 wP@e4 wP@f2 wP@g2 wP@h2 wQ@d1 wR@a1 wR@h1"
+  },
+  "castling": {
+   "white-kingside": {
+    "moves": [
+     "1. O-O"
+    ],
+    "placement": "bK@e8 bR@a8 bR@h8 wK@g1 wR@a1 wR@f1"
+   },
+   "white-queenside": {
+    "moves": [
+     "1. O-O-O"
+    ],
+    "placement": "bK@e8 bR@a8 bR@h8 wK@c1 wR@d1 wR@h1"
+   },
+   "black-kingside": {
+    "moves": [
+     "1... O-O"
+    ],
+    "placement": "bK@g8 bR@a8 bR@f8 wK@e1 wR@a1 wR@h1"
+   },
+   "black-queenside": {
+    "moves": [
+     "1... O-O-O"
+    ],
+    "placement": "bK@c8 bR@d8 bR@h8 wK@e1 wR@a1 wR@h1"
+   }
+  },
+  "enPassant": {
+   "moves": [
+    "3. exf6"
+   ],
+   "placement": "bB@c8 bB@f8 bK@e8 bN@b8 bN@g8 bP@a7 bP@b7 bP@c7 bP@d5 bP@e7 bP@g7 bP@h7 bQ@d8 bR@a8 bR@h8 wB@c1 wB@f1 wK@e1 wN@b1 wN@g1 wP@a2 wP@b2 wP@c2 wP@d2 wP@f2 wP@f6 wP@g2 wP@h2 wQ@d1 wR@a1 wR@h1"
+  },
+  "promotion": {
+   "queen-click": {
+    "options": [
+     "wQ",
+     "wN",
+     "wR",
+     "wB"
+    ],
+    "moves": [
+     "1. a8=Q"
+    ],
+    "placement": "bK@h7 wK@a1 wQ@a8"
+   },
+   "rook-click": {
+    "options": [
+     "wQ",
+     "wN",
+     "wR",
+     "wB"
+    ],
+    "moves": [
+     "1. a8=R"
+    ],
+    "placement": "bK@h7 wK@a1 wR@a8"
+   },
+   "bishop-drag": {
+    "options": [
+     "wQ",
+     "wN",
+     "wR",
+     "wB"
+    ],
+    "moves": [
+     "1. a8=B"
+    ],
+    "placement": "bK@h7 wB@a8 wK@a1"
+   },
+   "knight-drag": {
+    "options": [
+     "wQ",
+     "wN",
+     "wR",
+     "wB"
+    ],
+    "moves": [
+     "1. a8=N"
+    ],
+    "placement": "bK@h7 wK@a1 wN@a8"
+   }
+  },
+  "flip": {
+   "a1MovedToTop": true,
+   "a1MovedRight": true
+  },
+  "userArrow": {
+   "arrows": true
+  },
+  "rightClickHighlight": {
+   "bg": true
+  },
+  "consoleErrors": [
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)",
+   "stockfish_18_lite: engine worker failed (unknown error)",
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3481/sub/_next/static/chunks/17_vi7g6.vm8v.js:1:13425)"
+  ],
+  "screens": {
+   "start": [
+    {
+     "file": "board-start-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "board-start-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "board-start-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "board-start-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ],
+   "midgame": [
+    {
+     "file": "board-promotion-position-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "board-promotion-position-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "board-promotion-position-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "board-promotion-position-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ]
+  }
+ }
+}

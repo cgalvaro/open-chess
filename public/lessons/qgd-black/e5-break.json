@@ -1,0 +1,187 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "qgd-black.e5-break",
+  "courseId": "qgd-black",
+  "title": "Free your game with ...e5",
+  "goal": "Learn the classic way to free a cramped QGD: take on c4, trade pieces with ...Nd5, then push ...e5 so your c8 bishop can breathe.",
+  "side": "black",
+  "startFen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2N1PN2/PP3PPP/2RQKB1R w K - 0 8",
+  "lines": [
+    {
+      "id": "main",
+      "title": "dxc4, Nd5 and ...e5",
+      "steps": [
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2N1PN2/PP3PPP/2RQKB1R w K - 0 8",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "White develops the last bishop."
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/2RQK2R b K - 1 8",
+          "side": "black",
+          "san": "dxc4",
+          "uci": "d5c4",
+          "text": "Take now. White's bishop moved twice to take back, so you gain a move.",
+          "mistakes": [
+            {
+              "san": "Ne4",
+              "uci": "f6e4",
+              "why": "The knight looks active, but it is not supported by a pawn. After Nxe4 dxe4 Bxe7 Qxe7 Bxe4, White wins a pawn.",
+              "refutation": [
+                {
+                  "san": "Nxe4",
+                  "uci": "c3e4"
+                },
+                {
+                  "san": "dxe4",
+                  "uci": "d5e4"
+                },
+                {
+                  "san": "Bxe7",
+                  "uci": "g5e7"
+                },
+                {
+                  "san": "Qxe7",
+                  "uci": "d8e7"
+                },
+                {
+                  "san": "Bxe4",
+                  "uci": "d3e4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p1pn2/6B1/2pP4/2NBPN2/PP3PPP/2RQK2R w K - 0 9",
+          "side": "white",
+          "san": "Bxc4",
+          "uci": "d3c4",
+          "text": "White takes back."
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p1pn2/6B1/2BP4/2N1PN2/PP3PPP/2RQK2R b K - 0 9",
+          "side": "black",
+          "san": "Nd5",
+          "uci": "f6d5",
+          "text": "Offer trades. Your position is a bit cramped, and fewer pieces means more room for the rest.",
+          "arrows": [
+            {
+              "from": "e7",
+              "to": "g5"
+            }
+          ],
+          "squares": [
+            {
+              "square": "c3",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p1p3/3n2B1/2BP4/2N1PN2/PP3PPP/2RQK2R w K - 1 10",
+          "side": "white",
+          "san": "Bxe7",
+          "uci": "g5e7",
+          "text": "White trades bishops."
+        },
+        {
+          "fen": "r1bq1rk1/pp1nBppp/2p1p3/3n4/2BP4/2N1PN2/PP3PPP/2RQK2R b K - 0 10",
+          "side": "black",
+          "san": "Qxe7",
+          "uci": "d8e7",
+          "text": "Take back with the queen."
+        },
+        {
+          "fen": "r1b2rk1/pp1nqppp/2p1p3/3n4/2BP4/2N1PN2/PP3PPP/2RQK2R w K - 0 11",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1b2rk1/pp1nqppp/2p1p3/3n4/2BP4/2N1PN2/PP3PPP/2RQ1RK1 b - - 1 11",
+          "side": "black",
+          "san": "Nxc3",
+          "uci": "d5c3",
+          "text": "Trade knights too."
+        },
+        {
+          "fen": "r1b2rk1/pp1nqppp/2p1p3/8/2BP4/2n1PN2/PP3PPP/2RQ1RK1 w - - 0 12",
+          "side": "white",
+          "san": "Rxc3",
+          "uci": "c1c3",
+          "text": "White takes back with the rook."
+        },
+        {
+          "fen": "r1b2rk1/pp1nqppp/2p1p3/8/2BP4/2R1PN2/PP3PPP/3Q1RK1 b - - 0 12",
+          "side": "black",
+          "san": "e5",
+          "uci": "e6e5",
+          "text": "Now the freeing push. It opens the diagonal for your c8 bishop.",
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "g4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1b2rk1/pp1nqppp/2p5/4p3/2BP4/2R1PN2/PP3PPP/3Q1RK1 w - - 0 13",
+          "side": "white",
+          "san": "Bb3",
+          "uci": "c4b3",
+          "text": "White's bishop steps back."
+        },
+        {
+          "fen": "r1b2rk1/pp1nqppp/2p5/4p3/3P4/1BR1PN2/PP3PPP/3Q1RK1 b - - 1 13",
+          "side": "black",
+          "san": "exd4",
+          "uci": "e5d4",
+          "text": "Trade in the centre."
+        },
+        {
+          "fen": "r1b2rk1/pp1nqppp/2p5/8/3p4/1BR1PN2/PP3PPP/3Q1RK1 w - - 0 14",
+          "side": "white",
+          "san": "exd4",
+          "uci": "e3d4",
+          "text": "White takes back. Now d4 has no pawn beside it on c or e."
+        },
+        {
+          "fen": "r1b2rk1/pp1nqppp/2p5/8/3P4/1BR2N2/PP3PPP/3Q1RK1 b - - 0 14",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "d7f6",
+          "text": "Bring the knight back to guard your king. The game is close to equal. Plan: Be6 or Bg4, Rd8 and pressure on d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Cramped? Trade pieces with ...Nd5.",
+    "Then free the c8 bishop with ...e5.",
+    "After the trade on d4, White's lonely d4 pawn is a target."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Queens_Gambit_Declined",
+    "Queens_Gambit_Declined_Orthodox_Defense"
+  ]
+}

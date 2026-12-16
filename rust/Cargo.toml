@@ -1,0 +1,21 @@
+# Rust workspace for the Daro engine (docs/RUST_MIGRATION.md, section 10).
+# daro-core: the engine in plain Rust, no dependencies, native tests.
+# daro-wasm: wasm-bindgen bindings, built by `npm run wasm`.
+[workspace]
+resolver = "2"
+members = ["daro-core", "daro-wasm"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+rust-version = "1.97"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = false
+strip = "debuginfo"

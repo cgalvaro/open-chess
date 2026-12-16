@@ -1,0 +1,11 @@
+node_modules
+.next/
+.next-*/
+out/
+next-env.d.ts
+.DS_Store
+*.pem
+.env*.local
+.env
+tsconfig.tsbuildinfo
+parity/ui/run/

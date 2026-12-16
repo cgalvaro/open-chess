@@ -1,0 +1,22 @@
+{
+ "adapter": "new",
+ "differences": 0,
+ "first": [],
+ "goldenRecordedAt": "3d084fb",
+ "item": "a05",
+ "passed": true,
+ "rules": [
+  {"mode":"abs","path":"^\\$\\.games\\.[^.]+\\.winPercentage\\[\\d+\\]$","tol":1e-9},
+  {"mode":"abs","path":"^\\$\\.games\\.[^.]+\\.accuracy\\.(white|black)$","tol":1e-9},
+  {"mode":"round","path":"^\\$\\.games\\.[^.]+\\.estimatedElo\\.[A-Za-z]+\\.(white|black)$"},
+  {"mode":"abs","path":"^\\$\\.synthetic\\.winPct\\.","tol":1e-9},
+  {"mode":"abs","path":"^\\$\\.synthetic\\.walks\\.n\\d+\\.accuracy\\.(white|black)$","tol":1e-9},
+  {"mode":"round","path":"^\\$\\.synthetic\\.walks\\.n\\d+\\.(elo|eloNoRatings)\\.(white|black)$"},
+  {
+   "mode": "abs",
+   "path": "^\\$\\.synthetic\\.classification\\.[^.]+\\.winPercentage\\[\\d+\\]$",
+   "tol": 1e-9
+  }
+ ],
+ "strict": false
+}

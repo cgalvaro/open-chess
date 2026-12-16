@@ -1,0 +1,11 @@
+game 0 maia:1900 - sf-elo:1500: 1/2-1/2 (stalemate, 105 plies)
+game 4 maia:1900 - sf-elo:1500: 1-0 (checkmate, 63 plies)
+game 8 maia:1900 - sf-elo:1500: 0-1 (checkmate, 72 plies)
+game 12 maia:1900 - sf-elo:1500: 0-1 (checkmate, 60 plies)
+game 16 maia:1900 - sf-elo:1500: 1-0 (checkmate, 105 plies)
+game 20 maia:1900 - sf-elo:1500: 0-1 (checkmate, 108 plies)
+game 24 maia:1900 - sf-elo:1500: 1-0 (checkmate, 57 plies)
+game 28 maia:1900 - sf-elo:1500: 1-0 (checkmate, 59 plies)
+game 32 maia:1900 - sf-elo:1500: 0-1 (checkmate, 146 plies)
+game 36 maia:1900 - sf-elo:1500: 1/2-1/2 (threefold, 181 plies)
+maia:1900 vs sf-elo:1500: +4 =2 -4 (10 games) score 50.0% diff +0 +-217 avg plies 96 {"stalemate":1,"checkmate":8,"threefold":1}

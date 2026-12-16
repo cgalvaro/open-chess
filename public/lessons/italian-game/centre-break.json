@@ -1,0 +1,414 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "italian-game.centre-break",
+  "courseId": "italian-game",
+  "title": "The c3 and d4 break",
+  "goal": "Learn the sharp way to play the Italian: c3 and then d4 at once, to build a big pawn centre. You will see what to do after the check on b4, and how to win back the e4 pawn if Black grabs it.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Big centre, active pieces",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre with the king's pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "The Italian bishop, aiming at f7.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "Bc5",
+          "uci": "f8c5",
+          "text": "Black's bishop aims at f2."
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Prepare d4. When the pawn arrives on d4 it will also hit the bishop on c5.",
+          "arrows": [
+            {
+              "from": "d2",
+              "to": "d4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black attacks e4."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "Strike in the centre now. The pawn attacks e5 and the bishop on c5 cannot stay.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            },
+            {
+              "square": "c5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "d3",
+              "uci": "d2d3",
+              "note": "The quiet d3 is the safe choice from the last lesson."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "exd4",
+          "uci": "e5d4",
+          "text": "Black takes."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "side": "white",
+          "san": "cxd4",
+          "uci": "c3d4",
+          "text": "Take back with the c-pawn. Now you have two pawns side by side on d4 and e4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "good"
+            },
+            {
+              "square": "e4",
+              "kind": "good"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "e5",
+              "uci": "e4e5",
+              "note": "Pushing e5 is a sharp alternative."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+          "side": "black",
+          "san": "Bb4+",
+          "uci": "c5b4",
+          "text": "The bishop gives check."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+          "side": "white",
+          "san": "Bd2",
+          "uci": "c1d2",
+          "text": "Block with the bishop. It offers a trade and keeps your centre.",
+          "alternatives": [
+            {
+              "san": "Nbd2",
+              "uci": "b1d2",
+              "note": "Blocking with the knight is also fine."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+          "side": "black",
+          "san": "Bxd2+",
+          "uci": "b4d2",
+          "text": "Black trades bishops."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/2BPP3/5N2/PP1b1PPP/RN1QK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Nbxd2",
+          "uci": "b1d2",
+          "text": "Take back with the knight from b1. It develops, and the knight on f3 keeps guarding d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/2BPP3/5N2/PP1N1PPP/R2QK2R b KQkq - 0 8",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Black hits your centre at once. This is the best reply."
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2n2n2/3p4/2BPP3/5N2/PP1N1PPP/R2QK2R w KQkq - 0 9",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "Take the pawn. If you wait, Black takes on e4."
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2n2n2/3P4/2BP4/5N2/PP1N1PPP/R2QK2R b KQkq - 0 9",
+          "side": "black",
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "text": "Black takes back with the knight."
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2n5/3n4/2BP4/5N2/PP1N1PPP/R2QK2R w KQkq - 0 10",
+          "side": "white",
+          "san": "Qb3",
+          "uci": "d1b3",
+          "text": "The queen lines up behind your bishop against d5 and also attacks the pawn on b7.",
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "d5"
+            }
+          ],
+          "squares": [
+            {
+              "square": "b7",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "note": "Castling first is just as good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2n5/3n4/2BP4/1Q3N2/PP1N1PPP/R3K2R b KQkq - 1 10",
+          "side": "black",
+          "san": "Nce7",
+          "uci": "c6e7",
+          "text": "Black defends the knight on d5."
+        },
+        {
+          "fen": "r1bqk2r/ppp1nppp/8/3n4/2BP4/1Q3N2/PP1N1PPP/R3K2R w KQkq - 2 11",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. Your king is safe and your rooks can come to the centre."
+        },
+        {
+          "fen": "r1bqk2r/ppp1nppp/8/3n4/2BP4/1Q3N2/PP1N1PPP/R4RK1 b kq - 3 11",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles too."
+        },
+        {
+          "fen": "r1bq1rk1/ppp1nppp/8/3n4/2BP4/1Q3N2/PP1N1PPP/R4RK1 w - - 4 12",
+          "side": "white",
+          "san": "Rfe1",
+          "uci": "f1e1",
+          "text": "The rook takes the e-file, which has no pawns. Plan: Ne4 or Ne5, and use your active pieces. Your d4 pawn gives you space.",
+          "squares": [
+            {
+              "square": "e7",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Rad1",
+              "uci": "a1d1",
+              "note": "A rook behind the d-pawn is also good."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grab",
+      "title": "If Black grabs e4",
+      "startFen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+      "steps": [
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+          "side": "white",
+          "san": "Bd2",
+          "uci": "c1d2",
+          "text": "Block the check with the bishop."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+          "side": "black",
+          "san": "Nxe4",
+          "uci": "f6e4",
+          "text": "Black grabs your e4 pawn and attacks the bishop on d2."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/5N2/PP1B1PPP/RN1QK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Bxb4",
+          "uci": "d2b4",
+          "text": "Take the bishop that gave check. Now a trick wins the pawn back."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n5/8/1BBPn3/5N2/PP3PPP/RN1QK2R b KQkq - 0 8",
+          "side": "black",
+          "san": "Nxb4",
+          "uci": "c6b4",
+          "text": "Black takes back."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/8/8/1nBPn3/5N2/PP3PPP/RN1QK2R w KQkq - 0 9",
+          "side": "white",
+          "san": "Bxf7+",
+          "uci": "c4f7",
+          "text": "Give the bishop for a pawn, with check. The black king must take, and then your queen attacks two things at once.",
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "f7"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1Bpp/8/8/1n1Pn3/5N2/PP3PPP/RN1QK2R b KQkq - 0 9",
+          "side": "black",
+          "san": "Kxf7",
+          "uci": "e8f7",
+          "text": "Black takes the bishop."
+        },
+        {
+          "fen": "r1bq3r/pppp1kpp/8/8/1n1Pn3/5N2/PP3PPP/RN1QK2R w KQ - 0 10",
+          "side": "white",
+          "san": "Qb3+",
+          "uci": "d1b3",
+          "text": "Check, and the queen also attacks the knight on b4. That is a fork: one piece attacks two.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            },
+            {
+              "square": "b4",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "why": "Without a check, Black has time to save the knight on b4. You stay a piece down.",
+              "refutation": [
+                {
+                  "san": "Nf6",
+                  "uci": "e4f6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bq3r/pppp1kpp/8/8/1n1Pn3/1Q3N2/PP3PPP/RN2K2R b KQ - 1 10",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Black blocks the check."
+        },
+        {
+          "fen": "r1bq3r/ppp2kpp/8/3p4/1n1Pn3/1Q3N2/PP3PPP/RN2K2R w KQ - 0 11",
+          "side": "white",
+          "san": "Qxb4",
+          "uci": "b3b4",
+          "text": "Take the knight. Material is equal again and the black king has lost the right to castle.",
+          "alternatives": [
+            {
+              "san": "Ne5+",
+              "uci": "f3e5",
+              "note": "Another check first is also good."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "why": "Take the knight first. Otherwise it escapes and you stay a piece down.",
+              "refutation": [
+                {
+                  "san": "Nc6",
+                  "uci": "b4c6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "c3 prepares d4 to build a big centre.",
+    "Block Bb4+ with Bd2, take back with the b1 knight.",
+    "If Black takes e4, Bxf7+ and Qb3+ win the material back."
+  ],
+  "recall": [
+    "main",
+    "grab"
+  ],
+  "openingTags": [
+    "Italian_Game",
+    "Italian_Game_Classical_Variation"
+  ]
+}

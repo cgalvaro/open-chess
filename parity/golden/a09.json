@@ -1,0 +1,752 @@
+{
+ "adapter": "parity/adapters/a09.old.ts",
+ "data": {
+  "actions": {
+   "pgnLoading": {
+    "chesscom-style-01": {
+     "resetToStart": {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "headers": {
+       "Black": "Pawn_Storm_77",
+       "BlackElo": "943",
+       "Date": "2026.11.01",
+       "Event": "Live Chess",
+       "Link": "https://www.chess.com/game/live/910000000000",
+       "Result": "1-0",
+       "Round": "-",
+       "Site": "Chess.com",
+       "Termination": "Casey_Rook won by resignation",
+       "TimeControl": "600",
+       "White": "Casey_Rook",
+       "WhiteElo": "997"
+      },
+      "history": 0
+     },
+     "resetWithPgn": {"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","history":0},
+     "setPgn": {"fen":"r1bqk1nr/1p4pp/2p5/2Qp1p2/4NPPP/5K2/P2bP3/2B2BNR w kq - 0 13","history":24}
+    },
+    "daro-600-s1": {
+     "resetToStart": {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "headers": {
+       "Black": "Daro 600",
+       "Date": "2026.12.16",
+       "Event": "Daro self-play",
+       "Result": "*",
+       "Round": "?",
+       "Site": "Chess.daro parity fixture",
+       "White": "Daro 600"
+      },
+      "history": 0
+     },
+     "resetWithPgn": {"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","history":0},
+     "setPgn": {"fen":"8/8/pk4P1/pp6/4p2Q/P7/8/6K1 w - - 3 46","history":90}
+    },
+    "tree-black-to-move": {
+     "resetToStart": {
+      "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "headers": {
+       "Black": "?",
+       "Date": "????.??.??",
+       "Event": "Ruy Lopez from a position",
+       "FEN": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+       "Result": "1/2-1/2",
+       "Round": "?",
+       "SetUp": "1",
+       "Site": "?",
+       "White": "?"
+      },
+      "history": 0
+     },
+     "resetWithPgn": {"fen":"r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3","history":0},
+     "setPgn": {"fen":"r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQ1RK1 w - - 1 9","history":11}
+    },
+    "tree-opera-annotated": {
+     "resetToStart": {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "headers": {
+       "Annotator": "Fixture",
+       "Black": "Duke Karl / Count Isouard",
+       "Date": "1858.??.??",
+       "ECO": "C41",
+       "Event": "Paris",
+       "Result": "1-0",
+       "Round": "?",
+       "Site": "Paris FRA",
+       "White": "Paul Morphy"
+      },
+      "history": 0
+     },
+     "resetWithPgn": {"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","history":0},
+     "setPgn": {"fen":"1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5 b k - 1 17","history":33}
+    }
+   },
+   "sequence": {
+    "headers": {
+     "Black": "Bot",
+     "Date": "2026.12.16",
+     "Event": "Open Chess game",
+     "Result": "*",
+     "Round": "?",
+     "Site": "Open Chess",
+     "White": "Casey",
+     "WhiteElo": "1500"
+    },
+    "log": [
+     {
+      "call": "playMove({ from: \"e2\", to: \"e4\" })",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "history": ["e4"],
+      "result": "e4",
+      "sounds": ["/sounds/move.mp3"],
+      "step": "e4"
+     },
+     {
+      "call": "playMove({ from: \"e2\", to: \"e5\" })",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "history": ["e4"],
+      "result": null,
+      "sounds": ["/sounds/error.mp3"],
+      "step": "illegal"
+     },
+     {
+      "call": "playMove({ from: \"d7\", to: \"d5\" })",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "history": ["e4","d5"],
+      "result": "d5",
+      "sounds": [],
+      "step": "d5"
+     },
+     {
+      "call": "playMove({ from: \"e4\", to: \"d5\" })",
+      "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+      "history": ["e4","d5","exd5"],
+      "result": "exd5",
+      "sounds": ["/sounds/capture.mp3"],
+      "step": "capture exd5"
+     },
+     {
+      "call": "playMove({ from: \"d8\", to: \"d5\", comment: \"recapture\" })",
+      "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "history": ["e4","d5","exd5","Qxd5"],
+      "result": "Qxd5",
+      "sounds": [],
+      "step": "comment"
+     },
+     {
+      "call": "undoMove()",
+      "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+      "history": ["e4","d5","exd5"],
+      "result": null,
+      "sounds": [],
+      "step": "undo"
+     },
+     {
+      "call": "addMoves([\"Qxd5\", \"Nc3\", \"Qa5\"])",
+      "fen": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+      "history": ["e4","d5","exd5","Qxd5","Nc3","Qa5"],
+      "result": null,
+      "sounds": [],
+      "step": "addMoves"
+     },
+     {
+      "call": "goToMove(2, <current game>)",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "history": ["e4","d5"],
+      "result": null,
+      "sounds": [],
+      "step": "goToMove 2"
+     },
+     {
+      "call": "goToMove(99, <current game>)",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "history": ["e4","d5"],
+      "result": null,
+      "sounds": [],
+      "step": "goToMove out of range"
+     },
+     {
+      "call": "goToMove(-1, <current game>)",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "history": ["e4","d5"],
+      "result": null,
+      "sounds": [],
+      "step": "goToMove negative"
+     },
+     {
+      "call": "reset()",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [],
+      "result": null,
+      "sounds": [],
+      "step": "reset"
+     },
+     {
+      "call": "reset({ fen: \"8/8/4k3/8/8/4K3/8/7R w - - 0 1\", noHeaders: true })",
+      "fen": "8/8/4k3/8/8/4K3/8/7R w - - 0 1",
+      "history": [],
+      "result": null,
+      "sounds": [],
+      "step": "reset fen no headers"
+     },
+     {
+      "call": "reset({ white: { name: \"Casey\", rating: 1500 }, black: { name: \"Bot\" } })",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [],
+      "result": null,
+      "sounds": [],
+      "step": "reset with players"
+     }
+    ]
+   }
+  },
+  "gameDatabaseHook": {
+   "added chesscom-style-02": {
+    "id": 3,
+    "stored": {
+     "black": {"name":"?"},
+     "date": "????.??.??",
+     "deviceId": "33333333-3333-4333-8333-333333333333",
+     "event": "?",
+     "id": 3,
+     "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.11.02\"]\n[Round \"-\"]\n[White \"Knight_Errant9\"]\n[Black \"Casey_Rook\"]\n[Result \"1-0\"]\n[WhiteElo \"947\"]\n[BlackElo \"902\"]\n[TimeControl \"180+2\"]\n[Termination \"Knight_Errant9 won by resignation\"]\n[Link \"https://www.chess.com/game/live/910000000001\"]\n\n1. e3 { [%clk 0:09:47] } 1... d6 { [%clk 0:09:48] } 2. Bb5+ { [%clk 0:09:39] }\n2... Nc6 { [%clk 0:09:42] } 3. Bxc6+ { [%clk 0:09:34] } 3... bxc6\n{ [%clk 0:09:35] } 4. d3 { [%clk 0:09:28] } 4... g6 { [%clk 0:09:29] } 5. Bd2\n{ [%clk 0:09:20] } 5... Bf5 { [%clk 0:09:21] } 6. b3 { [%clk 0:09:11] } 6... Nf6\n{ [%clk 0:09:13] } 7. Qg4 { [%clk 0:09:05] } 7... Nxg4 { [%clk 0:09:06] } 8. Bb4\n{ [%clk 0:08:58] } 8... Nxh2 { [%clk 0:08:58] } 9. Kd2 { [%clk 0:08:51] }\n9... Bg7 { [%clk 0:08:51] } 10. f3 { [%clk 0:08:46] } 10... Bc3+\n{ [%clk 0:08:47] } 11. Kc1 { [%clk 0:08:38] } 11... f6 { [%clk 0:08:39] }\n12. Na3 { [%clk 0:08:29] } 12... e6 { [%clk 0:08:31] } 13. d4 { [%clk 0:08:26] }\n13... Rc8 { [%clk 0:08:25] } 14. Bxc3 { [%clk 0:08:19] } 14... Nxf3\n{ [%clk 0:08:16] } 15. Kb2 { [%clk 0:08:10] } 15... Nxg1 { [%clk 0:08:10] }\n16. Raxg1 { [%clk 0:08:05] } 16... Ra8 { [%clk 0:08:04] } 17. Rxh7\n{ [%clk 0:07:55] } 17... Rxh7 { [%clk 0:07:55] } 18. Nc4 { [%clk 0:07:51] }\n18... Bxc2 { [%clk 0:07:47] } 19. Rb1 { [%clk 0:07:44] } 19... Bxb3\n{ [%clk 0:07:44] } 20. Nxd6+ { [%clk 0:07:33] } 20... cxd6 { [%clk 0:07:36] }\n21. g3 { [%clk 0:07:27] } 21... Kd7 { [%clk 0:07:26] } 22. Kxb3\n{ [%clk 0:07:20] } 22... Rb8+ { [%clk 0:07:23] } 23. Ka4 { [%clk 0:07:12] }\n23... Ke8 { [%clk 0:07:15] } 24. Rb6 { [%clk 0:07:09] } 24... Qxb6\n{ [%clk 0:07:07] } 25. Be1 { [%clk 0:07:00] } 25... Kd8 { [%clk 0:06:58] }\n26. Bf2 { [%clk 0:06:55] } 26... Qxd4+ { [%clk 0:06:53] } 27. Ka5\n{ [%clk 0:06:48] } 27... Ra8 { [%clk 0:06:48] } 28. e4 { [%clk 0:06:37] }\n28... Qa4+ { [%clk 0:06:41] } 29. Kxa4 { [%clk 0:06:31] } 29... a6\n{ [%clk 0:06:34] } 30. Bg1 { [%clk 0:06:25] } 30... a5 { [%clk 0:06:27] }\n31. Bb6+ { [%clk 0:06:16] } 31... Kc8 { [%clk 0:06:20] } 32. Bxa5\n{ [%clk 0:06:09] } 32... Kb7 { [%clk 0:06:13] } 33. a3 { [%clk 0:06:02] }\n33... Re7 { [%clk 0:06:05] } 34. Kb4 { [%clk 0:05:56] } 34... Kc8\n{ [%clk 0:05:55] } 35. g4 { [%clk 0:05:50] } 35... Rxa5 { [%clk 0:05:50] }\n36. g5 { [%clk 0:05:41] } 36... Rc7 { [%clk 0:05:41] } 1-0\n",
+     "result": "*",
+     "round": "?",
+     "site": "?",
+     "uid": "00000000-0000-4000-8000-000000000003",
+     "updatedAt": "2026-12-16T11:00:00.000Z",
+     "white": {"name":"?"}
+    }
+   },
+   "added tree-deep-nested": {
+    "id": 1,
+    "stored": {
+     "black": {"name":"?"},
+     "date": "????.??.??",
+     "deviceId": "33333333-3333-4333-8333-333333333333",
+     "event": "?",
+     "id": 1,
+     "pgn": "[Event \"Deep nesting, no move numbers\"]\n[Result \"*\"]\n\n1. e4 e5 2. Nf3 (2. Nc3 Nf6 (2... Nc6 3. Bc4 (3. f4 exf4 (3... Bc5 4. fxe5\n(4. Nf3 d6 (4... d5 5. exd5 (5. fxe5 dxe4 (5... Nxe5)))) 4... Nxe5) 4. Nf3)\n3... Bc5) 3. f4) 2... Nc6! 3. Bb5 a6 { Morphy defence } 4. Ba4 Nf6 5. O-O Be7 *\n",
+     "result": "*",
+     "round": "?",
+     "site": "?",
+     "uid": "00000000-0000-4000-8000-000000000001",
+     "updatedAt": "2026-12-16T11:00:00.000Z",
+     "white": {"name":"?"}
+    }
+   },
+   "added tree-opera-annotated": {
+    "id": 2,
+    "stored": {
+     "black": {"name":"?"},
+     "date": "????.??.??",
+     "deviceId": "33333333-3333-4333-8333-333333333333",
+     "event": "?",
+     "id": 2,
+     "pgn": "[Event \"Paris\"]\n[Site \"Paris FRA\"]\n[Date \"1858.??.??\"]\n[Round \"?\"]\n[White \"Paul Morphy\"]\n[Black \"Duke Karl / Count Isouard\"]\n[Result \"1-0\"]\n[ECO \"C41\"]\n[Annotator \"Fixture\"]\n\n{ The Opera Game, played during a performance of The Barber of Seville. } 1. e4\ne5 2. Nf3 d6 { Philidor Defence. } 3. d4 Bg4?!\n{ A dubious line that\ngives up the bishop pair. } (3... exd4\n{ is the main line. } 4. Nxd4 (4. Qxd4 Nc6 5. Bb5 Bd7) 4... Nf6 5. Nc3 Be7)\n(3... Nf6 4. dxe5 Nxe4 5. Qd5 (5. Bc4!? c6) 5... Nc5) 4. dxe5 Bxf3 (4... dxe5\n5. Qxd8+ Kxd8 6. Nxe5 { White wins a pawn. }) 5. Qxf3 dxe5 6. Bc4\n{ Threatening mate on f7. } 6... Nf6 7. Qb3 Qe7 (7... Qd7 8. Qxb7 Qc6 9. Bb5\n{ wins the queen. } (9. Qxa8? Qxc4 10. Qxb8+ Ke7 { Black has\ncounterplay. }))\n8. Nc3 c6 9. Bg5 b5?! (9... Qc7 { was better. }) 10. Nxb5! cxb5 11. Bxb5+ Nbd7\n12. O-O-O Rd8 13. Rxd7! Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 (15... Qxd7 16. Qb8+ Ke7\n17. Qxe5+ { also wins. }) 16. Qb8+!! Nxb8 17. Rd8# 1-0\n",
+     "result": "*",
+     "round": "?",
+     "site": "?",
+     "uid": "00000000-0000-4000-8000-000000000002",
+     "updatedAt": "2026-12-16T11:00:00.000Z",
+     "white": {"name":"?"}
+    }
+   },
+   "addedWithBrokenPgn": {
+    "black": {"name":"?"},
+    "date": "????.??.??",
+    "deviceId": "33333333-3333-4333-8333-333333333333",
+    "event": "?",
+    "id": 5,
+    "pgn": "[Event \"?\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n\n1. e4 *",
+    "result": "*",
+    "round": "?",
+    "site": "?",
+    "uid": "00000000-0000-4000-8000-000000000005",
+    "updatedAt": "2026-12-16T11:00:00.000Z",
+    "white": {"name":"?"}
+   },
+   "addedWithoutPgn": {
+    "black": {"name":"?"},
+    "date": "????.??.??",
+    "deviceId": "33333333-3333-4333-8333-333333333333",
+    "event": "?",
+    "id": 4,
+    "pgn": "[Event \"?\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n\n1. e4 *",
+    "result": "*",
+    "round": "?",
+    "site": "?",
+    "uid": "00000000-0000-4000-8000-000000000004",
+    "updatedAt": "2026-12-16T11:00:00.000Z",
+    "white": {"name":"?"}
+   },
+   "afterAdds": {
+    "gameFromUrl": null,
+    "games": [
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 1,
+      "pgnLength": 285,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000001",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 2,
+      "pgnLength": 953,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000002",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 3,
+      "pgnLength": 2309,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000003",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 4,
+      "pgnLength": 100,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000004",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 5,
+      "pgnLength": 100,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000005",
+      "white": {"name":"?"}
+     }
+    ],
+    "isReady": true
+   },
+   "afterDelete": {
+    "gameFromUrl": null,
+    "games": [
+     {
+      "black": {"name":"?"},
+      "hasEval": true,
+      "id": 1,
+      "pgnLength": 285,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000001",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 2,
+      "pgnLength": 953,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000002",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 4,
+      "pgnLength": 100,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000004",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 5,
+      "pgnLength": 100,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000005",
+      "white": {"name":"?"}
+     }
+    ],
+    "isReady": true
+   },
+   "consoleErrors": [],
+   "fromUrl": {
+    "gameFromUrl": {"id":2,"uid":"00000000-0000-4000-8000-000000000002"},
+    "games": [
+     {
+      "black": {"name":"?"},
+      "hasEval": true,
+      "id": 1,
+      "pgnLength": 285,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000001",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 2,
+      "pgnLength": 953,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000002",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 3,
+      "pgnLength": 2309,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000003",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 4,
+      "pgnLength": 100,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000004",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 5,
+      "pgnLength": 100,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000005",
+      "white": {"name":"?"}
+     }
+    ],
+    "isReady": true
+   },
+   "fromUrlMissing": {
+    "gameFromUrl": null,
+    "games": [
+     {
+      "black": {"name":"?"},
+      "hasEval": true,
+      "id": 1,
+      "pgnLength": 285,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000001",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 2,
+      "pgnLength": 953,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000002",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 3,
+      "pgnLength": 2309,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000003",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 4,
+      "pgnLength": 100,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000004",
+      "white": {"name":"?"}
+     },
+     {
+      "black": {"name":"?"},
+      "hasEval": false,
+      "id": 5,
+      "pgnLength": 100,
+      "result": "*",
+      "uid": "00000000-0000-4000-8000-000000000005",
+      "white": {"name":"?"}
+     }
+    ],
+    "isReady": true
+   },
+   "getMissing": null,
+   "initial": {"gameFromUrl":null,"games":[],"isReady":true}
+  },
+  "savedGames": {
+   "list": [
+    {
+     "evalUpdatedAt": "2026-12-16T10:00:12.000Z",
+     "id": 1,
+     "uid": "00000000-0000-4000-8000-000000000001",
+     "updatedAt": "2026-12-16T10:00:08.000Z"
+    },
+    {
+     "evalUpdatedAt": "2026-12-16T10:00:21.000Z",
+     "id": 2,
+     "uid": "00000000-0000-4000-8000-000000000002",
+     "updatedAt": "2026-12-16T10:00:16.000Z"
+    },
+    {
+     "evalUpdatedAt": "2026-12-16T10:00:30.000Z",
+     "id": 3,
+     "uid": "00000000-0000-4000-8000-000000000003",
+     "updatedAt": "2026-12-16T10:00:25.000Z"
+    }
+   ],
+   "saved": [
+    {
+     "game": "tree-opera-annotated",
+     "id": 1,
+     "stored": {
+      "black": {"name":"Duke Karl / Count Isouard"},
+      "date": "1858.??.??",
+      "deviceId": "22222222-2222-4222-8222-222222222222",
+      "eval": {
+       "accuracy": {"black":80,"white":90},
+       "positions": [{"lines":[{"cp":20,"depth":14,"multiPv":1,"pv":["e2e4"]}]}],
+       "settings": {"date":"2026-12-16T10:00:00.000Z","depth":14,"engine":"stockfish_18_lite","multiPv":3}
+      },
+      "evalUpdatedAt": "2026-12-16T10:00:12.000Z",
+      "event": "Paris",
+      "id": 1,
+      "pgn": "[Event \"Paris\"]\n[Site \"Paris FRA\"]\n[Date \"1858.??.??\"]\n[Round \"?\"]\n[White \"Paul Morphy\"]\n[Black \"Duke Karl / Count Isouard\"]\n[Result \"1-0\"]\n[ECO \"C41\"]\n[Annotator \"Fixture\"]\n\n{ The Opera Game, played during a performance of The Barber of Seville. } 1. e4\ne5 2. Nf3 d6 { Philidor Defence. } 3. d4 Bg4?!\n{ A dubious line that\ngives up the bishop pair. } (3... exd4\n{ is the main line. } 4. Nxd4 (4. Qxd4 Nc6 5. Bb5 Bd7) 4... Nf6 5. Nc3 Be7)\n(3... Nf6 4. dxe5 Nxe4 5. Qd5 (5. Bc4!? c6) 5... Nc5) 4. dxe5 Bxf3 (4... dxe5\n5. Qxd8+ Kxd8 6. Nxe5 { White wins a pawn. }) 5. Qxf3 dxe5 6. Bc4\n{ Threatening mate on f7. } 6... Nf6 7. Qb3 Qe7 (7... Qd7 8. Qxb7 Qc6 9. Bb5\n{ wins the queen. } (9. Qxa8? Qxc4 10. Qxb8+ Ke7 { Black has\ncounterplay. }))\n8. Nc3 c6 9. Bg5 b5?! (9... Qc7 { was better. }) 10. Nxb5! cxb5 11. Bxb5+ Nbd7\n12. O-O-O Rd8 13. Rxd7! Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 (15... Qxd7 16. Qb8+ Ke7\n17. Qxe5+ { also wins. }) 16. Qb8+!! Nxb8 17. Rd8# 1-0\n",
+      "result": "1-0",
+      "round": "?",
+      "site": "Paris FRA",
+      "uid": "00000000-0000-4000-8000-000000000001",
+      "updatedAt": "2026-12-16T10:00:08.000Z",
+      "white": {"name":"Paul Morphy"}
+     }
+    },
+    {
+     "game": "chesscom-style-02",
+     "id": 2,
+     "stored": {
+      "black": {"name":"Casey_Rook","rating":902},
+      "date": "2026.11.02",
+      "deviceId": "22222222-2222-4222-8222-222222222222",
+      "eval": {
+       "accuracy": {"black":80,"white":90},
+       "positions": [{"lines":[{"cp":20,"depth":14,"multiPv":1,"pv":["e2e4"]}]}],
+       "settings": {"date":"2026-12-16T10:00:00.000Z","depth":14,"engine":"stockfish_18_lite","multiPv":3}
+      },
+      "evalUpdatedAt": "2026-12-16T10:00:21.000Z",
+      "event": "Live Chess",
+      "id": 2,
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.11.02\"]\n[Round \"-\"]\n[White \"Knight_Errant9\"]\n[Black \"Casey_Rook\"]\n[Result \"1-0\"]\n[WhiteElo \"947\"]\n[BlackElo \"902\"]\n[TimeControl \"180+2\"]\n[Termination \"Knight_Errant9 won by resignation\"]\n[Link \"https://www.chess.com/game/live/910000000001\"]\n\n1. e3 { [%clk 0:09:47] } 1... d6 { [%clk 0:09:48] } 2. Bb5+ { [%clk 0:09:39] }\n2... Nc6 { [%clk 0:09:42] } 3. Bxc6+ { [%clk 0:09:34] } 3... bxc6\n{ [%clk 0:09:35] } 4. d3 { [%clk 0:09:28] } 4... g6 { [%clk 0:09:29] } 5. Bd2\n{ [%clk 0:09:20] } 5... Bf5 { [%clk 0:09:21] } 6. b3 { [%clk 0:09:11] } 6... Nf6\n{ [%clk 0:09:13] } 7. Qg4 { [%clk 0:09:05] } 7... Nxg4 { [%clk 0:09:06] } 8. Bb4\n{ [%clk 0:08:58] } 8... Nxh2 { [%clk 0:08:58] } 9. Kd2 { [%clk 0:08:51] }\n9... Bg7 { [%clk 0:08:51] } 10. f3 { [%clk 0:08:46] } 10... Bc3+\n{ [%clk 0:08:47] } 11. Kc1 { [%clk 0:08:38] } 11... f6 { [%clk 0:08:39] }\n12. Na3 { [%clk 0:08:29] } 12... e6 { [%clk 0:08:31] } 13. d4 { [%clk 0:08:26] }\n13... Rc8 { [%clk 0:08:25] } 14. Bxc3 { [%clk 0:08:19] } 14... Nxf3\n{ [%clk 0:08:16] } 15. Kb2 { [%clk 0:08:10] } 15... Nxg1 { [%clk 0:08:10] }\n16. Raxg1 { [%clk 0:08:05] } 16... Ra8 { [%clk 0:08:04] } 17. Rxh7\n{ [%clk 0:07:55] } 17... Rxh7 { [%clk 0:07:55] } 18. Nc4 { [%clk 0:07:51] }\n18... Bxc2 { [%clk 0:07:47] } 19. Rb1 { [%clk 0:07:44] } 19... Bxb3\n{ [%clk 0:07:44] } 20. Nxd6+ { [%clk 0:07:33] } 20... cxd6 { [%clk 0:07:36] }\n21. g3 { [%clk 0:07:27] } 21... Kd7 { [%clk 0:07:26] } 22. Kxb3\n{ [%clk 0:07:20] } 22... Rb8+ { [%clk 0:07:23] } 23. Ka4 { [%clk 0:07:12] }\n23... Ke8 { [%clk 0:07:15] } 24. Rb6 { [%clk 0:07:09] } 24... Qxb6\n{ [%clk 0:07:07] } 25. Be1 { [%clk 0:07:00] } 25... Kd8 { [%clk 0:06:58] }\n26. Bf2 { [%clk 0:06:55] } 26... Qxd4+ { [%clk 0:06:53] } 27. Ka5\n{ [%clk 0:06:48] } 27... Ra8 { [%clk 0:06:48] } 28. e4 { [%clk 0:06:37] }\n28... Qa4+ { [%clk 0:06:41] } 29. Kxa4 { [%clk 0:06:31] } 29... a6\n{ [%clk 0:06:34] } 30. Bg1 { [%clk 0:06:25] } 30... a5 { [%clk 0:06:27] }\n31. Bb6+ { [%clk 0:06:16] } 31... Kc8 { [%clk 0:06:20] } 32. Bxa5\n{ [%clk 0:06:09] } 32... Kb7 { [%clk 0:06:13] } 33. a3 { [%clk 0:06:02] }\n33... Re7 { [%clk 0:06:05] } 34. Kb4 { [%clk 0:05:56] } 34... Kc8\n{ [%clk 0:05:55] } 35. g4 { [%clk 0:05:50] } 35... Rxa5 { [%clk 0:05:50] }\n36. g5 { [%clk 0:05:41] } 36... Rc7 { [%clk 0:05:41] } 1-0\n",
+      "result": "1-0",
+      "round": "-",
+      "site": "Chess.com",
+      "termination": "Knight_Errant9 won by resignation",
+      "timeControl": "180+2",
+      "uid": "00000000-0000-4000-8000-000000000002",
+      "updatedAt": "2026-12-16T10:00:16.000Z",
+      "white": {"name":"Knight_Errant9","rating":947}
+     }
+    },
+    {
+     "game": "daro-1200-s2",
+     "id": 3,
+     "stored": {
+      "black": {"name":"Daro 1200"},
+      "date": "2026.12.16",
+      "deviceId": "22222222-2222-4222-8222-222222222222",
+      "eval": {
+       "accuracy": {"black":80,"white":90},
+       "positions": [{"lines":[{"cp":20,"depth":14,"multiPv":1,"pv":["e2e4"]}]}],
+       "settings": {"date":"2026-12-16T10:00:00.000Z","depth":14,"engine":"stockfish_18_lite","multiPv":3}
+      },
+      "evalUpdatedAt": "2026-12-16T10:00:30.000Z",
+      "event": "Daro self-play",
+      "id": 3,
+      "pgn": "[Event \"Daro self-play\"]\n[Site \"Chess.daro parity fixture\"]\n[Date \"2026.12.16\"]\n[Round \"?\"]\n[White \"Daro 1200\"]\n[Black \"Daro 1200\"]\n[Result \"0-1\"]\n\n1. e3 Nc6 2. Bd3 d5 3. Nf3 e5 4. Bb5 Bd6 5. O-O Be6 6. d4 e4 7. Bxc6+ bxc6\n8. Nfd2 Qh4 9. a3 Qxh2# 0-1\n",
+      "result": "0-1",
+      "round": "?",
+      "site": "Chess.daro parity fixture",
+      "uid": "00000000-0000-4000-8000-000000000003",
+      "updatedAt": "2026-12-16T10:00:25.000Z",
+      "white": {"name":"Daro 1200"}
+     }
+    }
+   ]
+  },
+  "surface": {
+   "src/hooks/useChessActions.ts": [
+    {
+     "kind": "type",
+     "members": ["black?: Player","fen?: string","noHeaders?: boolean","white?: Player"],
+     "name": "resetGameParams"
+    },
+    {
+     "kind": "value",
+     "name": "useChessActions",
+     "signatures": [
+      {
+       "params": [
+        ["debugLabel?: string","debugPrivate?: boolean","onMount?: (S) => void | OnUnmount","read: (Getter, { readonly signal: AbortSignal; readonly setSelf: SetAtom<[SetStateAction<Chess>], void>; }) => Chess","toString: () => string","unstable_is?: (Atom<unknown>) => boolean","write: (Getter, Setter, ...[SetStateAction<Chess>]) => void"]
+       ],
+       "returns": "{ setPgn: (pgn: string) => void; reset: (params?: resetGameParams | undefined) => void; playMove: (params: { from: string; to: string; promotion?: string | undefined; comment?: string | undefined; }) => Move | null; undoMove: () => void; goToMove: (moveIdx: number, fullGame: Chess) => void; resetToStartingPosition: (pgn?: string | undefined) => void; addMoves: (moves: Array<string>) => void; }"
+      }
+     ]
+    }
+   ],
+   "src/hooks/useGameDatabase.ts": [
+    {
+     "kind": "value",
+     "name": "useGameDatabase",
+     "signatures": [
+      {
+       "params": ["?boolean | undefined"],
+       "returns": "{ addGame: (game: Chess, pgn?: string | undefined) => Promise<number>; setGameEval: (gameId: number, evaluation: GameEval) => Promise<void>; getGame: (gameId: number) => Promise<StoredGame | undefined>; deleteGame: (gameId: number) => Promise<void>; games: Array<StoredGame>; isReady: boolean; gameFromUrl: StoredGame | undefined; }"
+      }
+     ]
+    }
+   ],
+   "src/sections/analysis/hooks/useCurrentPosition.ts": [
+    {
+     "kind": "value",
+     "name": "useCurrentPosition",
+     "signatures": [
+      {
+       "params": [
+        ["evaluateGame: (EvaluateGameParams) => Promise<GameEval>","evaluatePositionWithUpdate: (EvaluatePositionWithUpdateParams) => Promise<PositionEval>","getEngineNextMove: (string, number, number | undefined?, { moveTimeMs?: number | undefined; moves?: Array<string> | undefined; } | undefined?) => Promise<string | undefined>","getIsReady: () => boolean","name: EngineName","shutdown: () => void","stopAllCurrentJobs: () => Promise<void>"]
+       ],
+       "returns": "CurrentPosition"
+      }
+     ]
+    }
+   ],
+   "src/sections/analysis/panelHeader/analyzeButton.tsx": [{"kind":"value","name":"default","signatures":[{"params":[],"returns":"element"}]}],
+   "src/sections/analysis/states.ts": [
+    {
+     "kind": "value",
+     "name": "attachReviewAtom",
+     "type": "WritableAtom<null, [review: { gameEval: GameEval; rootFen: string; key: string; }], boolean> & WithInitialValue<null>"
+    },
+    {
+     "kind": "value",
+     "name": "boardAtom",
+     "type": "WritableAtom<Chess, [action: SetStateAction<Chess>], void>"
+    },
+    {
+     "kind": "value",
+     "name": "boardOrientationAtom",
+     "type": "PrimitiveAtom<boolean> & WithInitialValue<boolean>"
+    },
+    {
+     "kind": "value",
+     "name": "commentEditorAtom",
+     "type": "PrimitiveAtom<string | undefined> & WithInitialValue<string | undefined>"
+    },
+    {"kind":"value","name":"currentNodeAtom","type":"Atom<TreeNode>"},
+    {
+     "kind": "value",
+     "name": "currentPositionAtom",
+     "type": "PrimitiveAtom<CurrentPosition> & WithInitialValue<CurrentPosition>"
+    },
+    {"kind":"value","name":"cursorAtom","type":"PrimitiveAtom<string> & WithInitialValue<string>"},
+    {
+     "kind": "value",
+     "name": "editTreeAtom",
+     "type": "WritableAtom<null, [edit: { tree: GameTree; nodeId?: string | undefined; message?: string | undefined; undoable?: boolean | undefined; }], void> & WithInitialValue<null>"
+    },
+    {"kind":"value","name":"engineDepthAtom","type":"PrimitiveAtom<number> & WithInitialValue<number>"},
+    {
+     "kind": "value",
+     "name": "engineMultiPvAtom",
+     "type": "PrimitiveAtom<number> & WithInitialValue<number>"
+    },
+    {
+     "kind": "value",
+     "name": "engineNameAtom",
+     "type": "PrimitiveAtom<EngineName> & WithInitialValue<EngineName>"
+    },
+    {
+     "kind": "value",
+     "name": "engineWorkersNbAtom",
+     "storage": "key \"engineWorkersNb\", default (expression)",
+     "type": "WritableAtom<number, [SetStateActionWithReset<number>], void>"
+    },
+    {
+     "kind": "value",
+     "name": "evaluationProgressAtom",
+     "type": "PrimitiveAtom<number> & WithInitialValue<number>"
+    },
+    {
+     "kind": "value",
+     "name": "gameAtom",
+     "type": "WritableAtom<Chess, [action: SetStateAction<Chess>], void>"
+    },
+    {
+     "kind": "value",
+     "name": "gameEvalAtom",
+     "type": "PrimitiveAtom<GameEval | undefined> & WithInitialValue<GameEval | undefined>"
+    },
+    {"kind":"value","name":"gameLoadedAtom","type":"PrimitiveAtom<boolean> & WithInitialValue<boolean>"},
+    {
+     "kind": "value",
+     "name": "loadTreeAtom",
+     "type": "WritableAtom<null, [params: { tree: GameTree; nodeId?: string | undefined; gameEval?: GameEval | undefined; }], void> & WithInitialValue<null>"
+    },
+    {"kind":"value","name":"mainLineEndAtom","type":"Atom<string>"},
+    {
+     "kind": "value",
+     "name": "markReviewedAtom",
+     "type": "WritableAtom<null, [], void> & WithInitialValue<null>"
+    },
+    {
+     "kind": "value",
+     "name": "reviewRequestedAtom",
+     "type": "PrimitiveAtom<boolean> & WithInitialValue<boolean>"
+    },
+    {
+     "kind": "value",
+     "name": "reviewedLineAtom",
+     "type": "PrimitiveAtom<{ rootFen: string; key: string; } | undefined> & WithInitialValue<{ rootFen: string; key: string; } | undefined>"
+    },
+    {
+     "kind": "value",
+     "name": "savedEvalsAtom",
+     "type": "PrimitiveAtom<SavedEvals> & WithInitialValue<SavedEvals>"
+    },
+    {
+     "kind": "value",
+     "name": "setTreeAtom",
+     "type": "WritableAtom<null, [update: { tree: GameTree; nodeId?: string | undefined; }], void> & WithInitialValue<null>"
+    },
+    {
+     "kind": "value",
+     "name": "showBestMoveArrowAtom",
+     "type": "PrimitiveAtom<boolean> & WithInitialValue<boolean>"
+    },
+    {
+     "kind": "value",
+     "name": "showPlayerMoveIconAtom",
+     "type": "PrimitiveAtom<boolean> & WithInitialValue<boolean>"
+    },
+    {"kind":"value","name":"treeAtom","type":"PrimitiveAtom<GameTree> & WithInitialValue<GameTree>"},
+    {
+     "kind": "value",
+     "name": "treeNoticeAtom",
+     "type": "PrimitiveAtom<{ message: string; undo?: TreeSnapshot | undefined; } | undefined> & WithInitialValue<{ message: string; undo?: TreeSnapshot | undefined; } | undefined>"
+    },
+    {
+     "kind": "value",
+     "name": "undoTreeEditAtom",
+     "type": "WritableAtom<null, [], void> & WithInitialValue<null>"
+    }
+   ]
+  }
+ },
+ "fixturesHash": "8cbaccd71848facba7b19c7f08d107b06c5a5247deda3210f7a501a147a95827",
+ "item": "a09",
+ "recordedAt": "c27ca7a",
+ "sourceHash": "6f75e51cfd974d4f1e351d181d35c001a1a1799d71c075eb7e569d8cbf6dee5c"
+}

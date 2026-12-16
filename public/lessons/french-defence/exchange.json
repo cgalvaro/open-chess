@@ -1,0 +1,213 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "french-defence.exchange",
+  "courseId": "french-defence",
+  "title": "The Exchange Variation: 3.exd5",
+  "goal": "Learn what to do when White swaps on d5. The pawns become symmetrical and your c8 bishop is free. You will develop quickly, castle, and avoid placing your queen on the open e-file.",
+  "side": "black",
+  "startFen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Develop and castle",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "White swaps pawns."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3P4/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "exd5",
+          "uci": "e6d5",
+          "text": "Take back with the pawn. Your c8 bishop is now free: no pawn on e6 blocks it any more.",
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "g4"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/8/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/8/3p4/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop the knight to its best square.",
+          "alternatives": [
+            {
+              "san": "Bd6",
+              "uci": "f8d6",
+              "note": "4...Bd6 first is just as good."
+            },
+            {
+              "san": "Nc6",
+              "uci": "b8c6",
+              "note": "4...Nc6 is also fine."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
+          "side": "black",
+          "san": "Bd6",
+          "uci": "f8d6",
+          "text": "Develop the bishop to an active square and get ready to castle.",
+          "alternatives": [
+            {
+              "san": "c5",
+              "uci": "c7c5",
+              "note": "5...c5, for a more open game, is also good."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp2ppp/3b1n2/3p4/3P4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 4 6",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "rnbqk2r/ppp2ppp/3b1n2/3p4/3P4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 5 6",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle too. With the e-file open, the king must leave the middle fast.",
+          "mistakes": [
+            {
+              "san": "Qe7",
+              "uci": "d8e7",
+              "why": "The queen stands on the open e-file in front of your king. Re1 pins it: if it moves, your king is in check.",
+              "refutation": [
+                {
+                  "san": "Re1",
+                  "uci": "f1e1"
+                },
+                {
+                  "san": "Be6",
+                  "uci": "c8e6"
+                },
+                {
+                  "san": "c4",
+                  "uci": "c2c4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/ppp2ppp/3b1n2/3p4/3P4/3B1N2/PPP2PPP/RNBQ1RK1 w - - 6 7",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "White pins your f6 knight to the queen."
+        },
+        {
+          "fen": "rnbq1rk1/ppp2ppp/3b1n2/3p2B1/3P4/3B1N2/PPP2PPP/RN1Q1RK1 b - - 7 7",
+          "side": "black",
+          "san": "Bg4",
+          "uci": "c8g4",
+          "text": "Do the same: pin the f3 knight. Your bishop is active, not bad, in this structure.",
+          "squares": [
+            {
+              "square": "f3",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Be6",
+              "uci": "c8e6",
+              "note": "7...Be6 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/ppp2ppp/3b1n2/3p2B1/3P2b1/3B1N2/PPP2PPP/RN1Q1RK1 w - - 8 8",
+          "side": "white",
+          "san": "Nbd2",
+          "uci": "b1d2",
+          "text": "White develops."
+        },
+        {
+          "fen": "rn1q1rk1/ppp2ppp/3b1n2/3p2B1/3P2b1/3B1N2/PPPN1PPP/R2Q1RK1 b - - 9 8",
+          "side": "black",
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "text": "Develop the last minor piece. It also guards the f6 knight.",
+          "squares": [
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "c5",
+              "uci": "c7c5",
+              "note": "8...c5 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r2q1rk1/pppn1ppp/3b1n2/3p2B1/3P2b1/3B1N2/PPPN1PPP/R2Q1RK1 w - - 10 9",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "White supports d4."
+        },
+        {
+          "fen": "r2q1rk1/pppn1ppp/3b1n2/3p2B1/3P2b1/2PB1N2/PP1N1PPP/R2Q1RK1 b - - 0 9",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Support d5 the same way. The game is equal. Plan: Qc7, rooks to e8 and the open e-file.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "h6",
+              "uci": "h7h6",
+              "note": "9...h6, asking the g5 bishop, is also good."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "After 3.exd5 exd5, your c8 bishop is free: develop it actively.",
+    "Castle quickly: the e-file is open.",
+    "Do not put your queen on e7 in front of your king: Re1 pins it."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "French_Defense",
+    "French_Defense_Exchange_Variation"
+  ]
+}

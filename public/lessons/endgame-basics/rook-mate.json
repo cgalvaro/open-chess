@@ -1,0 +1,178 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "endgame-basics.rook-mate",
+  "courseId": "endgame-basics",
+  "title": "King and rook against king",
+  "goal": "Learn to mate with king and rook. You cut the king off on the edge with the rook, bring your king opposite it, and give check along the edge.",
+  "side": "white",
+  "startFen": "4k3/8/8/4K3/8/8/8/7R w - - 0 1",
+  "lines": [
+    {
+      "id": "edge",
+      "title": "King opposite, then check",
+      "steps": [
+        {
+          "fen": "4k3/8/8/4K3/8/8/8/7R w - - 0 1",
+          "side": "white",
+          "san": "Ke6",
+          "uci": "e5e6",
+          "text": "Put your king opposite the black king. This is called the opposition: the kings face each other with one square between.",
+          "squares": [
+            {
+              "square": "e7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "4k3/8/4K3/8/8/8/8/7R b - - 1 1",
+          "side": "black",
+          "san": "Kf8",
+          "uci": "e8f8",
+          "text": "The king steps aside."
+        },
+        {
+          "fen": "5k2/8/4K3/8/8/8/8/7R w - - 2 2",
+          "side": "white",
+          "san": "Rg1",
+          "uci": "h1g1",
+          "text": "A quiet rook move. It takes the g-file away, so the king must step back in front of your king.",
+          "squares": [
+            {
+              "square": "g8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "5k2/8/4K3/8/8/8/8/6R1 b - - 3 2",
+          "side": "black",
+          "san": "Ke8",
+          "uci": "f8e8",
+          "text": "The only move."
+        },
+        {
+          "fen": "4k3/8/4K3/8/8/8/8/6R1 w - - 4 3",
+          "side": "white",
+          "san": "Rg8#",
+          "uci": "g1g8",
+          "text": "Checkmate! The rook checks along the 8th rank and your king covers d7, e7 and f7."
+        }
+      ]
+    },
+    {
+      "id": "cut-off",
+      "title": "Cut off, then walk the king",
+      "startFen": "8/4k3/8/4K3/8/8/8/7R w - - 0 1",
+      "steps": [
+        {
+          "fen": "8/4k3/8/4K3/8/8/8/7R w - - 0 1",
+          "side": "white",
+          "san": "Rh7+",
+          "uci": "h1h7",
+          "text": "Check and push the king to the 8th rank. Now the rook keeps it there.",
+          "squares": [
+            {
+              "square": "a7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "8/4k2R/8/4K3/8/8/8/8 b - - 1 1",
+          "side": "black",
+          "san": "Kf8",
+          "uci": "e7f8",
+          "text": "The king goes to the edge."
+        },
+        {
+          "fen": "5k2/7R/8/4K3/8/8/8/8 w - - 2 2",
+          "side": "white",
+          "san": "Ra7",
+          "uci": "h7a7",
+          "text": "Move the rook far away from the king, but stay on the 7th rank so the king cannot come back."
+        },
+        {
+          "fen": "5k2/R7/8/4K3/8/8/8/8 b - - 3 2",
+          "side": "black",
+          "san": "Ke8",
+          "uci": "f8e8",
+          "text": "The king walks along the edge."
+        },
+        {
+          "fen": "4k3/R7/8/4K3/8/8/8/8 w - - 4 3",
+          "side": "white",
+          "san": "Kd6",
+          "uci": "e5d6",
+          "text": "Bring your king up."
+        },
+        {
+          "fen": "4k3/R7/3K4/8/8/8/8/8 b - - 5 3",
+          "side": "black",
+          "san": "Kf8",
+          "uci": "e8f8",
+          "text": "The king runs the other way."
+        },
+        {
+          "fen": "5k2/R7/3K4/8/8/8/8/8 w - - 6 4",
+          "side": "white",
+          "san": "Ke6",
+          "uci": "d6e6",
+          "text": "Follow it, one square in front."
+        },
+        {
+          "fen": "5k2/R7/4K3/8/8/8/8/8 b - - 7 4",
+          "side": "black",
+          "san": "Kg8",
+          "uci": "f8g8",
+          "text": "The king keeps running."
+        },
+        {
+          "fen": "6k1/R7/4K3/8/8/8/8/8 w - - 8 5",
+          "side": "white",
+          "san": "Kf6",
+          "uci": "e6f6",
+          "text": "Follow."
+        },
+        {
+          "fen": "6k1/R7/5K2/8/8/8/8/8 b - - 9 5",
+          "side": "black",
+          "san": "Kh8",
+          "uci": "g8h8",
+          "text": "The king reaches the corner."
+        },
+        {
+          "fen": "7k/R7/5K2/8/8/8/8/8 w - - 10 6",
+          "side": "white",
+          "san": "Kg6",
+          "uci": "f6g6",
+          "text": "Step in front of the king. It has only g8 left."
+        },
+        {
+          "fen": "7k/R7/6K1/8/8/8/8/8 b - - 11 6",
+          "side": "black",
+          "san": "Kg8",
+          "uci": "h8g8",
+          "text": "The only move."
+        },
+        {
+          "fen": "6k1/R7/6K1/8/8/8/8/8 w - - 12 7",
+          "side": "white",
+          "san": "Ra8#",
+          "uci": "a7a8",
+          "text": "Checkmate! The rook checks along the 8th rank, and your king on g6 covers f7, g7 and h7."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Cut the king off on the edge with the rook.",
+    "Bring your king opposite the black king, then check along the edge.",
+    "If the king attacks your rook, move the rook far away on the same line."
+  ],
+  "recall": [
+    "edge",
+    "cut-off"
+  ]
+}

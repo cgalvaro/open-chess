@@ -1,0 +1,176 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "caro-kann.advance",
+  "courseId": "caro-kann",
+  "title": "The Advance: 3.e5",
+  "goal": "Learn what to do when White pushes 3.e5. You bring the bishop to f5, then attack the d4 pawn with ...c5 and ...Nc6, like in the French but with a better bishop.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Bf5, e6 and ...c5",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "White pushes past and takes space."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "Bf5",
+          "uci": "c8f5",
+          "text": "Bring the bishop out first, before ...e6 locks it in.",
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "f5"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Bg4",
+              "uci": "c8g4",
+              "why": "Nothing guards the g4 bishop. The queen on d1 takes it through e2 and f3.",
+              "refutation": [
+                {
+                  "san": "Qxg4",
+                  "uci": "d1g4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 4",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "Now ...e6. It supports d5 and opens the f8 bishop. Your light bishop is outside the chain, so it is a good piece."
+        },
+        {
+          "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+          "side": "white",
+          "san": "Be2",
+          "uci": "f1e2",
+          "text": "White develops and prepares to castle."
+        },
+        {
+          "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 5",
+          "side": "black",
+          "san": "c5",
+          "uci": "c6c5",
+          "text": "Hit d4, the base of White's pawn chain. You spend a second move with the c-pawn, but now it attacks.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rn1qkbnr/pp3ppp/4p3/2ppPb2/3P4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 6",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "rn1qkbnr/pp3ppp/4p3/2ppPb2/3P4/5N2/PPP1BPPP/RNBQ1RK1 b kq - 1 6",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Add a second attacker on d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/pp3ppp/2n1p3/2ppPb2/3P4/5N2/PPP1BPPP/RNBQ1RK1 w kq - 2 7",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "White defends d4 with a pawn."
+        },
+        {
+          "fen": "r2qkbnr/pp3ppp/2n1p3/2ppPb2/3P4/2P2N2/PP2BPPP/RNBQ1RK1 b kq - 0 7",
+          "side": "black",
+          "san": "cxd4",
+          "uci": "c5d4",
+          "text": "Trade pawns. The c-file opens for your rook.",
+          "alternatives": [
+            {
+              "san": "Bg4",
+              "uci": "f5g4",
+              "note": "Pinning the f3 knight with Bg4 first is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/pp3ppp/2n1p3/3pPb2/3p4/2P2N2/PP2BPPP/RNBQ1RK1 w kq - 0 8",
+          "side": "white",
+          "san": "cxd4",
+          "uci": "c3d4",
+          "text": "White takes back."
+        },
+        {
+          "fen": "r2qkbnr/pp3ppp/2n1p3/3pPb2/3P4/5N2/PP2BPPP/RNBQ1RK1 b kq - 0 8",
+          "side": "black",
+          "san": "Nge7",
+          "uci": "g8e7",
+          "text": "The knight heads for f5 or c8 and b6. From e7 it does not block your f5 bishop."
+        },
+        {
+          "fen": "r2qkb1r/pp2nppp/2n1p3/3pPb2/3P4/5N2/PP2BPPP/RNBQ1RK1 w kq - 1 9",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White develops."
+        },
+        {
+          "fen": "r2qkb1r/pp2nppp/2n1p3/3pPb2/3P4/2N2N2/PP2BPPP/R1BQ1RK1 b kq - 2 9",
+          "side": "black",
+          "san": "Bg4",
+          "uci": "f5g4",
+          "text": "Pin the f3 knight, a key defender of d4. Plan: Nf5 and Qb6 to pile up on d4. The game is equal.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            },
+            {
+              "square": "f3",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against 3.e5, bishop to f5 first, then ...e6.",
+    "Attack the base of the chain with ...c5 and ...Nc6.",
+    "Pin or trade the pieces that defend d4."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Caro-Kann_Defense",
+    "Caro-Kann_Defense_Advance_Variation"
+  ]
+}

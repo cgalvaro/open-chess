@@ -1,0 +1,206 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "queens-gambit.accepted",
+  "courseId": "queens-gambit",
+  "title": "Accepted: win the pawn back",
+  "goal": "Learn what to do when Black takes the c-pawn with 2...dxc4. You open the way for your bishop with e3, take the pawn back on c4, castle, and stop b5 with a4 so your bishop stays active.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "e3 and Bxc4",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "Take the centre with the queen's pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Black answers with a pawn."
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "c4",
+          "uci": "c2c4",
+          "text": "Attack d5 with the c-pawn.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "dxc4",
+          "uci": "d5c4",
+          "text": "The Queen's Gambit Accepted: Black takes the pawn."
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "e3",
+          "uci": "e2e3",
+          "text": "Open the line of your bishop on f1. It will take on c4 next move.",
+          "arrows": [
+            {
+              "from": "f1",
+              "to": "c4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "c4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "e4",
+              "uci": "e2e4",
+              "note": "Taking the centre with e4 is also good."
+            },
+            {
+              "san": "Nf3",
+              "uci": "g1f3",
+              "note": "Nf3 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops."
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/5n2/8/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq - 1 4",
+          "side": "white",
+          "san": "Bxc4",
+          "uci": "f1c4",
+          "text": "Win the pawn back. Material is equal and your bishop is active.",
+          "squares": [
+            {
+              "square": "c4",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/5n2/8/2BP4/4P3/PP3PPP/RNBQK1NR b KQkq - 0 4",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "Black opens the way for the bishop on f8."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/8/2BP4/4P3/PP3PPP/RNBQK1NR w KQkq - 0 5",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop the knight. It guards d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/8/2BP4/4PN2/PP3PPP/RNBQK2R b KQkq - 1 5",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Black attacks your pawn on d4."
+        },
+        {
+          "fen": "rnbqkb1r/pp3ppp/4pn2/2p5/2BP4/4PN2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. Your king is safe before the centre opens."
+        },
+        {
+          "fen": "rnbqkb1r/pp3ppp/4pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+          "side": "black",
+          "san": "a6",
+          "uci": "a7a6",
+          "text": "Black prepares b5, to chase your bishop."
+        },
+        {
+          "fen": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+          "side": "white",
+          "san": "a4",
+          "uci": "a2a4",
+          "text": "Stop b5. Your bishop can stay on c4.",
+          "squares": [
+            {
+              "square": "b5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bb3",
+              "uci": "c4b3",
+              "note": "Stepping back to b3 at once is also fine."
+            },
+            {
+              "san": "dxc5",
+              "uci": "d4c5",
+              "note": "Trading on c5 is also fine."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/1p3ppp/p3pn2/2p5/P1BP4/4PN2/1P3PPP/RNBQ1RK1 b kq - 0 7",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black develops and adds pressure on d4."
+        },
+        {
+          "fen": "r1bqkb1r/1p3ppp/p1n1pn2/2p5/P1BP4/4PN2/1P3PPP/RNBQ1RK1 w kq - 1 8",
+          "side": "white",
+          "san": "Qe2",
+          "uci": "d1e2",
+          "text": "The queen guards the bishop and can support e4. Plan: Rd1 and Nc3, then e4 or d5 in the centre.",
+          "arrows": [
+            {
+              "from": "f1",
+              "to": "d1"
+            }
+          ],
+          "squares": [
+            {
+              "square": "c4",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against 2...dxc4, play e3 and take back with Bxc4.",
+    "Castle, then a4 stops b5.",
+    "Plan: Qe2, Rd1 and Nc3, then a centre break."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Queens_Gambit_Accepted"
+  ]
+}

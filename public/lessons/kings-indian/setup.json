@@ -1,0 +1,216 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "kings-indian.setup",
+  "courseId": "kings-indian",
+  "title": "The fianchetto setup and ...e5",
+  "goal": "Learn the King's Indian setup: knight to f6, pawn to g6, bishop to g7, castle, then ...d6 and ...e5 to fight for the centre. You will know why each move is played and what happens when White closes the centre with d5.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Fianchetto, castle, ...e5",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White takes the centre with the queen's pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop and control e4. You let White build a centre first and hit it later.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "side": "white",
+          "san": "c4",
+          "uci": "c2c4",
+          "text": "White takes more space."
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "g6",
+          "uci": "g7g6",
+          "text": "Prepare a fianchetto: the bishop goes to g7, on the long diagonal from h8 to a1.",
+          "arrows": [
+            {
+              "from": "f8",
+              "to": "g7"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "side": "black",
+          "san": "Bg7",
+          "uci": "f8g7",
+          "text": "The bishop on g7 aims through d4 at the whole long diagonal. It also guards your king.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White builds a big pawn centre."
+        },
+        {
+          "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Stop e4-e5, which would kick your f6 knight. The d6 pawn also prepares ...e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 1 5",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. Your king is safe behind the g7 bishop and the f7, g6, h7 pawns."
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+          "side": "white",
+          "san": "Be2",
+          "uci": "f1e2",
+          "text": "White develops and prepares to castle."
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Strike the centre. Now your pawn fights for d4 and the g7 bishop will wake up if the centre opens.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nxe4",
+              "uci": "f6e4",
+              "why": "The e4 pawn is not free: the c3 knight guards it. After Nxe4 you have given a knight for a pawn.",
+              "refutation": [
+                {
+                  "san": "Nxe4",
+                  "uci": "c3e4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQK2R w KQ - 0 7",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 1 7",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Add pressure on d4. White must decide what to do with the centre.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Na6",
+              "uci": "b8a6",
+              "note": "7...Na6 is also good."
+            },
+            {
+              "san": "exd4",
+              "uci": "e5d4",
+              "note": "7...exd4 is also playable."
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/ppp2pbp/2np1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 2 8",
+          "side": "white",
+          "san": "d5",
+          "uci": "d4d5",
+          "text": "White pushes past and closes the centre. It also kicks your knight."
+        },
+        {
+          "fen": "r1bq1rk1/ppp2pbp/2np1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 0 8",
+          "side": "black",
+          "san": "Ne7",
+          "uci": "c6e7",
+          "text": "Step back toward the kingside. From e7 the knight can go to g6 and support ...f5, the key attacking move.",
+          "arrows": [
+            {
+              "from": "f7",
+              "to": "f5",
+              "kind": "alternative"
+            }
+          ],
+          "squares": [
+            {
+              "square": "g6",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Setup: Nf6, g6, Bg7, castle, d6, then e5.",
+    "Let White build a centre, then strike it with ...e5.",
+    "When White closes the centre with d5, your knight goes to e7, ready for ...f5."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Kings_Indian_Defense",
+    "Kings_Indian_Defense_Orthodox_Variation"
+  ]
+}

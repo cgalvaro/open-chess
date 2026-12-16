@@ -1,0 +1,6 @@
+% An escape line that parsers must skip.
+[Event "Deep nesting, no move numbers"]
+[Result "*"]
+
+e4 e5 Nf3 ( Nc3 Nf6 ( Nc6 Bc4 ( f4 exf4 ( Bc5 fxe5 ( Nf3 d6 ( d5 exd5 ( fxe5 dxe4 ( Nxe5 ) ) ) ) Nxe5 ) Nf3 ) Bc5 ) f4 ) Nc6 $1 Bb5 a6 ; Morphy defence
+Ba4 Nf6 O-O Be7 *

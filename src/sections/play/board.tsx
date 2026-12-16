@@ -1,0 +1,69 @@
+import type { Ref } from "react";
+import Board, { type BoardHandle } from "@/components/board";
+import { Color } from "@/types/enums";
+import { ENGINE_NAMES } from "./newSession";
+import { PlaySession, turnColor } from "./session";
+import { useAtomValue } from "jotai";
+import { gameAtom } from "./states";
+interface Props {
+  session: PlaySession;
+  thinking: boolean;
+  ref?: Ref<BoardHandle>;
+  compact?: boolean;
+  /** "contain" needs a container with a definite height. */
+  fit?: "width" | "contain";
+  justify?: "center" | "start" | "end";
+}
+
+/** The board of a game against a bot: the owner's side at the bottom. */
+export default function PlayBoard({
+  session,
+  thinking,
+  ref,
+  compact = false,
+  fit = "contain",
+  justify = "center",
+}: Props) {
+  const game = useAtomValue(gameAtom);
+  const playing = !session.end;
+  const myTurn = turnColor(game) === session.playerColor;
+  // After the game the strip shows the updated rating, not the pre-game one.
+  const youRating = session.outcome?.ratingAfter ?? session.playerRating;
+  const you = {
+    name: "You",
+    rating: youRating ? Math.round(youRating) : undefined,
+  };
+  const bot = {
+    // Plain Stockfish carries its Elo in its name; the strip shows it once.
+    name: session.botId ? session.opponentName : "Stockfish",
+    rating: session.opponentElo,
+  };
+  const botSide = session.playerColor === "white" ? "black" : "white";
+  const playerColor =
+    session.playerColor === "white" ? Color.White : Color.Black;
+
+  return (
+    <Board
+      id="PlayBoard"
+      ref={ref}
+      justify={justify}
+      fit={fit}
+      compact={compact}
+      canPlay={playerColor}
+      interactive={playing && myTurn}
+      gameAtom={gameAtom}
+      whitePlayer={session.playerColor === "white" ? you : bot}
+      blackPlayer={session.playerColor === "black" ? you : bot}
+      boardOrientation={playerColor}
+      playerExtras={{
+        [botSide]: {
+          subtitle:
+            playing && thinking
+              ? "Thinking"
+              : `${ENGINE_NAMES[session.engine]} engine`,
+        },
+      }}
+      ariaLabel={`Game against ${session.opponentName}`}
+    />
+  );
+}

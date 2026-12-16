@@ -1,0 +1,282 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "sicilian-defence.smith-morra",
+  "courseId": "sicilian-defence",
+  "title": "The Smith-Morra Gambit accepted",
+  "goal": "Learn to take the pawn in the Smith-Morra Gambit and survive White's fast development. You will follow a safe setup with ...Nc6, ...d6, ...e6, ...Nf6 and ...Be7, then close the centre with ...e5.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Take, develop, close the centre",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "The Sicilian.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White opens the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "cxd4",
+          "uci": "c5d4",
+          "text": "Take."
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/8/8/3pP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "This is the Smith-Morra Gambit. A gambit is a pawn offered for quick development."
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "dxc3",
+          "uci": "d4c3",
+          "text": "Accept the pawn. It is safe if you develop carefully afterwards."
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2p5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "Nxc3",
+          "uci": "b1c3",
+          "text": "White takes back and is ahead in development."
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Develop. The knight guards d4 and e5.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            },
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pp1ppppp/2n5/8/4P3/2N5/PP3PPP/R1BQKBNR w KQkq - 1 5",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "r1bqkbnr/pp1ppppp/2n5/8/4P3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 2 5",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Stop e4-e5 and open the c8 bishop.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "e6",
+              "uci": "e7e6",
+              "note": "5...e6 first is just as good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pp2pppp/2np4/8/4P3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 0 6",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "The bishop aims at f7 again."
+        },
+        {
+          "fen": "r1bqkbnr/pp2pppp/2np4/8/2B1P3/2N2N2/PP3PPP/R1BQK2R b KQkq - 1 6",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "Block the bishop's path to f7. Your f7 pawn is now safe.",
+          "squares": [
+            {
+              "square": "e6",
+              "kind": "good"
+            },
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "a6",
+              "uci": "a7a6",
+              "note": "6...a6 is also a good move."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Bg4",
+              "uci": "c8g4",
+              "why": "f7 is now guarded only by the king. Bxf7+ and Ng5+ drive the king out, and the queen takes the g4 bishop.",
+              "refutation": [
+                {
+                  "san": "Bxf7+",
+                  "uci": "c4f7"
+                },
+                {
+                  "san": "Kxf7",
+                  "uci": "e8f7"
+                },
+                {
+                  "san": "Ng5+",
+                  "uci": "f3g5"
+                },
+                {
+                  "san": "Ke8",
+                  "uci": "f7e8"
+                },
+                {
+                  "san": "Qxg4",
+                  "uci": "d1g4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pp3ppp/2npp3/8/2B1P3/2N2N2/PP3PPP/R1BQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1bqkbnr/pp3ppp/2npp3/8/2B1P3/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop. The knight guards your king's side and h7.",
+          "alternatives": [
+            {
+              "san": "Be7",
+              "uci": "f8e7",
+              "note": "7...Be7 first is also good."
+            },
+            {
+              "san": "a6",
+              "uci": "a7a6",
+              "note": "7...a6 is also fine."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2nppn2/8/2B1P3/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+          "side": "white",
+          "san": "Qe2",
+          "uci": "d1e2",
+          "text": "White's queen gets out of the way for a rook on d1."
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2nppn2/8/2B1P3/2N2N2/PP2QPPP/R1B2RK1 b kq - 3 8",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Develop and prepare to castle.",
+          "mistakes": [
+            {
+              "san": "Nd4",
+              "uci": "c6d4",
+              "why": "The knight attacks the queen, but nothing defends it on d4. The f3 knight simply takes it.",
+              "refutation": [
+                {
+                  "san": "Nxd4",
+                  "uci": "f3d4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pp2bppp/2nppn2/8/2B1P3/2N2N2/PP2QPPP/R1B2RK1 w kq - 4 9",
+          "side": "white",
+          "san": "Rd1",
+          "uci": "f1d1",
+          "text": "The rook lines up against your d6 pawn."
+        },
+        {
+          "fen": "r1bqk2r/pp2bppp/2nppn2/8/2B1P3/2N2N2/PP2QPPP/R1BR2K1 b kq - 5 9",
+          "side": "black",
+          "san": "e5",
+          "uci": "e6e5",
+          "text": "Close the centre. Now the d6 pawn sits behind e5, guarded by the bishop on e7, and White's pieces have fewer open lines.",
+          "arrows": [
+            {
+              "from": "e7",
+              "to": "d6"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d6",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pp2bppp/2np1n2/4p3/2B1P3/2N2N2/PP2QPPP/R1BR2K1 w kq - 0 10",
+          "side": "white",
+          "san": "h3",
+          "uci": "h2h3",
+          "text": "White stops Bg4."
+        },
+        {
+          "fen": "r1bqk2r/pp2bppp/2np1n2/4p3/2B1P3/2N2N1P/PP2QPP1/R1BR2K1 b kq - 0 10",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. You are a pawn up with a safe king. Plan: Be6 to trade White's c4 bishop, then Rc8."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Taking the Smith-Morra pawn is fine if you develop first.",
+    "Put a pawn on e6 to shut the c4 bishop away from f7.",
+    "Close the centre with ...e5 once the rook comes to d1."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Sicilian_Defense",
+    "Sicilian_Defense_Smith-Morra_Gambit"
+  ]
+}

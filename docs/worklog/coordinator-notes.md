@@ -1,0 +1,12 @@
+# Coordinator notes
+
+Kept here while "Review handover" in `docs/WORKLOG.md` says NOT DONE. Newest first.
+
+- 2026-12-15 23:30 UTC. Handover still NOT DONE (last review log entry 22:30 UTC). Started queue items 2 and 3 in parallel, both on Opus:
+  - Caissa feasibility test: builds in a scratch folder outside the repo, writes only `docs/CAISSA.md`.
+  - Migration plan: writes only `docs/RUST_MIGRATION.md`; inventory uses the `upstream` remote (Chesskit, fork point `9622d50`). The engine-swap section is written with both branches until `docs/CAISSA.md` exists; the coordinator settles it afterwards.
+  If the container dies before these land, restart them from this note.
+- 2026-12-15 (later). Migration plan written: `docs/RUST_MIGRATION.md`. 69 derived + 31 derived-but-rewritten files vs 403 new; Phase A has 19 items (A0 parity harness first, about 30 to 38 agent-sessions), target licence MIT; Phase B starts with Daro to WebAssembly (7 to 10 sessions), interface stays TypeScript. Also found: `src/lib/bots/maia/encoding.ts` derives from GPL/AGPL Maia code (replaced in the Maia-2 item); 34 of 41 piece sets are not permissive, including the default `cburnett`. The engine-swap branch stays open until `docs/CAISSA.md` lands. Licences were read from `package-lock.json` (node_modules not installed); item A17 rechecks.
+- 2026-12-16 00:20 UTC. Caissa test done: `docs/CAISSA.md`. Recommendation: reject. It builds to single-thread WASM (SIMD) with two small patches and plays even with Stockfish 18 lite (300 ms: 5/30/5), but the network is 54.8 MB brotli against 5.3 MB, review grade agreement is 55.5 % (normal search noise gives 72.4 %), and it ignores `stop` and has no strength limit. D1 recorded in `docs/RUST_MIGRATION.md` section 9: Branch B, test Altair next (B-1), else keep Stockfish 18 lite as a separate GPL component (B-2). Queue items 2 and 3 are done. Waiting for the review handover before item 1 and Phase A.
+- 2026-12-16 00:25 UTC. Started the Altair feasibility test (step B-1 of A7, Opus), results to be appended to `docs/CAISSA.md`.
+- 2026-12-16. Altair test done (`docs/CAISSA.md`, section Altair): rejected, about -200 Elo against Stockfish 18 lite, 60.0 % review grade agreement, reviews 2.7x slower; passes size, MultiPV and stop with a patch. D1 settled as B-2: keep Stockfish 18 lite as a separate GPL component. Nothing else allowed until the review handover is DONE.

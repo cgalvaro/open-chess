@@ -1,0 +1,233 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "caro-kann.idea",
+  "courseId": "caro-kann",
+  "title": "Why 1...c6 and the Classical with ...Bf5",
+  "goal": "Learn the idea of the Caro-Kann: support d5 with the c-pawn, bring the light bishop out to f5 before playing ...e6, and build a solid position. You will play the Classical line against 3.Nc3.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Bishop out, then ...e6",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "This is the Caro-Kann. The c6 pawn will support d5. Unlike ...e6, it does not shut in your c8 bishop.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White takes more of the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Challenge e4. The c6 pawn backs up d5.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White defends e4 with the knight."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+          "side": "black",
+          "san": "dxe4",
+          "uci": "d5e4",
+          "text": "Take on e4. This frees your position and gives your c8 bishop a target to aim at."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "Nxe4",
+          "uci": "c3e4",
+          "text": "White takes back."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "Bf5",
+          "uci": "c8f5",
+          "text": "Develop the light bishop and hit the e4 knight. The bishop comes out before ...e6 can block it.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nd7",
+              "uci": "b8d7",
+              "note": "4...Nd7 is another good system."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Bg4",
+              "uci": "c8g4",
+              "why": "Nothing guards g4, and the path from d1 to g4 is open. White's queen simply takes the bishop.",
+              "refutation": [
+                {
+                  "san": "Qxg4",
+                  "uci": "d1g4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+          "side": "white",
+          "san": "Ng3",
+          "uci": "e4g3",
+          "text": "The knight hits your bishop."
+        },
+        {
+          "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3P4/6N1/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+          "side": "black",
+          "san": "Bg6",
+          "uci": "f5g6",
+          "text": "Step back but stay on the same diagonal. The bishop is safe on g6 and still active."
+        },
+        {
+          "fen": "rn1qkbnr/pp2pppp/2p3b1/8/3P4/6N1/PPP2PPP/R1BQKBNR w KQkq - 3 6",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rn1qkbnr/pp2pppp/2p3b1/8/3P4/5NN1/PPP2PPP/R1BQKB1R b KQkq - 4 6",
+          "side": "black",
+          "san": "Nd7",
+          "uci": "b8d7",
+          "text": "Develop the knight. From d7 it stops Ne5 and supports Ngf6 next.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/pp1npppp/2p3b1/8/3P4/5NN1/PPP2PPP/R1BQKB1R w KQkq - 5 7",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "White offers a bishop trade."
+        },
+        {
+          "fen": "r2qkbnr/pp1npppp/2p3b1/8/3P4/3B1NN1/PPP2PPP/R1BQK2R b KQkq - 6 7",
+          "side": "black",
+          "san": "Bxd3",
+          "uci": "g6d3",
+          "text": "Trade. White's queen has to take back and spend a move.",
+          "alternatives": [
+            {
+              "san": "Ngf6",
+              "uci": "g8f6",
+              "note": "7...Ngf6 is also good."
+            },
+            {
+              "san": "e6",
+              "uci": "e7e6",
+              "note": "7...e6 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/pp1npppp/2p5/8/3P4/3b1NN1/PPP2PPP/R1BQK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Qxd3",
+          "uci": "d1d3",
+          "text": "White takes back."
+        },
+        {
+          "fen": "r2qkbnr/pp1npppp/2p5/8/3P4/3Q1NN1/PPP2PPP/R1B1K2R b KQkq - 0 8",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "Now play ...e6. Your bishop is already outside the pawn chain, so this pawn blocks nothing.",
+          "alternatives": [
+            {
+              "san": "Ngf6",
+              "uci": "g8f6",
+              "note": "8...Ngf6 first is just as good."
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/pp1n1ppp/2p1p3/8/3P4/3Q1NN1/PPP2PPP/R1B1K2R w KQkq - 0 9",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r2qkbnr/pp1n1ppp/2p1p3/8/3P4/3Q1NN1/PPP2PPP/R1B2RK1 b kq - 1 9",
+          "side": "black",
+          "san": "Ngf6",
+          "uci": "g8f6",
+          "text": "Develop the last knight. It guards your king."
+        },
+        {
+          "fen": "r2qkb1r/pp1n1ppp/2p1pn2/8/3P4/3Q1NN1/PPP2PPP/R1B2RK1 w kq - 2 10",
+          "side": "white",
+          "san": "Bf4",
+          "uci": "c1f4",
+          "text": "White develops."
+        },
+        {
+          "fen": "r2qkb1r/pp1n1ppp/2p1pn2/8/3P1B2/3Q1NN1/PPP2PPP/R4RK1 b kq - 3 10",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Develop and prepare to castle. Your position is solid. Plan: castle, then Qa5 or c5 to free your game."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "1...c6 supports d5 without blocking the c8 bishop.",
+    "Develop the bishop to f5 or g4 before ...e6.",
+    "Only put the bishop on g4 when something guards it."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Caro-Kann_Defense",
+    "Caro-Kann_Defense_Classical_Variation"
+  ]
+}

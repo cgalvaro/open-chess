@@ -1,0 +1,29 @@
+{
+ "adapter": "parity/adapters/a13.old.ts",
+ "data": {
+  "data": {"src/pages/_document.tsx":{},"src/pages/index.tsx":{},"src/sections/layout/index.tsx":{}},
+  "surface": {
+   "src/pages/_app.tsx": [{"kind":"value","name":"default","signatures":[{"params":["AppProps"],"returns":"element"}]}],
+   "src/pages/_document.tsx": [{"kind":"value","name":"default","signatures":[{"params":[],"returns":"element"}]}],
+   "src/pages/index.tsx": [{"kind":"value","name":"default","signatures":[{"params":[],"returns":"element"}]}],
+   "src/sections/layout/index.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [
+      {
+       "params": [
+        ["children?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>"]
+       ],
+       "returns": "element"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "fixturesHash": "8cbaccd71848facba7b19c7f08d107b06c5a5247deda3210f7a501a147a95827",
+ "item": "a13",
+ "recordedAt": "3d084fb",
+ "sourceHash": "d2a9b5ae9fbc2726857d15b46175a0270753eb9e6ecc09d9d34d8b7e479270f1"
+}

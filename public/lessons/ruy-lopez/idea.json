@@ -1,0 +1,373 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "ruy-lopez.idea",
+  "courseId": "ruy-lopez",
+  "title": "The Spanish bishop: pressure on e5",
+  "goal": "Learn the idea behind 3.Bb5: the bishop attacks the knight that defends e5. You will play the main moves up to castling, Re1 and h3, know when Bxc6 and Nxe5 really wins a pawn, and punish Black for forgetting it.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Castle, Re1, Bb3, c3 and h3",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre with the king's pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "The knight on c6 defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bb5",
+          "uci": "f1b5",
+          "text": "This is the Ruy Lopez, also called the Spanish. The bishop attacks the knight on c6, the piece that defends e5.",
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "e5"
+            }
+          ],
+          "squares": [
+            {
+              "square": "c6",
+              "kind": "key"
+            },
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bc4",
+              "uci": "f1c4",
+              "note": "The Italian Game is also a good choice."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "a6",
+          "uci": "a7a6",
+          "text": "Black asks the bishop: take the knight or step back?"
+        },
+        {
+          "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "side": "white",
+          "san": "Ba4",
+          "uci": "b5a4",
+          "text": "Keep the bishop and the pressure. Bxc6 and Nxe5 does not win a pawn yet: Black plays Qd4 and wins it back.",
+          "squares": [
+            {
+              "square": "c6",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bxc6",
+              "uci": "b5c6",
+              "note": "The Exchange Variation has its own lesson."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops and attacks e4."
+        },
+        {
+          "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. Do not worry about e4: if Black takes it, Re1 or d4 wins it back.",
+          "alternatives": [
+            {
+              "san": "d3",
+              "uci": "d2d3",
+              "note": "Defending e4 with d3 is a calm option."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Black develops and gets ready to castle."
+        },
+        {
+          "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6",
+          "side": "white",
+          "san": "Re1",
+          "uci": "f1e1",
+          "text": "The rook defends e4. Now Bxc6 and Nxe5 is a real threat, because Black can no longer win e4 back.",
+          "arrows": [
+            {
+              "from": "a4",
+              "to": "c6"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            },
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "d3",
+              "uci": "d2d3",
+              "note": "d3 also defends e4 and is just as good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 5 6",
+          "side": "black",
+          "san": "b5",
+          "uci": "b7b5",
+          "text": "Black chases the bishop away from the knight on c6."
+        },
+        {
+          "fen": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 0 7",
+          "side": "white",
+          "san": "Bb3",
+          "uci": "a4b3",
+          "text": "Step back to b3. From there the bishop aims at f7, next to the black king.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Bxb5",
+              "uci": "a4b5",
+              "why": "The pawn on a6 defends b5. You give a bishop for one pawn.",
+              "refutation": [
+                {
+                  "san": "axb5",
+                  "uci": "a6b5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 b kq - 1 7",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Black defends e5 with a pawn."
+        },
+        {
+          "fen": "r1bqk2r/2p1bppp/p1np1n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 w kq - 0 8",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Prepare d4, and make a safe square on c2 for your bishop.",
+          "arrows": [
+            {
+              "from": "b3",
+              "to": "c2"
+            }
+          ],
+          "squares": [
+            {
+              "square": "c2",
+              "kind": "hint"
+            },
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "d4",
+              "uci": "d2d4",
+              "why": "Too early. Black takes on d4 twice and wins a pawn. If your queen takes back, c5 and c4 trap your bishop on b3.",
+              "refutation": [
+                {
+                  "san": "Nxd4",
+                  "uci": "c6d4"
+                },
+                {
+                  "san": "Nxd4",
+                  "uci": "f3d4"
+                },
+                {
+                  "san": "exd4",
+                  "uci": "e5d4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 b kq - 0 8",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles."
+        },
+        {
+          "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+          "side": "white",
+          "san": "h3",
+          "uci": "h2h3",
+          "text": "Take g4 away from the black bishop, so it cannot pin your knight on f3. Next you push d4 and build a big centre.",
+          "arrows": [
+            {
+              "from": "d2",
+              "to": "d4",
+              "kind": "idea"
+            }
+          ],
+          "squares": [
+            {
+              "square": "g4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "a4",
+              "uci": "a2a4",
+              "note": "Attacking b5 with a4 is also good."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punish",
+      "title": "If Black castles too early",
+      "startFen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 5 6",
+      "steps": [
+        {
+          "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 5 6",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles and forgets the threat on e5.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r1bq1rk1/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w - - 6 7",
+          "side": "white",
+          "san": "Bxc6",
+          "uci": "a4c6",
+          "text": "Take the knight that defends e5.",
+          "arrows": [
+            {
+              "from": "a4",
+              "to": "c6"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/1pppbppp/p1B2n2/4p3/4P3/5N2/PPPP1PPP/RNBQR1K1 b - - 0 7",
+          "side": "black",
+          "san": "dxc6",
+          "uci": "d7c6",
+          "text": "Black takes back."
+        },
+        {
+          "fen": "r1bq1rk1/1pp1bppp/p1p2n2/4p3/4P3/5N2/PPPP1PPP/RNBQR1K1 w - - 0 8",
+          "side": "white",
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "text": "Win the pawn. Qd4 does not work now: your rook on e1 defends e4, and the knight can go back to f3.",
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "e4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/1pp1bppp/p1p2n2/4N3/4P3/8/PPPP1PPP/RNBQR1K1 b - - 0 8",
+          "side": "black",
+          "san": "Nd7",
+          "uci": "f6d7",
+          "text": "Black attacks the knight."
+        },
+        {
+          "fen": "r1bq1rk1/1ppnbppp/p1p5/4N3/4P3/8/PPPP1PPP/RNBQR1K1 w - - 1 9",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "e5f3",
+          "text": "Go back to f3. You are a clean pawn up. Plan: d4, Nc3 and develop the rest."
+        }
+      ],
+      "minEndEval": 100
+    }
+  ],
+  "takeaways": [
+    "Bb5 attacks the knight that defends e5.",
+    "Bxc6 and Nxe5 only wins a pawn once e4 is safe, after Re1.",
+    "Main setup: O-O, Re1, Bb3, c3, h3, then d4."
+  ],
+  "recall": [
+    "main",
+    "punish"
+  ],
+  "openingTags": [
+    "Ruy_Lopez",
+    "Ruy_Lopez_Morphy_Defense"
+  ]
+}

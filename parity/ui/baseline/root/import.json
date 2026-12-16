@@ -1,0 +1,50 @@
+{
+ "scenario": "import",
+ "base": "http://127.0.0.1:3410",
+ "tag": "root",
+ "data": {
+  "chesscom": {
+   "dialogText": "Load a game PGN Chess.com Lichess Lists your games from the last two months. Only the username is sent to chess.com. Chess.com username W Casey_Rook 910 vs Pawn_Storm_77 940 1-0, 10m, 2 moves, 12/13/2026 D Slow_Bishop 1010 vs casey_rook 1000 1/2-1/2, 2d, 2 moves, 12/12/2026 L NM Knight_Fork_Fan 1500 vs Casey_Rook 925 1-0, 3m+2, 2 moves, 12/11/2026 W Casey_Rook 910 vs Pawn_Storm_77 940 1-0, 10m, 2 moves, 12/10/2026 W Casey_Rook 910 vs Pawn_Storm_77 940 1-0, 10m, 2 moves, 10/31/2026 Cancel",
+   "items": [
+    "PGN",
+    "Chess.com",
+    "Lichess",
+    "Cancel"
+   ]
+  },
+  "lichess": {
+   "dialogText": "Load a game PGN Chess.com Lichess Lists your recent games. Only the username is sent to lichess.org. Lichess username W Casey_Rook 1500 vs Lila_Fianchetto 1480 1-0, 5+3, 4 moves, 12/10/2026 W Marco_Tempo 1510 vs Casey_Rook 1505 0-1, 5+3, 4 moves, 12/10/2026 D Casey_Rook 1498 vs Ida_Outpost 1502 1/2-1/2, 5+3, 3 moves, 12/10/2026 Cancel"
+  },
+  "picked": {
+   "header": "Casey_Rook vs Lila_Fianchetto",
+   "moves": [
+    "1. e4",
+    "1... e5",
+    "2. Qh5",
+    "2... Nc6",
+    "3. Bc4",
+    "3... Nf6",
+    "4. Qxf7#"
+   ],
+   "dialogClosed": true
+  },
+  "storedKeys": {
+   "engine-depth": "14",
+   "engine-multi-pv": "3",
+   "engine-name": "\"stockfish_18_lite\"",
+   "iconify-count": "0",
+   "iconify-version": "iconify2",
+   "pieceSet": "\"chessnut\"",
+   "pieceSetDefault": "chessnut",
+   "preferred-game-origin": "\"lichess\""
+  },
+  "requests": [
+   "https://api.chess.com/pub/player/casey_rook/games/2026/12",
+   "https://api.chess.com/pub/player/casey_rook/games/2026/11",
+   "https://lichess.org/api/games/user/casey_rook?until=T&max=50&pgnInJson=true&sort=dateDesc&clocks=true"
+  ],
+  "consoleErrors": [
+   "Error: Stockfish 18 Lite could not start at w (http://127.0.0.1:3410/_next/static/chunks/0q5bpz1vqqvvw.js:1:13425)"
+  ]
+ }
+}

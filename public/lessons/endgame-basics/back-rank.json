@@ -1,0 +1,82 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "endgame-basics.back-rank",
+  "courseId": "endgame-basics",
+  "title": "The back-rank mate",
+  "goal": "Learn the back-rank mate: a king behind its own pawns, with no escape square, is mated by a rook or queen on the back rank. You will also learn to remove the defender of the back rank.",
+  "side": "white",
+  "startFen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+  "lines": [
+    {
+      "id": "simple",
+      "title": "A rook reaches the back rank",
+      "steps": [
+        {
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "side": "white",
+          "san": "Rd8#",
+          "uci": "d1d8",
+          "text": "Checkmate! The black king is shut in by its own pawns on f7, g7 and h7. Nothing can block or take the rook.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "bad"
+            },
+            {
+              "square": "g7",
+              "kind": "bad"
+            },
+            {
+              "square": "h7",
+              "kind": "bad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defender",
+      "title": "Remove the defender",
+      "startFen": "2r1r1k1/5ppp/8/8/8/8/4QPPP/2R1R1K1 w - - 0 1",
+      "steps": [
+        {
+          "fen": "2r1r1k1/5ppp/8/8/8/8/4QPPP/2R1R1K1 w - - 0 1",
+          "side": "white",
+          "san": "Qxe8+",
+          "uci": "e2e8",
+          "text": "Sacrifice the queen! Take the rook on e8 with check. Black must take back, and then your rook mates on e8.",
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "e8"
+            }
+          ]
+        },
+        {
+          "fen": "2r1Q1k1/5ppp/8/8/8/8/5PPP/2R1R1K1 b - - 0 1",
+          "side": "black",
+          "san": "Rxe8",
+          "uci": "c8e8",
+          "text": "The c8 rook takes the queen. Nothing else can."
+        },
+        {
+          "fen": "4r1k1/5ppp/8/8/8/8/5PPP/2R1R1K1 w - - 0 2",
+          "side": "white",
+          "san": "Rxe8#",
+          "uci": "e1e8",
+          "text": "Checkmate! The king is stuck behind its pawns, and the last defender is gone."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A king behind three unmoved pawns can be mated on the back rank.",
+    "If a piece guards the back rank, trade it off or lure it away.",
+    "For your own king, a pawn move like h3 gives it an escape square."
+  ],
+  "recall": [
+    "simple",
+    "defender"
+  ]
+}

@@ -1,0 +1,354 @@
+{
+ "next.config.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "scripts/lessons/courses/endgame-basics.ts": {
+  "verdict": "clear",
+  "note": "clear: data literals and object-shape tokens only; zero shared lines."
+ },
+ "scripts/lessons/courses/index.ts": {
+  "verdict": "clear",
+  "note": "clear: array of course imports; zero shared lines."
+ },
+ "scripts/lessons/courses/tactics-basics.ts": {
+  "verdict": "clear",
+  "note": "clear: data literals and object-shape tokens only; zero shared lines."
+ },
+ "scripts/maia/calibratePredict.ts": {
+  "verdict": "clear",
+  "note": "clear: at most one shared line (an import); no shared logic."
+ },
+ "scripts/parity/engine-agreement.mjs": {
+  "verdict": "clear",
+  "note": "clear (A18): 13-line wrapper, no shared line; structure match only."
+ },
+ "src/components/LinearProgressBar.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/components/board/clock.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): 2 shared lines (return {, game.history({ verbose: true }))."
+ },
+ "src/components/board/evaluationBar.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/components/board/index.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/components/slider.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18) with a note: props are the interface; the hover Popover props are the MUI docs mouse-over popover example. The marks expression (Array.from over max-min+1 with a modulo filter, 4 lines) is nearly identical to upstream; spec A03 states the rule in words and this is its idiomatic form. Low residual risk; can be reworded if wanted."
+ },
+ "src/components/ui/EngineLine.tsx": {
+  "verdict": "clear",
+  "note": "clear: only `return (` is shared; markup and props differ."
+ },
+ "src/constants.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/hooks/useAtomLocalStorage.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/hooks/useChessActions.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/hooks/useDebounce.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/hooks/useGameDatabase.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/hooks/useLocalStorage.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/hooks/usePlayersData.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/lib/bots/hooks.ts": {
+  "verdict": "clear",
+  "note": "clear: at most one shared line (an import); no shared logic."
+ },
+ "src/lib/bots/maia/model.ts": {
+  "verdict": "clear",
+  "note": "clear: at most one shared line (an import); no shared logic."
+ },
+ "src/lib/bots/maia/protocol.ts": {
+  "verdict": "clear",
+  "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+ },
+ "src/lib/chess.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): A4 rewrite. 62 shared lines are export signatures (interface), chess.js calls (setHeader, history({verbose:true}), isCheckmate) and short returns. Same algorithms because the a04 golden requires identical results (sacrifice, recapture, captured pieces, labels); expression differs (helper cancelEqualTrades, balance helper, different loop, names)."
+ },
+ "src/lib/chesscom/games.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): shared lines are signatures, error text fixed by the a08 golden, time-control label templates (golden data) and player field names."
+ },
+ "src/lib/chesscom/index.ts": {
+  "verdict": "clear",
+  "note": "clear: barrel file of re-exports; zero shared lines."
+ },
+ "src/lib/engine/uciEngine.test.ts": {
+  "verdict": "derived",
+  "note": "derived fragment. The `sendCommandsToWorker` mock (about 15 lines) is the upstream function from src/lib/engine/worker.ts with the onNewMessage hook removed. Action: the file is on the denylist (inventory.py MANUAL); A6 replaces it with a transcript harness written from the spec."
+ },
+ "src/lib/engines/daro/wasm/url.ts": {
+  "verdict": "clear",
+  "note": "clear (B0): 9 fingerprints, 5 structural matches only, no text match. The shared token runs are an `import { x } from \"...\"` line, an exported arrow function with a template literal and a slice call; nothing of upstream chessCom.ts is reproduced."
+ },
+ "src/lib/explorer/types.ts": {
+  "verdict": "clear",
+  "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+ },
+ "src/lib/helpers.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/lib/lichess/cloudEval.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): shared lines are the exported signature, the Lichess cloud-eval URL (public API), the LineEval field mapping (stored format) and lines.sort(sortLines)."
+ },
+ "src/lib/lichess/games.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): shared lines are signatures, public Lichess endpoint URLs, error strings fixed by the a08 golden and NDJSON split."
+ },
+ "src/lib/math.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/lib/puzzles/types.ts": {
+  "verdict": "clear",
+  "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+ },
+ "src/lib/review/accuracy.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): Lichess accuracy formula (public, lichess.org accuracy page); shared lines are math helper imports and the exported signature."
+ },
+ "src/lib/review/classification.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): shared lines are imports, the exported signature and one return; the thresholds come from spec tables, the branch structure differs from upstream."
+ },
+ "src/lib/review/engineOutput.ts": {
+  "verdict": "clear",
+  "note": "clear (A18, merger): sortLines is near-identical to upstream (9 lines), but spec A05 9.3 fixes its exact return value per case as a functional table and the code is its direct transcription. getResultProperty is a 4-line token lookup. parseEvaluationResults is restructured (Map, separate info-line reader, explicit field copy on negation)."
+ },
+ "src/lib/review/estimateElo.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): shared lines are the signature, a mate check and the error string fixed by the golden; formula constants are functional facts from the spec."
+ },
+ "src/lib/review/winPercentage.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): Lichess win-percentage formula (public); shared lines are the signature, cp/mate checks and the error text the golden fixes."
+ },
+ "src/lib/storage/index.ts": {
+  "verdict": "clear",
+  "note": "clear: barrel file of re-exports; zero shared lines."
+ },
+ "src/lib/storage/types.ts": {
+  "verdict": "clear",
+  "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+ },
+ "src/lib/sync/index.ts": {
+  "verdict": "clear",
+  "note": "clear: barrel file of re-exports; zero shared lines."
+ },
+ "src/lib/uci/engine.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): A6 rewrite (654 lines vs 442). Shared lines are type imports, the public EvaluateGameParams/EvaluatePositionWithUpdateParams destructuring, UCI command strings (protocol) and the GameEval result fields (stored format). Queueing, worker pool and crash handling are structured differently."
+ },
+ "src/pages/_app.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/pages/_document.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/pages/analysis.tsx": {
+  "verdict": "clear",
+  "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+ },
+ "src/pages/dev/board.tsx": {
+  "verdict": "clear",
+  "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+ },
+ "src/pages/explorer.tsx": {
+  "verdict": "clear",
+  "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+ },
+ "src/pages/learn/index.tsx": {
+  "verdict": "clear",
+  "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+ },
+ "src/pages/learn/lesson.tsx": {
+  "verdict": "clear",
+  "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+ },
+ "src/pages/play/game.tsx": {
+  "verdict": "clear",
+  "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+ },
+ "src/pages/puzzles.tsx": {
+  "verdict": "clear",
+  "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+ },
+ "src/sections/analysis/board/index.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/analysis/hooks/useCurrentPosition.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/analysis/hooks/useLinkedPosition.ts": {
+  "verdict": "clear",
+  "note": "clear: shares import lines, `useRouter()`, `useSetAtom(gameEvalAtom)` and a `useEffect(() => {` opener. The behaviour (parse ?fen, ?pgn, ?moves, ?ply into a move tree) does not exist upstream, which loads a game id or a Lichess id; the shared lines are what any Next page hook with jotai writes."
+ },
+ "src/sections/analysis/moveTree/commentEditor.tsx": {
+  "verdict": "clear",
+  "note": "clear: shared lines are `import { useAtom }`, `interface Props {`, a `useEffect` opener, `return (` and two `</Button>` closers."
+ },
+ "src/sections/analysis/panelBody/analysisTab/engineLines/index.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/analysis/panelBody/classificationTab/index.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/classificationRow.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/analysis/panelBody/graphTab/index.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): shared lines are recharts component and prop names (ResponsiveContainer, AreaChart, ReferenceLine, Tooltip, isAnimationActive, strokeWidth) and the atom reads the spec names; clamp, domain and dot logic written differently."
+ },
+ "src/sections/analysis/panelBody/graphTab/tooltip.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/analysis/panelBody/graphTab/types.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+ },
+ "src/sections/analysis/panelHeader/analyzeButton.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/analysis/panelToolbar/saveButton.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/analysis/states.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/engineSettings/arrowOptions.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): two switches bound to two fixed localStorage keys (interface); Switch instead of Checkbox, Box instead of Grid, new labels. The remaining shape (two FormControlLabel with onChange setter) is the only natural MUI expression."
+ },
+ "src/sections/engineSettings/engineSettingsDialog.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): A11 full rewrite. 56 shared lines are MUI Dialog/Select imports and closing tags, the three localStorage keys and atoms (interface), and the Slider value/setValue props. The upstream help popover, board hue and piece set controls and its engine fallback effect are absent; grouping and texts differ."
+ },
+ "src/sections/explorer/states.ts": {
+  "verdict": "clear",
+  "note": "clear: the two shared lines are `import { atom } from \"jotai\"` and `import { Chess } from \"chess.js\"`; the rest of the file differs."
+ },
+ "src/sections/home/hooks/useKeyMoment.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): 1 shared line (import useMemo); structure match only."
+ },
+ "src/sections/ladder/CustomGameDialog.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18 recheck after A3 and A11): the 25 shared lines are MUI imports, Props {open,onClose}, closing tags and Slider props; the bodies differ."
+ },
+ "src/sections/layout/BrandMark.tsx": {
+  "verdict": "clear",
+  "note": "clear: only `return (` is shared; markup and props differ."
+ },
+ "src/sections/learn/states.ts": {
+  "verdict": "clear",
+  "note": "clear: the two shared lines are `import { atom } from \"jotai\"` and `import { Chess } from \"chess.js\"`; the rest of the file differs."
+ },
+ "src/sections/loadGame/chessComInput.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/loadGame/lichessInput.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/loadGame/loadGameButton.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/loadGame/loadGameDialog.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+ },
+ "src/sections/loadGame/searchTab.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18): A12 rewrite. MUI Autocomplete freeSolo with renderOption key destructuring (MUI docs pattern) and a per-option remove button with stopPropagation; texts, state, filtering and accessibility differ."
+ },
+ "src/sections/play/states.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+ },
+ "src/sections/puzzles/states.ts": {
+  "verdict": "clear",
+  "note": "clear: at most one shared line (an import); no shared logic."
+ },
+ "src/sections/puzzles/usePuzzleKeys.ts": {
+  "verdict": "clear",
+  "note": "clear: the 8 matching fingerprints are the generic `useEffect` + `window.addEventListener(\"keydown\", onKeyDown)` + cleanup return pattern; the key handling (Enter, Space, H, S, arrows, isTyping, isActivatable) is original."
+ },
+ "src/sections/settings/engine.tsx": {
+  "verdict": "clear",
+  "note": "clear (A18, was derived at A0): replaced in A11. Shared lines are imports, the localStorage keys and atoms, and an Object.values(EngineName).map to MenuItem select (MUI idiom); the repair effect and every text differ from upstream."
+ },
+ "src/theme/AppThemeProvider.tsx": {
+  "verdict": "clear",
+  "note": "clear: shares an import opener, two `useEffect(() => {` openers and `return (`; the bodies differ."
+ },
+ "src/types/chessCom.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+ },
+ "src/types/engine.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+ },
+ "src/types/enums.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+ },
+ "src/types/eval.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+ },
+ "src/types/game.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+ },
+ "src/types/lichess.ts": {
+  "verdict": "clear",
+  "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+ }
+}

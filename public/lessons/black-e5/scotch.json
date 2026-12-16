@@ -1,0 +1,354 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "black-e5.scotch",
+  "courseId": "black-e5",
+  "title": "Against the Scotch: 4...Nf6",
+  "goal": "Play Black against 3.d4. You take on d4, develop with Nf6 to attack e4, and take back toward the centre with the b-pawn. Against the sharp 6.e5 you put your queen on e7 and your knight on d5.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Nf6, Bb4 and d5",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Answer in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White attacks e5."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Defend e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "The Scotch: White strikes in the centre."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+          "side": "black",
+          "san": "exd4",
+          "uci": "e5d4",
+          "text": "Take the pawn. You cannot hold e5, so trade it for White's d-pawn.",
+          "mistakes": [
+            {
+              "san": "Nf6",
+              "uci": "g8f6",
+              "why": "You leave e5 alone. White pushes d5, your knight on c6 must move, and e5 falls.",
+              "refutation": [
+                {
+                  "san": "d5",
+                  "uci": "d4d5"
+                },
+                {
+                  "san": "Ne7",
+                  "uci": "c6e7"
+                },
+                {
+                  "san": "Nxe5",
+                  "uci": "f3e5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "side": "white",
+          "san": "Nxd4",
+          "uci": "f3d4",
+          "text": "White takes back with the knight."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop and attack the pawn on e4.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White defends e4."
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+          "side": "black",
+          "san": "Bb4",
+          "uci": "f8b4",
+          "text": "Pin the knight on c3: it cannot move without exposing the king. Now e4 is attacked again.",
+          "arrows": [
+            {
+              "from": "f6",
+              "to": "e4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "c3",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+          "side": "white",
+          "san": "Nxc6",
+          "uci": "d4c6",
+          "text": "White trades knights."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2N2n2/8/1b2P3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 6",
+          "side": "black",
+          "san": "bxc6",
+          "uci": "b7c6",
+          "text": "Take back toward the centre with the b-pawn. Your pawn on c6 will support d5."
+        },
+        {
+          "fen": "r1bqk2r/p1pp1ppp/2p2n2/8/1b2P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "White defends e4 again."
+        },
+        {
+          "fen": "r1bqk2r/p1pp1ppp/2p2n2/8/1b2P3/2NB4/PPP2PPP/R1BQK2R b KQkq - 1 7",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Strike in the centre. Now your pieces have room.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "O-O",
+              "uci": "e8g8",
+              "note": "Castling first is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/p1p2ppp/2p2n2/3p4/1b2P3/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "White takes."
+        },
+        {
+          "fen": "r1bqk2r/p1p2ppp/2p2n2/3P4/1b6/2NB4/PPP2PPP/R1BQK2R b KQkq - 0 8",
+          "side": "black",
+          "san": "cxd5",
+          "uci": "c6d5",
+          "text": "Take back. You have a pawn on d5 in the centre.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 9",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1bqk2r/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQ1RK1 b kq - 1 9",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. Your king is safe."
+        },
+        {
+          "fen": "r1bq1rk1/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQ1RK1 w - - 2 10",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "White pins your knight on f6."
+        },
+        {
+          "fen": "r1bq1rk1/p1p2ppp/5n2/3p2B1/1b6/2NB4/PPP2PPP/R2Q1RK1 b - - 3 10",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Support d5 with a pawn. The game is equal; plan Bd6, h6 and Re8.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mieses",
+      "title": "Against 5.Nxc6 and 6.e5",
+      "startFen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "steps": [
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+          "side": "white",
+          "san": "Nxc6",
+          "uci": "d4c6",
+          "text": "White trades knights at once."
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2N2n2/8/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+          "side": "black",
+          "san": "bxc6",
+          "uci": "b7c6",
+          "text": "Take back with the b-pawn, toward the centre."
+        },
+        {
+          "fen": "r1bqkb1r/p1pp1ppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "White kicks your knight on f6."
+        },
+        {
+          "fen": "r1bqkb1r/p1pp1ppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R b KQkq - 0 6",
+          "side": "black",
+          "san": "Qe7",
+          "uci": "d8e7",
+          "text": "Attack e5 with the queen. White must defend it.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kb1r/p1ppqppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R w KQkq - 1 7",
+          "side": "white",
+          "san": "Qe2",
+          "uci": "d1e2",
+          "text": "White defends e5 with the queen."
+        },
+        {
+          "fen": "r1b1kb1r/p1ppqppp/2p2n2/4P3/8/8/PPP1QPPP/RNB1KB1R b KQkq - 2 7",
+          "side": "black",
+          "san": "Nd5",
+          "uci": "f6d5",
+          "text": "Now move the knight to the centre. It is safe on d5.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kb1r/p1ppqppp/2p5/3nP3/8/8/PPP1QPPP/RNB1KB1R w KQkq - 3 8",
+          "side": "white",
+          "san": "c4",
+          "uci": "c2c4",
+          "text": "White kicks the knight."
+        },
+        {
+          "fen": "r1b1kb1r/p1ppqppp/2p5/3nP3/2P5/8/PP2QPPP/RNB1KB1R b KQkq - 0 8",
+          "side": "black",
+          "san": "Ba6",
+          "uci": "c8a6",
+          "text": "Pin the c4 pawn: if it takes on d5, your bishop takes the queen on e2.",
+          "squares": [
+            {
+              "square": "e2",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nb6",
+              "uci": "d5b6",
+              "note": "Stepping back to b6 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r3kb1r/p1ppqppp/b1p5/3nP3/2P5/8/PP2QPPP/RNB1KB1R w KQkq - 1 9",
+          "side": "white",
+          "san": "b3",
+          "uci": "b2b3",
+          "text": "White defends c4 again."
+        },
+        {
+          "fen": "r3kb1r/p1ppqppp/b1p5/3nP3/2P5/1P6/P3QPPP/RNB1KB1R b KQkq - 0 9",
+          "side": "black",
+          "san": "g6",
+          "uci": "g7g6",
+          "text": "Prepare Bg7 to attack e5 again. Then castle. The game is equal.",
+          "arrows": [
+            {
+              "from": "f8",
+              "to": "g7",
+              "kind": "idea"
+            },
+            {
+              "from": "g7",
+              "to": "e5",
+              "kind": "idea"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against 3.d4, take with exd4, then Nf6 to attack e4.",
+    "After Nxc6, take back with the b-pawn and play d5.",
+    "Against e5, Qe7 attacks the pawn, then Nd5."
+  ],
+  "recall": [
+    "main",
+    "mieses"
+  ],
+  "openingTags": [
+    "Scotch_Game"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "adapter": "new",
+ "differences": 0,
+ "first": [],
+ "goldenRecordedAt": "242cd3f",
+ "item": "a06",
+ "passed": true,
+ "rules": [
+  {"mode":"abs","path":"\\.result\\.accuracy\\.(white|black)$","tol":1e-9},
+  {"mode":"round","path":"\\.result\\.estimatedElo\\.(white|black)$"},
+  {"mode":"abs","path":"\\.progress\\[\\d+\\]$","tol":1e-9}
+ ],
+ "strict": false
+}

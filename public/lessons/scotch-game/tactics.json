@@ -1,0 +1,272 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "scotch-game.tactics",
+  "courseId": "scotch-game",
+  "title": "Typical tactics on e5 and f2",
+  "goal": "Learn three tactics that come up again and again in the Scotch. A pawn push to d5 or e5 kicks a knight and wins a pawn or more, and a bishop sacrifice on f2 for one pawn does not work for Black.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "d5-push",
+      "title": "If Black ignores e5",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "Strike in the centre.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black attacks e4 but forgets about e5.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4",
+          "side": "white",
+          "san": "d5",
+          "uci": "d4d5",
+          "text": "Push past. The pawn attacks the knight on c6, the only defender of e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            },
+            {
+              "square": "c6",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "dxe5",
+              "uci": "d4e5",
+              "note": "Taking on e5 is also strong."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/3Pp3/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+          "side": "black",
+          "san": "Ne7",
+          "uci": "c6e7",
+          "text": "The knight steps away."
+        },
+        {
+          "fen": "r1bqkb1r/ppppnppp/5n2/3Pp3/4P3/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+          "side": "white",
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "text": "Take the e5 pawn. Your knight is strong in the centre and Black is behind in development.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "good"
+            }
+          ]
+        }
+      ],
+      "minEndEval": 100
+    },
+    {
+      "id": "e5-push",
+      "title": "Kick the knight with e5",
+      "startFen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+      "steps": [
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+          "side": "black",
+          "san": "Nxd4",
+          "uci": "c6d4",
+          "text": "Black trades knights."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+          "side": "white",
+          "san": "Qxd4",
+          "uci": "d1d4",
+          "text": "Take back with the queen. It is safe now: the knight on c6 is gone."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops, but the knight can be kicked. A small error, not a blunder.",
+          "opponentMistake": {
+            "minLoss": 50
+          }
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/5n2/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq - 1 6",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "Kick the knight. Your queen covers d5 and g4, so the knight has no good square.",
+          "arrows": [
+            {
+              "from": "d4",
+              "to": "d5"
+            },
+            {
+              "from": "d4",
+              "to": "g4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "bad"
+            },
+            {
+              "square": "g4",
+              "kind": "bad"
+            },
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/5n2/4P3/3Q4/8/PPP2PPP/RNB1KB1R b KQkq - 0 6",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Black attacks your queen first."
+        },
+        {
+          "fen": "r1bqkb1r/pp1p1ppp/5n2/2p1P3/3Q4/8/PPP2PPP/RNB1KB1R w KQkq - 0 7",
+          "side": "white",
+          "san": "Qe3",
+          "uci": "d4e3",
+          "text": "Step back to e3, still guarding e5. The knight must move again while you develop.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        }
+      ],
+      "minEndEval": 150
+    },
+    {
+      "id": "f2-trick",
+      "title": "Bxf2+ for one pawn fails",
+      "startFen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "steps": [
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+          "side": "white",
+          "san": "Nxc6",
+          "uci": "d4c6",
+          "text": "Trade the knights. Your knight on d4 was attacked."
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2N5/2b5/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+          "side": "black",
+          "san": "Bxf2+",
+          "uci": "c5f2",
+          "text": "Black gives the bishop on f2 to drag your king out.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2N5/8/4P3/8/PPP2bPP/RNBQKB1R w KQkq - 0 6",
+          "side": "white",
+          "san": "Kxf2",
+          "uci": "e1f2",
+          "text": "Take the bishop. A bishop is worth three pawns; Black got only one."
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2N5/8/4P3/8/PPP2KPP/RNBQ1B1R b kq - 0 6",
+          "side": "black",
+          "san": "Qh4+",
+          "uci": "d8h4",
+          "text": "Black gives check and hopes to win something back."
+        },
+        {
+          "fen": "r1b1k1nr/pppp1ppp/2N5/8/4P2q/8/PPP2KPP/RNBQ1B1R w kq - 1 7",
+          "side": "white",
+          "san": "Kg1",
+          "uci": "f2g1",
+          "text": "Step to g1, out of the checks. You are still a piece up for a pawn."
+        },
+        {
+          "fen": "r1b1k1nr/pppp1ppp/2N5/8/4P2q/8/PPP3PP/RNBQ1BKR b kq - 2 7",
+          "side": "black",
+          "san": "dxc6",
+          "uci": "d7c6",
+          "text": "Black takes back the knight."
+        },
+        {
+          "fen": "r1b1k1nr/ppp2ppp/2p5/8/4P2q/8/PPP3PP/RNBQ1BKR w kq - 0 8",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Develop. You are a piece up for a pawn: bring out every piece and trade queens when you can."
+        }
+      ],
+      "minEndEval": 300
+    }
+  ],
+  "takeaways": [
+    "A pawn push that kicks a defender can win the pawn it defended.",
+    "Before you play e5, check where the knight on f6 can go.",
+    "A bishop for one pawn on f2 or f7 is usually a bad trade."
+  ],
+  "recall": [
+    "d5-push",
+    "e5-push",
+    "f2-trick"
+  ],
+  "openingTags": [
+    "Scotch_Game"
+  ]
+}

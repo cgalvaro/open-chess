@@ -1,0 +1,390 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "kings-indian.early-e5",
+  "courseId": "kings-indian",
+  "title": "When White pushes e5 too early",
+  "goal": "Learn what to do when White pushes the e-pawn to e5 to kick your f6 knight. You take on e5, trade queens, and win the e5 pawn with your knight from g4.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "nc3",
+      "title": "Early e5 after 2.Nc3",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop and control e4.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/2N5/PPP1PPPP/R1BQKBNR b KQkq - 2 2",
+          "side": "black",
+          "san": "g6",
+          "uci": "g7g6",
+          "text": "Prepare the fianchetto, as always in this setup.",
+          "practical": {
+            "margin": 100,
+            "reason": "The course repertoire: 2...g6 against 2.Nc3 keeps the King's Indian setup. The engine prefers 2...d5 by about 0.8 pawns at depth 18; g6 is a mainstream, sound choice."
+          }
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White builds a centre."
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Guard e5 so the e-pawn cannot kick your knight for free.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "White pushes anyway and attacks the f6 knight.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/3p1np1/4P3/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "dxe5",
+          "uci": "d6e5",
+          "text": "Take. The d6 pawn guarded e5 for exactly this reason."
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/5np1/4p3/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+          "side": "white",
+          "san": "dxe5",
+          "uci": "d4e5",
+          "text": "White takes back and attacks the knight again."
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/5np1/4P3/8/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 5",
+          "side": "black",
+          "san": "Qxd1+",
+          "uci": "d8d1",
+          "text": "Trade queens with check first. Then your knight can move with tempo."
+        },
+        {
+          "fen": "rnb1kb1r/ppp1pp1p/5np1/4P3/8/2N5/PPP2PPP/R1BqKBNR w KQkq - 0 6",
+          "side": "white",
+          "san": "Kxd1",
+          "uci": "e1d1",
+          "text": "The king takes back and can no longer castle."
+        },
+        {
+          "fen": "rnb1kb1r/ppp1pp1p/5np1/4P3/8/2N5/PPP2PPP/R1BK1BNR b kq - 0 6",
+          "side": "black",
+          "san": "Ng4",
+          "uci": "f6g4",
+          "text": "Hit the e5 pawn. It has no pawn guard, and White cannot easily defend it.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnb1kb1r/ppp1pp1p/6p1/4P3/6n1/2N5/PPP2PPP/R1BK1BNR w kq - 1 7",
+          "side": "white",
+          "san": "Nd5",
+          "uci": "c3d5",
+          "text": "White's knight jumps in and threatens Nxc7."
+        },
+        {
+          "fen": "rnb1kb1r/ppp1pp1p/6p1/3NP3/6n1/8/PPP2PPP/R1BK1BNR b kq - 2 7",
+          "side": "black",
+          "san": "Kd8",
+          "uci": "e8d8",
+          "text": "Guard c7 with the king. With queens gone, the king is safe in the middle.",
+          "squares": [
+            {
+              "square": "c7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbk1b1r/ppp1pp1p/6p1/3NP3/6n1/8/PPP2PPP/R1BK1BNR w - - 3 8",
+          "side": "white",
+          "san": "Ke1",
+          "uci": "d1e1",
+          "text": "White guards f2."
+        },
+        {
+          "fen": "rnbk1b1r/ppp1pp1p/6p1/3NP3/6n1/8/PPP2PPP/R1B1KBNR b - - 4 8",
+          "side": "black",
+          "san": "Nxe5",
+          "uci": "g4e5",
+          "text": "Win the pawn. You are a pawn up."
+        },
+        {
+          "fen": "rnbk1b1r/ppp1pp1p/6p1/3Nn3/8/8/PPP2PPP/R1B1KBNR w - - 0 9",
+          "side": "white",
+          "san": "Bd2",
+          "uci": "c1d2",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbk1b1r/ppp1pp1p/6p1/3Nn3/8/8/PPPB1PPP/R3KBNR b - - 1 9",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Kick the d5 knight away.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbk1b1r/pp2pp1p/2p3p1/3Nn3/8/8/PPPB1PPP/R3KBNR w - - 0 10",
+          "side": "white",
+          "san": "Ne3",
+          "uci": "d5e3",
+          "text": "The knight steps back."
+        },
+        {
+          "fen": "rnbk1b1r/pp2pp1p/2p3p1/4n3/8/4N3/PPPB1PPP/R3KBNR b - - 1 10",
+          "side": "black",
+          "san": "Bg7",
+          "uci": "f8g7",
+          "text": "Finish the fianchetto. You are a healthy pawn up. Plan: Ke8, Nbd7 and trade pieces toward an endgame."
+        }
+      ],
+      "minEndEval": 80
+    },
+    {
+      "id": "c4",
+      "title": "e5 in the main line",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop and control e4.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "side": "white",
+          "san": "c4",
+          "uci": "c2c4",
+          "text": "White takes space."
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "g6",
+          "uci": "g7g6",
+          "text": "Prepare the fianchetto."
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "side": "black",
+          "san": "Bg7",
+          "uci": "f8g7",
+          "text": "The bishop goes to the long diagonal."
+        },
+        {
+          "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White builds a centre."
+        },
+        {
+          "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Guard e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 1 5",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle."
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "White pushes and attacks the f6 knight.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/3p1np1/4P3/2PP4/2N2N2/PP3PPP/R1BQKB1R b KQ - 0 6",
+          "side": "black",
+          "san": "dxe5",
+          "uci": "d6e5",
+          "text": "Take. Now your g7 bishop sees all the way to b2."
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/5np1/4p3/2PP4/2N2N2/PP3PPP/R1BQKB1R w KQ - 0 7",
+          "side": "white",
+          "san": "dxe5",
+          "uci": "d4e5",
+          "text": "White takes back."
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/5np1/4P3/2P5/2N2N2/PP3PPP/R1BQKB1R b KQ - 0 7",
+          "side": "black",
+          "san": "Qxd1+",
+          "uci": "d8d1",
+          "text": "Trade queens with check."
+        },
+        {
+          "fen": "rnb2rk1/ppp1ppbp/5np1/4P3/2P5/2N2N2/PP3PPP/R1BqKB1R w KQ - 0 8",
+          "side": "white",
+          "san": "Nxd1",
+          "uci": "c3d1",
+          "text": "White takes back with the knight."
+        },
+        {
+          "fen": "rnb2rk1/ppp1ppbp/5np1/4P3/2P5/5N2/PP3PPP/R1BNKB1R b KQ - 0 8",
+          "side": "black",
+          "san": "Ng4",
+          "uci": "f6g4",
+          "text": "Attack the e5 pawn: the knight and the g7 bishop both hit it.",
+          "arrows": [
+            {
+              "from": "g7",
+              "to": "e5"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnb2rk1/ppp1ppbp/6p1/4P3/2P3n1/5N2/PP3PPP/R1BNKB1R w KQ - 1 9",
+          "side": "white",
+          "san": "Bf4",
+          "uci": "c1f4",
+          "text": "White defends e5 with the bishop."
+        },
+        {
+          "fen": "rnb2rk1/ppp1ppbp/6p1/4P3/2P2Bn1/5N2/PP3PPP/R2NKB1R b KQ - 2 9",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Add a third attacker. e5 is hit three times and guarded twice.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1b2rk1/ppp1ppbp/2n3p1/4P3/2P2Bn1/5N2/PP3PPP/R2NKB1R w KQ - 3 10",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "d1c3",
+          "text": "White develops."
+        },
+        {
+          "fen": "r1b2rk1/ppp1ppbp/2n3p1/4P3/2P2Bn1/2N2N2/PP3PPP/R3KB1R b KQ - 4 10",
+          "side": "black",
+          "san": "Bf5",
+          "uci": "c8f5",
+          "text": "Develop with care for c2. Next you take on e5 and stay a pawn up. Black is clearly better.",
+          "squares": [
+            {
+              "square": "c2",
+              "kind": "key"
+            }
+          ]
+        }
+      ],
+      "minEndEval": 100
+    }
+  ],
+  "takeaways": [
+    "...d6 guards e5, so an early e5 push just loses a pawn.",
+    "Take on e5, trade queens, then hit e5 with Ng4.",
+    "Count attackers and defenders on e5 before you take."
+  ],
+  "recall": [
+    "nc3",
+    "c4"
+  ],
+  "openingTags": [
+    "Kings_Indian_Defense"
+  ]
+}

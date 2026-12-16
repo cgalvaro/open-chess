@@ -1,0 +1,141 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-basics.outposts",
+  "courseId": "tactics-basics",
+  "title": "Plan: knights on outposts",
+  "goal": "Learn the outpost: a square in the enemy half where no enemy pawn can attack your piece. A knight there is very strong. You will plant a knight on d5 and build around it.",
+  "side": "white",
+  "startFen": "r4rk1/pp2bppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Knight to d5, rooks to the d-file",
+      "steps": [
+        {
+          "fen": "r4rk1/pp2bppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 1",
+          "side": "white",
+          "san": "Nd5",
+          "uci": "c3d5",
+          "text": "Black has no c- or e-pawn that can ever attack d5. That makes it an outpost. The knight there hits e7, c7 and b6.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "good"
+            },
+            {
+              "square": "e7",
+              "kind": "key"
+            },
+            {
+              "square": "c7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r4rk1/pp2bppp/3p4/3Np3/4P3/8/PPP2PPP/R4RK1 b - - 1 1",
+          "side": "black",
+          "san": "Bd8",
+          "uci": "e7d8",
+          "text": "The bishop steps back. It cannot fight the d5 knight."
+        },
+        {
+          "fen": "r2b1rk1/pp3ppp/3p4/3Np3/4P3/8/PPP2PPP/R4RK1 w - - 2 2",
+          "side": "white",
+          "san": "Rad1",
+          "uci": "a1d1",
+          "text": "Bring a rook to the d-file, behind the knight. It aims at the weak d6 pawn.",
+          "squares": [
+            {
+              "square": "d6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2b1rk1/pp3ppp/3p4/3Np3/4P3/8/PPP2PPP/3R1RK1 b - - 3 2",
+          "side": "black",
+          "san": "Rc8",
+          "uci": "a8c8",
+          "text": "Black takes the c-file."
+        },
+        {
+          "fen": "2rb1rk1/pp3ppp/3p4/3Np3/4P3/8/PPP2PPP/3R1RK1 w - - 4 3",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Guard the knight with a pawn and keep the black rook out of c2 and d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "2rb1rk1/pp3ppp/3p4/3Np3/4P3/2P5/PP3PPP/3R1RK1 b - - 0 3",
+          "side": "black",
+          "san": "g6",
+          "uci": "g7g6",
+          "text": "Black makes a waiting move."
+        },
+        {
+          "fen": "2rb1rk1/pp3p1p/3p2p1/3Np3/4P3/2P5/PP3PPP/3R1RK1 w - - 0 4",
+          "side": "white",
+          "san": "Rd3",
+          "uci": "d1d3",
+          "text": "Prepare to double rooks on the d-file. The knight on d5 and both rooks will press on d6.",
+          "squares": [
+            {
+              "square": "d6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "2rb1rk1/pp3p1p/3p2p1/3Np3/4P3/2PR4/PP3PPP/5RK1 b - - 1 4",
+          "side": "black",
+          "san": "f5",
+          "uci": "f7f5",
+          "text": "Black tries to make play on the kingside."
+        },
+        {
+          "fen": "2rb1rk1/pp5p/3p2p1/3Npp2/4P3/2PR4/PP3PPP/5RK1 w - - 0 5",
+          "side": "white",
+          "san": "exf5",
+          "uci": "e4f5",
+          "text": "Take the pawn."
+        },
+        {
+          "fen": "2rb1rk1/pp5p/3p2p1/3NpP2/8/2PR4/PP3PPP/5RK1 b - - 0 5",
+          "side": "black",
+          "san": "gxf5",
+          "uci": "g6f5",
+          "text": "Black takes back."
+        },
+        {
+          "fen": "2rb1rk1/pp5p/3p4/3Npp2/8/2PR4/PP3PPP/5RK1 w - - 0 6",
+          "side": "white",
+          "san": "Rfd1",
+          "uci": "f1d1",
+          "text": "Double the rooks. Plan: keep the knight on d5 and win the d6 pawn. White is better.",
+          "squares": [
+            {
+              "square": "d6",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "An outpost is a square no enemy pawn can attack.",
+    "A knight on an outpost in the enemy half is worth more than a bishop.",
+    "Support it with a pawn and put rooks behind it."
+  ],
+  "recall": [
+    "main"
+  ]
+}

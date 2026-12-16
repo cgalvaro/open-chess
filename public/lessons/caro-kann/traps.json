@@ -1,0 +1,383 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "caro-kann.traps",
+  "courseId": "caro-kann",
+  "title": "Typical traps",
+  "goal": "Learn two traps that catch many players in the Caro-Kann: a smothered mate on d6, where a king is mated by a knight because its own pieces block every escape, and an early queen attack on f7. You will see the safe moves and why they work.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "nd6-mate",
+      "title": "The Nd6 smothered mate",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "The Caro-Kann.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White takes more of the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Challenge e4."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White defends e4."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+          "side": "black",
+          "san": "dxe4",
+          "uci": "d5e4",
+          "text": "Take on e4."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "Nxe4",
+          "uci": "c3e4",
+          "text": "White takes back."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "Nd7",
+          "uci": "b8d7",
+          "text": "This is the other main system. The knight gets ready to support Ngf6."
+        },
+        {
+          "fen": "r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+          "side": "white",
+          "san": "Qe2",
+          "uci": "d1e2",
+          "text": "A sneaky move. White's queen now lines up on the e-file against your king on e8.",
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP1QPPP/R1B1KBNR b KQkq - 2 5",
+          "side": "black",
+          "san": "Ndf6",
+          "uci": "d7f6",
+          "text": "Challenge the knight with the d7 knight. Your g8 knight must not go to f6: then d6 has no guard and the e7 pawn cannot move.",
+          "squares": [
+            {
+              "square": "d6",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Ngf6",
+              "uci": "g8f6",
+              "why": "Nd6 is mate! The knight checks from d6, the queen on e2 stops e7 from moving, and the king has no square.",
+              "refutation": [
+                {
+                  "san": "Nd6#",
+                  "uci": "e4d6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pp2pppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "r1bqkbnr/pp2pppp/2p2n2/8/3PN3/5N2/PPP1QPPP/R1B1KB1R b KQkq - 4 6",
+          "side": "black",
+          "san": "Nxe4",
+          "uci": "f6e4",
+          "text": "Trade the strong knight on e4."
+        },
+        {
+          "fen": "r1bqkbnr/pp2pppp/2p5/8/3Pn3/5N2/PPP1QPPP/R1B1KB1R w KQkq - 0 7",
+          "side": "white",
+          "san": "Qxe4",
+          "uci": "e2e4",
+          "text": "White takes back."
+        },
+        {
+          "fen": "r1bqkbnr/pp2pppp/2p5/8/3PQ3/5N2/PPP2PPP/R1B1KB1R b KQkq - 0 7",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop with tempo: the knight hits the queen.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp2pppp/2p2n2/8/3PQ3/5N2/PPP2PPP/R1B1KB1R w KQkq - 1 8",
+          "side": "white",
+          "san": "Qd3",
+          "uci": "e4d3",
+          "text": "The queen steps back."
+        },
+        {
+          "fen": "r1bqkb1r/pp2pppp/2p2n2/8/3P4/3Q1N2/PPP2PPP/R1B1KB1R b KQkq - 2 8",
+          "side": "black",
+          "san": "g6",
+          "uci": "g7g6",
+          "text": "Prepare Bg7 and castling. You are safe and the game is equal.",
+          "mistakes": [
+            {
+              "san": "Bf5",
+              "uci": "c8f5",
+              "why": "The bishop attacks the queen, but nothing guards f5. The queen takes it.",
+              "refutation": [
+                {
+                  "san": "Qxf5",
+                  "uci": "d3f5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qh5",
+      "title": "Early Bc4 and Qh5",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "The Caro-Kann.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "White aims the bishop at f7."
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/2p5/8/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Hit the bishop and e4 at once.",
+          "squares": [
+            {
+              "square": "c4",
+              "kind": "key"
+            },
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 3",
+          "side": "white",
+          "san": "Bb3",
+          "uci": "c4b3",
+          "text": "The bishop steps back but still aims at f7."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/1B6/PPPP1PPP/RNBQK1NR b KQkq - 1 3",
+          "side": "black",
+          "san": "dxe4",
+          "uci": "d5e4",
+          "text": "Take the e4 pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/8/4p3/1B6/PPPP1PPP/RNBQK1NR w KQkq - 0 4",
+          "side": "white",
+          "san": "Qh5",
+          "uci": "d1h5",
+          "text": "The queen joins the bishop. Together they aim at f7.",
+          "arrows": [
+            {
+              "from": "b3",
+              "to": "f7",
+              "kind": "bad"
+            }
+          ],
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/7Q/4p3/1B6/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+          "side": "black",
+          "san": "g6",
+          "uci": "g7g6",
+          "text": "Block the queen. With g6, the queen no longer sees f7, and it must move again.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nf6",
+              "uci": "g8f6",
+              "why": "The knight attacks the queen, but f7 falls. Qxf7+ takes a pawn with check and your king must walk.",
+              "refutation": [
+                {
+                  "san": "Qxf7+",
+                  "uci": "h5f7"
+                },
+                {
+                  "san": "Kd7",
+                  "uci": "e8d7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp2pp1p/2p3p1/7Q/4p3/1B6/PPPP1PPP/RNB1K1NR w KQkq - 0 5",
+          "side": "white",
+          "san": "Qe2",
+          "uci": "h5e2",
+          "text": "The queen retreats."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pp1p/2p3p1/8/4p3/1B6/PPPPQPPP/RNB1K1NR b KQkq - 1 5",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Now develop the knight. f7 is safe."
+        },
+        {
+          "fen": "rnbqkb1r/pp2pp1p/2p2np1/8/4p3/1B6/PPPPQPPP/RNB1K1NR w KQkq - 2 6",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqkb1r/pp2pp1p/2p2np1/8/4p3/1BN5/PPPPQPPP/R1B1K1NR b KQkq - 3 6",
+          "side": "black",
+          "san": "Bf5",
+          "uci": "c8f5",
+          "text": "Develop and guard your extra pawn on e4.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pp2pp1p/2p2np1/5b2/4p3/1BN5/PPPPQPPP/R1B1K1NR w KQkq - 4 7",
+          "side": "white",
+          "san": "f3",
+          "uci": "f2f3",
+          "text": "White wants to swap off your e4 pawn and open lines."
+        },
+        {
+          "fen": "rn1qkb1r/pp2pp1p/2p2np1/5b2/4p3/1BN2P2/PPPPQ1PP/R1B1K1NR b KQkq - 0 7",
+          "side": "black",
+          "san": "exf3",
+          "uci": "e4f3",
+          "text": "Take."
+        },
+        {
+          "fen": "rn1qkb1r/pp2pp1p/2p2np1/5b2/8/1BN2p2/PPPPQ1PP/R1B1K1NR w KQkq - 0 8",
+          "side": "white",
+          "san": "Nxf3",
+          "uci": "g1f3",
+          "text": "White takes back."
+        },
+        {
+          "fen": "rn1qkb1r/pp2pp1p/2p2np1/5b2/8/1BN2N2/PPPPQ1PP/R1B1K2R b KQkq - 0 8",
+          "side": "black",
+          "san": "Bg7",
+          "uci": "f8g7",
+          "text": "Develop the bishop."
+        },
+        {
+          "fen": "rn1qk2r/pp2ppbp/2p2np1/5b2/8/1BN2N2/PPPPQ1PP/R1B1K2R w KQkq - 1 9",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White builds the centre."
+        },
+        {
+          "fen": "rn1qk2r/pp2ppbp/2p2np1/5b2/3P4/1BN2N2/PPP1Q1PP/R1B1K2R b KQkq - 0 9",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. You are a pawn up with a safe king. Plan: Nbd7 and Qc7, and keep calm."
+        }
+      ],
+      "minEndEval": 40
+    }
+  ],
+  "takeaways": [
+    "Against Qe2 on the e-file, never let Nd6 be mate: play Ndf6.",
+    "When queen and bishop aim at f7, block with ...g6 or ...e6.",
+    "Check every square your piece lands on: is it guarded?"
+  ],
+  "recall": [
+    "nd6-mate",
+    "qh5"
+  ],
+  "openingTags": [
+    "Caro-Kann_Defense"
+  ]
+}

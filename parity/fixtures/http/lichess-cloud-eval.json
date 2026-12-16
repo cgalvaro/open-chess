@@ -1,0 +1,10 @@
+{
+ "depth": 36,
+ "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+ "knodes": 12000,
+ "pvs": [
+  {"cp":28,"moves":"e7e5 g1f3 b8c6 f1b5 g8f6 e1h1"},
+  {"cp":30,"moves":"c7c5 g1f3 d7d6 d2d4 c5d4 f3d4"},
+  {"cp":36,"moves":"e7e6 d2d4 d7d5 b1c3 f8b4 e4e5"}
+ ]
+}

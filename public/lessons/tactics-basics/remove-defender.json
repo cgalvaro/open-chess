@@ -1,0 +1,78 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-basics.remove-defender",
+  "courseId": "tactics-basics",
+  "title": "Remove the defender",
+  "goal": "Learn to win a piece by taking away its only defender first. Find what guards the target, capture or chase that guard, then take the target.",
+  "side": "white",
+  "startFen": "6k1/3b1ppp/5n2/6B1/8/8/5PPP/3R2K1 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Take the guard, then the target",
+      "steps": [
+        {
+          "fen": "6k1/3b1ppp/5n2/6B1/8/8/5PPP/3R2K1 w - - 0 1",
+          "side": "white",
+          "san": "Bxf6",
+          "uci": "g5f6",
+          "text": "Your rook attacks the d7 bishop, and only the f6 knight defends it. Take the defender first.",
+          "arrows": [
+            {
+              "from": "d1",
+              "to": "d7"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d7",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Rxd7",
+              "uci": "d1d7",
+              "why": "The knight takes your rook back. Remove the defender first, then take.",
+              "refutation": [
+                {
+                  "san": "Nxd7",
+                  "uci": "f6d7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "6k1/3b1ppp/5B2/8/8/8/5PPP/3R2K1 b - - 0 1",
+          "side": "black",
+          "san": "Be8",
+          "uci": "d7e8",
+          "text": "Black saves the bishop, but you have already won the knight."
+        },
+        {
+          "fen": "4b1k1/5ppp/5B2/8/8/8/5PPP/3R2K1 w - - 1 2",
+          "side": "white",
+          "san": "Rd8",
+          "uci": "d1d8",
+          "text": "Pin the bishop to the king. You are a piece up and Black is tied up.",
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Find the only defender of a target.",
+    "Capture, chase or lure that defender away first.",
+    "Then the target falls."
+  ],
+  "recall": [
+    "main"
+  ]
+}

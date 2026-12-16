@@ -1,0 +1,246 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "french-defence.idea",
+  "courseId": "french-defence",
+  "title": "The pawn chain: attack its base",
+  "goal": "Learn the core idea of the French: after 3.e5 the pawns form a chain, and you attack its base on d4 with ...c5, ...Nc6, ...Qb6 and ...Nf5. You will also avoid the most famous trap on d4.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Pile up on d4",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "This is the French. The e6 pawn gets ready to support d5 next move.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White takes more of the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Challenge e4 at once. The d5 pawn is backed by e6, so it is safe.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "The Advance: White pushes past. Now White's pawns on d4 and e5 form a chain, and so do yours on e6 and d5."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Attack the base of the chain. A chain is strong at the front and weak at the back: d4 holds up e5, so hit d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "White defends d4 with a pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Add a second attacker on d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White adds a defender on d4."
+        },
+        {
+          "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
+          "side": "black",
+          "san": "Qb6",
+          "uci": "d8b6",
+          "text": "The queen joins the attack on d4 and also hits b2.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            },
+            {
+              "square": "b2",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bd7",
+              "uci": "c8d7",
+              "note": "5...Bd7 first is just as good."
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "White develops the bishop and sets a trap."
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2PB1N2/PP3PPP/RNBQK2R b KQkq - 4 6",
+          "side": "black",
+          "san": "cxd4",
+          "uci": "c5d4",
+          "text": "Trade pawns. Now White can only take back with the c-pawn."
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3p4/2PB1N2/PP3PPP/RNBQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "cxd4",
+          "uci": "c3d4",
+          "text": "White takes back."
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+          "side": "black",
+          "san": "Bd7",
+          "uci": "c8d7",
+          "text": "Develop and wait. d4 looks loose, but taking it now walks into a trap. Bd7 also covers b5.",
+          "squares": [
+            {
+              "square": "b5",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nxd4",
+              "uci": "c6d4",
+              "why": "A famous trap. After Nxd4 Nxd4 you are a knight down, and Qxd4 is worse: Bb5+ uncovers White's queen on d1 and wins yours.",
+              "refutation": [
+                {
+                  "san": "Nxd4",
+                  "uci": "f3d4"
+                },
+                {
+                  "san": "Qxd4",
+                  "uci": "b6d4"
+                },
+                {
+                  "san": "Bb5+",
+                  "uci": "d3b5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r3kbnr/pp1b1ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R w KQkq - 1 8",
+          "side": "white",
+          "san": "Be2",
+          "uci": "d3e2",
+          "text": "White's bishop steps back so the queen guards d4."
+        },
+        {
+          "fen": "r3kbnr/pp1b1ppp/1qn1p3/3pP3/3P4/5N2/PP2BPPP/RNBQK2R b KQkq - 2 8",
+          "side": "black",
+          "san": "Nge7",
+          "uci": "g8e7",
+          "text": "The knight heads for f5, where it hits d4 again.",
+          "squares": [
+            {
+              "square": "f5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r3kb1r/pp1bnppp/1qn1p3/3pP3/3P4/5N2/PP2BPPP/RNBQK2R w KQkq - 3 9",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White develops."
+        },
+        {
+          "fen": "r3kb1r/pp1bnppp/1qn1p3/3pP3/3P4/2N2N2/PP2BPPP/R1BQK2R b KQkq - 4 9",
+          "side": "black",
+          "san": "Nf5",
+          "uci": "e7f5",
+          "text": "Now three pieces attack d4 (c6, f5 and the queen) and two defend it. White must be careful, or d4 falls.",
+          "arrows": [
+            {
+              "from": "c6",
+              "to": "d4"
+            },
+            {
+              "from": "b6",
+              "to": "d4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Attack the base of the chain: hit d4 with c5, Nc6, Qb6 and Nf5.",
+    "After cxd4 cxd4 with White's bishop on d3, do not take d4: Bb5+ wins your queen.",
+    "Count attackers and defenders before you take a pawn."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "French_Defense",
+    "French_Defense_Advance_Variation"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-basics.back-rank",
+  "courseId": "tactics-basics",
+  "title": "Back-rank tactics",
+  "goal": "Learn to use a weak back rank: when the enemy king is stuck behind its pawns, a piece that guards the back rank is overloaded. Remove it, even at the cost of your queen, and mate.",
+  "side": "white",
+  "startFen": "4r1k1/3q1ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Sacrifice to break the back rank",
+      "steps": [
+        {
+          "fen": "4r1k1/3q1ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1",
+          "side": "white",
+          "san": "Qxe8+",
+          "uci": "e2e8",
+          "text": "Sacrifice the queen! The e8 rook guards the back rank. If the black queen takes, it leaves the back rank to your rook.",
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "e8"
+            }
+          ],
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "bad"
+            },
+            {
+              "square": "g7",
+              "kind": "bad"
+            },
+            {
+              "square": "h7",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "fen": "4Q1k1/3q1ppp/8/8/8/8/5PPP/4R1K1 b - - 0 1",
+          "side": "black",
+          "san": "Qxe8",
+          "uci": "d7e8",
+          "text": "The only move."
+        },
+        {
+          "fen": "4q1k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 2",
+          "side": "white",
+          "san": "Rxe8#",
+          "uci": "e1e8",
+          "text": "Checkmate! The king is trapped behind its own pawns."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A king behind three unmoved pawns is a back-rank target.",
+    "If one piece guards the back rank, attack it twice.",
+    "Give your own king an escape square with h3 or g3."
+  ],
+  "recall": [
+    "main"
+  ]
+}

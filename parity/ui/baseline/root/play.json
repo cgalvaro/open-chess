@@ -1,0 +1,46 @@
+{
+ "scenario": "play",
+ "base": "http://127.0.0.1:3410",
+ "tag": "root",
+ "data": {
+  "ladder": {
+   "h1": "Play",
+   "bots": [
+    "Play game 1P",
+    "Pip, 600, up next. Play"
+   ]
+  },
+  "game": {
+   "header": "Pip 600",
+   "match": "Ladder match 1, game 1.",
+   "youPlay": "White",
+   "playerWhite": true,
+   "firstMoveText": "e4",
+   "botAnswered": true,
+   "pieces": 32,
+   "resumedSamePosition": true,
+   "hasResign": true
+  },
+  "consoleErrors": [],
+  "screens": {
+   "ladder": [
+    {
+     "file": "play-ladder-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "play-ladder-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "play-ladder-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "play-ladder-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ]
+  }
+ }
+}

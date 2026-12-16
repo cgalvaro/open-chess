@@ -1,0 +1,16 @@
+{
+ "adapter": "parity/adapters/a07.old.ts",
+ "data": {
+  "stockfish_18_lite": {
+   "engineName": "stockfish_18_lite",
+   "label": {"full":"Stockfish 18 Lite (7MB)","sizeMb":7,"small":"Stockfish 18 Lite"},
+   "startupCommands": ["uci","setoption name MultiPV value 3","isready","ucinewgame","isready","quit"],
+   "supported": true,
+   "workerUrls": ["/engines/stockfish-18/stockfish-18-lite-single.js"]
+  }
+ },
+ "fixturesHash": "8cbaccd71848facba7b19c7f08d107b06c5a5247deda3210f7a501a147a95827",
+ "item": "a07",
+ "recordedAt": "242cd3f",
+ "sourceHash": "c48835d7d92dc8b6adda8612fccbb3a249fd336fbaf78bfa31e871537c4ee4ed"
+}

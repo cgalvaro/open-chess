@@ -1,0 +1,204 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "french-defence.rubinstein",
+  "courseId": "french-defence",
+  "title": "Against 3.Nc3 or 3.Nd2: the Rubinstein",
+  "goal": "Learn one simple system against both 3.Nc3 and 3.Nd2: take on e4, trade a pair of knights, then free your game with ...c5 and fianchetto your light bishop with ...b6 and ...Bb7.",
+  "side": "black",
+  "startFen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Take, trade, free your game",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White defends e4 with the knight. Against 3.Nd2 you play the same way."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+          "side": "black",
+          "san": "dxe4",
+          "uci": "d5e4",
+          "text": "Take on e4. You give up the centre pawn, but you get easy development and no cramped pieces."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "Nxe4",
+          "uci": "c3e4",
+          "text": "White takes back."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "Nd7",
+          "uci": "b8d7",
+          "text": "Prepare Ngf6. If White trades on f6, you take back with a knight and keep a good pawn shape.",
+          "squares": [
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppn1ppp/4p3/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "r1bqkbnr/pppn1ppp/4p3/8/3PN3/5N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+          "side": "black",
+          "san": "Ngf6",
+          "uci": "g8f6",
+          "text": "Challenge the e4 knight.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppn1ppp/4pn2/8/3PN3/5N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+          "side": "white",
+          "san": "Nxf6+",
+          "uci": "e4f6",
+          "text": "White trades knights with check."
+        },
+        {
+          "fen": "r1bqkb1r/pppn1ppp/4pN2/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQkq - 0 6",
+          "side": "black",
+          "san": "Nxf6",
+          "uci": "d7f6",
+          "text": "Take back with the knight. Your pawns stay healthy and the knight guards your king."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/4pn2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "White aims the bishop at your king."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/4pn2/8/3P4/3B1N2/PPP2PPP/R1BQK2R b KQkq - 1 7",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Hit d4. This pawn break frees your game and opens lines for your pieces.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/4pn2/2p5/3P4/3B1N2/PPP2PPP/R1BQK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "dxc5",
+          "uci": "d4c5",
+          "text": "White takes."
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/4pn2/2P5/8/3B1N2/PPP2PPP/R1BQK2R b KQkq - 0 8",
+          "side": "black",
+          "san": "Bxc5",
+          "uci": "f8c5",
+          "text": "Take back with the bishop. It is active on c5."
+        },
+        {
+          "fen": "r1bqk2r/pp3ppp/4pn2/2b5/8/3B1N2/PPP2PPP/R1BQK2R w KQkq - 0 9",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1bqk2r/pp3ppp/4pn2/2b5/8/3B1N2/PPP2PPP/R1BQ1RK1 b kq - 1 9",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. Your king is safe."
+        },
+        {
+          "fen": "r1bq1rk1/pp3ppp/4pn2/2b5/8/3B1N2/PPP2PPP/R1BQ1RK1 w - - 2 10",
+          "side": "white",
+          "san": "Qe2",
+          "uci": "d1e2",
+          "text": "White develops the queen."
+        },
+        {
+          "fen": "r1bq1rk1/pp3ppp/4pn2/2b5/8/3B1N2/PPP1QPPP/R1B2RK1 b - - 3 10",
+          "side": "black",
+          "san": "b6",
+          "uci": "b7b6",
+          "text": "Prepare Bb7. On b7 your light bishop will look down the long diagonal at White's king's side.",
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "b7"
+            },
+            {
+              "from": "b7",
+              "to": "f3",
+              "kind": "alternative"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/p4ppp/1p2pn2/2b5/8/3B1N2/PPP1QPPP/R1B2RK1 w - - 0 11",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "White pins the f6 knight."
+        },
+        {
+          "fen": "r1bq1rk1/p4ppp/1p2pn2/2b3B1/8/3B1N2/PPP1QPPP/R4RK1 b - - 1 11",
+          "side": "black",
+          "san": "Bb7",
+          "uci": "c8b7",
+          "text": "Your light bishop is now active, not bad. The game is equal. Plan: Qc7 and rooks to c8 and d8.",
+          "squares": [
+            {
+              "square": "f3",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Ba6",
+              "uci": "c8a6",
+              "why": "Offering to trade bishops is a nice idea, but nothing guards a6. Bxa6 just wins a bishop.",
+              "refutation": [
+                {
+                  "san": "Bxa6",
+                  "uci": "d3a6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "One system against 3.Nc3 and 3.Nd2: dxe4, Nd7, Ngf6.",
+    "Free your game with ...c5.",
+    "Put the light bishop on b7 so it is active."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "French_Defense",
+    "French_Defense_Rubinstein_Variation"
+  ]
+}

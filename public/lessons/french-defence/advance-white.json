@@ -1,0 +1,394 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "french-defence.advance-white",
+  "courseId": "french-defence",
+  "title": "Meeting the French with the Advance",
+  "goal": "Learn to play the Advance Variation as White: hold d4, keep the e5 pawn, and finish development. You will also learn to spring the trap on d4 if Black grabs the pawn.",
+  "side": "white",
+  "startFen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Hold d4 and develop",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "Push past. The e5 pawn takes space and keeps the black knight away from f6.",
+          "squares": [
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nc3",
+              "uci": "b1c3",
+              "note": "3.Nc3 is the main line; this lesson is about the Advance."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Black attacks d4, the base of your chain."
+        },
+        {
+          "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Defend d4 with a pawn, so that after cxd4 you can take back with a pawn.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black adds pressure on d4."
+        },
+        {
+          "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and defend d4 again.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
+          "side": "black",
+          "san": "Qb6",
+          "uci": "d8b6",
+          "text": "The queen hits d4 and b2."
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+          "side": "white",
+          "san": "Be2",
+          "uci": "f1e2",
+          "text": "Develop and prepare to castle. On e2 the bishop does not block your queen's guard of d4.",
+          "arrows": [
+            {
+              "from": "d1",
+              "to": "d4"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "a3",
+              "uci": "a2a3",
+              "note": "6.a3, planning b4, is a good option too."
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+          "side": "black",
+          "san": "cxd4",
+          "uci": "c5d4",
+          "text": "Black trades pawns."
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3p4/2P2N2/PP2BPPP/RNBQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "cxd4",
+          "uci": "c3d4",
+          "text": "Take back with the pawn. Your chain d4 and e5 stays together.",
+          "mistakes": [
+            {
+              "san": "Nxd4",
+              "uci": "f3d4",
+              "why": "The f3 knight was the only guard of e5. If it takes on d4, Black takes e5 for free and your chain is gone.",
+              "refutation": [
+                {
+                  "san": "Nxe5",
+                  "uci": "c6e5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/5N2/PP2BPPP/RNBQK2R b KQkq - 0 7",
+          "side": "black",
+          "san": "Nge7",
+          "uci": "g8e7",
+          "text": "Black's knight heads for f5 to hit d4."
+        },
+        {
+          "fen": "r1b1kb1r/pp2nppp/1qn1p3/3pP3/3P4/5N2/PP2BPPP/RNBQK2R w KQkq - 1 8",
+          "side": "white",
+          "san": "Na3",
+          "uci": "b1a3",
+          "text": "The knight goes to a3 on its way to c2, where it will guard d4.",
+          "squares": [
+            {
+              "square": "c2",
+              "kind": "key"
+            },
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kb1r/pp2nppp/1qn1p3/3pP3/3P4/N4N2/PP2BPPP/R1BQK2R b KQkq - 2 8",
+          "side": "black",
+          "san": "Nf5",
+          "uci": "e7f5",
+          "text": "Now three black pieces attack d4."
+        },
+        {
+          "fen": "r1b1kb1r/pp3ppp/1qn1p3/3pPn2/3P4/N4N2/PP2BPPP/R1BQK2R w KQkq - 3 9",
+          "side": "white",
+          "san": "Nc2",
+          "uci": "a3c2",
+          "text": "Guard d4 a third time. Count before you castle: three attackers need three defenders.",
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "d4"
+            },
+            {
+              "from": "d1",
+              "to": "d4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "why": "d4 is attacked three times and guarded only twice. Black wins it at once.",
+              "refutation": [
+                {
+                  "san": "Nfxd4",
+                  "uci": "f5d4"
+                },
+                {
+                  "san": "Nxd4",
+                  "uci": "f3d4"
+                },
+                {
+                  "san": "Nxd4",
+                  "uci": "c6d4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kb1r/pp3ppp/1qn1p3/3pPn2/3P4/5N2/PPN1BPPP/R1BQK2R b KQkq - 4 9",
+          "side": "black",
+          "san": "Bd7",
+          "uci": "c8d7",
+          "text": "Black develops."
+        },
+        {
+          "fen": "r3kb1r/pp1b1ppp/1qn1p3/3pPn2/3P4/5N2/PPN1BPPP/R1BQK2R w KQkq - 5 10",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. d4 is safe and you have more space. Plan: kick the f5 knight with g4 or Bd3 later, and keep the e5 pawn.",
+          "alternatives": [
+            {
+              "san": "h4",
+              "uci": "h2h4",
+              "note": "h4, gaining space on the kingside, is also good."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "title": "The trap on d4",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "Push past and build the chain."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Black attacks d4."
+        },
+        {
+          "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Defend d4 with a pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black adds pressure."
+        },
+        {
+          "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Defend d4 again."
+        },
+        {
+          "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
+          "side": "black",
+          "san": "Qb6",
+          "uci": "d8b6",
+          "text": "The queen joins the attack."
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "Develop toward the king's side. This also sets a trap on d4.",
+          "squares": [
+            {
+              "square": "b5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2PB1N2/PP3PPP/RNBQK2R b KQkq - 4 6",
+          "side": "black",
+          "san": "cxd4",
+          "uci": "c5d4",
+          "text": "Black trades."
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3p4/2PB1N2/PP3PPP/RNBQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "cxd4",
+          "uci": "c3d4",
+          "text": "Take back with the pawn."
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+          "side": "black",
+          "san": "Nxd4",
+          "uci": "c6d4",
+          "text": "Black grabs the pawn. It looks free, but it is a mistake.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1q2p3/3pP3/3n4/3B1N2/PP3PPP/RNBQK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Nxd4",
+          "uci": "f3d4",
+          "text": "Take the knight. If the queen takes back on d4, it stands on the open d-file in front of your queen.",
+          "arrows": [
+            {
+              "from": "d1",
+              "to": "d4"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/1q2p3/3pP3/3N4/3B4/PP3PPP/RNBQK2R b KQkq - 0 8",
+          "side": "black",
+          "san": "Qxd4",
+          "uci": "b6d4",
+          "text": "Black takes back and falls into the trap.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/4p3/3pP3/3q4/3B4/PP3PPP/RNBQK2R w KQkq - 0 9",
+          "side": "white",
+          "san": "Bb5+",
+          "uci": "d3b5",
+          "text": "Check! The bishop moves with check and uncovers your queen's attack on d4. Black must answer the check.",
+          "arrows": [
+            {
+              "from": "d1",
+              "to": "d4",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pp3ppp/4p3/1B1pP3/3q4/8/PP3PPP/RNBQK2R b KQkq - 1 9",
+          "side": "black",
+          "san": "Bd7",
+          "uci": "c8d7",
+          "text": "Black blocks the check."
+        },
+        {
+          "fen": "r3kbnr/pp1b1ppp/4p3/1B1pP3/3q4/8/PP3PPP/RNBQK2R w KQkq - 2 10",
+          "side": "white",
+          "san": "Bxd7+",
+          "uci": "b5d7",
+          "text": "Trade with check, so Black has no time to save the queen."
+        },
+        {
+          "fen": "r3kbnr/pp1B1ppp/4p3/3pP3/3q4/8/PP3PPP/RNBQK2R b KQkq - 0 10",
+          "side": "black",
+          "san": "Kxd7",
+          "uci": "e8d7",
+          "text": "The king takes back."
+        },
+        {
+          "fen": "r4bnr/pp1k1ppp/4p3/3pP3/3q4/8/PP3PPP/RNBQK2R w KQ - 0 11",
+          "side": "white",
+          "san": "Qxd4",
+          "uci": "d1d4",
+          "text": "Win the queen. You are a queen up for a pawn. Plan: develop, castle, and trade pieces."
+        }
+      ],
+      "minEndEval": 400
+    }
+  ],
+  "takeaways": [
+    "In the Advance, keep the chain: defend d4 with c3, Nf3 and later Nc2.",
+    "Count attackers and defenders on d4 before you castle.",
+    "With Bd3, after cxd4 cxd4 Nxd4? Nxd4 Qxd4, Bb5+ wins the queen."
+  ],
+  "recall": [
+    "main",
+    "trap"
+  ],
+  "openingTags": [
+    "French_Defense",
+    "French_Defense_Advance_Variation"
+  ]
+}

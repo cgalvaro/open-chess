@@ -1,0 +1,276 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "scotch-game.replies",
+  "courseId": "scotch-game",
+  "title": "Against 4...Bc5 and 4...Nxd4",
+  "goal": "Learn what to do against Black's two other main replies after 4.Nxd4. Against 4...Bc5 you trade on c6 and meet the threat on f2. Against 4...Nxd4 your queen takes back and stands in the centre.",
+  "side": "white",
+  "startFen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+  "lines": [
+    {
+      "id": "bc5",
+      "title": "4...Bc5: Nxc6 and Qd2",
+      "steps": [
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+          "side": "black",
+          "san": "Bc5",
+          "uci": "f8c5",
+          "text": "Black attacks your knight on d4 and aims at f2."
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+          "side": "white",
+          "san": "Nxc6",
+          "uci": "d4c6",
+          "text": "Trade the knights. Your knight was attacked, and now Black must take back.",
+          "alternatives": [
+            {
+              "san": "Be3",
+              "uci": "c1e3",
+              "note": "Defending with Be3 is also good."
+            },
+            {
+              "san": "Nb3",
+              "uci": "d4b3",
+              "note": "Nb3 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2N5/2b5/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+          "side": "black",
+          "san": "Qf6",
+          "uci": "d8f6",
+          "text": "Black threatens Qxf2 mate: queen and bishop both hit f2.",
+          "arrows": [
+            {
+              "from": "c5",
+              "to": "f2"
+            }
+          ],
+          "squares": [
+            {
+              "square": "f2",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1k1nr/pppp1ppp/2N2q2/2b5/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+          "side": "white",
+          "san": "Qd2",
+          "uci": "d1d2",
+          "text": "Stop the mate. The queen defends f2 along the second rank.",
+          "squares": [
+            {
+              "square": "f2",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Qf3",
+              "uci": "d1f3",
+              "note": "Qf3 also stops the mate and offers a trade."
+            },
+            {
+              "san": "Qe2",
+              "uci": "d1e2",
+              "note": "Qe2 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1b1k1nr/pppp1ppp/2N2q2/2b5/4P3/8/PPPQ1PPP/RNB1KB1R b KQkq - 2 6",
+          "side": "black",
+          "san": "dxc6",
+          "uci": "d7c6",
+          "text": "Black takes back on c6."
+        },
+        {
+          "fen": "r1b1k1nr/ppp2ppp/2p2q2/2b5/4P3/8/PPPQ1PPP/RNB1KB1R w KQkq - 0 7",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Develop the last knight. It also defends e4."
+        },
+        {
+          "fen": "r1b1k1nr/ppp2ppp/2p2q2/2b5/4P3/2N5/PPPQ1PPP/R1B1KB1R b KQkq - 1 7",
+          "side": "black",
+          "san": "Be6",
+          "uci": "c8e6",
+          "text": "Black develops."
+        },
+        {
+          "fen": "r3k1nr/ppp2ppp/2p1bq2/2b5/4P3/2N5/PPPQ1PPP/R1B1KB1R w KQkq - 2 8",
+          "side": "white",
+          "san": "Na4",
+          "uci": "c3a4",
+          "text": "Attack the bishop on c5. Black would like to keep it on the diagonal to f2.",
+          "squares": [
+            {
+              "square": "c5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r3k1nr/ppp2ppp/2p1bq2/2b5/N3P3/8/PPPQ1PPP/R1B1KB1R b KQkq - 3 8",
+          "side": "black",
+          "san": "Rd8",
+          "uci": "a8d8",
+          "text": "The rook attacks your queen on the d-file."
+        },
+        {
+          "fen": "3rk1nr/ppp2ppp/2p1bq2/2b5/N3P3/8/PPPQ1PPP/R1B1KB1R w KQk - 4 9",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "Block with the bishop. It develops, and your queen stays safe behind it."
+        },
+        {
+          "fen": "3rk1nr/ppp2ppp/2p1bq2/2b5/N3P3/3B4/PPPQ1PPP/R1B1K2R b KQk - 5 9",
+          "side": "black",
+          "san": "Bd4",
+          "uci": "c5d4",
+          "text": "The bishop finds a strong square in the centre."
+        },
+        {
+          "fen": "3rk1nr/ppp2ppp/2p1bq2/8/N2bP3/3B4/PPPQ1PPP/R1B1K2R w KQk - 6 10",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. Plan: c3 to chase the bishop from d4, then f4 with your pawns.",
+          "arrows": [
+            {
+              "from": "c2",
+              "to": "c3",
+              "kind": "idea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nxd4",
+      "title": "4...Nxd4: the queen in the centre",
+      "steps": [
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+          "side": "black",
+          "san": "Nxd4",
+          "uci": "c6d4",
+          "text": "Black trades knights."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+          "side": "white",
+          "san": "Qxd4",
+          "uci": "d1d4",
+          "text": "Take back with the queen. No black knight on c6 can hit it now, so the queen is safe in the centre.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+          "side": "black",
+          "san": "Qf6",
+          "uci": "d8f6",
+          "text": "Black's queen attacks yours along the diagonal.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pppp1ppp/5q2/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq - 1 6",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "Gain space and kick the queen away.",
+          "squares": [
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Qc4",
+              "uci": "d4c4",
+              "note": "Avoiding the queen trade with Qc4 is also good."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nc3",
+              "uci": "b1c3",
+              "why": "Your queen on d4 is attacked by the queen on f6. Black takes it for nothing.",
+              "refutation": [
+                {
+                  "san": "Qxd4",
+                  "uci": "f6d4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pppp1ppp/5q2/4P3/3Q4/8/PPP2PPP/RNB1KB1R b KQkq - 0 6",
+          "side": "black",
+          "san": "Qb6",
+          "uci": "f6b6",
+          "text": "Black offers to trade queens."
+        },
+        {
+          "fen": "r1b1kbnr/pppp1ppp/1q6/4P3/3Q4/8/PPP2PPP/RNB1KB1R w KQkq - 1 7",
+          "side": "white",
+          "san": "Qxb6",
+          "uci": "d4b6",
+          "text": "Trade queens. Black's pawns on b6 and b7 are doubled."
+        },
+        {
+          "fen": "r1b1kbnr/pppp1ppp/1Q6/4P3/8/8/PPP2PPP/RNB1KB1R b KQkq - 0 7",
+          "side": "black",
+          "san": "axb6",
+          "uci": "a7b6",
+          "text": "Black takes back."
+        },
+        {
+          "fen": "r1b1kbnr/1ppp1ppp/1p6/4P3/8/8/PPP2PPP/RNB1KB1R w KQkq - 0 8",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Develop. You have more space thanks to e5, and plans like Nd5 and Bf4.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against 4...Bc5, trade on c6 and stop the threat on f2.",
+    "Against 4...Nxd4, take back with the queen.",
+    "Always check what the black queen attacks."
+  ],
+  "recall": [
+    "bc5",
+    "nxd4"
+  ],
+  "openingTags": [
+    "Scotch_Game",
+    "Scotch_Game_Classical_Variation"
+  ]
+}

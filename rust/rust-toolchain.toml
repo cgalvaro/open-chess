@@ -1,0 +1,7 @@
+# Pinned so the committed WebAssembly build can be reproduced. rustup reads
+# this file and installs the toolchain, the target and the components.
+[toolchain]
+channel = "1.97.0"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]
+profile = "minimal"

@@ -1,0 +1,25 @@
+{
+ "adapter": "new",
+ "agreement": 1,
+ "cases": 22500,
+ "exactDifferences": 0,
+ "firstExactDifferences": [],
+ "gate": {"minAgreementPerLevel":0.995,"mismatchesMustBeFloatDifferences":true},
+ "goldenRecordedAt": "61fe43e",
+ "identical": 22500,
+ "item": "b1d",
+ "mismatches": [],
+ "passed": true,
+ "perLevel": [
+  {"agreement":1,"cases":2500,"elo":400,"identical":2500},
+  {"agreement":1,"cases":2500,"elo":600,"identical":2500},
+  {"agreement":1,"cases":2500,"elo":800,"identical":2500},
+  {"agreement":1,"cases":2500,"elo":1000,"identical":2500},
+  {"agreement":1,"cases":2500,"elo":1200,"identical":2500},
+  {"agreement":1,"cases":2500,"elo":1400,"identical":2500},
+  {"agreement":1,"cases":2500,"elo":1600,"identical":2500},
+  {"agreement":1,"cases":2500,"elo":1800,"identical":2500},
+  {"agreement":1,"cases":2500,"elo":2000,"identical":2500}
+ ],
+ "unexplained": []
+}

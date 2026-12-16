@@ -1,0 +1,298 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "ruy-lopez.berlin",
+  "courseId": "ruy-lopez",
+  "title": "Against the Berlin: 3...Nf6",
+  "goal": "Learn a simple answer to the Berlin Defence, 3...Nf6. You castle, win the e-pawn back with Re1 and Nxe5, and get an easy position. You will also see a trap that wins the queen if Black grabs your bishop.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Castle, Re1 and Nxe5",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre with the king's pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bb5",
+          "uci": "f1b5",
+          "text": "The Spanish bishop attacks the knight that defends e5.",
+          "squares": [
+            {
+              "square": "c6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "The Berlin Defence. Black attacks e4 instead of playing a6."
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. If Black takes e4, your rook comes to e1 and wins the pawn back.",
+          "alternatives": [
+            {
+              "san": "d3",
+              "uci": "d2d3",
+              "note": "Defending e4 with d3 is a calm choice."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+          "side": "black",
+          "san": "Nxe4",
+          "uci": "f6e4",
+          "text": "Black takes the pawn."
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+          "side": "white",
+          "san": "Re1",
+          "uci": "f1e1",
+          "text": "Attack the knight with the rook. It must move, and then you take on e5.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQR1K1 b kq - 1 5",
+          "side": "black",
+          "san": "Nd6",
+          "uci": "e4d6",
+          "text": "The knight goes to d6 and attacks your bishop."
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2nn4/1B2p3/8/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6",
+          "side": "white",
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "text": "Win the pawn back. Your bishop on b5 is attacked, but taking it is a trap: see the next line.",
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "e5"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2nn4/1B2N3/8/8/PPPP1PPP/RNBQR1K1 b kq - 0 6",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Black develops and gets ready to castle."
+        },
+        {
+          "fen": "r1bqk2r/ppppbppp/2nn4/1B2N3/8/8/PPPP1PPP/RNBQR1K1 w kq - 1 7",
+          "side": "white",
+          "san": "Bf1",
+          "uci": "b5f1",
+          "text": "Bring the bishop home, safe from the knight on d6. On f1 it also guards your king."
+        },
+        {
+          "fen": "r1bqk2r/ppppbppp/2nn4/4N3/8/8/PPPP1PPP/RNBQRBK1 b kq - 2 7",
+          "side": "black",
+          "san": "Nxe5",
+          "uci": "c6e5",
+          "text": "Black trades knights."
+        },
+        {
+          "fen": "r1bqk2r/ppppbppp/3n4/4n3/8/8/PPPP1PPP/RNBQRBK1 w kq - 0 8",
+          "side": "white",
+          "san": "Rxe5",
+          "uci": "e1e5",
+          "text": "Take back with the rook. It stands well on the open e-file."
+        },
+        {
+          "fen": "r1bqk2r/ppppbppp/3n4/4R3/8/8/PPPP1PPP/RNBQ1BK1 b kq - 0 8",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles."
+        },
+        {
+          "fen": "r1bq1rk1/ppppbppp/3n4/4R3/8/8/PPPP1PPP/RNBQ1BK1 w - - 1 9",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "Take the centre and open the way for your bishop on c1.",
+          "arrows": [
+            {
+              "from": "c1",
+              "to": "f4",
+              "kind": "idea"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/ppppbppp/3n4/4R3/3P4/8/PPP2PPP/RNBQ1BK1 b - - 0 9",
+          "side": "black",
+          "san": "Bf6",
+          "uci": "e7f6",
+          "text": "The bishop attacks your rook."
+        },
+        {
+          "fen": "r1bq1rk1/pppp1ppp/3n1b2/4R3/3P4/8/PPP2PPP/RNBQ1BK1 w - - 1 10",
+          "side": "white",
+          "san": "Re1",
+          "uci": "e5e1",
+          "text": "Step back. The game is equal and easy to play: Bf4, c3, Nd2 and Bd3 come next."
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "title": "The trap: 6...Nxb5?",
+      "startFen": "r1bqkb1r/pppp1ppp/2nn4/1B2p3/8/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6",
+      "steps": [
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2nn4/1B2p3/8/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6",
+          "side": "white",
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "text": "Win the pawn back. Your bishop hangs, but look at the open e-file and the black king on e8.",
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2nn4/1B2N3/8/8/PPPP1PPP/RNBQR1K1 b kq - 0 6",
+          "side": "black",
+          "san": "Nxb5",
+          "uci": "d6b5",
+          "text": "Black grabs the bishop. That is a big mistake.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n5/1n2N3/8/8/PPPP1PPP/RNBQR1K1 w kq - 0 7",
+          "side": "white",
+          "san": "Nxc6+",
+          "uci": "e5c6",
+          "text": "A discovered check: the knight moves and your rook gives check. The knight also attacks the queen on d8.",
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "e8"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2N5/1n6/8/8/PPPP1PPP/RNBQR1K1 b kq - 0 7",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Black must block the check. The queen is lost."
+        },
+        {
+          "fen": "r1bqk2r/ppppbppp/2N5/1n6/8/8/PPPP1PPP/RNBQR1K1 w kq - 1 8",
+          "side": "white",
+          "san": "Nxd8",
+          "uci": "c6d8",
+          "text": "Take the queen. After Kxd8 you have given a bishop and a knight for a queen."
+        },
+        {
+          "fen": "r1bNk2r/ppppbppp/8/1n6/8/8/PPPP1PPP/RNBQR1K1 b kq - 0 8",
+          "side": "black",
+          "san": "Nd4",
+          "uci": "b5d4",
+          "text": "The knight eyes c2."
+        },
+        {
+          "fen": "r1bNk2r/ppppbppp/8/8/3n4/8/PPPP1PPP/RNBQR1K1 w kq - 1 9",
+          "side": "white",
+          "san": "d3",
+          "uci": "d2d3",
+          "text": "Open the way for the bishop on c1. Your queen still guards c2."
+        },
+        {
+          "fen": "r1bNk2r/ppppbppp/8/8/3n4/3P4/PPP2PPP/RNBQR1K1 b kq - 0 9",
+          "side": "black",
+          "san": "Kxd8",
+          "uci": "e8d8",
+          "text": "The king takes the knight."
+        },
+        {
+          "fen": "r1bk3r/ppppbppp/8/8/3n4/3P4/PPP2PPP/RNBQR1K1 w - - 0 10",
+          "side": "white",
+          "san": "Be3",
+          "uci": "c1e3",
+          "text": "Develop and attack the knight on d4. You have a queen for a bishop and a knight, and the black king is stuck in the middle. Trade pieces and the win is easy.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        }
+      ],
+      "minEndEval": 500
+    }
+  ],
+  "takeaways": [
+    "Against 3...Nf6, castle: Re1 and Nxe5 win the pawn back.",
+    "Put the bishop back on f1 and play d4.",
+    "If Black takes on b5, Nxc6+ is a discovered check that wins the queen."
+  ],
+  "recall": [
+    "main",
+    "trap"
+  ],
+  "openingTags": [
+    "Ruy_Lopez",
+    "Ruy_Lopez_Berlin_Defense"
+  ]
+}

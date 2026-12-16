@@ -1,0 +1,124 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-basics.forks",
+  "courseId": "tactics-basics",
+  "title": "Forks: one piece attacks two",
+  "goal": "Learn the fork: one piece attacks two targets at once, and the opponent can save only one. Knights and pawns are great forking pieces because they attack in odd shapes.",
+  "side": "white",
+  "startFen": "4k3/5ppp/q7/1N6/8/8/5PPP/6K1 w - - 0 1",
+  "lines": [
+    {
+      "id": "knight",
+      "title": "A knight forks king and queen",
+      "steps": [
+        {
+          "fen": "4k3/5ppp/q7/1N6/8/8/5PPP/6K1 w - - 0 1",
+          "side": "white",
+          "san": "Nc7+",
+          "uci": "b5c7",
+          "text": "Fork! The knight checks the king on e8 and attacks the queen on a6 at the same time.",
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "bad"
+            },
+            {
+              "square": "a6",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "fen": "4k3/2N2ppp/q7/8/8/8/5PPP/6K1 b - - 1 1",
+          "side": "black",
+          "san": "Kd7",
+          "uci": "e8d7",
+          "text": "Black must answer the check."
+        },
+        {
+          "fen": "8/2Nk1ppp/q7/8/8/8/5PPP/6K1 w - - 2 2",
+          "side": "white",
+          "san": "Nxa6",
+          "uci": "c7a6",
+          "text": "Take the queen. You won a queen for nothing."
+        }
+      ]
+    },
+    {
+      "id": "pawn",
+      "title": "A pawn forks two pieces",
+      "startFen": "4k3/6pp/8/2b1n3/8/2PP4/6PP/R3K3 w - - 0 1",
+      "steps": [
+        {
+          "fen": "4k3/6pp/8/2b1n3/8/2PP4/6PP/R3K3 w - - 0 1",
+          "side": "white",
+          "san": "d4",
+          "uci": "d3d4",
+          "text": "Fork with a pawn. It hits the bishop on c5 and the knight on e5, and the c3 pawn guards it.",
+          "squares": [
+            {
+              "square": "c5",
+              "kind": "bad"
+            },
+            {
+              "square": "e5",
+              "kind": "bad"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Ra8+",
+              "uci": "a1a8",
+              "note": "Checking first with Ra8+ also wins; the fork comes next."
+            }
+          ]
+        },
+        {
+          "fen": "4k3/6pp/8/2b1n3/3P4/2P5/6PP/R3K3 b - - 0 1",
+          "side": "black",
+          "san": "Bd6",
+          "uci": "c5d6",
+          "text": "Black saves the bishop."
+        },
+        {
+          "fen": "4k3/6pp/3b4/4n3/3P4/2P5/6PP/R3K3 w - - 1 2",
+          "side": "white",
+          "san": "dxe5",
+          "uci": "d4e5",
+          "text": "Take the knight. A pawn for a knight is a great trade."
+        },
+        {
+          "fen": "4k3/6pp/3b4/4P3/8/2P5/6PP/R3K3 b - - 0 2",
+          "side": "black",
+          "san": "Bxe5",
+          "uci": "d6e5",
+          "text": "Black takes back the pawn."
+        },
+        {
+          "fen": "4k3/6pp/8/4b3/8/2P5/6PP/R3K3 w - - 0 3",
+          "side": "white",
+          "san": "Kd2",
+          "uci": "e1d2",
+          "text": "You have a rook against a bishop, and an extra pawn. Bring the king up and use the rook.",
+          "alternatives": [
+            {
+              "san": "Ra8+",
+              "uci": "a1a8",
+              "note": "Ra8+, activating the rook, is also good."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A fork attacks two targets with one piece.",
+    "Knight forks often include a check, so the target cannot escape.",
+    "A pawn that forks two pieces wins one of them."
+  ],
+  "recall": [
+    "knight",
+    "pawn"
+  ]
+}

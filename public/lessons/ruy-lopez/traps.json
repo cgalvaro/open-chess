@@ -1,0 +1,296 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "ruy-lopez.traps",
+  "courseId": "ruy-lopez",
+  "title": "Traps to avoid as White",
+  "goal": "Learn two traps that catch White players in the Ruy Lopez: grabbing e5 against 3...Nd4, and taking back with the queen in the Noah's Ark trap. You will see the safe moves and how to play on.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "bird",
+      "title": "Against 3...Nd4: trade, do not grab",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre with the king's pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bb5",
+          "uci": "f1b5",
+          "text": "Attack the knight that defends e5.",
+          "squares": [
+            {
+              "square": "c6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "Nd4",
+          "uci": "c6d4",
+          "text": "Black jumps forward and offers to trade knights. Now e5 looks free."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/8/1B2p3/3nP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "Nxd4",
+          "uci": "f3d4",
+          "text": "Trade the knights. A black pawn comes to d4, and you castle next.",
+          "mistakes": [
+            {
+              "san": "Nxe5",
+              "uci": "f3e5",
+              "why": "The queen comes to g5 and attacks your knight on e5 and your pawn on g2 at once. You lose a piece.",
+              "refutation": [
+                {
+                  "san": "Qg5",
+                  "uci": "d8g5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/8/1B2p3/3NP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+          "side": "black",
+          "san": "exd4",
+          "uci": "e5d4",
+          "text": "Black takes back."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/8/1B6/3pP3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. Your king is safe and your rook can come to e1."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/8/1B6/3pP3/8/PPPP1PPP/RNBQ1RK1 b kq - 1 5",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Black chases the bishop."
+        },
+        {
+          "fen": "r1bqkbnr/pp1p1ppp/2p5/1B6/3pP3/8/PPPP1PPP/RNBQ1RK1 w kq - 0 6",
+          "side": "white",
+          "san": "Ba4",
+          "uci": "b5a4",
+          "text": "Step back to a4. The bishop stays active and can go to b3 later.",
+          "alternatives": [
+            {
+              "san": "Bc4",
+              "uci": "b5c4",
+              "note": "Bc4 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pp1p1ppp/2p5/8/B2pP3/8/PPPP1PPP/RNBQ1RK1 b kq - 1 6",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops and attacks e4."
+        },
+        {
+          "fen": "r1bqkb1r/pp1p1ppp/2p2n2/8/B2pP3/8/PPPP1PPP/RNBQ1RK1 w kq - 2 7",
+          "side": "white",
+          "san": "Re1",
+          "uci": "f1e1",
+          "text": "Defend e4 with the rook.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp1p1ppp/2p2n2/8/B2pP3/8/PPPP1PPP/RNBQR1K1 b kq - 3 7",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Black develops."
+        },
+        {
+          "fen": "r1bqk2r/pp1pbppp/2p2n2/8/B2pP3/8/PPPP1PPP/RNBQR1K1 w kq - 4 8",
+          "side": "white",
+          "san": "d3",
+          "uci": "d2d3",
+          "text": "Defend e4 once more and open the way for the bishop on c1."
+        },
+        {
+          "fen": "r1bqk2r/pp1pbppp/2p2n2/8/B2pP3/3P4/PPP2PPP/RNBQR1K1 b kq - 0 8",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles."
+        },
+        {
+          "fen": "r1bq1rk1/pp1pbppp/2p2n2/8/B2pP3/3P4/PPP2PPP/RNBQR1K1 w - - 1 9",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Attack the pawn on d4. If Black takes on c3, take back and push d4 later for a big centre.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noahs-ark",
+      "title": "The Noah's Ark trap",
+      "startFen": "r1bqkbnr/2p2ppp/p2p4/1p6/3pP3/1B6/PPP2PPP/RNBQK2R w KQkq - 0 8",
+      "steps": [
+        {
+          "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3pP3/1B6/PPP2PPP/RNBQK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "a4",
+          "uci": "a2a4",
+          "text": "Black has won a pawn on d4. Do not take it with the queen. Attack b5 with a4 instead.",
+          "squares": [
+            {
+              "square": "b5",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Qxd4",
+              "uci": "d1d4",
+              "why": "c5 attacks the queen, and c4 then traps your bishop on b3. This is the Noah's Ark trap.",
+              "refutation": [
+                {
+                  "san": "c5",
+                  "uci": "c7c5"
+                },
+                {
+                  "san": "Qc3",
+                  "uci": "d4c3"
+                },
+                {
+                  "san": "c4",
+                  "uci": "c5c4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/P2pP3/1B6/1PP2PPP/RNBQK2R b KQkq - 0 8",
+          "side": "black",
+          "san": "Bb7",
+          "uci": "c8b7",
+          "text": "Black develops the bishop."
+        },
+        {
+          "fen": "r2qkbnr/1bp2ppp/p2p4/1p6/P2pP3/1B6/1PP2PPP/RNBQK2R w KQkq - 1 9",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle first. The d4 pawn can wait."
+        },
+        {
+          "fen": "r2qkbnr/1bp2ppp/p2p4/1p6/P2pP3/1B6/1PP2PPP/RNBQ1RK1 b kq - 2 9",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops."
+        },
+        {
+          "fen": "r2qkb1r/1bp2ppp/p2p1n2/1p6/P2pP3/1B6/1PP2PPP/RNBQ1RK1 w kq - 3 10",
+          "side": "white",
+          "san": "axb5",
+          "uci": "a4b5",
+          "text": "Take on b5 to open the a-file for your rook."
+        },
+        {
+          "fen": "r2qkb1r/1bp2ppp/p2p1n2/1P6/3pP3/1B6/1PP2PPP/RNBQ1RK1 b kq - 0 10",
+          "side": "black",
+          "san": "axb5",
+          "uci": "a6b5",
+          "text": "Black takes back."
+        },
+        {
+          "fen": "r2qkb1r/1bp2ppp/3p1n2/1p6/3pP3/1B6/1PP2PPP/RNBQ1RK1 w kq - 0 11",
+          "side": "white",
+          "san": "Rxa8",
+          "uci": "a1a8",
+          "text": "Trade the rooks on the open file."
+        },
+        {
+          "fen": "R2qkb1r/1bp2ppp/3p1n2/1p6/3pP3/1B6/1PP2PPP/1NBQ1RK1 b k - 0 11",
+          "side": "black",
+          "san": "Bxa8",
+          "uci": "b7a8",
+          "text": "Black takes back with the bishop."
+        },
+        {
+          "fen": "b2qkb1r/2p2ppp/3p1n2/1p6/3pP3/1B6/1PP2PPP/1NBQ1RK1 w k - 0 12",
+          "side": "white",
+          "san": "Na3",
+          "uci": "b1a3",
+          "text": "The knight attacks b5. You win a pawn back and the game is equal.",
+          "squares": [
+            {
+              "square": "b5",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against 3...Nd4, trade knights; Nxe5 runs into Qg5.",
+    "In the Noah's Ark trap, Qxd4 loses the bishop to c5 and c4.",
+    "Before you take a pawn, check what the reply attacks."
+  ],
+  "recall": [
+    "bird",
+    "noahs-ark"
+  ],
+  "openingTags": [
+    "Ruy_Lopez"
+  ]
+}

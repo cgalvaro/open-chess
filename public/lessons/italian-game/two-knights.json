@@ -1,0 +1,362 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "italian-game.two-knights",
+  "courseId": "italian-game",
+  "title": "Against the Two Knights",
+  "goal": "Learn what to do when Black answers 3.Bc4 with 3...Nf6. You can play safe with d3, or attack f7 with Ng5. You will see both, and what happens after Black gives a pawn with Na5.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "quiet",
+      "title": "The safe way: d3",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "The Italian bishop.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "The Two Knights Defence. Black attacks e4 instead of playing Bc5."
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "d3",
+          "uci": "d2d3",
+          "text": "Defend e4 with a pawn. Safe and solid: you will castle and play c3, like in the quiet Italian.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Ng5",
+              "uci": "f3g5",
+              "note": "The sharp attack on f7, see the next line."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+          "side": "black",
+          "san": "Bc5",
+          "uci": "f8c5",
+          "text": "Black puts the bishop on c5."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Prepare d4 later and keep the black knight out of d4. This is the same plan as the quiet Italian.",
+          "alternatives": [
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "note": "Castling first is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Black supports e5."
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. Next: Re1, Bb3, h3 and Nbd2, like before."
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "title": "The sharp way: Ng5",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "The Italian bishop.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "The Two Knights Defence."
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "Ng5",
+          "uci": "f3g5",
+          "text": "Attack f7 with knight and bishop. Black must defend it right now.",
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "f7"
+            }
+          ],
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "d3",
+              "uci": "d2d3",
+              "note": "The safe way from the first line."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Black blocks the bishop's line to f7 with a pawn."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "Take the pawn. Now the d5 pawn blocks the bishop again, so Black will try to win it back.",
+          "mistakes": [
+            {
+              "san": "Bb5",
+              "uci": "c4b5",
+              "why": "Now Black simply takes e4 and gets a pawn for free with a great centre.",
+              "refutation": [
+                {
+                  "san": "dxe4",
+                  "uci": "d5e4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "Na5",
+          "uci": "c6a5",
+          "text": "Black's best move: the knight attacks your bishop and Black gives a pawn for quick development."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6",
+          "side": "white",
+          "san": "Bb5+",
+          "uci": "c4b5",
+          "text": "Move the bishop with check, so Black must block.",
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/5n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R b KQkq - 2 6",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Black blocks with a pawn and offers it."
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2p2n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "dxc6",
+          "uci": "d5c6",
+          "text": "Take the pawn. You keep an extra pawn for now.",
+          "mistakes": [
+            {
+              "san": "Be2",
+              "uci": "b5e2",
+              "why": "Black takes back on d5 and the extra pawn is gone, with a nice centre for Black.",
+              "refutation": [
+                {
+                  "san": "cxd5",
+                  "uci": "c6d5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2P2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R b KQkq - 0 7",
+          "side": "black",
+          "san": "bxc6",
+          "uci": "b7c6",
+          "text": "Black takes back. Black is a pawn down but has open lines."
+        },
+        {
+          "fen": "r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Be2",
+          "uci": "b5e2",
+          "text": "Step back to a safe square, out of reach of the black pawns. Keep the extra pawn.",
+          "alternatives": [
+            {
+              "san": "Bd3",
+              "uci": "b5d3",
+              "note": "Bd3 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/p4ppp/2p2n2/n3p1N1/8/8/PPPPBPPP/RNBQK2R b KQkq - 1 8",
+          "side": "black",
+          "san": "h6",
+          "uci": "h7h6",
+          "text": "Black chases the knight."
+        },
+        {
+          "fen": "r1bqkb1r/p4pp1/2p2n1p/n3p1N1/8/8/PPPPBPPP/RNBQK2R w KQkq - 0 9",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g5f3",
+          "text": "The knight goes back home. It is attacked, and f3 is its best square.",
+          "alternatives": [
+            {
+              "san": "Nh3",
+              "uci": "g5h3",
+              "note": "The knight on h3 is also played by masters."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/p4pp1/2p2n1p/n3p3/8/5N2/PPPPBPPP/RNBQK2R b KQkq - 1 9",
+          "side": "black",
+          "san": "e4",
+          "uci": "e5e4",
+          "text": "Black kicks the knight again."
+        },
+        {
+          "fen": "r1bqkb1r/p4pp1/2p2n1p/n7/4p3/5N2/PPPPBPPP/RNBQK2R w KQkq - 0 10",
+          "side": "white",
+          "san": "Ne5",
+          "uci": "f3e5",
+          "text": "Jump into the centre. On e5 the knight is safe and active. You are a pawn up; finish development with d4 and castling.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "good"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against 3...Nf6, d3 is the safe choice and leads to the quiet Italian.",
+    "Ng5 attacks f7; after d5 exd5 Na5 play Bb5+ and keep the pawn.",
+    "After Na5 you are a pawn up, but Black develops fast: finish development."
+  ],
+  "recall": [
+    "quiet",
+    "attack"
+  ],
+  "openingTags": [
+    "Italian_Game",
+    "Italian_Game_Two_Knights_Defense"
+  ]
+}

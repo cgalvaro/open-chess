@@ -1,0 +1,269 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "queens-gambit.declined",
+  "courseId": "queens-gambit",
+  "title": "Declined: the minority attack",
+  "goal": "Learn the classic plan against the Queen's Gambit Declined. You trade on d5, develop with Bg5, Bd3 and Qc2, castle, and then push your b-pawn to b5 to break up Black's queenside pawns.",
+  "side": "white",
+  "startFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Trade on d5, then b4 and b5",
+      "steps": [
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "side": "white",
+          "san": "cxd5",
+          "uci": "c4d5",
+          "text": "One good option: trade on d5 now. The black pawn on d5 will stay there, and you know the plan.",
+          "alternatives": [
+            {
+              "san": "Bg5",
+              "uci": "c1g5",
+              "note": "The pin first is the main line of the last lesson."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "exd5",
+          "uci": "e6d5",
+          "text": "Black takes back with the e-pawn."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "Pin the knight on f6 to the queen on d8.",
+          "squares": [
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nxd5",
+              "uci": "c3d5",
+              "why": "The knight on f6 and the queen on d8 both guard d5. Black takes back and you lose a knight for a pawn.",
+              "refutation": [
+                {
+                  "san": "Qxd5",
+                  "uci": "d8d5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 1 5",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Black defends d5 again."
+        },
+        {
+          "fen": "rnbqkb1r/pp3ppp/2p2n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+          "side": "white",
+          "san": "e3",
+          "uci": "e2e3",
+          "text": "Open the way for your bishop on f1."
+        },
+        {
+          "fen": "rnbqkb1r/pp3ppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 6",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Black breaks the pin."
+        },
+        {
+          "fen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "Develop the bishop toward the black king.",
+          "squares": [
+            {
+              "square": "h7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PP3PPP/R2QK1NR b KQkq - 2 7",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles."
+        },
+        {
+          "fen": "rnbq1rk1/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PP3PPP/R2QK1NR w KQ - 3 8",
+          "side": "white",
+          "san": "Qc2",
+          "uci": "d1c2",
+          "text": "Put the queen behind the bishop. Both now aim at h7.",
+          "squares": [
+            {
+              "square": "h7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR b KQ - 4 8",
+          "side": "black",
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "text": "Black develops."
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR w KQ - 5 9",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop the last knight."
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R b KQ - 6 9",
+          "side": "black",
+          "san": "Re8",
+          "uci": "f8e8",
+          "text": "The rook goes to the open e-file."
+        },
+        {
+          "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R w KQ - 7 10",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. Your king is safe."
+        },
+        {
+          "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 8 10",
+          "side": "black",
+          "san": "Nf8",
+          "uci": "d7f8",
+          "text": "The knight goes to f8 to guard h7."
+        },
+        {
+          "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 9 11",
+          "side": "white",
+          "san": "Rab1",
+          "uci": "a1b1",
+          "text": "Now the plan: the minority attack, fewer pawns attacking more. The rook on b1 supports your b-pawn.",
+          "arrows": [
+            {
+              "from": "b2",
+              "to": "b4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "b4",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nxd5",
+              "uci": "c3d5",
+              "why": "The pawn on d5 is defended twice, by the c6 pawn and the f6 knight. Nxd5 loses a knight for one pawn. Prepare the minority attack with Rab1.",
+              "refutation": [
+                {
+                  "san": "Nxd5",
+                  "uci": "f6d5"
+                },
+                {
+                  "san": "Bxe7",
+                  "uci": "g5e7"
+                },
+                {
+                  "san": "Rxe7",
+                  "uci": "e8e7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 10 11",
+          "side": "black",
+          "san": "Ng6",
+          "uci": "f8g6",
+          "text": "Black brings the knight toward your king."
+        },
+        {
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 11 12",
+          "side": "white",
+          "san": "b4",
+          "uci": "b2b4",
+          "text": "Start the minority attack. Your a- and b-pawns go against Black's three pawns on a7, b7 and c6.",
+          "squares": [
+            {
+              "square": "b5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/1P1P4/2NBPN2/P1Q2PPP/1R3RK1 b - - 0 12",
+          "side": "black",
+          "san": "a6",
+          "uci": "a7a6",
+          "text": "Black stops b5 for now."
+        },
+        {
+          "fen": "r1bqr1k1/1p2bppp/p1p2nn1/3p2B1/1P1P4/2NBPN2/P1Q2PPP/1R3RK1 w - - 0 13",
+          "side": "white",
+          "san": "a4",
+          "uci": "a2a4",
+          "text": "Support b5 with the a-pawn. After b5, Black is left with a weak pawn on c6 or d5 for you to attack.",
+          "arrows": [
+            {
+              "from": "b4",
+              "to": "b5"
+            }
+          ],
+          "squares": [
+            {
+              "square": "b5",
+              "kind": "key"
+            },
+            {
+              "square": "c6",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "b5",
+              "uci": "b4b5",
+              "why": "Too soon. The pawn on a6 takes it and your attack is over.",
+              "refutation": [
+                {
+                  "san": "axb5",
+                  "uci": "a6b5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "After cxd5 exd5, develop with Bg5, e3, Bd3, Qc2, Nf3 and castle.",
+    "Rab1 first, then b4 and a4 to prepare b5.",
+    "b5 leaves Black with a weak pawn on c6 or d5."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Queens_Gambit_Declined",
+    "Queens_Gambit_Declined_Exchange_Variation"
+  ]
+}

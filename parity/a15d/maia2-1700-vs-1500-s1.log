@@ -1,0 +1,11 @@
+game 1 sf-elo:1500 - maia:1700: 0-1 (checkmate, 162 plies)
+game 5 sf-elo:1500 - maia:1700: 1-0 (checkmate, 55 plies)
+game 9 sf-elo:1500 - maia:1700: 1-0 (checkmate, 191 plies)
+game 13 sf-elo:1500 - maia:1700: 1-0 (checkmate, 233 plies)
+game 17 sf-elo:1500 - maia:1700: 1-0 (checkmate, 123 plies)
+game 21 sf-elo:1500 - maia:1700: 1-0 (checkmate, 101 plies)
+game 25 sf-elo:1500 - maia:1700: 1-0 (checkmate, 133 plies)
+game 29 sf-elo:1500 - maia:1700: 0-1 (checkmate, 76 plies)
+game 33 sf-elo:1500 - maia:1700: 0-1 (checkmate, 62 plies)
+game 37 sf-elo:1500 - maia:1700: 1-0 (checkmate, 123 plies)
+maia:1700 vs sf-elo:1500: +3 =0 -7 (10 games) score 30.0% diff -147 +-387 avg plies 126 {"checkmate":10}

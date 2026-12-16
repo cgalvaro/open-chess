@@ -1,0 +1,12 @@
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/parityg01"]
+[Date "2026.12.11"]
+[White "Casey_Rook"]
+[Black "Lila_Fianchetto"]
+[Result "1-0"]
+[WhiteElo "1500"]
+[BlackElo "1480"]
+[TimeControl "300+3"]
+[Termination "Normal"]
+
+1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0

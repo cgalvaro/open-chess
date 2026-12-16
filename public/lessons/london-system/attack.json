@@ -1,0 +1,209 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "london-system.attack",
+  "courseId": "london-system",
+  "title": "The plan: Ne5, f4 and the kingside",
+  "goal": "Learn the classic London attack. You put a knight on e5, support it with f4, bring the queen to f3 and push your g- and h-pawns toward the black king. You will also see the fork that wins a piece if Black takes on e5.",
+  "side": "white",
+  "startFen": "r1bq1rk1/p4ppp/1pnbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 0 9",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Knight on e5, pawns forward",
+      "steps": [
+        {
+          "fen": "r1bq1rk1/p4ppp/1pnbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 0 9",
+          "side": "white",
+          "san": "Ne5",
+          "uci": "f3e5",
+          "text": "Jump to e5. A knight in the centre is strong, and from e5 it eyes f7 and c6.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "good"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "note": "Castling first is also good."
+            },
+            {
+              "san": "Qe2",
+              "uci": "d1e2",
+              "note": "Qe2 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/p4ppp/1pnbpn2/2ppN3/3P4/2PBP1B1/PP1N1PPP/R2QK2R b KQ - 1 9",
+          "side": "black",
+          "san": "Bb7",
+          "uci": "c8b7",
+          "text": "Black develops the bishop."
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1pnbpn2/2ppN3/3P4/2PBP1B1/PP1N1PPP/R2QK2R w KQ - 2 10",
+          "side": "white",
+          "san": "f4",
+          "uci": "f2f4",
+          "text": "Support the knight with a pawn. If Black takes on e5, fxe5 attacks the bishop on d6 and the knight on f6.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1pnbpn2/2ppN3/3P1P2/2PBP1B1/PP1N2PP/R2QK2R b KQ - 0 10",
+          "side": "black",
+          "san": "Ne7",
+          "uci": "c6e7",
+          "text": "Black's knight heads for f5."
+        },
+        {
+          "fen": "r2q1rk1/pb2nppp/1p1bpn2/2ppN3/3P1P2/2PBP1B1/PP1N2PP/R2QK2R w KQ - 1 11",
+          "side": "white",
+          "san": "Qf3",
+          "uci": "d1f3",
+          "text": "Bring the queen to the kingside, where the attack will be.",
+          "squares": [
+            {
+              "square": "h5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2q1rk1/pb2nppp/1p1bpn2/2ppN3/3P1P2/2PBPQB1/PP1N2PP/R3K2R b KQ - 2 11",
+          "side": "black",
+          "san": "Nf5",
+          "uci": "e7f5",
+          "text": "The knight attacks your bishop on g3."
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1p1bpn2/2ppNn2/3P1P2/2PBPQB1/PP1N2PP/R3K2R w KQ - 3 12",
+          "side": "white",
+          "san": "Bf2",
+          "uci": "g3f2",
+          "text": "Keep the bishop: step back to f2. There it guards the pawn on e3 and is safe from the knight.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1p1bpn2/2ppNn2/3P1P2/2PBPQ2/PP1N1BPP/R3K2R b KQ - 4 12",
+          "side": "black",
+          "san": "Be7",
+          "uci": "d6e7",
+          "text": "Black's bishop steps back."
+        },
+        {
+          "fen": "r2q1rk1/pb2bppp/1p2pn2/2ppNn2/3P1P2/2PBPQ2/PP1N1BPP/R3K2R w KQ - 5 13",
+          "side": "white",
+          "san": "g4",
+          "uci": "g2g4",
+          "text": "Kick the knight away with the g-pawn.",
+          "squares": [
+            {
+              "square": "f5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2q1rk1/pb2bppp/1p2pn2/2ppNn2/3P1PP1/2PBPQ2/PP1N1B1P/R3K2R b KQ - 0 13",
+          "side": "black",
+          "san": "Nd6",
+          "uci": "f5d6",
+          "text": "The knight goes back."
+        },
+        {
+          "fen": "r2q1rk1/pb2bppp/1p1npn2/2ppN3/3P1PP1/2PBPQ2/PP1N1B1P/R3K2R w KQ - 1 14",
+          "side": "white",
+          "san": "h4",
+          "uci": "h2h4",
+          "text": "Push h4 too. Plan: g5 to chase the knight on f6, then attack h7. The game is balanced, but Black must defend well.",
+          "arrows": [
+            {
+              "from": "g4",
+              "to": "g5",
+              "kind": "idea"
+            }
+          ],
+          "squares": [
+            {
+              "square": "h7",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fork",
+      "title": "If Black takes on e5",
+      "startFen": "r2q1rk1/pb3ppp/1pnbpn2/2ppN3/3P1P2/2PBP1B1/PP1N2PP/R2QK2R b KQ - 0 10",
+      "steps": [
+        {
+          "fen": "r2q1rk1/pb3ppp/1pnbpn2/2ppN3/3P1P2/2PBP1B1/PP1N2PP/R2QK2R b KQ - 0 10",
+          "side": "black",
+          "san": "Nxe5",
+          "uci": "c6e5",
+          "text": "Black trades knights. It looks natural, but it is a mistake.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1p1bpn2/2ppn3/3P1P2/2PBP1B1/PP1N2PP/R2QK2R w KQ - 0 11",
+          "side": "white",
+          "san": "fxe5",
+          "uci": "f4e5",
+          "text": "Take back with the f-pawn. The pawn attacks the bishop on d6 and the knight on f6: a fork, one piece attacks two.",
+          "squares": [
+            {
+              "square": "d6",
+              "kind": "key"
+            },
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1p1bpn2/2ppP3/3P4/2PBP1B1/PP1N2PP/R2QK2R b KQ - 0 11",
+          "side": "black",
+          "san": "Bxe5",
+          "uci": "d6e5",
+          "text": "Black saves the bishop by taking the pawn on e5."
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1p2pn2/2ppb3/3P4/2PBP1B1/PP1N2PP/R2QK2R w KQ - 0 12",
+          "side": "white",
+          "san": "Bxe5",
+          "uci": "g3e5",
+          "text": "Take the bishop. You have won a piece for a pawn."
+        }
+      ],
+      "minEndEval": 300
+    }
+  ],
+  "takeaways": [
+    "Ne5 and f4 make a strong knight in the centre.",
+    "Then Qf3, g4 and h4 to attack the black king.",
+    "If Black takes on e5, fxe5 forks the bishop and the knight."
+  ],
+  "recall": [
+    "main",
+    "fork"
+  ],
+  "openingTags": [
+    "Queens_Pawn_Game_London_System"
+  ]
+}

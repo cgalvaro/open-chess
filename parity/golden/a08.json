@@ -1,0 +1,367 @@
+{
+ "adapter": "parity/adapters/a08.old.ts",
+ "data": {
+  "avatarBadFlag": false,
+  "avatarOff": {"calls":[],"enabled":false,"result":null},
+  "avatarOn": {
+   "calls": [
+    {"init":null,"url":"https://api.chess.com/pub/player/casey_rook"},
+    {"init":null,"url":"https://api.chess.com/pub/player/we%20ird%2Fname"}
+   ],
+   "enabled": true,
+   "noAvatarField": null,
+   "result": "https://images.chess.com/example/avatar.png"
+  },
+  "chesscomFutureMonth": 0,
+  "chesscomRecent": {
+   "calls": [
+    {
+     "init": {"headers":null,"method":"GET","signal":null},
+     "url": "https://api.chess.com/pub/player/casey_rook/games/2026/12"
+    },
+    {"init":null,"url":"https://api.chess.com/pub/player/casey_rook/games/2026/11"}
+   ],
+   "games": [
+    {
+     "black": {"name":"Pawn_Storm_77","rating":940},
+     "date": "12/13/2026",
+     "id": "44444444-aaaa-4bbb-8ccc-000000000004",
+     "movesNb": 4,
+     "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.10\"]\n[Round \"-\"]\n[White \"Casey_Rook\"]\n[Black \"Pawn_Storm_77\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"910\"]\n[BlackElo \"940\"]\n[TimeControl \"600\"]\n[Termination \"Casey_Rook won by resignation\"]\n[Link \"https://www.chess.com/game/live/11111111-aaaa-4bbb-8ccc-000000000001\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+     "result": "1-0",
+     "timeControl": "10m",
+     "url": "https://www.chess.com/game/live/900000000004",
+     "white": {"name":"Casey_Rook","rating":910}
+    },
+    {
+     "black": {"name":"casey_rook","rating":1000},
+     "date": "12/12/2026",
+     "id": "33333333-aaaa-4bbb-8ccc-000000000003",
+     "movesNb": 4,
+     "pgn": "[Event \"Daily Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.12\"]\n[Round \"-\"]\n[White \"Slow_Bishop\"]\n[Black \"Casey_Rook\"]\n[Result \"1/2-1/2\"]\n[ECO \"C20\"]\n[WhiteElo \"1010\"]\n[BlackElo \"1000\"]\n[TimeControl \"1/172800\"]\n[Termination \"Game drawn by agreement\"]\n[Link \"https://www.chess.com/game/daily/900000000003\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1/2-1/2",
+     "result": "1/2-1/2",
+     "saved": {
+      "black": {"name":"casey_rook","rating":1000},
+      "chessComUuid": "33333333-aaaa-4bbb-8ccc-000000000003",
+      "date": "2026.12.12",
+      "deviceId": "chesscom",
+      "eco": "C20",
+      "endTime": "2026-12-12T10:00:00.000Z",
+      "event": "Daily Chess",
+      "opponentRating": 1010,
+      "ownerColor": "black",
+      "ownerRating": 1000,
+      "ownerResult": "draw",
+      "pgn": "[Event \"Daily Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.12\"]\n[Round \"-\"]\n[White \"Slow_Bishop\"]\n[Black \"Casey_Rook\"]\n[Result \"1/2-1/2\"]\n[ECO \"C20\"]\n[WhiteElo \"1010\"]\n[BlackElo \"1000\"]\n[TimeControl \"1/172800\"]\n[Termination \"Game drawn by agreement\"]\n[Link \"https://www.chess.com/game/daily/900000000003\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1/2-1/2",
+      "rated": false,
+      "result": "1/2-1/2",
+      "round": "-",
+      "site": "Chess.com",
+      "source": "chesscom",
+      "termination": "Game drawn by agreement",
+      "timeClass": "daily",
+      "timeControl": "2d",
+      "uid": "chesscom-33333333-aaaa-4bbb-8ccc-000000000003",
+      "updatedAt": "2026-12-12T10:00:00.000Z",
+      "url": "https://www.chess.com/game/daily/900000000003",
+      "white": {"name":"Slow_Bishop","rating":1010}
+     },
+     "timeControl": "2d",
+     "url": "https://www.chess.com/game/daily/900000000003",
+     "white": {"name":"Slow_Bishop","rating":1010}
+    },
+    {
+     "black": {"name":"Casey_Rook","rating":925},
+     "date": "12/11/2026",
+     "id": "22222222-aaaa-4bbb-8ccc-000000000002",
+     "movesNb": 4,
+     "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.11\"]\n[Round \"-\"]\n[White \"Knight_Fork_Fan\"]\n[Black \"Casey_Rook\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"1500\"]\n[BlackElo \"925\"]\n[TimeControl \"180+2\"]\n[Termination \"Knight_Fork_Fan won on time\"]\n[Link \"https://www.chess.com/game/live/22222222-aaaa-4bbb-8ccc-000000000002\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+     "result": "1-0",
+     "saved": {
+      "accuracies": {"black":71.2,"white":88.5},
+      "black": {"name":"Casey_Rook","rating":925},
+      "chessComUuid": "22222222-aaaa-4bbb-8ccc-000000000002",
+      "date": "2026.12.11",
+      "deviceId": "chesscom",
+      "eco": "C20",
+      "endTime": "2026-12-11T10:00:00.000Z",
+      "event": "Live Chess",
+      "opponentRating": 1500,
+      "ownerAccuracy": 71.2,
+      "ownerColor": "black",
+      "ownerRating": 925,
+      "ownerResult": "loss",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.11\"]\n[Round \"-\"]\n[White \"Knight_Fork_Fan\"]\n[Black \"Casey_Rook\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"1500\"]\n[BlackElo \"925\"]\n[TimeControl \"180+2\"]\n[Termination \"Knight_Fork_Fan won on time\"]\n[Link \"https://www.chess.com/game/live/22222222-aaaa-4bbb-8ccc-000000000002\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+      "rated": true,
+      "result": "1-0",
+      "round": "-",
+      "site": "Chess.com",
+      "source": "chesscom",
+      "termination": "Knight_Fork_Fan won on time",
+      "timeClass": "blitz",
+      "timeControl": "3m+2",
+      "uid": "chesscom-22222222-aaaa-4bbb-8ccc-000000000002",
+      "updatedAt": "2026-12-11T10:00:00.000Z",
+      "url": "https://www.chess.com/game/live/900000000002",
+      "white": {"name":"Knight_Fork_Fan","rating":1500,"title":"NM"}
+     },
+     "timeControl": "3m+2",
+     "url": "https://www.chess.com/game/live/900000000002",
+     "white": {"name":"Knight_Fork_Fan","rating":1500,"title":"NM"}
+    },
+    {
+     "black": {"name":"Pawn_Storm_77","rating":940},
+     "date": "12/10/2026",
+     "id": "11111111-aaaa-4bbb-8ccc-000000000001",
+     "movesNb": 4,
+     "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.10\"]\n[Round \"-\"]\n[White \"Casey_Rook\"]\n[Black \"Pawn_Storm_77\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"910\"]\n[BlackElo \"940\"]\n[TimeControl \"600\"]\n[Termination \"Casey_Rook won by resignation\"]\n[Link \"https://www.chess.com/game/live/11111111-aaaa-4bbb-8ccc-000000000001\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+     "result": "1-0",
+     "saved": {
+      "black": {"name":"Pawn_Storm_77","rating":940},
+      "chessComUuid": "11111111-aaaa-4bbb-8ccc-000000000001",
+      "date": "2026.12.10",
+      "deviceId": "chesscom",
+      "eco": "C20",
+      "ecoUrl": "https://www.chess.com/openings/Kings-Pawn-Opening",
+      "endTime": "2026-12-10T10:00:00.000Z",
+      "event": "Live Chess",
+      "opponentRating": 940,
+      "ownerColor": "white",
+      "ownerRating": 910,
+      "ownerResult": "win",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.10\"]\n[Round \"-\"]\n[White \"Casey_Rook\"]\n[Black \"Pawn_Storm_77\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"910\"]\n[BlackElo \"940\"]\n[TimeControl \"600\"]\n[Termination \"Casey_Rook won by resignation\"]\n[Link \"https://www.chess.com/game/live/11111111-aaaa-4bbb-8ccc-000000000001\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+      "rated": true,
+      "result": "1-0",
+      "round": "-",
+      "site": "Chess.com",
+      "source": "chesscom",
+      "termination": "Casey_Rook won by resignation",
+      "timeClass": "rapid",
+      "timeControl": "10m",
+      "uid": "chesscom-11111111-aaaa-4bbb-8ccc-000000000001",
+      "updatedAt": "2026-12-10T10:00:00.000Z",
+      "url": "https://www.chess.com/game/live/900000000001",
+      "white": {"name":"Casey_Rook","rating":910}
+     },
+     "timeControl": "10m",
+     "url": "https://www.chess.com/game/live/900000000001",
+     "white": {"name":"Casey_Rook","rating":910}
+    },
+    {
+     "black": {"name":"Pawn_Storm_77","rating":940},
+     "date": "10/31/2026",
+     "id": "66666666-aaaa-4bbb-8ccc-000000000006",
+     "movesNb": 4,
+     "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.10\"]\n[Round \"-\"]\n[White \"Casey_Rook\"]\n[Black \"Pawn_Storm_77\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"910\"]\n[BlackElo \"940\"]\n[TimeControl \"600\"]\n[Termination \"Casey_Rook won by resignation\"]\n[Link \"https://www.chess.com/game/live/66666666-aaaa-4bbb-8ccc-000000000006\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+     "result": "1-0",
+     "saved": {
+      "black": {"name":"Pawn_Storm_77","rating":940},
+      "chessComUuid": "66666666-aaaa-4bbb-8ccc-000000000006",
+      "date": "2026.12.10",
+      "deviceId": "chesscom",
+      "eco": "C20",
+      "ecoUrl": "https://www.chess.com/openings/Kings-Pawn-Opening",
+      "endTime": "2026-10-31T10:00:00.000Z",
+      "event": "Live Chess",
+      "opponentRating": 940,
+      "ownerColor": "white",
+      "ownerRating": 910,
+      "ownerResult": "win",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.10\"]\n[Round \"-\"]\n[White \"Casey_Rook\"]\n[Black \"Pawn_Storm_77\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"910\"]\n[BlackElo \"940\"]\n[TimeControl \"600\"]\n[Termination \"Casey_Rook won by resignation\"]\n[Link \"https://www.chess.com/game/live/66666666-aaaa-4bbb-8ccc-000000000006\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+      "rated": true,
+      "result": "1-0",
+      "round": "-",
+      "site": "Chess.com",
+      "source": "chesscom",
+      "termination": "Casey_Rook won by resignation",
+      "timeClass": "rapid",
+      "timeControl": "10m",
+      "uid": "chesscom-66666666-aaaa-4bbb-8ccc-000000000006",
+      "updatedAt": "2026-10-31T10:00:00.000Z",
+      "url": "https://www.chess.com/game/live/900000000006",
+      "white": {"name":"Casey_Rook","rating":910}
+     },
+     "timeControl": "10m",
+     "url": "https://www.chess.com/game/live/900000000006",
+     "white": {"name":"Casey_Rook","rating":910}
+    }
+   ]
+  },
+  "chesscomRecentWithSignal": {
+   "calls": [
+    {
+     "init": {"headers":null,"method":"GET","signal":"AbortSignal"},
+     "url": "https://api.chess.com/pub/player/casey_rook/games/2026/12"
+    },
+    {"init":null,"url":"https://api.chess.com/pub/player/casey_rook/games/2026/11"}
+   ],
+   "count": 4
+  },
+  "chesscomServerError": {"throws":"Error fetching games from Chess.com"},
+  "cloudEvalErrors": {
+   "errorBody": {"bestMove":"","lines":[]},
+   "network": {"bestMove":"","lines":[]},
+   "timeout": {"bestMove":"","lines":[]}
+  },
+  "cloudEvalOff": {"calls":[],"result":{"bestMove":"","lines":[]}},
+  "cloudEvalOn": {
+   "calls": [
+    {
+     "init": {"headers":null,"method":"GET","signal":"AbortSignal"},
+     "url": "https://lichess.org/api/cloud-eval?fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1&multiPv=3"
+    },
+    {
+     "init": {"headers":null,"method":"GET","signal":"AbortSignal"},
+     "url": "https://lichess.org/api/cloud-eval?fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1&multiPv=1"
+    },
+    {
+     "init": {"headers":null,"method":"GET","signal":"AbortSignal"},
+     "url": "https://lichess.org/api/cloud-eval?fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1&multiPv=2"
+    },
+    {
+     "init": {"headers":null,"method":"GET","signal":"AbortSignal"},
+     "url": "https://lichess.org/api/cloud-eval?fen=rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1&multiPv=3"
+    }
+   ],
+   "multiPv1": {
+    "bestMove": "e7e5",
+    "lines": [{"cp":28,"depth":36,"multiPv":1,"pv":["e7e5","g1f3","b8c6","f1b5","g8f6","e1g1"]}]
+   },
+   "multiPv3": {
+    "bestMove": "e7e5",
+    "lines": [
+     {"cp":28,"depth":36,"multiPv":1,"pv":["e7e5","g1f3","b8c6","f1b5","g8f6","e1g1"]},
+     {"cp":30,"depth":36,"multiPv":2,"pv":["c7c5","g1f3","d7d6","d2d4","c5d4","f3d4"]},
+     {"cp":36,"depth":36,"multiPv":3,"pv":["e7e6","d2d4","d7d5","b1c3","f8b4","e4e5"]}
+    ]
+   },
+   "notFound": {"bestMove":"","lines":[]},
+   "whiteToMove": {"bestMove":"","lines":[]}
+  },
+  "consoleErrors": ["Error:Error fetching game missing from Lichess","Error:Cannot read properties of undefined (reading 'map') {\"fen\":\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1\",\"multiPv\":3}","Error:Too many requests {\"fen\":\"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1\",\"multiPv\":3}","Error:TypeError"],
+  "lichessGame": {
+   "calls": [
+    {
+     "init": {"headers":{"accept":"application/x-ndjson"},"method":"GET","signal":null},
+     "url": "https://lichess.org/game/export/parityg01?pgnInJson=true&clocks=true"
+    },
+    {
+     "init": {"headers":{"accept":"application/x-ndjson"},"method":"GET","signal":null},
+     "url": "https://lichess.org/game/export/parityg01?pgnInJson=true&clocks=true"
+    }
+   ],
+   "result": "[Event \"Rated Blitz game\"]\n[Site \"https://lichess.org/parityg01\"]\n[Date \"2026.12.11\"]\n[White \"Casey_Rook\"]\n[Black \"Lila_Fianchetto\"]\n[Result \"1-0\"]\n[WhiteElo \"1500\"]\n[BlackElo \"1480\"]\n[TimeControl \"300+3\"]\n[Termination \"Normal\"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0",
+   "samePgn": true
+  },
+  "lichessGameNotFound": {"result":{"error":"Error fetching game missing from Lichess"}},
+  "lichessRecent": {
+   "calls": [
+    {
+     "init": {"headers":{"accept":"application/x-ndjson"},"method":"GET","signal":null},
+     "url": "https://lichess.org/api/games/user/casey_rook?until=1797415200000&max=50&pgnInJson=true&sort=dateDesc&clocks=true"
+    }
+   ],
+   "games": [
+    {
+     "black": {"name":"Lila_Fianchetto","rating":1480},
+     "date": "12/10/2026",
+     "id": "parityg01",
+     "movesNb": 7,
+     "pgn": "[Event \"Rated Blitz game\"]\n[Site \"https://lichess.org/parityg01\"]\n[Date \"2026.12.11\"]\n[White \"Casey_Rook\"]\n[Black \"Lila_Fianchetto\"]\n[Result \"1-0\"]\n[WhiteElo \"1500\"]\n[BlackElo \"1480\"]\n[TimeControl \"300+3\"]\n[Termination \"Normal\"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0",
+     "result": "1-0",
+     "timeControl": "5+3",
+     "url": "https://lichess.org/parityg01",
+     "white": {"name":"Casey_Rook","rating":1500}
+    },
+    {
+     "black": {"name":"Casey_Rook","rating":1505},
+     "date": "12/10/2026",
+     "id": "parityg02",
+     "movesNb": 8,
+     "pgn": "[Event \"Rated Blitz game\"]\n[Site \"https://lichess.org/parityg02\"]\n[Date \"2026.12.12\"]\n[White \"Marco_Tempo\"]\n[Black \"Casey_Rook\"]\n[Result \"0-1\"]\n[WhiteElo \"1510\"]\n[BlackElo \"1505\"]\n[TimeControl \"300+3\"]\n[Termination \"Normal\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 0-1",
+     "result": "0-1",
+     "timeControl": "5+3",
+     "url": "https://lichess.org/parityg02",
+     "white": {"name":"Marco_Tempo","rating":1510}
+    },
+    {
+     "black": {"name":"Ida_Outpost","rating":1502},
+     "date": "12/10/2026",
+     "id": "parityg03",
+     "movesNb": 6,
+     "pgn": "[Event \"Rated Blitz game\"]\n[Site \"https://lichess.org/parityg03\"]\n[Date \"2026.12.13\"]\n[White \"Casey_Rook\"]\n[Black \"Ida_Outpost\"]\n[Result \"1/2-1/2\"]\n[WhiteElo \"1498\"]\n[BlackElo \"1502\"]\n[TimeControl \"300+3\"]\n[Termination \"Normal\"]\n\n1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 1/2-1/2",
+     "result": "1/2-1/2",
+     "timeControl": "5+3",
+     "url": "https://lichess.org/parityg03",
+     "white": {"name":"Casey_Rook","rating":1498}
+    }
+   ]
+  },
+  "lichessRecentError": {"throws":"Error fetching games from Lichess"},
+  "playersData": {
+   "chess.com, avatars off": {
+    "avatarsOptIn": false,
+    "calls": [],
+    "gameId": null,
+    "headers": {"Black":"Lila_Fianchetto","Site":"Chess.com","White":"Casey_Rook"},
+    "result": {"black":{"name":"Lila_Fianchetto"},"white":{"name":"Casey_Rook"}}
+   },
+   "chess.com, avatars on": {
+    "avatarsOptIn": true,
+    "calls": ["https://api.chess.com/pub/player/casey_rook","https://api.chess.com/pub/player/lila_fianchetto"],
+    "gameId": null,
+    "headers": {"Black":"Lila_Fianchetto","Site":"https://www.chess.com/game/live/1","White":"Casey_Rook"},
+    "result": {
+     "black": {"name":"Lila_Fianchetto"},
+     "white": {"avatarUrl":"https://images.chess.com/example/avatar.png","name":"Casey_Rook"}
+    }
+   },
+   "chess.com, default names, avatars on": {
+    "avatarsOptIn": true,
+    "calls": [],
+    "gameId": null,
+    "headers": {"Site":"Chess.com"},
+    "result": {"black":{"name":"Black"},"white":{"name":"White"}}
+   },
+   "lichess, avatars on": {
+    "avatarsOptIn": true,
+    "calls": [],
+    "gameId": null,
+    "headers": {"Black":"Lila_Fianchetto","Site":"https://lichess.org/abc","White":"Casey_Rook"},
+    "result": {"black":{"name":"Lila_Fianchetto"},"white":{"name":"Casey_Rook"}}
+   },
+   "names and ratings": {
+    "avatarsOptIn": false,
+    "calls": [],
+    "gameId": null,
+    "headers": {"Black":"Lila_Fianchetto","BlackElo":"x","White":"Casey_Rook","WhiteElo":"1500"},
+    "result": {"black":{"name":"Lila_Fianchetto"},"white":{"name":"Casey_Rook","rating":1500}}
+   },
+   "no headers": {
+    "avatarsOptIn": false,
+    "calls": [],
+    "gameId": null,
+    "headers": {},
+    "result": {"black":{"name":"Black"},"white":{"name":"White"}}
+   },
+   "question marks": {
+    "avatarsOptIn": false,
+    "calls": [],
+    "gameId": null,
+    "headers": {"Black":"?","White":"?","WhiteElo":"0"},
+    "result": {"black":{"name":"Black"},"white":{"name":"White"}}
+   },
+   "saved game from the URL": {
+    "avatarsOptIn": true,
+    "calls": ["https://api.chess.com/pub/player/stored_white","https://api.chess.com/pub/player/header_black"],
+    "gameId": "1",
+    "headers": {"Black":"Header_Black","BlackElo":"1333","White":"Header_White"},
+    "result": {"black":{"name":"Header_Black","rating":1333},"white":{"name":"Stored_White","rating":1710}}
+   }
+  }
+ },
+ "fixturesHash": "8cbaccd71848facba7b19c7f08d107b06c5a5247deda3210f7a501a147a95827",
+ "item": "a08",
+ "recordedAt": "3d084fb",
+ "sourceHash": "fc4cbb580fb67c7837874954c7826a652c1f137c0f4d18a67aa6f89b2e6c3eb1"
+}

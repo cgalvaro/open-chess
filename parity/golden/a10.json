@@ -1,0 +1,190 @@
+{
+ "adapter": "parity/adapters/a10.old.ts",
+ "data": {
+  "data": {
+   "src/components/board/capturedPieces.tsx": {},
+   "src/components/board/evaluationBar.tsx": {},
+   "src/components/board/index.tsx": {"PIECE_CODES":["wP","wB","wN","wR","wQ","wK","bP","bB","bN","bR","bQ","bK"],"PIECE_SCALE":0.9},
+   "src/components/board/playerHeader.tsx": {"STRIP_HEIGHT":{"compact":34,"regular":44}},
+   "src/components/board/squareRenderer.tsx": {},
+   "src/sections/analysis/board/index.tsx": {},
+   "src/sections/play/board.tsx": {}
+  },
+  "surface": {
+   "src/components/board/capturedPieces.tsx": [
+    {
+     "kind": "type",
+     "members": ["captured: Array<string>","color: Color","fen: string","size?: number"],
+     "name": "Props"
+    },
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [
+      {
+       "params": [["captured: Array<string>","color: Color","fen: string","size?: number"]],
+       "returns": "element"
+      }
+     ]
+    }
+   ],
+   "src/components/board/evaluationBar.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [
+      {
+       "params": [
+        ["boardOrientation?: Color","currentPositionAtom?: PrimitiveAtom<CurrentPosition>","height: number","width?: number"]
+       ],
+       "returns": "element"
+      }
+     ]
+    }
+   ],
+   "src/components/board/index.tsx": [
+    {
+     "kind": "type",
+     "members": ["color?: string","from: Square","kind?: BoardArrowKind","to: Square"],
+     "name": "BoardArrow"
+    },
+    {"kind":"type","name":"BoardArrowKind","type":"\"best\" | \"idea\" | \"alternative\" | \"bad\""},
+    {
+     "kind": "type",
+     "members": ["animateMove: (MoveInput) => Move | null","clearSelection: () => void","getElement: () => HTMLDivElement | null"],
+     "name": "BoardHandle"
+    },
+    {
+     "kind": "type",
+     "name": "MoveInput",
+     "type": "string | { from: string; to: string; promotion?: string | undefined; }"
+    },
+    {
+     "kind": "value",
+     "name": "PIECE_CODES",
+     "type": "[\"wP\", \"wB\", \"wN\", \"wR\", \"wQ\", \"wK\", \"bP\", \"bB\", \"bN\", \"bR\", \"bQ\", \"bK\"]"
+    },
+    {"kind":"value","name":"PIECE_SCALE","type":"0.9"},
+    {
+     "kind": "type",
+     "members": ["clock?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>","clockRunning?: boolean","subtitle?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>"],
+     "name": "PlayerStripExtras"
+    },
+    {
+     "kind": "type",
+     "members": ["ariaLabel?: string","arrows?: Array<BoardArrow>","below?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>","belowHeight?: number","blackPlayer?: Player","boardOrientation?: Color","boardSize?: number","canPlay?: boolean | Color","compact?: boolean","coordinates?: boolean","currentPositionAtom?: PrimitiveAtom<CurrentPosition>","fit?: \"width\" | \"contain\"","gameAtom: PrimitiveAtom<Chess>","hidePlayers?: boolean","id: string","interactive?: boolean","justify?: \"center\" | \"start\" | \"end\"","onMove?: (Move) => void","onMoveAttempt?: (Move) => boolean | void","playerExtras?: { white?: PlayerStripExtras | undefined; black?: PlayerStripExtras | undefined; }","ref?: ((instance: BoardHandle | null) => void | (() => VoidOrUndefinedOnly)) | React.RefObject<BoardHandle | null>","showBestMoveArrow?: boolean","showEvaluationBar?: boolean","showPlayerMoveIconAtom?: PrimitiveAtom<boolean>","squareMarks?: Array<SquareMark>","whitePlayer?: Player"],
+     "name": "Props"
+    },
+    {
+     "kind": "type",
+     "name": "SquareHighlightKind",
+     "type": "\"bad\" | \"selected\" | \"lastMove\" | \"check\" | \"good\" | \"hint\""
+    },
+    {
+     "kind": "type",
+     "members": ["badge?: \"best\" | \"good\" | \"brilliant\" | \"excellent\" | \"book\" | \"inaccuracy\" | \"mistake\" | \"blunder\"","ghost?: Piece","highlight?: SquareHighlightKind","ring?: true | SquareRingKind","square: Square"],
+     "name": "SquareMark"
+    },
+    {"kind":"type","name":"SquareRingKind","type":"BoardArrowKind | \"key\""},
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [
+      {
+       "params": [
+        ["ariaLabel?: string","arrows?: Array<BoardArrow>","below?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>","belowHeight?: number","blackPlayer?: Player","boardOrientation?: Color","boardSize?: number","canPlay?: boolean | Color","compact?: boolean","coordinates?: boolean","currentPositionAtom?: PrimitiveAtom<CurrentPosition>","fit?: \"width\" | \"contain\"","gameAtom: PrimitiveAtom<Chess>","hidePlayers?: boolean","id: string","interactive?: boolean","justify?: \"center\" | \"start\" | \"end\"","onMove?: (Move) => void","onMoveAttempt?: (Move) => boolean | void","playerExtras?: { white?: PlayerStripExtras | undefined; black?: PlayerStripExtras | undefined; }","ref?: ((instance: BoardHandle | null) => void | (() => VoidOrUndefinedOnly)) | React.RefObject<BoardHandle | null>","showBestMoveArrow?: boolean","showEvaluationBar?: boolean","showPlayerMoveIconAtom?: PrimitiveAtom<boolean>","squareMarks?: Array<SquareMark>","whitePlayer?: Player"]
+       ],
+       "returns": "element"
+      }
+     ]
+    }
+   ],
+   "src/components/board/playerHeader.tsx": [
+    {
+     "kind": "type",
+     "members": ["color: Color","compact?: boolean","extras?: PlayerStripExtras","gameAtom: PrimitiveAtom<Chess>","player: Player","showTurn?: boolean"],
+     "name": "Props"
+    },
+    {"kind":"value","name":"STRIP_HEIGHT","type":"{ readonly regular: 44; readonly compact: 34; }"},
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [
+      {
+       "params": [
+        ["color: Color","compact?: boolean","extras?: PlayerStripExtras","gameAtom: PrimitiveAtom<Chess>","player: Player","showTurn?: boolean"]
+       ],
+       "returns": "element"
+      }
+     ]
+    }
+   ],
+   "src/components/board/squareRenderer.tsx": [
+    {
+     "kind": "value",
+     "name": "BoardSquare",
+     "signatures": [
+      {
+       "params": ["Omit<CustomSquareProps, \"ref\"> & React.RefAttributes<HTMLDivElement>"],
+       "returns": "element"
+      }
+     ]
+    },
+    {
+     "kind": "value",
+     "name": "SquareContext",
+     "signatures": [
+      {
+       "params": [
+        ["children?: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>","value: SquareContextValue"]
+       ],
+       "returns": "element"
+      }
+     ]
+    },
+    {
+     "kind": "type",
+     "members": ["coordinates: boolean","hue: number","orientation: Orientation","pieceSet: string","squareSize: number","visuals: Partial<Record<string, SquareVisual>>"],
+     "name": "SquareContextValue"
+    },
+    {
+     "kind": "type",
+     "members": ["capture?: boolean","check?: boolean","dot?: boolean","ghost?: Piece","highlight?: SquareHighlightKind","lastMove?: boolean","marked?: boolean","ring?: SquareRingKind","selected?: boolean"],
+     "name": "SquareVisual"
+    }
+   ],
+   "src/sections/analysis/board/index.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [
+      {
+       "params": [
+        ["compact?: boolean","fit?: \"width\" | \"contain\"","justify?: \"center\" | \"start\" | \"end\"","withGraph?: boolean"]
+       ],
+       "returns": "element"
+      }
+     ]
+    }
+   ],
+   "src/sections/play/board.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [
+      {
+       "params": [
+        ["compact?: boolean","fit?: \"width\" | \"contain\"","justify?: \"center\" | \"start\" | \"end\"","ref?: ((instance: BoardHandle | null) => void | (() => VoidOrUndefinedOnly)) | React.RefObject<BoardHandle | null>","session: PlaySession","thinking: boolean"]
+       ],
+       "returns": "element"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "fixturesHash": "8cbaccd71848facba7b19c7f08d107b06c5a5247deda3210f7a501a147a95827",
+ "item": "a10",
+ "recordedAt": "3d084fb",
+ "sourceHash": "fe66c439106d982473e1071b12dbf406e8a0dd1c01d9187bf1b65e966fd67c21"
+}

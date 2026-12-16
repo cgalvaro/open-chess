@@ -1,0 +1,321 @@
+{
+ "counts": {"evalFiles":50,"files":63,"gamePositions":2808,"games":50,"httpFiles":9,"positions":3725},
+ "files": [
+  {
+   "bytes": 232,
+   "path": "evals/_meta.json",
+   "sha256": "b78dbe81fe14967c20a66b564d504639c7994edc70089c1fe8085ea78fb62353"
+  },
+  {
+   "bytes": 2826,
+   "path": "evals/chesscom-blitz-loss.json",
+   "sha256": "621dff0ada31fcb1bb0fb856fd45def72a1243d56eebe7ce5e45b21301a9020c"
+  },
+  {
+   "bytes": 2826,
+   "path": "evals/chesscom-daily-draw.json",
+   "sha256": "9f49d6e561a489f0dcd66b420942e2300e2650930ed2b5f471998ca4e8776d63"
+  },
+  {
+   "bytes": 2825,
+   "path": "evals/chesscom-rapid-win.json",
+   "sha256": "c74dcc2dbe86d95e8f1078abd8c1d2f355f5caa79506cba83d5b3fc82c808976"
+  },
+  {
+   "bytes": 12699,
+   "path": "evals/chesscom-style-01.json",
+   "sha256": "e16d2e8f13f7630fdab29a1ec70bde426045ced96395a6a65cf9d35ab51a16d3"
+  },
+  {
+   "bytes": 34684,
+   "path": "evals/chesscom-style-02.json",
+   "sha256": "83a6df8404dd4699e5d3e45cd536cc174fc4cc800ac0ad537db2af29f205db2e"
+  },
+  {
+   "bytes": 32147,
+   "path": "evals/chesscom-style-03.json",
+   "sha256": "e84911a415bfa59d17bfdb23e2e71909c57e7e85ebd33c96f226fdf1d5cf75bd"
+  },
+  {
+   "bytes": 38079,
+   "path": "evals/chesscom-style-04.json",
+   "sha256": "39d84ec82f489c053b5c310c1658cff11f26d081d1187bb5bb677c3c54c5e91d"
+  },
+  {
+   "bytes": 25684,
+   "path": "evals/chesscom-style-05.json",
+   "sha256": "64cfdf28e6ab396a3173113f585f360986d0e49bb62dddfc0a113863de9374c7"
+  },
+  {
+   "bytes": 33378,
+   "path": "evals/chesscom-style-06.json",
+   "sha256": "283caa03bed90f9bd7ef09a94a6754b21281aa8439de1cfab920d5d6d9678237"
+  },
+  {
+   "bytes": 18138,
+   "path": "evals/chesscom-style-07.json",
+   "sha256": "e38cee40ee9e3872226a31d8c68ae0816e4c303b60f55f71c9c5e08f06a5fb52"
+  },
+  {
+   "bytes": 6549,
+   "path": "evals/chesscom-style-08.json",
+   "sha256": "6cc1a873f750367aacb99ff4a16502234424e85e173e34699fa67ef776d6ddfd"
+  },
+  {
+   "bytes": 38951,
+   "path": "evals/chesscom-style-09.json",
+   "sha256": "de76631c05c5331731bafd268b006720a0b225e63cd5fac3ee5a9d2f5b6ffa99"
+  },
+  {
+   "bytes": 21439,
+   "path": "evals/chesscom-style-10.json",
+   "sha256": "5a36cb8b4dd041f68063f5f825416ba6e7b4998d3a8d4ef78bfb840d8563fae5"
+  },
+  {
+   "bytes": 12944,
+   "path": "evals/chesscom-style-11.json",
+   "sha256": "d919d564950ca58eaee251785d677ed58ad53a9b3e1c46ddc3c95fffe0f2992a"
+  },
+  {
+   "bytes": 39343,
+   "path": "evals/chesscom-style-12.json",
+   "sha256": "e8e17bbd09e1c69efabf3f5a7a8f1715461160791e1de501c444217b2ffb50ee"
+  },
+  {
+   "bytes": 16511,
+   "path": "evals/chesscom-style-13.json",
+   "sha256": "ef10e13d48307ed724396dd2076ffe9d4febe7944057385bc8eb74be88c5ffb2"
+  },
+  {
+   "bytes": 16242,
+   "path": "evals/chesscom-style-14.json",
+   "sha256": "60b3adeb60101d5442e917e7d9615e6ba099b95041d957577af6a37eb4d186d3"
+  },
+  {
+   "bytes": 23847,
+   "path": "evals/chesscom-style-15.json",
+   "sha256": "e36b55f1e89b0ccaabda23126abbb5b919ea778de6147a3e1cd2a63ad3e09fe2"
+  },
+  {
+   "bytes": 36449,
+   "path": "evals/chesscom-style-16.json",
+   "sha256": "f4ec5c34270e95848f9f45b3ae06822c0fa9941b712bbc3235c795b843f4b10d"
+  },
+  {
+   "bytes": 25980,
+   "path": "evals/chesscom-style-17.json",
+   "sha256": "26091aafa42f9ced663ece079eab0abb2211e523a609bbbd2d49f318b3cea4e8"
+  },
+  {
+   "bytes": 41268,
+   "path": "evals/daro-1200-s1.json",
+   "sha256": "3c51018f702ba2d5e45169051f9d82d116d6c94f7f7d34b614ee0f0d80e459eb"
+  },
+  {
+   "bytes": 10061,
+   "path": "evals/daro-1200-s2.json",
+   "sha256": "ef3360e52bf114753470d172a602165286ee1c64847d25b2064399d2b37d38b4"
+  },
+  {
+   "bytes": 22678,
+   "path": "evals/daro-1200-s3.json",
+   "sha256": "80b166946eeb7d4cdb003e92c53beb0772945afa262fea1defb98a49131be06c"
+  },
+  {
+   "bytes": 11401,
+   "path": "evals/daro-1200-s4.json",
+   "sha256": "3a8b69efb4d46d3d157c4f79ef9ded7ac11f2decbac65f684d28eb47566b9827"
+  },
+  {
+   "bytes": 33991,
+   "path": "evals/daro-1200-s5.json",
+   "sha256": "5fc39302859d8ef32c141d1eb8fce61cb13febac55277d3f30592628166422df"
+  },
+  {
+   "bytes": 19343,
+   "path": "evals/daro-1200-s6.json",
+   "sha256": "375a66e8190f9e7492443085f9749b009f740dd7976a865f2886dffca4f22e84"
+  },
+  {
+   "bytes": 28199,
+   "path": "evals/daro-1200-s7.json",
+   "sha256": "654554b14d8030afd12051e4a0832201f2e8548a07e4f07261e33d103356502a"
+  },
+  {
+   "bytes": 49974,
+   "path": "evals/daro-1200-s8.json",
+   "sha256": "41fbaa7b0a5e9a60b2b0cf673857ce1f5f96229c13c6aad694ef1764415ffe6f"
+  },
+  {
+   "bytes": 48553,
+   "path": "evals/daro-2000-s1.json",
+   "sha256": "9da1b48cbbae02fbfa6ad185ae4699274520438300435f70a3fa3523c4364f78"
+  },
+  {
+   "bytes": 33897,
+   "path": "evals/daro-2000-s2.json",
+   "sha256": "17a690d4d3583a3be7ea7c1584427ea04e23e28a00205a17486c0b8f030c2aba"
+  },
+  {
+   "bytes": 42189,
+   "path": "evals/daro-2000-s3.json",
+   "sha256": "11c14564a59bf74bd94b433087389404b58ee48473e064301a901412c7529747"
+  },
+  {
+   "bytes": 40344,
+   "path": "evals/daro-2000-s4.json",
+   "sha256": "d5ec6399451d0eec1dc0d4b41f3863404725d1c950928a3b28531f1d30778ab3"
+  },
+  {
+   "bytes": 48886,
+   "path": "evals/daro-2000-s5.json",
+   "sha256": "7341c19595555a9fb758e77398bae75e72d147efb945f7438dacd04505c6b564"
+  },
+  {
+   "bytes": 49510,
+   "path": "evals/daro-2000-s6.json",
+   "sha256": "fa060c6e6b3714baaea14dd2f3b151318e38cad1c5579625ab703582156933b7"
+  },
+  {
+   "bytes": 49374,
+   "path": "evals/daro-2000-s7.json",
+   "sha256": "c6fc409af176f6cff48e5353aa60708b24cb832dd104d5f9ab8b432e01c1cdf1"
+  },
+  {
+   "bytes": 49329,
+   "path": "evals/daro-2000-s8.json",
+   "sha256": "4a7fa59a5b527b7747c8fdb4e092b2a13ea48ace362a129c39eb880c40564ab1"
+  },
+  {
+   "bytes": 45904,
+   "path": "evals/daro-600-s1.json",
+   "sha256": "1bd9204fee8d72600b2df1a968596241f9ea8ada3294dc2d1e2d503b352d0657"
+  },
+  {
+   "bytes": 45305,
+   "path": "evals/daro-600-s2.json",
+   "sha256": "fc4ab6dfe4f69002adee6b4116827b96aaa816d5d00fee81c88f28a72e4714d7"
+  },
+  {
+   "bytes": 45112,
+   "path": "evals/daro-600-s3.json",
+   "sha256": "74e690612f40368f5cb2c0e05800fb76eed5cc5f2725e5c0901ecaa1c742a0ec"
+  },
+  {
+   "bytes": 45448,
+   "path": "evals/daro-600-s4.json",
+   "sha256": "d97548838d3d1f0089877d9fda882b98f12d75263f2bc4f46610c3438777bd6e"
+  },
+  {
+   "bytes": 46452,
+   "path": "evals/daro-600-s5.json",
+   "sha256": "522aab432670e482c1b73049fe81335dccd61e2fd10c4a4a7e0c54f874460446"
+  },
+  {
+   "bytes": 44221,
+   "path": "evals/daro-600-s6.json",
+   "sha256": "4a825696b8c37416b8203ac02edc1bfd45bb25549b6692c6069b6a951b1256bb"
+  },
+  {
+   "bytes": 31515,
+   "path": "evals/daro-600-s7.json",
+   "sha256": "430ab1826b6003a67702d661d9bc35c634b5209822a9d0776f06bd2d7c18b302"
+  },
+  {
+   "bytes": 45892,
+   "path": "evals/daro-600-s8.json",
+   "sha256": "62579bce89b0642eb054a576af011524bd52277c1f46d7008199afbdf340e7ea"
+  },
+  {
+   "bytes": 6773,
+   "path": "evals/tree-black-to-move.json",
+   "sha256": "ec8ccde0dd931bac79b06781a319434948dfc35643b941460771547436700489"
+  },
+  {
+   "bytes": 6139,
+   "path": "evals/tree-deep-nested.json",
+   "sha256": "48208c7ee9562e9ba248bef01dfce1a0d91982a791446f14d0b64150c2654758"
+  },
+  {
+   "bytes": 18882,
+   "path": "evals/tree-lichess-export.json",
+   "sha256": "4098db2b63418204a10e498ef25a4e2bdff0bf072c29395854457936c33f1bfc"
+  },
+  {
+   "bytes": 17435,
+   "path": "evals/tree-opera-annotated.json",
+   "sha256": "440f186308e12ef202ea3e063b2bfd486735164aea411471a4b2989e5d9698a8"
+  },
+  {
+   "bytes": 12498,
+   "path": "evals/tree-promotions-castling.json",
+   "sha256": "29dd26a8cd094ad18f2c4d1bd036774456bca7e107e031fc825a6557aad019a4"
+  },
+  {
+   "bytes": 7494,
+   "path": "evals/tree-saavedra.json",
+   "sha256": "88f0bccde72221d4af00b0fa2728abbaeaa758cdc7b66421c308db5285eec2d5"
+  },
+  {
+   "bytes": 245628,
+   "path": "games.json",
+   "sha256": "c6c538b8ad39c8fa6bec7c950ba0f4f5df0e068c65d0cd10b168678ce3b48d79"
+  },
+  {
+   "bytes": 81,
+   "path": "http/chesscom-avatar.json",
+   "sha256": "12687096fdb16496b8169a32c99bf446725f45538df9a9b43f8cb1d4ad2a9938"
+  },
+  {
+   "bytes": 56,
+   "path": "http/chesscom-error.json",
+   "sha256": "10ab6b3c9ee90e7e5f6597e0d5f450ed4c330721c873a0550c70cb87e8734f6b"
+  },
+  {
+   "bytes": 5826,
+   "path": "http/chesscom-routes.json",
+   "sha256": "9cebcf6c53db63f6d0f8708e9cc27983a71d52df2ffe5eb2052ada430736b0e3"
+  },
+  {
+   "bytes": 60,
+   "path": "http/lichess-cloud-eval-notfound.json",
+   "sha256": "4c0c8c650b9809cc40905b9fd19ebde6948e0a66fdcfb80af500de00daa0501a"
+  },
+  {
+   "bytes": 277,
+   "path": "http/lichess-cloud-eval.json",
+   "sha256": "397cb200f0da6ecef9e6c69091135a8bfac9d62abf4538bb040462e1ab60439c"
+  },
+  {
+   "bytes": 22,
+   "path": "http/lichess-error.json",
+   "sha256": "31f1da27f39e9c1952a0109580973ac05138ff366c21bf961b6bea58191bf786"
+  },
+  {
+   "bytes": 881,
+   "path": "http/lichess-game-export.json",
+   "sha256": "548f5d925e64776e579007ac0cfc66717f27bf39213c644367d52b3234309e71"
+  },
+  {
+   "bytes": 274,
+   "path": "http/lichess-game-export.pgn",
+   "sha256": "2ad488a00d3c72be83f9d32e939343b38dfbe7c9d4a1315948807d83a3ad60f5"
+  },
+  {
+   "bytes": 2438,
+   "path": "http/lichess-games-user.ndjson",
+   "sha256": "a014b32b39061b3be4ec5bbde4f2ec493c83db8181e28a9fb2f6b446384fa291"
+  },
+  {
+   "bytes": 382081,
+   "path": "positions.json",
+   "sha256": "63afb4768cda81f0e50586548bf3e83a7630ab085fe441b434b867623608041b"
+  },
+  {
+   "bytes": 728466,
+   "path": "store/export.json",
+   "sha256": "738bf226de892987fa3649d9be1876a0e6fb4c30a3682796ec698e427ad94981"
+  }
+ ],
+ "note": "Checksums of the committed fixtures. Regenerate only on purpose, then re-record every golden."
+}

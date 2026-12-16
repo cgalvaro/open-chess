@@ -1,0 +1,103 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-basics.worst-piece",
+  "courseId": "tactics-basics",
+  "title": "Plan: improve your worst piece",
+  "goal": "Learn a plan for quiet positions: find your worst piece and move it to a better square. A knight on the edge does little; bring it toward the centre and an outpost.",
+  "side": "white",
+  "startFen": "r4rk1/pp2bppp/3p4/4p3/4P3/N7/PPP2PPP/R4RK1 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "From a3 to d5",
+      "steps": [
+        {
+          "fen": "r4rk1/pp2bppp/3p4/4p3/4P3/N7/PPP2PPP/R4RK1 w - - 0 1",
+          "side": "white",
+          "san": "Nb5",
+          "uci": "a3b5",
+          "text": "The a3 knight is your worst piece: on the edge it controls little. Move it. From b5 it hits d6 and a7.",
+          "squares": [
+            {
+              "square": "d6",
+              "kind": "key"
+            },
+            {
+              "square": "a7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r4rk1/pp2bppp/3p4/1N2p3/4P3/8/PPP2PPP/R4RK1 b - - 1 1",
+          "side": "black",
+          "san": "Rfd8",
+          "uci": "f8d8",
+          "text": "Black defends d6."
+        },
+        {
+          "fen": "r2r2k1/pp2bppp/3p4/1N2p3/4P3/8/PPP2PPP/R4RK1 w - - 2 2",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b5c3",
+          "text": "Head for d5. The knight goes via c3, the safest route.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2r2k1/pp2bppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 b - - 3 2",
+          "side": "black",
+          "san": "Rac8",
+          "uci": "a8c8",
+          "text": "Black takes the c-file."
+        },
+        {
+          "fen": "2rr2k1/pp2bppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 4 3",
+          "side": "white",
+          "san": "Nd5",
+          "uci": "c3d5",
+          "text": "The knight reaches the d5 outpost. From the edge to the best square on the board.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "2rr2k1/pp2bppp/3p4/3Np3/4P3/8/PPP2PPP/R4RK1 b - - 5 3",
+          "side": "black",
+          "san": "Bf8",
+          "uci": "e7f8",
+          "text": "Black steps back."
+        },
+        {
+          "fen": "2rr1bk1/pp3ppp/3p4/3Np3/4P3/8/PPP2PPP/R4RK1 w - - 6 4",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Support the knight with a pawn. Plan: rooks to the d-file against d6. White is better.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "In a quiet position, ask: which of my pieces is worst?",
+    "Knights on the edge are weak: bring them toward the centre.",
+    "Aim for an outpost and support it with a pawn."
+  ],
+  "recall": [
+    "main"
+  ]
+}

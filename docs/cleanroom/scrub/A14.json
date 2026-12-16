@@ -1,0 +1,82 @@
+{
+ "base": "9622d50",
+ "similarity": 0.6,
+ "files": [
+  {
+   "path": "README.md",
+   "sha256": "50d1e0cdafa42f641305b4d1e4a2e62195ef54e85927f84d88b5fe146065d36e",
+   "lines": 76,
+   "dropped": 13,
+   "byBlame": 11,
+   "bySimilar": 2,
+   "gaps": [
+    {
+     "n": 1,
+     "from": 2,
+     "to": 2,
+     "spec": "A14 README"
+    },
+    {
+     "n": 2,
+     "from": 4,
+     "to": 4,
+     "spec": "A14 README"
+    },
+    {
+     "n": 3,
+     "from": 6,
+     "to": 6,
+     "spec": "A14 README"
+    },
+    {
+     "n": 4,
+     "from": 8,
+     "to": 8,
+     "spec": "A14 README"
+    },
+    {
+     "n": 5,
+     "from": 18,
+     "to": 18,
+     "spec": "A14 README"
+    },
+    {
+     "n": 6,
+     "from": 20,
+     "to": 20,
+     "spec": "A14 README"
+    },
+    {
+     "n": 7,
+     "from": 22,
+     "to": 22,
+     "spec": "A14 README"
+    },
+    {
+     "n": 8,
+     "from": 24,
+     "to": 25,
+     "spec": "A14 README"
+    },
+    {
+     "n": 9,
+     "from": 27,
+     "to": 27,
+     "spec": "A14 README"
+    },
+    {
+     "n": 10,
+     "from": 29,
+     "to": 29,
+     "spec": "A14 README"
+    },
+    {
+     "n": 11,
+     "from": 34,
+     "to": 35,
+     "spec": "A14 README"
+    }
+   ]
+  }
+ ]
+}

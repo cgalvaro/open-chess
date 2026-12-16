@@ -1,0 +1,163 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "endgame-basics.queen-mate",
+  "courseId": "endgame-basics",
+  "title": "King and queen against king",
+  "goal": "Learn to mate with king and queen. You shrink the king's box with your queen, bring your own king close, and give mate on the edge without ever allowing stalemate.",
+  "side": "white",
+  "startFen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Shrink the box, then mate",
+      "steps": [
+        {
+          "fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+          "side": "white",
+          "san": "Qd7",
+          "uci": "d1d7",
+          "text": "Build a box. The queen on d7 keeps the black king out of the d-file and the 7th rank. It now lives in a small area.",
+          "squares": [
+            {
+              "square": "d7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "8/3Q4/8/4k3/8/8/8/4K3 b - - 1 1",
+          "side": "black",
+          "san": "Kf4",
+          "uci": "e5f4",
+          "text": "The king looks for space."
+        },
+        {
+          "fen": "8/3Q4/8/8/5k2/8/8/4K3 w - - 2 2",
+          "side": "white",
+          "san": "Ke2",
+          "uci": "e1e2",
+          "text": "The queen cannot mate alone. Walk your king toward the black king.",
+          "squares": [
+            {
+              "square": "e3",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "8/3Q4/8/8/5k2/8/4K3/8 b - - 3 2",
+          "side": "black",
+          "san": "Ke5",
+          "uci": "f4e5",
+          "text": "The king stays in the middle of its box."
+        },
+        {
+          "fen": "8/3Q4/8/4k3/8/8/4K3/8 w - - 4 3",
+          "side": "white",
+          "san": "Ke3",
+          "uci": "e2e3",
+          "text": "Keep coming closer."
+        },
+        {
+          "fen": "8/3Q4/8/4k3/8/4K3/8/8 b - - 5 3",
+          "side": "black",
+          "san": "Kf6",
+          "uci": "e5f6",
+          "text": "The king steps away from your king."
+        },
+        {
+          "fen": "8/3Q4/5k2/8/8/4K3/8/8 w - - 6 4",
+          "side": "white",
+          "san": "Kf4",
+          "uci": "e3f4",
+          "text": "Follow it."
+        },
+        {
+          "fen": "8/3Q4/5k2/8/5K2/8/8/8 b - - 7 4",
+          "side": "black",
+          "san": "Kg6",
+          "uci": "f6g6",
+          "text": "The king runs toward the corner."
+        },
+        {
+          "fen": "8/3Q4/6k1/8/5K2/8/8/8 w - - 8 5",
+          "side": "white",
+          "san": "Qe6+",
+          "uci": "d7e6",
+          "text": "Check and shrink the box again. Now the king must go back toward the h-file."
+        },
+        {
+          "fen": "8/8/4Q1k1/8/5K2/8/8/8 b - - 9 5",
+          "side": "black",
+          "san": "Kh7",
+          "uci": "g6h7",
+          "text": "The king reaches the edge."
+        },
+        {
+          "fen": "8/7k/4Q3/8/5K2/8/8/8 w - - 10 6",
+          "side": "white",
+          "san": "Kf5",
+          "uci": "f4f5",
+          "text": "Bring the king closer. Always check that the black king still has a move: if it has none and is not in check, it is stalemate, a draw."
+        },
+        {
+          "fen": "8/7k/4Q3/5K2/8/8/8/8 b - - 11 6",
+          "side": "black",
+          "san": "Kg7",
+          "uci": "h7g7",
+          "text": "The king moves along."
+        },
+        {
+          "fen": "8/6k1/4Q3/5K2/8/8/8/8 w - - 12 7",
+          "side": "white",
+          "san": "Qd7+",
+          "uci": "e6d7",
+          "text": "Check and push it into the corner."
+        },
+        {
+          "fen": "8/3Q2k1/8/5K2/8/8/8/8 b - - 13 7",
+          "side": "black",
+          "san": "Kh6",
+          "uci": "g7h6",
+          "text": "The king goes to h6."
+        },
+        {
+          "fen": "8/3Q4/7k/5K2/8/8/8/8 w - - 14 8",
+          "side": "white",
+          "san": "Qa7",
+          "uci": "d7a7",
+          "text": "A quiet move that leaves the king one square, h5. Qf7 here would be stalemate: the king would have no square and no check.",
+          "squares": [
+            {
+              "square": "h5",
+              "kind": "hint"
+            }
+          ]
+        },
+        {
+          "fen": "8/Q7/7k/5K2/8/8/8/8 b - - 15 8",
+          "side": "black",
+          "san": "Kh5",
+          "uci": "h6h5",
+          "text": "The only move."
+        },
+        {
+          "fen": "8/Q7/8/5K1k/8/8/8/8 w - - 16 9",
+          "side": "white",
+          "san": "Qh7#",
+          "uci": "a7h7",
+          "text": "Checkmate! Your king on f5 covers g4, g5 and g6, and the queen covers the rest."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Use the queen to shrink the king's box; do not chase it with checks.",
+    "Bring your own king close: the queen cannot mate alone.",
+    "Before each queen move, make sure the black king still has a move."
+  ],
+  "recall": [
+    "main"
+  ]
+}

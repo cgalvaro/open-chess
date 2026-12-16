@@ -1,0 +1,95 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-basics.trade-ahead",
+  "courseId": "tactics-basics",
+  "title": "Plan: trade pieces when ahead",
+  "goal": "Learn what to do when you are a piece up: trade pieces, not pawns. Fewer pieces means fewer chances for your opponent to fight back. Then bring your king forward.",
+  "side": "white",
+  "startFen": "3rk3/5ppp/8/8/8/2N5/5PPP/3R2K1 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Trade rooks, then use the king",
+      "steps": [
+        {
+          "fen": "3rk3/5ppp/8/8/8/2N5/5PPP/3R2K1 w - - 0 1",
+          "side": "white",
+          "san": "Rxd8+",
+          "uci": "d1d8",
+          "text": "You are a knight up. Trade the rooks: knight and pawns against pawns is an easy win."
+        },
+        {
+          "fen": "3Rk3/5ppp/8/8/8/2N5/5PPP/6K1 b - - 0 1",
+          "side": "black",
+          "san": "Kxd8",
+          "uci": "e8d8",
+          "text": "Black takes back."
+        },
+        {
+          "fen": "3k4/5ppp/8/8/8/2N5/5PPP/6K1 w - - 0 2",
+          "side": "white",
+          "san": "Kf1",
+          "uci": "g1f1",
+          "text": "With rooks gone, the king is safe. Bring it to the centre.",
+          "squares": [
+            {
+              "square": "e2",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "3k4/5ppp/8/8/8/2N5/5PPP/5K2 b - - 1 2",
+          "side": "black",
+          "san": "Kd7",
+          "uci": "d8d7",
+          "text": "Black's king comes forward too."
+        },
+        {
+          "fen": "8/3k1ppp/8/8/8/2N5/5PPP/5K2 w - - 2 3",
+          "side": "white",
+          "san": "Ke2",
+          "uci": "f1e2",
+          "text": "Keep coming."
+        },
+        {
+          "fen": "8/3k1ppp/8/8/8/2N5/4KPPP/8 b - - 3 3",
+          "side": "black",
+          "san": "Kd6",
+          "uci": "d7d6",
+          "text": "Black's king tries to stop you."
+        },
+        {
+          "fen": "8/5ppp/3k4/8/8/2N5/4KPPP/8 w - - 4 4",
+          "side": "white",
+          "san": "Ne4+",
+          "uci": "c3e4",
+          "text": "Check and push the king back. The knight is very active in the centre."
+        },
+        {
+          "fen": "8/5ppp/3k4/8/4N3/8/4KPPP/8 b - - 5 4",
+          "side": "black",
+          "san": "Ke5",
+          "uci": "d6e5",
+          "text": "The king steps forward."
+        },
+        {
+          "fen": "8/5ppp/8/4k3/4N3/8/4KPPP/8 w - - 6 5",
+          "side": "white",
+          "san": "Kd3",
+          "uci": "e2d3",
+          "text": "Bring the king up. Plan: create a passed pawn on the kingside and use the knight to stop Black's king."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "When ahead in material, trade pieces, not pawns.",
+    "In the endgame, the king becomes a strong piece: bring it to the centre.",
+    "Make a passed pawn and push it."
+  ],
+  "recall": [
+    "main"
+  ]
+}

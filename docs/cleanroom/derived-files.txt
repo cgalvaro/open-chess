@@ -1,0 +1,34 @@
+# replaced (A2 and A3, clean-room rewrite, integrated 2026-12-16):
+# src/types/chessCom.ts
+# src/types/engine.ts
+# src/types/enums.ts
+# src/types/eval.ts
+# src/types/game.ts
+# src/types/lichess.ts
+# src/constants.ts
+# src/sections/analysis/panelBody/graphTab/types.ts
+# src/sections/play/states.ts
+# src/components/board/states.ts
+# src/lib/helpers.ts
+# src/lib/math.ts
+# src/lib/errors.ts
+# src/lib/sounds.ts
+# src/hooks/useDebounce.ts
+# src/hooks/useLocalStorage.ts
+# src/hooks/useAtomLocalStorage.ts
+# src/components/slider.tsx
+# src/components/LinearProgressBar.tsx
+# src/components/pageTitle.tsx
+# src/lib/chess.ts (A4, 2026-12-16)
+# src/lib/engine/helpers/{winPercentage,accuracy,estimateElo,moveClassification,parseResults}.ts replaced by src/lib/review (A5, 2026-12-16)
+# src/lib/engine/{uciEngine,worker,shared,stockfish18}.ts, uciEngine.test.ts and src/hooks/useEngine.ts replaced by src/lib/uci and a new useEngine (A6, 2026-12-16)
+# src/lib/chessCom.ts, src/lib/lichess.ts, src/hooks/usePlayersData.ts replaced by src/lib/chesscom/games.ts, src/lib/lichess/ and a new usePlayersData (A8, 2026-12-16)
+# A9 (2026-12-16): useChessActions, useGameDatabase, analysis/states.ts (scrub and refill), useCurrentPosition, analyzeButton replaced
+# A12 (2026-12-16): src/sections/loadGame/{loadGameDialog,chessComInput,lichessInput,gamePgnInput,loadGameButton}.tsx rewritten, gameItem/index.tsx scrubbed and refilled
+# A10 (2026-12-16): board index and analysis board rewritten; squareRenderer, evaluationBar, playerHeader, capturedPieces and play/board scrubbed and refilled
+# A11 (2026-12-16): analysis panels, engine settings dialog, arrow options and Settings engine section replaced
+# removed in A1 (2026-12-16): NavLink.tsx, useGameData.ts, useScreenSize.ts, object.ts, stockfish11 to 17_1 wrappers, assets/showcase.png
+# A13 (2026-12-16): _app.tsx and _document.tsx rewritten; layout/index.tsx and pages/index.tsx scrubbed and refilled
+# src/lib/bots/maia/encoding.ts replaced by a Maia-2 encoding written from the MIT maia2 code (A15, 2026-12-16)
+# A14 (2026-12-16): .eslintrc.json, .gitattributes, .gitignore, .prettierrc, next.config.ts, package.json, tsconfig.json rewritten from settings tables
+# A17 (2026-12-16): README.md, LICENCE (MIT), COPYING.md, CONTRIBUTING.md written fresh without opening the previous versions

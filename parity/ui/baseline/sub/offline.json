@@ -1,0 +1,50 @@
+{
+ "scenario": "offline",
+ "base": "http://127.0.0.1:3411/sub",
+ "tag": "sub",
+ "data": {
+  "serviceWorker": "active",
+  "results": {
+   "/": {
+    "status": 200,
+    "h1": "Today",
+    "pageErrors": []
+   },
+   "/play": {
+    "status": 200,
+    "h1": "Play",
+    "pageErrors": []
+   },
+   "/puzzles": {
+    "status": 200,
+    "h1": "",
+    "pageErrors": []
+   },
+   "/learn": {
+    "status": 200,
+    "h1": "Learn",
+    "pageErrors": []
+   },
+   "/analysis": {
+    "status": 200,
+    "h1": "Analysis",
+    "pageErrors": []
+   },
+   "/explorer": {
+    "status": 200,
+    "h1": "Explorer",
+    "pageErrors": []
+   },
+   "/games": {
+    "status": 200,
+    "h1": "Games",
+    "pageErrors": []
+   },
+   "/settings": {
+    "status": 200,
+    "h1": "Settings",
+    "pageErrors": []
+   }
+  }
+ }
+}

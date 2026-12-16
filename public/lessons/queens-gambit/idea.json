@@ -1,0 +1,262 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "queens-gambit.idea",
+  "courseId": "queens-gambit",
+  "title": "Why 2.c4: attack the d5 pawn",
+  "goal": "Learn the idea of the Queen's Gambit: the c-pawn attacks d5 to win the centre. You will develop against the Queen's Gambit Declined with Nc3, Bg5, e3 and Nf3, and win back the c-pawn the moment Black takes it.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Develop and pin",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "Take the centre with the queen's pawn. The queen defends it.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            },
+            {
+              "square": "c5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Black blocks with a pawn of its own."
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "c4",
+          "uci": "c2c4",
+          "text": "This is the Queen's Gambit. The c-pawn attacks d5. A gambit offers a pawn, but here Black cannot keep it for long.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bf4",
+              "uci": "c1f4",
+              "note": "The London System is a different plan, with its own course."
+            },
+            {
+              "san": "Nf3",
+              "uci": "g1f3",
+              "note": "Developing first is also good."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "The Queen's Gambit Declined: Black defends d5 with a pawn."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Develop and attack d5 a second time.",
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "d5"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black defends d5 with a knight."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "Pin the knight on f6: if it moves, the queen on d8 is lost. The pinned knight defends d5 less well.",
+          "arrows": [
+            {
+              "from": "f6",
+              "to": "d8",
+              "kind": "bad"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            },
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Black puts the bishop between, so the queen is safe."
+        },
+        {
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+          "side": "white",
+          "san": "e3",
+          "uci": "e2e3",
+          "text": "Open the way for your bishop on f1. Your pawns on d4 and e3 are solid.",
+          "arrows": [
+            {
+              "from": "f1",
+              "to": "d3",
+              "kind": "idea"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles."
+        },
+        {
+          "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop the last knight. It guards d4 and e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "e4",
+              "uci": "e3e4",
+              "why": "The pawn on e4 is attacked by d5 and the knight on f6, and defended only once. After dxe4 you are a pawn down.",
+              "refutation": [
+                {
+                  "san": "dxe4",
+                  "uci": "d5e4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 2 6",
+          "side": "black",
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "text": "Black develops."
+        },
+        {
+          "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7",
+          "side": "white",
+          "san": "Rc1",
+          "uci": "a1c1",
+          "text": "Put the rook on the c-file, in front of the black c-pawn. When the file opens, the rook is ready.",
+          "squares": [
+            {
+              "square": "c7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/2RQKB1R b K - 4 7",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Black makes d5 even more solid."
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2N1PN2/PP3PPP/2RQKB1R w K - 0 8",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "Develop the bishop. If Black takes on c4, you take back at once.",
+          "alternatives": [
+            {
+              "san": "Qc2",
+              "uci": "d1c2",
+              "note": "Qc2 is also good."
+            },
+            {
+              "san": "Be2",
+              "uci": "f1e2",
+              "note": "Be2 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/2RQK2R b K - 1 8",
+          "side": "black",
+          "san": "dxc4",
+          "uci": "d5c4",
+          "text": "Black takes on c4."
+        },
+        {
+          "fen": "r1bq1rk1/pp1nbppp/2p1pn2/6B1/2pP4/2NBPN2/PP3PPP/2RQK2R w K - 0 9",
+          "side": "white",
+          "san": "Bxc4",
+          "uci": "d3c4",
+          "text": "Take back. The pawn is won back and your pieces are active. Plan: castle, then push e4 for a big centre.",
+          "arrows": [
+            {
+              "from": "e3",
+              "to": "e4",
+              "kind": "idea"
+            }
+          ],
+          "squares": [
+            {
+              "square": "c4",
+              "kind": "good"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "2.c4 attacks d5; Black cannot keep the c-pawn for long.",
+    "Develop with Nc3, Bg5, e3, Nf3 and Rc1.",
+    "Do not push e4 until it is defended enough."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Queens_Gambit_Declined"
+  ]
+}

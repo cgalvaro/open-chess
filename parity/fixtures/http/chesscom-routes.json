@@ -1,0 +1,99 @@
+{
+ "owner": "Casey_Rook",
+ "routes": {
+  "https://api.chess.com/pub/player/casey_rook/games/2026/10": {"body":{"games":[]}},
+  "https://api.chess.com/pub/player/casey_rook/games/2026/11": {
+   "body": {
+    "games": [
+     {
+      "black": {"rating":940,"result":"resigned","username":"Pawn_Storm_77"},
+      "eco": "https://www.chess.com/openings/Kings-Pawn-Opening",
+      "end_time": 1793440800,
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.10\"]\n[Round \"-\"]\n[White \"Casey_Rook\"]\n[Black \"Pawn_Storm_77\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"910\"]\n[BlackElo \"940\"]\n[TimeControl \"600\"]\n[Termination \"Casey_Rook won by resignation\"]\n[Link \"https://www.chess.com/game/live/66666666-aaaa-4bbb-8ccc-000000000006\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+      "rated": true,
+      "rules": "chess",
+      "time_class": "rapid",
+      "time_control": "600",
+      "url": "https://www.chess.com/game/live/900000000006",
+      "uuid": "66666666-aaaa-4bbb-8ccc-000000000006",
+      "white": {"rating":910,"result":"win","username":"Casey_Rook"}
+     }
+    ]
+   }
+  },
+  "https://api.chess.com/pub/player/casey_rook/games/2026/12": {
+   "body": {
+    "games": [
+     {
+      "black": {"rating":940,"result":"resigned","username":"Pawn_Storm_77"},
+      "eco": "https://www.chess.com/openings/Kings-Pawn-Opening",
+      "end_time": 1796896800,
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.10\"]\n[Round \"-\"]\n[White \"Casey_Rook\"]\n[Black \"Pawn_Storm_77\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"910\"]\n[BlackElo \"940\"]\n[TimeControl \"600\"]\n[Termination \"Casey_Rook won by resignation\"]\n[Link \"https://www.chess.com/game/live/11111111-aaaa-4bbb-8ccc-000000000001\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+      "rated": true,
+      "rules": "chess",
+      "time_class": "rapid",
+      "time_control": "600",
+      "url": "https://www.chess.com/game/live/900000000001",
+      "uuid": "11111111-aaaa-4bbb-8ccc-000000000001",
+      "white": {"rating":910,"result":"win","username":"Casey_Rook"}
+     },
+     {
+      "accuracies": {"black":71.2,"white":88.5},
+      "black": {"rating":925,"result":"timeout","username":"Casey_Rook"},
+      "end_time": 1796983200,
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.11\"]\n[Round \"-\"]\n[White \"Knight_Fork_Fan\"]\n[Black \"Casey_Rook\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"1500\"]\n[BlackElo \"925\"]\n[TimeControl \"180+2\"]\n[Termination \"Knight_Fork_Fan won on time\"]\n[Link \"https://www.chess.com/game/live/22222222-aaaa-4bbb-8ccc-000000000002\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+      "rated": true,
+      "rules": "chess",
+      "time_class": "blitz",
+      "time_control": "180+2",
+      "url": "https://www.chess.com/game/live/900000000002",
+      "uuid": "22222222-aaaa-4bbb-8ccc-000000000002",
+      "white": {"rating":1500,"result":"win","title":"NM","username":"Knight_Fork_Fan"}
+     },
+     {
+      "black": {"rating":1000,"result":"agreed","username":"casey_rook"},
+      "end_time": 1797069600,
+      "pgn": "[Event \"Daily Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.12\"]\n[Round \"-\"]\n[White \"Slow_Bishop\"]\n[Black \"Casey_Rook\"]\n[Result \"1/2-1/2\"]\n[ECO \"C20\"]\n[WhiteElo \"1010\"]\n[BlackElo \"1000\"]\n[TimeControl \"1/172800\"]\n[Termination \"Game drawn by agreement\"]\n[Link \"https://www.chess.com/game/daily/900000000003\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1/2-1/2",
+      "rated": false,
+      "rules": "chess",
+      "time_class": "daily",
+      "time_control": "1/172800",
+      "url": "https://www.chess.com/game/daily/900000000003",
+      "uuid": "33333333-aaaa-4bbb-8ccc-000000000003",
+      "white": {"rating":1010,"result":"agreed","username":"Slow_Bishop"}
+     },
+     {
+      "black": {"rating":940,"result":"resigned","username":"Pawn_Storm_77"},
+      "eco": "https://www.chess.com/openings/Kings-Pawn-Opening",
+      "end_time": 1797156000,
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.10\"]\n[Round \"-\"]\n[White \"Casey_Rook\"]\n[Black \"Pawn_Storm_77\"]\n[Result \"1-0\"]\n[ECO \"C20\"]\n[WhiteElo \"910\"]\n[BlackElo \"940\"]\n[TimeControl \"600\"]\n[Termination \"Casey_Rook won by resignation\"]\n[Link \"https://www.chess.com/game/live/11111111-aaaa-4bbb-8ccc-000000000001\"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Qh5 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:40]} 1-0",
+      "rated": true,
+      "rules": "chess960",
+      "time_class": "rapid",
+      "time_control": "600",
+      "url": "https://www.chess.com/game/live/900000000004",
+      "uuid": "44444444-aaaa-4bbb-8ccc-000000000004",
+      "white": {"rating":910,"result":"win","username":"Casey_Rook"}
+     },
+     {
+      "black": {"rating":940,"result":"resigned","username":"Pawn_Storm_77"},
+      "eco": "https://www.chess.com/openings/Kings-Pawn-Opening",
+      "end_time": 1796896800,
+      "rated": true,
+      "rules": "chess",
+      "time_class": "rapid",
+      "time_control": "600",
+      "url": "https://www.chess.com/game/live/900000000005",
+      "uuid": "55555555-aaaa-4bbb-8ccc-000000000005",
+      "white": {"rating":910,"result":"win","username":"Casey_Rook"}
+     }
+    ]
+   }
+  },
+  "https://api.chess.com/pub/player/casey_rook/games/archives": {
+   "body": {
+    "archives": ["https://api.chess.com/pub/player/casey_rook/games/2026/11","https://api.chess.com/pub/player/casey_rook/games/2026/12","https://api.chess.com/pub/player/casey_rook/games/2026/10"]
+   }
+  }
+ }
+}

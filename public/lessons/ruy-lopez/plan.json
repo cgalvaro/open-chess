@@ -1,0 +1,210 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "ruy-lopez.plan",
+  "courseId": "ruy-lopez",
+  "title": "The main line plan: d4, d5 and Nf1-g3",
+  "goal": "Learn what to do in the main line after the bishop goes to b3. You keep the bishop with Bc2, build the centre with d4, close it with d5 when the knight on c6 attacks it, and bring the b1 knight to g3 for a kingside attack.",
+  "side": "white",
+  "startFen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Centre first, then the knight trip",
+      "steps": [
+        {
+          "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+          "side": "white",
+          "san": "h3",
+          "uci": "h2h3",
+          "text": "Stop Bg4 before you push d4. Then nothing can pin the knight on f3.",
+          "squares": [
+            {
+              "square": "g4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
+          "side": "black",
+          "san": "Na5",
+          "uci": "c6a5",
+          "text": "Black attacks your bishop on b3."
+        },
+        {
+          "fen": "r1bq1rk1/2p1bppp/p2p1n2/np2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 w - - 1 10",
+          "side": "white",
+          "san": "Bc2",
+          "uci": "b3c2",
+          "text": "Keep the bishop: step back to c2. There it defends e4, and later it can aim at h7.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/2p1bppp/p2p1n2/np2p3/4P3/2P2N1P/PPBP1PP1/RNBQR1K1 b - - 2 10",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Black gains space on the queenside."
+        },
+        {
+          "fen": "r1bq1rk1/4bppp/p2p1n2/npp1p3/4P3/2P2N1P/PPBP1PP1/RNBQR1K1 w - - 0 11",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "Now take the centre. Your pawns on d4 and e4 control the middle of the board.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "good"
+            },
+            {
+              "square": "e4",
+              "kind": "good"
+            },
+            {
+              "square": "e5",
+              "kind": "key"
+            },
+            {
+              "square": "c5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/4bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 b - - 0 11",
+          "side": "black",
+          "san": "Qc7",
+          "uci": "d8c7",
+          "text": "The queen defends e5 again."
+        },
+        {
+          "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 w - - 1 12",
+          "side": "white",
+          "san": "Nbd2",
+          "uci": "b1d2",
+          "text": "Develop the last knight. It heads for f1 and g3.",
+          "squares": [
+            {
+              "square": "f1",
+              "kind": "key"
+            },
+            {
+              "square": "g3",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "d5",
+              "uci": "d4d5",
+              "note": "Closing the centre at once is also very good."
+            }
+          ]
+        },
+        {
+          "fen": "r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 2 12",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "a5c6",
+          "text": "The knight comes back to attack d4."
+        },
+        {
+          "fen": "r1b2rk1/2q1bppp/p1np1n2/1pp1p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 w - - 3 13",
+          "side": "white",
+          "san": "d5",
+          "uci": "d4d5",
+          "text": "Push past the attack. The knight must go back, and you gain space in the centre.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "good"
+            },
+            {
+              "square": "c6",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "dxc5",
+              "uci": "d4c5",
+              "why": "This opens the centre for Black's pieces and gives up your space. Your advantage is gone.",
+              "refutation": [
+                {
+                  "san": "dxc5",
+                  "uci": "d6c5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1b2rk1/2q1bppp/p1np1n2/1ppPp3/4P3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 0 13",
+          "side": "black",
+          "san": "Nd8",
+          "uci": "c6d8",
+          "text": "The knight goes back."
+        },
+        {
+          "fen": "r1bn1rk1/2q1bppp/p2p1n2/1ppPp3/4P3/2P2N1P/PPBN1PP1/R1BQR1K1 w - - 1 14",
+          "side": "white",
+          "san": "Nf1",
+          "uci": "d2f1",
+          "text": "Continue the trip. On d2 the knight blocked your bishop on c1; from f1 it goes to g3.",
+          "squares": [
+            {
+              "square": "g3",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bn1rk1/2q1bppp/p2p1n2/1ppPp3/4P3/2P2N1P/PPB2PP1/R1BQRNK1 b - - 2 14",
+          "side": "black",
+          "san": "Ne8",
+          "uci": "f6e8",
+          "text": "Black prepares f6 or f5 to fight back."
+        },
+        {
+          "fen": "r1bnnrk1/2q1bppp/p2p4/1ppPp3/4P3/2P2N1P/PPB2PP1/R1BQRNK1 w - - 3 15",
+          "side": "white",
+          "san": "Ng3",
+          "uci": "f1g3",
+          "text": "From g3 the knight eyes f5 and h5. Plan: Nf5, Nh2 and Ng4 or Qh5 on the kingside, while d5 keeps Black cramped.",
+          "squares": [
+            {
+              "square": "f5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "a4",
+              "uci": "a2a4",
+              "note": "Opening the a-file with a4 is also strong."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Play h3 before d4, and keep the bishop with Bc2.",
+    "If a knight attacks d4, d5 gains space and pushes it back.",
+    "The b1 knight goes d2, f1, g3 to help on the kingside."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Ruy_Lopez",
+    "Ruy_Lopez_Closed"
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "opening-principles.centre",
+  "courseId": "opening-principles",
+  "title": "Take the centre",
+  "goal": "Learn why the first moves go to the middle of the board. You will put pawns on e4 and d4, bring your knights next to them, and see how to take the whole centre when the opponent ignores it.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Pawns and knights in the middle",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Put a pawn in the centre. From e4 it controls d5 and f5, and it opens lines for your queen and your bishop on f1.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            },
+            {
+              "square": "f5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "d4",
+              "uci": "d2d4",
+              "note": "The other centre pawn is just as good."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "g4",
+              "uci": "g2g4",
+              "why": "This pawn does nothing for the centre and opens the squares around your own king. Black simply takes the centre.",
+              "refutation": [
+                {
+                  "san": "d5",
+                  "uci": "d7d5"
+                },
+                {
+                  "san": "h3",
+                  "uci": "h2h3"
+                },
+                {
+                  "san": "e5",
+                  "uci": "e7e5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black also puts a pawn in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop a knight toward the centre. From f3 it attacks the pawn on e5 and guards d4.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            },
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nc3",
+              "uci": "b1c3",
+              "note": "The other knight toward the centre is also good."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5 with a knight."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "Push your second centre pawn. It attacks e5, and if Black takes, you take back with a piece in the middle.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bc4",
+              "uci": "f1c4",
+              "note": "Developing the bishop first is also fine."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nxe5",
+              "uci": "f3e5",
+              "why": "The pawn on e5 is defended by the knight on c6. You lose a knight for a pawn.",
+              "refutation": [
+                {
+                  "san": "Nxe5",
+                  "uci": "c6e5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+          "side": "black",
+          "san": "exd4",
+          "uci": "e5d4",
+          "text": "Black takes the pawn."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "side": "white",
+          "san": "Nxd4",
+          "uci": "f3d4",
+          "text": "Take back with the knight. It stands in the centre and you keep your pawn on e4.",
+          "mistakes": [
+            {
+              "san": "Qxd4",
+              "uci": "d1d4",
+              "why": "The knight on c6 attacks d4. After Nxd4 you get only a knight for your queen.",
+              "refutation": [
+                {
+                  "san": "Nxd4",
+                  "uci": "c6d4"
+                },
+                {
+                  "san": "Nxd4",
+                  "uci": "f3d4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops and attacks your pawn on e4."
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Defend e4 with your other knight. Your pawn and both knights control the centre, and you are ready to bring out the bishops and castle.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nxc6",
+              "uci": "d4c6",
+              "note": "Trading knights first is also good."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punish",
+      "title": "Take everything if they let you",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Start with a centre pawn, as always."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "h6",
+          "uci": "h7h6",
+          "text": "Black moves an edge pawn. It does nothing for the centre."
+        },
+        {
+          "fen": "rnbqkbnr/ppppppp1/7p/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "Black gave you a free move, so take more of the centre. Pawns on e4 and d4 control four central squares.",
+          "squares": [
+            {
+              "square": "c5",
+              "kind": "key"
+            },
+            {
+              "square": "d5",
+              "kind": "key"
+            },
+            {
+              "square": "e5",
+              "kind": "key"
+            },
+            {
+              "square": "f5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nf3",
+              "uci": "g1f3",
+              "note": "Developing first is also good."
+            },
+            {
+              "san": "Nc3",
+              "uci": "b1c3",
+              "note": "Developing first is also good."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppppppp1/7p/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "a6",
+          "uci": "a7a6",
+          "text": "Another edge pawn."
+        },
+        {
+          "fen": "rnbqkbnr/1pppppp1/p6p/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Now develop. The knight defends e4 and controls d5.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            },
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "c4",
+              "uci": "c2c4",
+              "note": "A third pawn in the centre is also strong."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/1pppppp1/p6p/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+          "side": "black",
+          "san": "g6",
+          "uci": "g7g6",
+          "text": "Black prepares to put the bishop on g7."
+        },
+        {
+          "fen": "rnbqkbnr/1ppppp2/p5pp/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop the other knight toward the centre. White has four pieces and pawns in the middle, Black has none.",
+          "alternatives": [
+            {
+              "san": "Be3",
+              "uci": "c1e3",
+              "note": "Developing the bishop first is also fine."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/1ppppp2/p5pp/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 4",
+          "side": "black",
+          "san": "Bg7",
+          "uci": "f8g7",
+          "text": "The bishop attacks your d4 pawn from far away."
+        },
+        {
+          "fen": "rnbqk1nr/1pppppb1/p5pp/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+          "side": "white",
+          "san": "Be3",
+          "uci": "c1e3",
+          "text": "Defend d4 and develop at the same time. Next you can play Qd2 and castle. You have a big, safe centre.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bc4",
+              "uci": "f1c4",
+              "note": "The bishop on c4 is also active."
+            }
+          ]
+        }
+      ],
+      "minEndEval": 80
+    }
+  ],
+  "takeaways": [
+    "Start with a centre pawn: e4 or d4.",
+    "Develop knights toward the centre, not to the edge.",
+    "If your opponent wastes moves, take more of the centre and develop."
+  ],
+  "recall": [
+    "main",
+    "punish"
+  ]
+}

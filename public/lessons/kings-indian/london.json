@@ -1,0 +1,249 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "kings-indian.london",
+  "courseId": "kings-indian",
+  "title": "Against the London System",
+  "goal": "Learn a simple King's Indian plan against the London (Bf4, e3, Nf3): fianchetto, castle, ...d6 and ...Nbd7, then ...e5 when it is safe, and a knight jump to e4.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Prepare ...e5, then ...Ne4 and ...f5",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop and control e4.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "side": "white",
+          "san": "Bf4",
+          "uci": "c1f4",
+          "text": "The London System. White puts the bishop on f4 early and plays e3 next."
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 2 2",
+          "side": "black",
+          "san": "g6",
+          "uci": "g7g6",
+          "text": "Prepare the fianchetto."
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "e3",
+          "uci": "e2e3",
+          "text": "White builds a solid pawn base."
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "Bg7",
+          "uci": "f8g7",
+          "text": "The bishop goes to the long diagonal."
+        },
+        {
+          "fen": "rnbqk2r/ppppppbp/5np1/8/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqk2r/ppppppbp/5np1/8/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 2 4",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle early. Your king is safe."
+        },
+        {
+          "fen": "rnbq1rk1/ppppppbp/5np1/8/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQ - 3 5",
+          "side": "white",
+          "san": "Be2",
+          "uci": "f1e2",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbq1rk1/ppppppbp/5np1/8/3P1B2/4PN2/PPP1BPPP/RN1QK2R b KQ - 4 5",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Prepare ...e5. The d6 pawn will support it.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/3P1B2/4PN2/PPP1BPPP/RN1QK2R w KQ - 0 6",
+          "side": "white",
+          "san": "h3",
+          "uci": "h2h3",
+          "text": "White makes a safe retreat square on h2 for the f4 bishop."
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/3P1B2/4PN1P/PPP1BPP1/RN1QK2R b KQ - 0 6",
+          "side": "black",
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "text": "Support e5 with the knight before you push it.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "c5",
+              "uci": "c7c5",
+              "note": "6...c5 is a good option too."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "e5",
+              "uci": "e7e5",
+              "why": "Too early. e5 is hit by the f4 bishop, the f3 knight and the d4 pawn, and guarded once. After dxe5 dxe5 Bxe5 you lose a pawn.",
+              "refutation": [
+                {
+                  "san": "dxe5",
+                  "uci": "d4e5"
+                },
+                {
+                  "san": "dxe5",
+                  "uci": "d6e5"
+                },
+                {
+                  "san": "Bxe5",
+                  "uci": "f4e5"
+                }
+              ],
+              "minLoss": 70
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pppnppbp/3p1np1/8/3P1B2/4PN1P/PPP1BPP1/RN1QK2R w KQ - 1 7",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1bq1rk1/pppnppbp/3p1np1/8/3P1B2/4PN1P/PPP1BPP1/RN1Q1RK1 b - - 2 7",
+          "side": "black",
+          "san": "Qe8",
+          "uci": "d8e8",
+          "text": "The queen adds support to e5 and leaves the d-file, so a trade on e5 does not swap queens.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "b6",
+              "uci": "b7b6",
+              "note": "7...b6 and ...Bb7 is also a good plan."
+            }
+          ]
+        },
+        {
+          "fen": "r1b1qrk1/pppnppbp/3p1np1/8/3P1B2/4PN1P/PPP1BPP1/RN1Q1RK1 w - - 3 8",
+          "side": "white",
+          "san": "c4",
+          "uci": "c2c4",
+          "text": "White takes space."
+        },
+        {
+          "fen": "r1b1qrk1/pppnppbp/3p1np1/8/2PP1B2/4PN1P/PP2BPP1/RN1Q1RK1 b - - 0 8",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Now push. e5 is guarded twice and your pieces are ready.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1qrk1/pppn1pbp/3p1np1/4p3/2PP1B2/4PN1P/PP2BPP1/RN1Q1RK1 w - - 0 9",
+          "side": "white",
+          "san": "Bh2",
+          "uci": "f4h2",
+          "text": "The bishop steps back but keeps pressure on e5."
+        },
+        {
+          "fen": "r1b1qrk1/pppn1pbp/3p1np1/4p3/2PP4/4PN1P/PP2BPPB/RN1Q1RK1 b - - 1 9",
+          "side": "black",
+          "san": "Ne4",
+          "uci": "f6e4",
+          "text": "Jump to e4, a strong post. Only f3 can chase it away, and that move weakens White's king.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1qrk1/pppn1pbp/3p2p1/4p3/2PPn3/4PN1P/PP2BPPB/RN1Q1RK1 w - - 2 10",
+          "side": "white",
+          "san": "a4",
+          "uci": "a2a4",
+          "text": "White gains space on the queenside."
+        },
+        {
+          "fen": "r1b1qrk1/pppn1pbp/3p2p1/4p3/P1PPn3/4PN1P/1P2BPPB/RN1Q1RK1 b - - 0 10",
+          "side": "black",
+          "san": "f5",
+          "uci": "f7f5",
+          "text": "Support the e4 knight with a pawn. Plan: Kh8, g5 and an attack on the kingside.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against the London, fianchetto and castle first.",
+    "Prepare ...e5 with ...Nbd7 and ...Qe8: count the defenders.",
+    "A knight on e4 backed by ...f5 is a strong attacking post."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Kings_Indian_Defense",
+    "Queens_Pawn_Game_London_System",
+    "Indian_Defense_London_System"
+  ]
+}

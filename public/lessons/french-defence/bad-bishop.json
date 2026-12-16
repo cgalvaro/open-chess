@@ -1,0 +1,234 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "french-defence.bad-bishop",
+  "courseId": "french-defence",
+  "title": "The bad bishop and how to trade it",
+  "goal": "Learn why your c8 bishop is often called the bad bishop in the French, and a simple plan to fix it: bring it to b5 and trade it for White's good bishop.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Bd7, Bb5 and a trade",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "The French.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White takes more of the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Challenge e4."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "e5",
+          "uci": "e4e5",
+          "text": "The Advance."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Attack the base of the chain.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "White defends d4."
+        },
+        {
+          "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "Qb6",
+          "uci": "d8b6",
+          "text": "Pressure d4 and b2 with the queen.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nc6",
+              "uci": "b8c6",
+              "note": "4...Nc6 is just as good."
+            }
+          ]
+        },
+        {
+          "fen": "rnb1kbnr/pp3ppp/1q2p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnb1kbnr/pp3ppp/1q2p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
+          "side": "black",
+          "san": "Bd7",
+          "uci": "c8d7",
+          "text": "Your c8 bishop is a bad bishop: your pawns on e6 and d5 sit on its colour and block it. Bd7 gets it ready to come out via b5.",
+          "squares": [
+            {
+              "square": "e6",
+              "kind": "bad"
+            },
+            {
+              "square": "d5",
+              "kind": "bad"
+            },
+            {
+              "square": "b5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nc6",
+              "uci": "b8c6",
+              "note": "5...Nc6 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "rn2kbnr/pp1b1ppp/1q2p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+          "side": "white",
+          "san": "Be2",
+          "uci": "f1e2",
+          "text": "White develops the good bishop, which has free diagonals."
+        },
+        {
+          "fen": "rn2kbnr/pp1b1ppp/1q2p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+          "side": "black",
+          "san": "Bb5",
+          "uci": "d7b5",
+          "text": "Offer the trade. Swapping your bad bishop for White's good one makes your position easier.",
+          "squares": [
+            {
+              "square": "e2",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rn2kbnr/pp3ppp/1q2p3/1bppP3/3P4/2P2N2/PP2BPPP/RNBQK2R w KQkq - 5 7",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "rn2kbnr/pp3ppp/1q2p3/1bppP3/3P4/2P2N2/PP2BPPP/RNBQ1RK1 b kq - 6 7",
+          "side": "black",
+          "san": "Bxe2",
+          "uci": "b5e2",
+          "text": "Trade. Your worst piece is gone."
+        },
+        {
+          "fen": "rn2kbnr/pp3ppp/1q2p3/2ppP3/3P4/2P2N2/PP2bPPP/RNBQ1RK1 w kq - 0 8",
+          "side": "white",
+          "san": "Qxe2",
+          "uci": "d1e2",
+          "text": "White takes back."
+        },
+        {
+          "fen": "rn2kbnr/pp3ppp/1q2p3/2ppP3/3P4/2P2N2/PP2QPPP/RNB2RK1 b kq - 0 8",
+          "side": "black",
+          "san": "cxd4",
+          "uci": "c5d4",
+          "text": "Trade pawns to open the c-file for your rooks."
+        },
+        {
+          "fen": "rn2kbnr/pp3ppp/1q2p3/3pP3/3p4/2P2N2/PP2QPPP/RNB2RK1 w kq - 0 9",
+          "side": "white",
+          "san": "cxd4",
+          "uci": "c3d4",
+          "text": "White takes back."
+        },
+        {
+          "fen": "rn2kbnr/pp3ppp/1q2p3/3pP3/3P4/5N2/PP2QPPP/RNB2RK1 b kq - 0 9",
+          "side": "black",
+          "san": "Ne7",
+          "uci": "g8e7",
+          "text": "The knight heads for f5 or c6 to hit d4.",
+          "squares": [
+            {
+              "square": "f5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rn2kb1r/pp2nppp/1q2p3/3pP3/3P4/5N2/PP2QPPP/RNB2RK1 w kq - 1 10",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rn2kb1r/pp2nppp/1q2p3/3pP3/3P4/2N2N2/PP2QPPP/R1B2RK1 b kq - 2 10",
+          "side": "black",
+          "san": "Nbc6",
+          "uci": "b8c6",
+          "text": "Pressure on d4 again. The game is equal. Plan: Nf5, Rc8, and your dark bishop is a good piece now.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A bad bishop is blocked by its own pawns on its colour.",
+    "In the French, bring the c8 bishop to b5 via d7 and trade it.",
+    "After the trade, attack d4 with Nf5, Nc6 and the queen."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "French_Defense",
+    "French_Defense_Advance_Variation"
+  ]
+}

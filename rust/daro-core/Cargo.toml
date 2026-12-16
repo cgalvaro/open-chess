@@ -1,0 +1,10 @@
+[package]
+name = "daro-core"
+description = "The Daro chess engine: board, move generation (and, from B1, evaluation, search and the human model)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]

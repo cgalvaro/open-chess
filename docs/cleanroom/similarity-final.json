@@ -1,0 +1,2311 @@
+{
+ "tool": "scripts/cleanroom/similarity.ts",
+ "head": "2ddbe431c274cf67154fad2d03c23d7233475f06",
+ "upstreamRefs": [
+  {
+   "ref": "upstream/chore/update-packages",
+   "tip": "0a130f8223b2875cebf6c5f7c0ea26687b0d9b49",
+   "commits": 19,
+   "blobs": 175,
+   "flagged": 85
+  },
+  {
+   "ref": "upstream/feat/add-react-compiler",
+   "tip": "a5a2219ed7dd8b3b95ad9aad93bb70d4ef34048a",
+   "commits": 204,
+   "blobs": 966,
+   "flagged": 81
+  },
+  {
+   "ref": "upstream/fix/new-engines-cdn",
+   "tip": "d43743a8d6ed5ec7bd3ecbc907a4377d8dc659f6",
+   "commits": 10,
+   "blobs": 127,
+   "flagged": 83
+  },
+  {
+   "ref": "upstream/main",
+   "tip": "9622d502ab9fc84fc1486e22310a7df229a37e93",
+   "commits": 18,
+   "blobs": 171,
+   "flagged": 85
+  },
+  {
+   "ref": "upstream/refacto/switch-to-chessground",
+   "tip": "abd7b0bfc9d11596f478813612df487f8a3cddbe",
+   "commits": 268,
+   "blobs": 1103,
+   "flagged": 86
+  }
+ ],
+ "upstreamCommitsTotal": 281,
+ "params": {
+  "k": 10,
+  "window": 6,
+  "structureThreshold": 0.2,
+  "structureMinMatches": 5,
+  "textMinMatches": 8,
+  "scope": "all",
+  "normalised": "identifiers, strings and numbers collapsed (structure); kept (text)"
+ },
+ "scanned": 586,
+ "flagged": 87,
+ "pending": [],
+ "hits": [
+  {
+   "file": "src/lib/chess.ts",
+   "fingerprints": 620,
+   "upstream": "src/lib/chess.ts",
+   "upstreamPaths": [
+    "src/lib/chess.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 134,
+   "containment": 0.216,
+   "jaccard": 0.137,
+   "rawMatched": 107,
+   "rawUpstream": "src/lib/chess.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): A4 rewrite. 62 shared lines are export signatures (interface), chess.js calls (setHeader, history({verbose:true}), isCheckmate) and short returns. Same algorithms because the a04 golden requires identical results (sacrifice, recapture, captured pieces, labels); expression differs (helper cancelEqualTrades, balance helper, different loop, names)."
+  },
+  {
+   "file": "src/types/eval.ts",
+   "fingerprints": 49,
+   "upstream": "src/types/eval.ts",
+   "upstreamPaths": [
+    "src/types/eval.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 46,
+   "containment": 0.939,
+   "jaccard": 0.902,
+   "rawMatched": 71,
+   "rawUpstream": "src/types/eval.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+  },
+  {
+   "file": "src/components/board/index.tsx",
+   "fingerprints": 750,
+   "upstream": "src/components/board/index.tsx",
+   "upstreamPaths": [
+    "src/components/board/index.tsx"
+   ],
+   "upstreamCommit": "809acbe",
+   "matched": 75,
+   "containment": 0.1,
+   "jaccard": 0.068,
+   "rawMatched": 36,
+   "rawUpstream": "src/components/board/index.tsx",
+   "signal": [
+    "text"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/lib/uci/engine.ts",
+   "fingerprints": 923,
+   "upstream": "src/lib/engine/uciEngine.ts",
+   "upstreamPaths": [
+    "src/lib/engine/uciEngine.ts"
+   ],
+   "upstreamCommit": "a813593",
+   "matched": 104,
+   "containment": 0.113,
+   "jaccard": 0.08,
+   "rawMatched": 35,
+   "rawUpstream": "src/lib/engine/uciEngine.ts",
+   "signal": [
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): A6 rewrite (654 lines vs 442). Shared lines are type imports, the public EvaluateGameParams/EvaluatePositionWithUpdateParams destructuring, UCI command strings (protocol) and the GameEval result fields (stored format). Queueing, worker pool and crash handling are structured differently."
+  },
+  {
+   "file": "src/lib/review/engineOutput.ts",
+   "fingerprints": 185,
+   "upstream": "src/lib/engine/helpers/parseResults.ts",
+   "upstreamPaths": [
+    "src/lib/engine/helpers/parseResults.ts"
+   ],
+   "upstreamCommit": "e9d7915",
+   "matched": 63,
+   "containment": 0.341,
+   "jaccard": 0.225,
+   "rawMatched": 34,
+   "rawUpstream": "src/lib/engine/helpers/parseResults.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18, merger): sortLines is near-identical to upstream (9 lines), but spec A05 9.3 fixes its exact return value per case as a functional table and the code is its direct transcription. getResultProperty is a 4-line token lookup. parseEvaluationResults is restructured (Map, separate info-line reader, explicit field copy on negation)."
+  },
+  {
+   "file": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "fingerprints": 206,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "39b9412",
+   "matched": 79,
+   "containment": 0.383,
+   "jaccard": 0.202,
+   "rawMatched": 33,
+   "rawUpstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): A11 full rewrite. 56 shared lines are MUI Dialog/Select imports and closing tags, the three localStorage keys and atoms (interface), and the Slider value/setValue props. The upstream help popover, board hue and piece set controls and its engine fallback effect are absent; grouping and texts differ."
+  },
+  {
+   "file": "src/types/game.ts",
+   "fingerprints": 14,
+   "upstream": "src/types/game.ts",
+   "upstreamPaths": [
+    "src/types/game.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 14,
+   "containment": 1,
+   "jaccard": 0.933,
+   "rawMatched": 28,
+   "rawUpstream": "src/types/game.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+  },
+  {
+   "file": "src/components/slider.tsx",
+   "fingerprints": 161,
+   "upstream": "src/components/slider.tsx",
+   "upstreamPaths": [
+    "src/components/slider.tsx"
+   ],
+   "upstreamCommit": "05b1736",
+   "matched": 39,
+   "containment": 0.242,
+   "jaccard": 0.143,
+   "rawMatched": 25,
+   "rawUpstream": "src/components/slider.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18) with a note: props are the interface; the hover Popover props are the MUI docs mouse-over popover example. The marks expression (Array.from over max-min+1 with a modulo filter, 4 lines) is nearly identical to upstream; spec A03 states the rule in words and this is its idiomatic form. Low residual risk; can be reworded if wanted."
+  },
+  {
+   "file": "src/lib/lichess/cloudEval.ts",
+   "fingerprints": 128,
+   "upstream": "src/lib/lichess.ts",
+   "upstreamPaths": [
+    "src/lib/lichess.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 28,
+   "containment": 0.219,
+   "jaccard": 0.094,
+   "rawMatched": 25,
+   "rawUpstream": "src/lib/lichess.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): shared lines are the exported signature, the Lichess cloud-eval URL (public API), the LineEval field mapping (stored format) and lines.sort(sortLines)."
+  },
+  {
+   "file": "src/sections/analysis/hooks/useCurrentPosition.ts",
+   "fingerprints": 274,
+   "upstream": "src/sections/analysis/hooks/useCurrentPosition.ts",
+   "upstreamPaths": [
+    "src/sections/analysis/hooks/useCurrentPosition.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 58,
+   "containment": 0.212,
+   "jaccard": 0.125,
+   "rawMatched": 24,
+   "rawUpstream": "src/sections/analysis/hooks/useCurrentPosition.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/types/lichess.ts",
+   "fingerprints": 34,
+   "upstream": "src/types/lichess.ts",
+   "upstreamPaths": [
+    "src/types/lichess.ts"
+   ],
+   "upstreamCommit": "839f87a",
+   "matched": 21,
+   "containment": 0.618,
+   "jaccard": 0.356,
+   "rawMatched": 23,
+   "rawUpstream": "src/types/lichess.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+  },
+  {
+   "file": "src/sections/settings/engine.tsx",
+   "fingerprints": 159,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "39b9412",
+   "matched": 59,
+   "containment": 0.371,
+   "jaccard": 0.162,
+   "rawMatched": 23,
+   "rawUpstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18, was derived at A0): replaced in A11. Shared lines are imports, the localStorage keys and atoms, and an Object.values(EngineName).map to MenuItem select (MUI idiom); the repair effect and every text differ from upstream."
+  },
+  {
+   "file": "src/sections/analysis/states.ts",
+   "fingerprints": 303,
+   "upstream": "src/sections/analysis/states.ts",
+   "upstreamPaths": [
+    "src/sections/analysis/states.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 24,
+   "containment": 0.079,
+   "jaccard": 0.076,
+   "rawMatched": 23,
+   "rawUpstream": "src/sections/analysis/states.ts",
+   "signal": [
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/lib/math.ts",
+   "fingerprints": 71,
+   "upstream": "src/lib/math.ts",
+   "upstreamPaths": [
+    "src/lib/math.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 22,
+   "containment": 0.31,
+   "jaccard": 0.195,
+   "rawMatched": 20,
+   "rawUpstream": "src/lib/math.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/components/board/evaluationBar.tsx",
+   "fingerprints": 159,
+   "upstream": "src/components/board/evaluationBar.tsx",
+   "upstreamPaths": [
+    "src/components/board/evaluationBar.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 23,
+   "containment": 0.145,
+   "jaccard": 0.097,
+   "rawMatched": 20,
+   "rawUpstream": "src/components/board/evaluationBar.tsx",
+   "signal": [
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/hooks/useLocalStorage.ts",
+   "fingerprints": 75,
+   "upstream": "src/hooks/useLocalStorage.ts",
+   "upstreamPaths": [
+    "src/hooks/useLocalStorage.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 33,
+   "containment": 0.44,
+   "jaccard": 0.303,
+   "rawMatched": 18,
+   "rawUpstream": "src/hooks/useLocalStorage.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/hooks/useChessActions.ts",
+   "fingerprints": 185,
+   "upstream": "src/hooks/useChessActions.ts",
+   "upstreamPaths": [
+    "src/hooks/useChessActions.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 39,
+   "containment": 0.211,
+   "jaccard": 0.12,
+   "rawMatched": 18,
+   "rawUpstream": "src/hooks/useChessActions.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx",
+   "fingerprints": 77,
+   "upstream": "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 16,
+   "containment": 0.208,
+   "jaccard": 0.126,
+   "rawMatched": 18,
+   "rawUpstream": "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/lib/lichess/games.ts",
+   "fingerprints": 144,
+   "upstream": "src/lib/lichess.ts",
+   "upstreamPaths": [
+    "src/lib/lichess.ts"
+   ],
+   "upstreamCommit": "9b3f960",
+   "matched": 31,
+   "containment": 0.215,
+   "jaccard": 0.091,
+   "rawMatched": 17,
+   "rawUpstream": "src/lib/lichess.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/main",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): shared lines are signatures, public Lichess endpoint URLs, error strings fixed by the a08 golden and NDJSON split."
+  },
+  {
+   "file": "src/hooks/useGameDatabase.ts",
+   "fingerprints": 180,
+   "upstream": "src/hooks/useGameDatabase.ts",
+   "upstreamPaths": [
+    "src/hooks/useGameDatabase.ts"
+   ],
+   "upstreamCommit": "89ca7d8",
+   "matched": 25,
+   "containment": 0.139,
+   "jaccard": 0.08,
+   "rawMatched": 17,
+   "rawUpstream": "src/hooks/useGameDatabase.ts",
+   "signal": [
+    "text"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/types/enums.ts",
+   "fingerprints": 8,
+   "upstream": "src/types/enums.ts",
+   "upstreamPaths": [
+    "src/types/enums.ts"
+   ],
+   "upstreamCommit": "4975ecf",
+   "matched": 8,
+   "containment": 1,
+   "jaccard": 1,
+   "rawMatched": 16,
+   "rawUpstream": "src/types/enums.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+  },
+  {
+   "file": "src/sections/analysis/panelBody/graphTab/index.tsx",
+   "fingerprints": 209,
+   "upstream": "src/sections/analysis/panelBody/graphTab/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/graphTab/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 42,
+   "containment": 0.201,
+   "jaccard": 0.098,
+   "rawMatched": 16,
+   "rawUpstream": "src/sections/analysis/panelBody/graphTab/index.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): shared lines are recharts component and prop names (ResponsiveContainer, AreaChart, ReferenceLine, Tooltip, isAnimationActive, strokeWidth) and the atom reads the spec names; clamp, domain and dot logic written differently."
+  },
+  {
+   "file": "src/hooks/useAtomLocalStorage.ts",
+   "fingerprints": 57,
+   "upstream": "src/hooks/useAtomLocalStorage.ts",
+   "upstreamPaths": [
+    "src/hooks/useAtomLocalStorage.ts"
+   ],
+   "upstreamCommit": "13a4bc0",
+   "matched": 35,
+   "containment": 0.614,
+   "jaccard": 0.461,
+   "rawMatched": 15,
+   "rawUpstream": "src/hooks/useAtomLocalStorage.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/lib/review/estimateElo.ts",
+   "fingerprints": 126,
+   "upstream": "src/lib/engine/helpers/estimateElo.ts",
+   "upstreamPaths": [
+    "src/lib/engine/helpers/estimateElo.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 26,
+   "containment": 0.206,
+   "jaccard": 0.112,
+   "rawMatched": 15,
+   "rawUpstream": "src/lib/engine/helpers/estimateElo.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): shared lines are the signature, a mate check and the error string fixed by the golden; formula constants are functional facts from the spec."
+  },
+  {
+   "file": "src/types/chessCom.ts",
+   "fingerprints": 9,
+   "upstream": "src/types/chessCom.ts",
+   "upstreamPaths": [
+    "src/types/chessCom.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 9,
+   "containment": 1,
+   "jaccard": 1,
+   "rawMatched": 14,
+   "rawUpstream": "src/types/chessCom.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+  },
+  {
+   "file": "src/sections/loadGame/loadGameDialog.tsx",
+   "fingerprints": 263,
+   "upstream": "src/sections/loadGame/loadGameDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/loadGame/loadGameDialog.tsx"
+   ],
+   "upstreamCommit": "a5a2219",
+   "matched": 57,
+   "containment": 0.217,
+   "jaccard": 0.143,
+   "rawMatched": 14,
+   "rawUpstream": "src/sections/loadGame/loadGameDialog.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/lib/review/classification.ts",
+   "fingerprints": 171,
+   "upstream": "src/lib/engine/helpers/moveClassification.ts",
+   "upstreamPaths": [
+    "src/lib/engine/helpers/moveClassification.ts"
+   ],
+   "upstreamCommit": "9622d50",
+   "matched": 44,
+   "containment": 0.257,
+   "jaccard": 0.126,
+   "rawMatched": 13,
+   "rawUpstream": "src/lib/engine/helpers/moveClassification.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/main",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): shared lines are imports, the exported signature and one return; the thresholds come from spec tables, the branch structure differs from upstream."
+  },
+  {
+   "file": "src/hooks/usePlayersData.ts",
+   "fingerprints": 115,
+   "upstream": "src/hooks/usePlayersData.ts",
+   "upstreamPaths": [
+    "src/hooks/usePlayersData.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 28,
+   "containment": 0.243,
+   "jaccard": 0.158,
+   "rawMatched": 13,
+   "rawUpstream": "src/hooks/usePlayersData.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/pages/_app.tsx",
+   "fingerprints": 30,
+   "upstream": "src/pages/_app.tsx",
+   "upstreamPaths": [
+    "src/pages/_app.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 16,
+   "containment": 0.533,
+   "jaccard": 0.444,
+   "rawMatched": 12,
+   "rawUpstream": "src/pages/_app.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/constants.ts",
+   "fingerprints": 65,
+   "upstream": "src/constants.ts",
+   "upstreamPaths": [
+    "src/constants.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 19,
+   "containment": 0.292,
+   "jaccard": 0.229,
+   "rawMatched": 12,
+   "rawUpstream": "src/constants.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/ladder/CustomGameDialog.tsx",
+   "fingerprints": 287,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "39b9412",
+   "matched": 68,
+   "containment": 0.237,
+   "jaccard": 0.141,
+   "rawMatched": 12,
+   "rawUpstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18 recheck after A3 and A11): the 25 shared lines are MUI imports, Props {open,onClose}, closing tags and Slider props; the bodies differ."
+  },
+  {
+   "file": "src/sections/analysis/panelToolbar/saveButton.tsx",
+   "fingerprints": 185,
+   "upstream": "src/sections/analysis/panelToolbar/saveButton.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelToolbar/saveButton.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 27,
+   "containment": 0.146,
+   "jaccard": 0.114,
+   "rawMatched": 12,
+   "rawUpstream": "src/sections/analysis/panelToolbar/saveButton.tsx",
+   "signal": [
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/classificationRow.tsx",
+   "fingerprints": 134,
+   "upstream": "src/sections/analysis/reviewPanelBody/classificationPanel/movesClassificationsRecap/classificationRow.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/reviewPanelBody/classificationPanel/movesClassificationsRecap/classificationRow.tsx"
+   ],
+   "upstreamCommit": "5eb1c3c",
+   "matched": 16,
+   "containment": 0.119,
+   "jaccard": 0.062,
+   "rawMatched": 12,
+   "rawUpstream": "src/sections/analysis/reviewPanelBody/classificationPanel/movesClassificationsRecap/classificationRow.tsx",
+   "signal": [
+    "text"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "next.config.ts",
+   "fingerprints": 53,
+   "upstream": "next.config.ts",
+   "upstreamPaths": [
+    "next.config.ts"
+   ],
+   "upstreamCommit": "38f2d4b",
+   "matched": 12,
+   "containment": 0.226,
+   "jaccard": 0.136,
+   "rawMatched": 11,
+   "rawUpstream": "next.config.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/loadGame/loadGameButton.tsx",
+   "fingerprints": 55,
+   "upstream": "src/sections/loadGame/loadGameButton.tsx",
+   "upstreamPaths": [
+    "src/sections/loadGame/loadGameButton.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 22,
+   "containment": 0.4,
+   "jaccard": 0.268,
+   "rawMatched": 10,
+   "rawUpstream": "src/sections/loadGame/loadGameButton.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/lib/review/accuracy.ts",
+   "fingerprints": 145,
+   "upstream": "src/lib/engine/helpers/accuracy.ts",
+   "upstreamPaths": [
+    "src/lib/engine/helpers/accuracy.ts"
+   ],
+   "upstreamCommit": "fd1ec3d",
+   "matched": 32,
+   "containment": 0.221,
+   "jaccard": 0.127,
+   "rawMatched": 10,
+   "rawUpstream": "src/lib/engine/helpers/accuracy.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): Lichess accuracy formula (public, lichess.org accuracy page); shared lines are math helper imports and the exported signature."
+  },
+  {
+   "file": "src/lib/helpers.ts",
+   "fingerprints": 44,
+   "upstream": "src/lib/helpers.ts",
+   "upstreamPaths": [
+    "src/lib/helpers.ts"
+   ],
+   "upstreamCommit": "a813593",
+   "matched": 12,
+   "containment": 0.273,
+   "jaccard": 0.169,
+   "rawMatched": 9,
+   "rawUpstream": "src/lib/helpers.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/analysis/panelHeader/analyzeButton.tsx",
+   "fingerprints": 182,
+   "upstream": "src/sections/analysis/panelHeader/analyzeButton.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelHeader/analyzeButton.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 42,
+   "containment": 0.231,
+   "jaccard": 0.144,
+   "rawMatched": 9,
+   "rawUpstream": "src/sections/analysis/panelHeader/analyzeButton.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/loadGame/searchTab.tsx",
+   "fingerprints": 333,
+   "upstream": "src/sections/loadGame/chessComInput.tsx",
+   "upstreamPaths": [
+    "src/sections/loadGame/chessComInput.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 43,
+   "containment": 0.129,
+   "jaccard": 0.083,
+   "rawMatched": 9,
+   "rawUpstream": "src/sections/loadGame/chessComInput.tsx",
+   "signal": [
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): A12 rewrite. MUI Autocomplete freeSolo with renderOption key destructuring (MUI docs pattern) and a per-option remove button with stopPropagation; texts, state, filtering and accessibility differ."
+  },
+  {
+   "file": "src/lib/review/winPercentage.ts",
+   "fingerprints": 35,
+   "upstream": "src/lib/engine/helpers/winPercentage.ts",
+   "upstreamPaths": [
+    "src/lib/engine/helpers/winPercentage.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 9,
+   "containment": 0.257,
+   "jaccard": 0.132,
+   "rawMatched": 8,
+   "rawUpstream": "src/lib/engine/helpers/winPercentage.ts",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): Lichess win-percentage formula (public); shared lines are the signature, cp/mate checks and the error text the golden fixes."
+  },
+  {
+   "file": "src/components/board/clock.ts",
+   "fingerprints": 79,
+   "upstream": "src/components/board/playerHeader.tsx",
+   "upstreamPaths": [
+    "src/components/board/playerHeader.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 19,
+   "containment": 0.241,
+   "jaccard": 0.083,
+   "rawMatched": 8,
+   "rawUpstream": "src/components/board/playerHeader.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): 2 shared lines (return {, game.history({ verbose: true }))."
+  },
+  {
+   "file": "src/sections/analysis/panelBody/analysisTab/engineLines/index.tsx",
+   "fingerprints": 166,
+   "upstream": "src/sections/analysis/reviewPanelBody/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/reviewPanelBody/index.tsx"
+   ],
+   "upstreamCommit": "1546709",
+   "matched": 33,
+   "containment": 0.199,
+   "jaccard": 0.13,
+   "rawMatched": 8,
+   "rawUpstream": "src/sections/analysis/reviewPanelBody/index.tsx",
+   "signal": [
+    "text"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/puzzles/usePuzzleKeys.ts",
+   "fingerprints": 128,
+   "upstream": "src/sections/analysis/panelToolbar/flipBoardButton.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelToolbar/flipBoardButton.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 9,
+   "containment": 0.07,
+   "jaccard": 0.054,
+   "rawMatched": 8,
+   "rawUpstream": "src/sections/analysis/panelToolbar/flipBoardButton.tsx",
+   "signal": [
+    "text"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: the 8 matching fingerprints are the generic `useEffect` + `window.addEventListener(\"keydown\", onKeyDown)` + cleanup return pattern; the key handling (Enter, Space, H, S, arrows, isTyping, isActivatable) is original."
+  },
+  {
+   "file": "src/hooks/useDebounce.ts",
+   "fingerprints": 29,
+   "upstream": "src/hooks/useDebounce.ts",
+   "upstreamPaths": [
+    "src/hooks/useDebounce.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 19,
+   "containment": 0.655,
+   "jaccard": 0.475,
+   "rawMatched": 7,
+   "rawUpstream": "src/hooks/useDebounce.ts",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/analysis/panelBody/graphTab/tooltip.tsx",
+   "fingerprints": 45,
+   "upstream": "src/sections/analysis/panelBody/graphTab/tooltip.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/graphTab/tooltip.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 14,
+   "containment": 0.311,
+   "jaccard": 0.246,
+   "rawMatched": 7,
+   "rawUpstream": "src/sections/analysis/panelBody/graphTab/tooltip.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/loadGame/lichessInput.tsx",
+   "fingerprints": 22,
+   "upstream": "src/sections/loadGame/chessComInput.tsx",
+   "upstreamPaths": [
+    "src/sections/loadGame/chessComInput.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 12,
+   "containment": 0.545,
+   "jaccard": 0.051,
+   "rawMatched": 6,
+   "rawUpstream": "src/sections/loadGame/lichessInput.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/analysis/panelBody/graphTab/types.ts",
+   "fingerprints": 5,
+   "upstream": "src/sections/analysis/panelBody/graphTab/types.ts",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/graphTab/types.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 1,
+   "jaccard": 1,
+   "rawMatched": 5,
+   "rawUpstream": "src/sections/analysis/panelBody/graphTab/types.ts",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+  },
+  {
+   "file": "src/sections/analysis/moveTree/commentEditor.tsx",
+   "fingerprints": 124,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "39b9412",
+   "matched": 32,
+   "containment": 0.258,
+   "jaccard": 0.09,
+   "rawMatched": 5,
+   "rawUpstream": "src/components/board/chessground.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear: shared lines are `import { useAtom }`, `interface Props {`, a `useEffect` opener, `return (` and two `</Button>` closers."
+  },
+  {
+   "file": "src/lib/chesscom/games.ts",
+   "fingerprints": 115,
+   "upstream": "src/lib/chessCom.ts",
+   "upstreamPaths": [
+    "src/lib/chessCom.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 30,
+   "containment": 0.261,
+   "jaccard": 0.108,
+   "rawMatched": 4,
+   "rawUpstream": "src/lib/chessCom.ts",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): shared lines are signatures, error text fixed by the a08 golden, time-control label templates (golden data) and player field names."
+  },
+  {
+   "file": "src/sections/analysis/hooks/useLinkedPosition.ts",
+   "fingerprints": 87,
+   "upstream": "src/sections/analysis/panelHeader/loadGame.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelHeader/loadGame.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 22,
+   "containment": 0.253,
+   "jaccard": 0.113,
+   "rawMatched": 4,
+   "rawUpstream": "src/pages/index.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear: shares import lines, `useRouter()`, `useSetAtom(gameEvalAtom)` and a `useEffect(() => {` opener. The behaviour (parse ?fen, ?pgn, ?moves, ?ply into a move tree) does not exist upstream, which loads a game id or a Lichess id; the shared lines are what any Next page hook with jotai writes."
+  },
+  {
+   "file": "src/sections/play/states.ts",
+   "fingerprints": 5,
+   "upstream": "src/sections/analysis/states.ts",
+   "upstreamPaths": [
+    "src/sections/analysis/states.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 1,
+   "jaccard": 0.143,
+   "rawMatched": 3,
+   "rawUpstream": "src/sections/play/states.ts",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+  },
+  {
+   "file": "src/types/engine.ts",
+   "fingerprints": 9,
+   "upstream": "src/sections/loadGame/chessComInput.tsx",
+   "upstreamPaths": [
+    "src/sections/loadGame/chessComInput.tsx"
+   ],
+   "upstreamCommit": "d14ac15",
+   "matched": 5,
+   "containment": 0.556,
+   "jaccard": 0.037,
+   "rawMatched": 3,
+   "rawUpstream": "src/types/engine.ts",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): type declarations whose field names and types are stored formats or API shapes (interfaces the spec must keep); upstream comments are not carried over, declaration order and inline forms differ."
+  },
+  {
+   "file": "src/pages/_document.tsx",
+   "fingerprints": 57,
+   "upstream": "src/pages/index.tsx",
+   "upstreamPaths": [
+    "src/pages/index.tsx"
+   ],
+   "upstreamCommit": "2baf9b7",
+   "matched": 16,
+   "containment": 0.281,
+   "jaccard": 0.065,
+   "rawMatched": 3,
+   "rawUpstream": "src/pages/_document.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/analysis/panelBody/classificationTab/index.tsx",
+   "fingerprints": 122,
+   "upstream": "src/pages/index.tsx",
+   "upstreamPaths": [
+    "src/pages/index.tsx"
+   ],
+   "upstreamCommit": "6310f7a",
+   "matched": 32,
+   "containment": 0.262,
+   "jaccard": 0.105,
+   "rawMatched": 3,
+   "rawUpstream": "src/pages/index.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/engineSettings/arrowOptions.tsx",
+   "fingerprints": 31,
+   "upstream": "src/sections/engineSettings/arrowOptions.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/arrowOptions.tsx"
+   ],
+   "upstreamCommit": "13a4bc0",
+   "matched": 18,
+   "containment": 0.581,
+   "jaccard": 0.383,
+   "rawMatched": 2,
+   "rawUpstream": "src/sections/engineSettings/arrowOptions.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): two switches bound to two fixed localStorage keys (interface); Switch instead of Checkbox, Box instead of Grid, new labels. The remaining shape (two FormControlLabel with onChange setter) is the only natural MUI expression."
+  },
+  {
+   "file": "src/sections/loadGame/chessComInput.tsx",
+   "fingerprints": 23,
+   "upstream": "src/sections/loadGame/chessComInput.tsx",
+   "upstreamPaths": [
+    "src/sections/loadGame/chessComInput.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 10,
+   "containment": 0.435,
+   "jaccard": 0.042,
+   "rawMatched": 2,
+   "rawUpstream": "src/sections/loadGame/chessComInput.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/sections/analysis/board/index.tsx",
+   "fingerprints": 70,
+   "upstream": "src/components/board/index.tsx",
+   "upstreamPaths": [
+    "src/components/board/index.tsx"
+   ],
+   "upstreamCommit": "957cb3c",
+   "matched": 17,
+   "containment": 0.243,
+   "jaccard": 0.038,
+   "rawMatched": 2,
+   "rawUpstream": "src/sections/analysis/board/index.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/components/LinearProgressBar.tsx",
+   "fingerprints": 39,
+   "upstream": "src/sections/analysis/panelBody/graphTab/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/graphTab/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 9,
+   "containment": 0.231,
+   "jaccard": 0.031,
+   "rawMatched": 2,
+   "rawUpstream": "src/components/LinearProgressBar.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): rewritten in place from its spec; the shared lines are the public interface the spec fixes (export names and signatures, prop and field names, atom and localStorage keys, enum members) plus import lists and JSX closing tags. Bodies read side by side: different structure and wording."
+  },
+  {
+   "file": "src/theme/AppThemeProvider.tsx",
+   "fingerprints": 65,
+   "upstream": "src/sections/play/board/index.tsx",
+   "upstreamPaths": [
+    "src/sections/play/board/index.tsx"
+   ],
+   "upstreamCommit": "33c6764",
+   "matched": 14,
+   "containment": 0.215,
+   "jaccard": 0.054,
+   "rawMatched": 2,
+   "rawUpstream": "src/sections/layout/index.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: shares an import opener, two `useEffect(() => {` openers and `return (`; the bodies differ."
+  },
+  {
+   "file": "src/sections/explorer/states.ts",
+   "fingerprints": 5,
+   "upstream": "src/sections/analysis/states.ts",
+   "upstreamPaths": [
+    "src/sections/analysis/states.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 1,
+   "jaccard": 0.143,
+   "rawMatched": 1,
+   "rawUpstream": "src/components/board/playerHeader.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: the two shared lines are `import { atom } from \"jotai\"` and `import { Chess } from \"chess.js\"`; the rest of the file differs."
+  },
+  {
+   "file": "src/sections/learn/states.ts",
+   "fingerprints": 5,
+   "upstream": "src/sections/analysis/states.ts",
+   "upstreamPaths": [
+    "src/sections/analysis/states.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 1,
+   "jaccard": 0.143,
+   "rawMatched": 1,
+   "rawUpstream": "src/components/board/playerHeader.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: the two shared lines are `import { atom } from \"jotai\"` and `import { Chess } from \"chess.js\"`; the rest of the file differs."
+  },
+  {
+   "file": "src/sections/puzzles/states.ts",
+   "fingerprints": 16,
+   "upstream": "src/sections/play/states.ts",
+   "upstreamPaths": [
+    "src/sections/play/states.ts"
+   ],
+   "upstreamCommit": "aca8910",
+   "matched": 6,
+   "containment": 0.375,
+   "jaccard": 0.171,
+   "rawMatched": 1,
+   "rawUpstream": "src/sections/analysis/loadGame.tsx",
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: at most one shared line (an import); no shared logic."
+  },
+  {
+   "file": "src/lib/engines/daro/wasm/url.ts",
+   "fingerprints": 9,
+   "upstream": "src/lib/chessCom.ts",
+   "upstreamPaths": [
+    "src/lib/chessCom.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.556,
+   "jaccard": 0.025,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (B0): 9 fingerprints, 5 structural matches only, no text match. The shared token runs are an `import { x } from \"...\"` line, an exported arrow function with a template literal and a slice call; nothing of upstream chessCom.ts is reproduced."
+  },
+  {
+   "file": "src/pages/analysis.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/reviewPanelToolbar/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/reviewPanelToolbar/index.tsx"
+   ],
+   "upstreamCommit": "814d3ec",
+   "matched": 8,
+   "containment": 0.533,
+   "jaccard": 0.151,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/dev/board.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/reviewPanelToolbar/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/reviewPanelToolbar/index.tsx"
+   ],
+   "upstreamCommit": "814d3ec",
+   "matched": 8,
+   "containment": 0.533,
+   "jaccard": 0.151,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/explorer.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/reviewPanelToolbar/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/reviewPanelToolbar/index.tsx"
+   ],
+   "upstreamCommit": "814d3ec",
+   "matched": 8,
+   "containment": 0.533,
+   "jaccard": 0.151,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/learn/index.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/reviewPanelToolbar/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/reviewPanelToolbar/index.tsx"
+   ],
+   "upstreamCommit": "814d3ec",
+   "matched": 8,
+   "containment": 0.533,
+   "jaccard": 0.151,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/learn/lesson.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/reviewPanelToolbar/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/reviewPanelToolbar/index.tsx"
+   ],
+   "upstreamCommit": "814d3ec",
+   "matched": 8,
+   "containment": 0.533,
+   "jaccard": 0.151,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/play/game.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/reviewPanelToolbar/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/reviewPanelToolbar/index.tsx"
+   ],
+   "upstreamCommit": "814d3ec",
+   "matched": 8,
+   "containment": 0.533,
+   "jaccard": 0.151,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/puzzles.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/reviewPanelToolbar/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/reviewPanelToolbar/index.tsx"
+   ],
+   "upstreamCommit": "814d3ec",
+   "matched": 8,
+   "containment": 0.533,
+   "jaccard": 0.151,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "scripts/lessons/courses/index.ts",
+   "fingerprints": 10,
+   "upstream": "src/sections/analysis/hooks/useCurrentPosition.ts",
+   "upstreamPaths": [
+    "src/sections/analysis/hooks/useCurrentPosition.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.5,
+   "jaccard": 0.02,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: array of course imports; zero shared lines."
+  },
+  {
+   "file": "src/lib/storage/types.ts",
+   "fingerprints": 13,
+   "upstream": "src/types/eval.ts",
+   "upstreamPaths": [
+    "src/types/eval.ts"
+   ],
+   "upstreamCommit": "814d3ec",
+   "matched": 6,
+   "containment": 0.462,
+   "jaccard": 0.222,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+  },
+  {
+   "file": "src/lib/explorer/types.ts",
+   "fingerprints": 29,
+   "upstream": "src/types/lichess.ts",
+   "upstreamPaths": [
+    "src/types/lichess.ts"
+   ],
+   "upstreamCommit": "839f87a",
+   "matched": 13,
+   "containment": 0.448,
+   "jaccard": 0.21,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/refacto/switch-to-chessground",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main"
+   ],
+   "verdict": "clear",
+   "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+  },
+  {
+   "file": "src/lib/bots/hooks.ts",
+   "fingerprints": 42,
+   "upstream": "src/components/board/index.tsx",
+   "upstreamPaths": [
+    "src/components/board/index.tsx"
+   ],
+   "upstreamCommit": "bde565a",
+   "matched": 18,
+   "containment": 0.429,
+   "jaccard": 0.043,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: at most one shared line (an import); no shared logic."
+  },
+  {
+   "file": "src/sections/layout/BrandMark.tsx",
+   "fingerprints": 19,
+   "upstream": "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 7,
+   "containment": 0.368,
+   "jaccard": 0.09,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: only `return (` is shared; markup and props differ."
+  },
+  {
+   "file": "src/lib/puzzles/types.ts",
+   "fingerprints": 28,
+   "upstream": "src/types/eval.ts",
+   "upstreamPaths": [
+    "src/types/eval.ts"
+   ],
+   "upstreamCommit": "5379893",
+   "matched": 10,
+   "containment": 0.357,
+   "jaccard": 0.167,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+  },
+  {
+   "file": "src/lib/storage/index.ts",
+   "fingerprints": 19,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.263,
+   "jaccard": 0.022,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: barrel file of re-exports; zero shared lines."
+  },
+  {
+   "file": "src/lib/sync/index.ts",
+   "fingerprints": 19,
+   "upstream": "src/components/board/index.tsx",
+   "upstreamPaths": [
+    "src/components/board/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.263,
+   "jaccard": 0.012,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: barrel file of re-exports; zero shared lines."
+  },
+  {
+   "file": "scripts/lessons/courses/endgame-basics.ts",
+   "fingerprints": 33,
+   "upstream": "next.config.ts",
+   "upstreamPaths": [
+    "next.config.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 8,
+   "containment": 0.242,
+   "jaccard": 0.119,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: data literals and object-shape tokens only; zero shared lines."
+  },
+  {
+   "file": "scripts/lessons/courses/tactics-basics.ts",
+   "fingerprints": 33,
+   "upstream": "next.config.ts",
+   "upstreamPaths": [
+    "next.config.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 8,
+   "containment": 0.242,
+   "jaccard": 0.119,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: data literals and object-shape tokens only; zero shared lines."
+  },
+  {
+   "file": "src/lib/chesscom/index.ts",
+   "fingerprints": 21,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.238,
+   "jaccard": 0.022,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: barrel file of re-exports; zero shared lines."
+  },
+  {
+   "file": "src/components/ui/EngineLine.tsx",
+   "fingerprints": 47,
+   "upstream": "src/components/slider.tsx",
+   "upstreamPaths": [
+    "src/components/slider.tsx"
+   ],
+   "upstreamCommit": "1ac075f",
+   "matched": 11,
+   "containment": 0.234,
+   "jaccard": 0.124,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/chore/update-packages",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: only `return (` is shared; markup and props differ."
+  },
+  {
+   "file": "src/lib/bots/maia/protocol.ts",
+   "fingerprints": 26,
+   "upstream": "src/types/eval.ts",
+   "upstreamPaths": [
+    "src/types/eval.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 6,
+   "containment": 0.231,
+   "jaccard": 0.088,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+  },
+  {
+   "file": "src/sections/home/hooks/useKeyMoment.ts",
+   "fingerprints": 66,
+   "upstream": "src/sections/analysis/panelBody/graphTab/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/graphTab/index.tsx"
+   ],
+   "upstreamCommit": "5b3d6b6",
+   "matched": 15,
+   "containment": 0.227,
+   "jaccard": 0.053,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/feat/add-react-compiler",
+   "alsoFlaggedIn": [
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): 1 shared line (import useMemo); structure match only."
+  },
+  {
+   "file": "scripts/maia/calibratePredict.ts",
+   "fingerprints": 24,
+   "upstream": "src/components/board/index.tsx",
+   "upstreamPaths": [
+    "src/components/board/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.208,
+   "jaccard": 0.012,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: at most one shared line (an import); no shared logic."
+  },
+  {
+   "file": "scripts/parity/engine-agreement.mjs",
+   "fingerprints": 24,
+   "upstream": "src/pages/index.tsx",
+   "upstreamPaths": [
+    "src/pages/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.208,
+   "jaccard": 0.024,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/feat/add-react-compiler",
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear (A18): 13-line wrapper, no shared line; structure match only."
+  },
+  {
+   "file": "src/lib/bots/maia/model.ts",
+   "fingerprints": 29,
+   "upstream": "src/lib/chess.ts",
+   "upstreamPaths": [
+    "src/lib/chess.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 6,
+   "containment": 0.207,
+   "jaccard": 0.012,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "ref": "upstream/chore/update-packages",
+   "alsoFlaggedIn": [
+    "upstream/fix/new-engines-cdn",
+    "upstream/main",
+    "upstream/refacto/switch-to-chessground"
+   ],
+   "verdict": "clear",
+   "note": "clear: at most one shared line (an import); no shared logic."
+  }
+ ]
+}

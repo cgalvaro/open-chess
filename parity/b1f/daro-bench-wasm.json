@@ -1,0 +1,540 @@
+{
+ "item": "B1f",
+ "engine": "wasm",
+ "date": "2026-12-16T13:02:29.230Z",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4
+ },
+ "positions": {
+  "count": 50,
+  "sha256": "1ee66c1f307bcba788d8dfd988991e3d57b822d10ad124ed73003095acf318f4",
+  "fens": [
+   "8/p2r1k2/1p1r1p2/5P2/5KP1/2P1Q3/PP6/8 w - - 0 1",
+   "5r2/pp1Q1Bbk/2p2qpp/8/8/2N5/PP3PPP/R5K1 w - - 0 1",
+   "r1b1r3/ppp2kpp/5n2/2b5/2Pq4/7P/PP1PBPP1/RNBQK2R w KQ - 0 1",
+   "2kr4/ppq1b1pp/4pn2/3p4/3n1P2/P1NQ4/1P4PP/R1B2RK1 w - - 0 1",
+   "3rkr2/pp1q1p2/2p1RQp1/6P1/3P4/2P1R3/P4P1P/6K1 b - - 0 1",
+   "r1bqk1nr/pppp1p1p/8/2b1p1p1/2BnP3/3P1N1P/PPP2PP1/RNBQK2R w KQkq - 0 1",
+   "3Q3k/p3r3/3p4/2p3p1/P1P1r2p/2P3qP/6P1/R4R1K b - - 0 1",
+   "3rr1k1/pp3ppp/2n3b1/1B6/8/P1n2N1P/1PP2PP1/R4RK1 w - - 0 1",
+   "2K5/pR3k2/1b1P4/8/1p4P1/1P6/4r3/8 b - - 0 1",
+   "6rb/1p1k4/p2n4/2B2Pp1/1P2p2p/P6P/2R1B1P1/6K1 b - - 0 1",
+   "8/5k2/2p4p/p1PpKP1P/P7/8/8/8 w - - 0 1",
+   "r4rk1/pp2bppp/5nb1/4p3/4P1PP/2NBB3/PPP5/R3K2R b KQ - 0 1",
+   "4r1k1/5ppp/pq3P2/2r1P3/1p1p4/3Q4/1P4PP/4RR1K b - - 0 1",
+   "4q3/5N2/4P1pp/8/5P1P/4k1PB/7K/8 b - - 0 1",
+   "r4rk1/ppp1qp2/1bnp4/4p1p1/2B1P3/1NPP2Q1/PP3PP1/RN3RK1 w - - 3 16",
+   "rnbqkbnr/ppppp1pp/8/5p2/5P2/8/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
+   "1r1k4/p6r/2ppppp1/K7/3q4/4P1P1/P4B2/8 b - - 1 27",
+   "r3k2r/4p2p/3p3P/8/R1N5/4P1K1/1Nn3P1/5R2 b - - 3 28",
+   "2k5/2p5/2B5/2q2P2/1b3R1p/1P5N/5KP1/8 w - - 3 34",
+   "rnb3nr/pppp1k2/4pp2/7p/RP2P3/1PP3P1/3qQ2P/1NB1KBNR w K - 0 11",
+   "r1b1kr2/p1pp1pp1/1p3q1p/3n1Q2/2PK2P1/8/P1P1P2P/R1B2BNR w q - 1 15",
+   "4kb2/5p2/6p1/8/PP2bPn1/8/1R6/1N2K1N1 b - - 0 29",
+   "r1bqkbn1/2pp1p1r/np2p3/6pp/4P3/2N2P2/PPPPK1PP/1RBQ2NR w q - 2 8",
+   "7r/1p4b1/BR6/2p5/6P1/kP3P2/P1PK2P1/8 w - - 1 33",
+   "rnbqkbnr/ppp1pppp/8/3p4/8/2N5/PPPPPPPP/R1BQKBNR w KQkq - 0 2",
+   "r1b2bnr/pp1nkp2/3p4/1NP3pp/P6P/B1PPP2R/3K2P1/R4BN1 b - - 1 16",
+   "2b1qbn1/2pppkp1/n7/1p6/4PK2/P2P1P2/1PP5/1R6 b - - 0 19",
+   "3r4/1p6/pp1k4/P3p1b1/3r1P1p/P5PK/5R1P/8 b - - 2 30",
+   "4k2r/1rpbbppp/1p6/p2P4/3N3P/2P1P1P1/PP1BK3/3RQ2R b - - 2 23",
+   "4kb1r/r3pppp/3p4/p6P/2p1P3/2PB1P2/RPNP1P2/2B1K2R w K - 0 16",
+   "rnb1k2r/1ppp1p2/p3pnp1/7p/3PP3/P7/P1P1QPPP/R3KBNR b KQkq - 1 8",
+   "6b1/2k3r1/pp4p1/n2p1p1p/2pP1P1P/P1P1r1P1/5K2/2R5 b - - 2 45",
+   "3rr3/p4p1p/P3p2P/2k1p1p1/4P1P1/1P1P4/3K1P2/8 b - - 2 38",
+   "2r2r2/4k1p1/1p1p2p1/1K5P/p3P3/R1P5/2P5/3q4 b - - 1 31",
+   "2r4r/1pp1kn1p/pP2pbp1/6q1/P1N1p3/7P/2P1RP1P/7K b - - 2 24",
+   "7r/r1p2pk1/8/1p1pPpPp/p7/3P1PNP/PP3K2/3R4 b - - 0 30",
+   "r4b1r/2p1pkpp/2q1b3/4P3/2P1p3/pP4N1/P4PPB/4RRK1 b - - 1 23",
+   "r2q1r1k/ppp1nBp1/7p/3PpbNQ/8/2NPB3/PPn2KPP/R2R4 w - - 0 13",
+   "r2r2k1/3b1pp1/1pnqp3/pB1p2p1/2nP4/2N1PP2/1PP3PP/3RR1K1 w - - 2 18",
+   "rn1qkb1r/pbpppppp/8/1B2P3/4P3/8/PPP2PPP/RNBQK1NR b KQkq - 0 5",
+   "r3k2r/pp1q1ppp/2p2n2/5p2/3p1P2/2PB3P/PP2NPP1/R2Q1K1R b kq - 0 14",
+   "rn1qk2r/pp3ppp/2pbpnb1/3p4/3P4/2NBPN2/PPP2PPP/R1BQ1RK1 w kq - 4 8",
+   "8/5pk1/4p2p/6p1/3q4/7P/1PQ2PPK/8 b - - 3 45",
+   "r2qk2r/ppp2ppp/2n1p3/3p1B2/1b1P4/2N1PNP1/PPP2PP1/R2QK2R b KQkq - 0 9",
+   "r2qkb1r/ppp1pppp/8/3p1b2/1n1PnB2/2N1PN2/PPP2PPP/2RQKB1R w Kkq - 5 7",
+   "r2qk2r/p1pb1ppp/2pbpn2/3pN3/3P4/2N1P3/PPP2PPP/R1BQK2R w KQkq - 0 8",
+   "8/pR3kp1/5p2/8/8/r2b4/2P2K1P/8 b - - 1 45",
+   "2r3k1/4bpp1/R1p1p1p1/2Np4/2PP1PQ1/4P2P/1q4PK/8 b - - 0 42",
+   "8/1r1n1ppk/2R4p/4p3/3pP3/3P2BP/4rPP1/3R2K1 w - - 2 36",
+   "2r3k1/p4ppp/1p2p3/1P6/8/2p5/P1R2PPP/5K2 w - - 2 29"
+  ]
+ },
+ "options": {
+  "nodes": 100000,
+  "runs": 3,
+  "warmup": 5
+ },
+ "node": {
+  "version": "v22.23.5",
+  "positions": 50,
+  "options": {
+   "nodes": 100000,
+   "runs": 3,
+   "warmup": 5
+  },
+  "runs": [
+   {
+    "nodes": 4917556,
+    "ms": 2972.6612469999995,
+    "nps": 1654260
+   },
+   {
+    "nodes": 4917556,
+    "ms": 2591.6410689999984,
+    "nps": 1897468
+   },
+   {
+    "nodes": 4917556,
+    "ms": 2863.5983309999974,
+    "nps": 1717265
+   }
+  ],
+  "median": {
+   "nodes": 4917556,
+   "ms": 2863.5983309999974,
+   "nps": 1717265
+  },
+  "perPosition": [
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 10
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 18
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 308,
+    "depth": 5
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 10
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   }
+  ]
+ },
+ "chromium": {
+  "positions": 50,
+  "options": {
+   "nodes": 100000,
+   "runs": 3,
+   "warmup": 5
+  },
+  "runs": [
+   {
+    "nodes": 4917556,
+    "ms": 2755.1000000089407,
+    "nps": 1784892
+   },
+   {
+    "nodes": 4917556,
+    "ms": 2940.6000000052154,
+    "nps": 1672297
+   },
+   {
+    "nodes": 4917556,
+    "ms": 3101,
+    "nps": 1585797
+   }
+  ],
+  "median": {
+   "nodes": 4917556,
+   "ms": 2940.6000000052154,
+   "nps": 1672297
+  },
+  "perPosition": [
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 10
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 18
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 308,
+    "depth": 5
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 10
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   },
+   {
+    "nodes": 100352,
+    "depth": 6
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 8
+   },
+   {
+    "nodes": 100352,
+    "depth": 7
+   },
+   {
+    "nodes": 100352,
+    "depth": 9
+   }
+  ],
+  "version": "158.0.8127.88"
+ },
+ "versusTs": {
+  "node": 2.63,
+  "chromium": 2.61
+ }
+}

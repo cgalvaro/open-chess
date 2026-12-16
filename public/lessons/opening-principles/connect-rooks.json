@@ -1,0 +1,277 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "opening-principles.connect-rooks",
+  "courseId": "opening-principles",
+  "title": "Connect the rooks",
+  "goal": "Learn the last step of development. After the knights and bishops are out and the king has castled, move the queen up one square so the rooks see each other, then put them on open files.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Finish development",
+      "startFen": "r1bqk2r/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 9",
+      "steps": [
+        {
+          "fen": "r1bqk2r/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 9",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Your knight and one bishop are out. Castle first: the king is safe and the rook leaves the corner.",
+          "alternatives": [
+            {
+              "san": "Qe2+",
+              "uci": "d1e2",
+              "note": "A check first is also fine."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQ1RK1 b kq - 1 9",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles too."
+        },
+        {
+          "fen": "r1bq1rk1/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQ1RK1 w - - 2 10",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "Develop your last bishop. It pins the knight on f6: if the knight moves, the queen on d8 is lost.",
+          "squares": [
+            {
+              "square": "d8",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "h3",
+              "uci": "h2h3",
+              "note": "A quiet move to stop Bg4 is also good."
+            },
+            {
+              "san": "Qf3",
+              "uci": "d1f3",
+              "note": "Connecting the rooks first is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/p1p2ppp/5n2/3p2B1/1b6/2NB4/PPP2PPP/R2Q1RK1 b - - 3 10",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Black supports the pawn on d5."
+        },
+        {
+          "fen": "r1bq1rk1/p4ppp/2p2n2/3p2B1/1b6/2NB4/PPP2PPP/R2Q1RK1 w - - 0 11",
+          "side": "white",
+          "san": "Qf3",
+          "uci": "d1f3",
+          "text": "Move the queen off the first row. Now nothing stands between your rooks: they are connected and protect each other.",
+          "arrows": [
+            {
+              "from": "a1",
+              "to": "f1"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "h3",
+              "uci": "h2h3",
+              "note": "Making room for the king is also fine."
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/p4ppp/2p2n2/3p2B1/1b6/2NB1Q2/PPP2PPP/R4RK1 b - - 1 11",
+          "side": "black",
+          "san": "Be7",
+          "uci": "b4e7",
+          "text": "Black puts the bishop between the knight and the queen."
+        },
+        {
+          "fen": "r1bq1rk1/p3bppp/2p2n2/3p2B1/8/2NB1Q2/PPP2PPP/R4RK1 w - - 2 12",
+          "side": "white",
+          "san": "Rae1",
+          "uci": "a1e1",
+          "text": "Put a rook on the e-file, which has no pawns on it. Both rooks now work in the centre and your development is complete.",
+          "squares": [
+            {
+              "square": "e7",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Rfe1",
+              "uci": "f1e1",
+              "note": "The other rook to e1 is just as good."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opera",
+      "title": "Morphy's Opera Game",
+      "startFen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+      "steps": [
+        {
+          "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+          "side": "white",
+          "san": "Nxb5",
+          "uci": "c3b5",
+          "text": "This famous game is from 1858. White is fully developed, Black's king and rooks have not moved. Open lines with a knight sacrifice.",
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            },
+            {
+              "square": "h8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "fen": "rn2kb1r/p3qppp/2p2n2/1N2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 10",
+          "side": "black",
+          "san": "cxb5",
+          "uci": "c6b5",
+          "text": "Black takes the knight.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "rn2kb1r/p3qppp/5n2/1p2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R w KQkq - 0 11",
+          "side": "white",
+          "san": "Bxb5+",
+          "uci": "c4b5",
+          "text": "Check. The bishop and the queen now attack along the open lines.",
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rn2kb1r/p3qppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 11",
+          "side": "black",
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "text": "Black blocks with the knight."
+        },
+        {
+          "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12",
+          "side": "white",
+          "san": "O-O-O",
+          "uci": "e1c1",
+          "text": "Castle long. The king is safe and the rook lands on d1, aiming at the knight on d7. That knight cannot move: it blocks the check.",
+          "squares": [
+            {
+              "square": "d7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R b kq - 2 12",
+          "side": "black",
+          "san": "Rd8",
+          "uci": "a8d8",
+          "text": "Black defends d7. The rook on h8 is still asleep."
+        },
+        {
+          "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+          "side": "white",
+          "san": "Rxd7",
+          "uci": "d1d7",
+          "text": "Give the rook for the knight to open the d-file for your other rook."
+        },
+        {
+          "fen": "3rkb1r/p2Rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R b k - 0 13",
+          "side": "black",
+          "san": "Rxd7",
+          "uci": "d8d7",
+          "text": "Black takes back."
+        },
+        {
+          "fen": "4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R w k - 0 14",
+          "side": "white",
+          "san": "Rd1",
+          "uci": "h1d1",
+          "text": "Bring the second rook. White uses every piece, Black's rook on h8 and bishop on f8 never moved.",
+          "squares": [
+            {
+              "square": "d7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 1 14",
+          "side": "black",
+          "san": "Qe6",
+          "uci": "e7e6",
+          "text": "Black defends d7 again, but this allows a quick finish.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 2 15",
+          "side": "white",
+          "san": "Bxd7+",
+          "uci": "b5d7",
+          "text": "Take on d7 with check."
+        },
+        {
+          "fen": "4kb1r/p2B1ppp/4qn2/4p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 0 15",
+          "side": "black",
+          "san": "Nxd7",
+          "uci": "f6d7",
+          "text": "The knight takes back.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+          "side": "white",
+          "san": "Qb8+",
+          "uci": "b3b8",
+          "text": "Give the queen! It forces the knight away from d7.",
+          "squares": [
+            {
+              "square": "d8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "1Q2kb1r/p2n1ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 b k - 1 16",
+          "side": "black",
+          "san": "Nxb8",
+          "uci": "d7b8",
+          "text": "Black must take."
+        },
+        {
+          "fen": "1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17",
+          "side": "white",
+          "san": "Rd8#",
+          "uci": "d1d8",
+          "text": "Checkmate with the rook. Connected rooks and fast development beat an army that stayed at home."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "After the knights, bishops and castling, lift the queen one square.",
+    "Connected rooks belong on files with few or no pawns.",
+    "A side with all pieces in play beats a side whose rooks never moved."
+  ],
+  "recall": [
+    "main",
+    "opera"
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "kings-indian.attack",
+  "courseId": "kings-indian",
+  "title": "The plan: ...f5, ...f4 and ...g5",
+  "goal": "Learn the classic King's Indian plan once the centre is closed: move the f6 knight, push ...f5 and ...f4, then roll the g-pawn toward White's king. White attacks on the queenside, so speed matters.",
+  "side": "black",
+  "startFen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Pawns toward the king",
+      "steps": [
+        {
+          "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+          "side": "white",
+          "san": "Ne1",
+          "uci": "f3e1",
+          "text": "White's knight heads for d3 to support c5, an attack on your queenside."
+        },
+        {
+          "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N5/PP2BPPP/R1BQNRK1 b - - 2 9",
+          "side": "black",
+          "san": "Nd7",
+          "uci": "f6d7",
+          "text": "Move the knight out of the way so the f-pawn can advance. The rule: in a closed centre, attack where your pawns point. Yours point to the kingside.",
+          "arrows": [
+            {
+              "from": "f7",
+              "to": "f5"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Ne8",
+              "uci": "f6e8",
+              "note": "9...Ne8 does the same job."
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N5/PP2BPPP/R1BQNRK1 w - - 3 10",
+          "side": "white",
+          "san": "Be3",
+          "uci": "c1e3",
+          "text": "White develops."
+        },
+        {
+          "fen": "r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10",
+          "side": "black",
+          "san": "f5",
+          "uci": "f7f5",
+          "text": "The key push. It hits e4 and opens the f-file for your rook.",
+          "arrows": [
+            {
+              "from": "f8",
+              "to": "f5",
+              "kind": "alternative"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2N1B3/PP2BPPP/R2QNRK1 w - - 0 11",
+          "side": "white",
+          "san": "f3",
+          "uci": "f2f3",
+          "text": "White guards e4 with a pawn."
+        },
+        {
+          "fen": "r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2N1BP2/PP2B1PP/R2QNRK1 b - - 0 11",
+          "side": "black",
+          "san": "f4",
+          "uci": "f5f4",
+          "text": "Push again and gain space. The e3 bishop is kicked, and White's kingside gets cramped.",
+          "squares": [
+            {
+              "square": "e3",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Kh8",
+              "uci": "g8h8",
+              "note": "11...Kh8 first is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pppnn1bp/3p2p1/3Pp3/2P1Pp2/2N1BP2/PP2B1PP/R2QNRK1 w - - 0 12",
+          "side": "white",
+          "san": "Bf2",
+          "uci": "e3f2",
+          "text": "The bishop steps back."
+        },
+        {
+          "fen": "r1bq1rk1/pppnn1bp/3p2p1/3Pp3/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 b - - 1 12",
+          "side": "black",
+          "san": "g5",
+          "uci": "g6g5",
+          "text": "Bring the g-pawn up next. Plan: g4 to open lines in front of White's king.",
+          "squares": [
+            {
+              "square": "g4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 w - - 0 13",
+          "side": "white",
+          "san": "Nd3",
+          "uci": "e1d3",
+          "text": "White's knight supports c5."
+        },
+        {
+          "fen": "r1bq1rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2NN1P2/PP2BBPP/R2Q1RK1 b - - 1 13",
+          "side": "black",
+          "san": "Ng6",
+          "uci": "e7g6",
+          "text": "The knight joins the attack. From g6 it supports h4 and f4.",
+          "squares": [
+            {
+              "square": "h4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pppn2bp/3p2n1/3Pp1p1/2P1Pp2/2NN1P2/PP2BBPP/R2Q1RK1 w - - 2 14",
+          "side": "white",
+          "san": "c5",
+          "uci": "c4c5",
+          "text": "White opens the queenside. The race is on."
+        },
+        {
+          "fen": "r1bq1rk1/pppn2bp/3p2n1/2PPp1p1/4Pp2/2NN1P2/PP2BBPP/R2Q1RK1 b - - 0 14",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "d7f6",
+          "text": "Bring the other knight back to the kingside. Plan: h5 and g4, rook to f7 for defence. The game is balanced and sharp.",
+          "arrows": [
+            {
+              "from": "h7",
+              "to": "h5"
+            },
+            {
+              "from": "g5",
+              "to": "g4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "In a closed centre, attack on the side your pawns point to.",
+    "Plan: knight away from f6, then ...f5, ...f4, ...g5 and ...g4.",
+    "White attacks on the queenside, so do not waste time."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Kings_Indian_Defense",
+    "Kings_Indian_Defense_Orthodox_Variation"
+  ]
+}

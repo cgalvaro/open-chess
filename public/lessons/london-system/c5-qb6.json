@@ -1,0 +1,416 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "london-system.c5-qb6",
+  "courseId": "london-system",
+  "title": "Against ...c5 and ...Qb6",
+  "goal": "Learn what to do when Black attacks d4 with ...c5 and b2 with ...Qb6. You support d4 with c3, guard b2 with your queen, and keep your bishop safe. You will also punish two greedy moves: grabbing b2 too early and Bf5 against your queen.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pp2pppp/8/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+  "lines": [
+    {
+      "id": "main",
+      "title": "c3, Qb3 and Qc2",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pp2pppp/8/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black adds pressure on d4."
+        },
+        {
+          "fen": "r1bqkbnr/pp2pppp/2n5/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Support d4 with c3. If Black takes on d4, take back with the e-pawn and keep a pawn in the centre.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pp2pppp/2n5/2pp4/3P1B2/2P1P3/PP3PPP/RN1QKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "Qb6",
+          "uci": "d8b6",
+          "text": "The queen attacks b2. Your bishop left c1, so b2 has no defender."
+        },
+        {
+          "fen": "r1b1kbnr/pp2pppp/1qn5/2pp4/3P1B2/2P1P3/PP3PPP/RN1QKBNR w KQkq - 1 5",
+          "side": "white",
+          "san": "Qb3",
+          "uci": "d1b3",
+          "text": "Defend b2 and offer a queen trade. If Black takes on b3, axb3 opens the a-file for your rook.",
+          "squares": [
+            {
+              "square": "b2",
+              "kind": "key"
+            },
+            {
+              "square": "b6",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Qc2",
+              "uci": "d1c2",
+              "note": "Qc2 also guards b2."
+            },
+            {
+              "san": "b3",
+              "uci": "b2b3",
+              "note": "b3 is also fine."
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pp2pppp/1qn5/2pp4/3P1B2/1QP1P3/PP3PPP/RN2KBNR b KQkq - 2 5",
+          "side": "black",
+          "san": "c4",
+          "uci": "c5c4",
+          "text": "Black kicks your queen and gains space."
+        },
+        {
+          "fen": "r1b1kbnr/pp2pppp/1qn5/3p4/2pP1B2/1QP1P3/PP3PPP/RN2KBNR w KQkq - 0 6",
+          "side": "white",
+          "san": "Qc2",
+          "uci": "b3c2",
+          "text": "Step back to c2. Your queen still guards b2.",
+          "squares": [
+            {
+              "square": "b2",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pp2pppp/1qn5/3p4/2pP1B2/2P1P3/PPQ2PPP/RN2KBNR b KQkq - 1 6",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops."
+        },
+        {
+          "fen": "r1b1kb1r/pp2pppp/1qn2n2/3p4/2pP1B2/2P1P3/PPQ2PPP/RN2KBNR w KQkq - 2 7",
+          "side": "white",
+          "san": "Nd2",
+          "uci": "b1d2",
+          "text": "Develop the knight. Later b3 can attack the c4 pawn.",
+          "alternatives": [
+            {
+              "san": "b3",
+              "uci": "b2b3",
+              "note": "Attacking c4 at once with b3 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kb1r/pp2pppp/1qn2n2/3p4/2pP1B2/2P1P3/PPQN1PPP/R3KBNR b KQkq - 3 7",
+          "side": "black",
+          "san": "g6",
+          "uci": "g7g6",
+          "text": "Black prepares Bg7."
+        },
+        {
+          "fen": "r1b1kb1r/pp2pp1p/1qn2np1/3p4/2pP1B2/2P1P3/PPQN1PPP/R3KBNR w KQkq - 0 8",
+          "side": "white",
+          "san": "h3",
+          "uci": "h2h3",
+          "text": "Give your bishop the h2 square, so a knight on h5 cannot catch it.",
+          "squares": [
+            {
+              "square": "h2",
+              "kind": "hint"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1kb1r/pp2pp1p/1qn2np1/3p4/2pP1B2/2P1P2P/PPQN1PP1/R3KBNR b KQkq - 0 8",
+          "side": "black",
+          "san": "Bg7",
+          "uci": "f8g7",
+          "text": "Black develops the bishop."
+        },
+        {
+          "fen": "r1b1k2r/pp2ppbp/1qn2np1/3p4/2pP1B2/2P1P2P/PPQN1PP1/R3KBNR w KQkq - 1 9",
+          "side": "white",
+          "san": "Ngf3",
+          "uci": "g1f3",
+          "text": "Develop the last knight."
+        },
+        {
+          "fen": "r1b1k2r/pp2ppbp/1qn2np1/3p4/2pP1B2/2P1PN1P/PPQN1PP1/R3KB1R b KQkq - 2 9",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles."
+        },
+        {
+          "fen": "r1b2rk1/pp2ppbp/1qn2np1/3p4/2pP1B2/2P1PN1P/PPQN1PP1/R3KB1R w KQ - 3 10",
+          "side": "white",
+          "san": "Be2",
+          "uci": "f1e2",
+          "text": "Develop the bishop to e2. On d3 the black pawn on c4 would hit it."
+        },
+        {
+          "fen": "r1b2rk1/pp2ppbp/1qn2np1/3p4/2pP1B2/2P1PN1P/PPQNBPP1/R3K2R b KQ - 4 10",
+          "side": "black",
+          "san": "Bf5",
+          "uci": "c8f5",
+          "text": "Black's bishop attacks your queen."
+        },
+        {
+          "fen": "r4rk1/pp2ppbp/1qn2np1/3p1b2/2pP1B2/2P1PN1P/PPQNBPP1/R3K2R w KQ - 5 11",
+          "side": "white",
+          "san": "Qc1",
+          "uci": "c2c1",
+          "text": "Step out of the attack and keep guarding b2. Plan: castle, then b3 to break up the c4 pawn, or e4 in the centre.",
+          "arrows": [
+            {
+              "from": "b2",
+              "to": "b3",
+              "kind": "idea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "early-grab",
+      "title": "Punish the early Qxb2",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pp2pppp/8/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "Qb6",
+          "uci": "d8b6",
+          "text": "The queen attacks b2 at once, before Black has developed."
+        },
+        {
+          "fen": "rnb1kbnr/pp2pppp/1q6/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Do not worry about b2. Develop the knight and attack d5. If the queen takes b2, it gets into trouble.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnb1kbnr/pp2pppp/1q6/2pp4/3P1B2/2N1P3/PPP2PPP/R2QKBNR b KQkq - 2 4",
+          "side": "black",
+          "san": "Qxb2",
+          "uci": "b6b2",
+          "text": "Black grabs the pawn. The queen is now far from home.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5",
+          "side": "white",
+          "san": "Nxd5",
+          "uci": "c3d5",
+          "text": "Take on d5. You threaten Nc7+, a fork of the king and the rook on a8.",
+          "squares": [
+            {
+              "square": "c7",
+              "kind": "key"
+            },
+            {
+              "square": "a8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnb1kbnr/pp2pppp/8/2pN4/3P1B2/4P3/PqP2PPP/R2QKBNR b KQkq - 0 5",
+          "side": "black",
+          "san": "Bf5",
+          "uci": "c8f5",
+          "text": "Black develops and attacks c2."
+        },
+        {
+          "fen": "rn2kbnr/pp2pppp/8/2pN1b2/3P1B2/4P3/PqP2PPP/R2QKBNR w KQkq - 1 6",
+          "side": "white",
+          "san": "Rb1",
+          "uci": "a1b1",
+          "text": "Chase the queen with the rook.",
+          "squares": [
+            {
+              "square": "b2",
+              "kind": "key"
+            }
+          ],
+          "practical": {
+            "margin": 120,
+            "reason": "Rb1 is the simple chasing move a beginner finds. Qb1 scores higher (Rb1 loses 40 to 80 cp depending on depth), but White stays clearly winning, about +4, either way."
+          }
+        },
+        {
+          "fen": "rn2kbnr/pp2pppp/8/2pN1b2/3P1B2/4P3/PqP2PPP/1R1QKBNR b Kkq - 2 6",
+          "side": "black",
+          "san": "Qxa2",
+          "uci": "b2a2",
+          "text": "The queen grabs another pawn."
+        },
+        {
+          "fen": "rn2kbnr/pp2pppp/8/2pN1b2/3P1B2/4P3/q1P2PPP/1R1QKBNR w Kkq - 0 7",
+          "side": "white",
+          "san": "Bb5+",
+          "uci": "f1b5",
+          "text": "Check. Black cannot castle now, and the king has to move.",
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rn2kbnr/pp2pppp/8/1BpN1b2/3P1B2/4P3/q1P2PPP/1R1QK1NR b Kkq - 1 7",
+          "side": "black",
+          "san": "Kd8",
+          "uci": "e8d8",
+          "text": "The king steps to d8."
+        },
+        {
+          "fen": "rn1k1bnr/pp2pppp/8/1BpN1b2/3P1B2/4P3/q1P2PPP/1R1QK1NR w K - 2 8",
+          "side": "white",
+          "san": "dxc5",
+          "uci": "d4c5",
+          "text": "Open more lines. Material is about equal, but the black king is stuck in the middle with your pieces around it.",
+          "squares": [
+            {
+              "square": "d8",
+              "kind": "key"
+            }
+          ]
+        }
+      ],
+      "minEndEval": 200
+    },
+    {
+      "id": "bf5",
+      "title": "Punish Bf5 against your queen",
+      "startFen": "r1b1kb1r/pp2pppp/1qn2n2/3p4/2pP1B2/2P1P3/PPQN1PPP/R3KBNR b KQkq - 3 7",
+      "steps": [
+        {
+          "fen": "r1b1kb1r/pp2pppp/1qn2n2/3p4/2pP1B2/2P1P3/PPQN1PPP/R3KBNR b KQkq - 3 7",
+          "side": "black",
+          "san": "Bf5",
+          "uci": "c8f5",
+          "text": "Black's bishop attacks your queen. But nothing defends it on f5.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r3kb1r/pp2pppp/1qn2n2/3p1b2/2pP1B2/2P1P3/PPQN1PPP/R3KBNR w KQkq - 4 8",
+          "side": "white",
+          "san": "Qxf5",
+          "uci": "c2f5",
+          "text": "Take the bishop. Black can take b2, but a bishop is worth more than one or two pawns.",
+          "arrows": [
+            {
+              "from": "c2",
+              "to": "f5"
+            }
+          ]
+        },
+        {
+          "fen": "r3kb1r/pp2pppp/1qn2n2/3p1Q2/2pP1B2/2P1P3/PP1N1PPP/R3KBNR b KQkq - 0 8",
+          "side": "black",
+          "san": "Qxb2",
+          "uci": "b6b2",
+          "text": "Black grabs b2 and attacks your rook on a1."
+        },
+        {
+          "fen": "r3kb1r/pp2pppp/2n2n2/3p1Q2/2pP1B2/2P1P3/Pq1N1PPP/R3KBNR w KQkq - 0 9",
+          "side": "white",
+          "san": "Qb1",
+          "uci": "f5b1",
+          "text": "Guard the rook and offer a queen trade.",
+          "squares": [
+            {
+              "square": "b2",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r3kb1r/pp2pppp/2n2n2/3p4/2pP1B2/2P1P3/Pq1N1PPP/RQ2KBNR b KQkq - 1 9",
+          "side": "black",
+          "san": "Qxc3",
+          "uci": "b2c3",
+          "text": "Black grabs another pawn."
+        },
+        {
+          "fen": "r3kb1r/pp2pppp/2n2n2/3p4/2pP1B2/2q1P3/P2N1PPP/RQ2KBNR w KQkq - 0 10",
+          "side": "white",
+          "san": "Ne2",
+          "uci": "g1e2",
+          "text": "Attack the queen with the knight.",
+          "squares": [
+            {
+              "square": "c3",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r3kb1r/pp2pppp/2n2n2/3p4/2pP1B2/2q1P3/P2NNPPP/RQ2KB1R b KQkq - 1 10",
+          "side": "black",
+          "san": "Qb4",
+          "uci": "c3b4",
+          "text": "The queen runs along the b-file."
+        },
+        {
+          "fen": "r3kb1r/pp2pppp/2n2n2/3p4/1qpP1B2/4P3/P2NNPPP/RQ2KB1R w KQkq - 2 11",
+          "side": "white",
+          "san": "a3",
+          "uci": "a2a3",
+          "text": "Chase the queen again. Every attack on it gains you time.",
+          "squares": [
+            {
+              "square": "b4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r3kb1r/pp2pppp/2n2n2/3p4/1qpP1B2/P3P3/3NNPPP/RQ2KB1R b KQkq - 0 11",
+          "side": "black",
+          "san": "Qxb1+",
+          "uci": "b4b1",
+          "text": "Black trades queens."
+        },
+        {
+          "fen": "r3kb1r/pp2pppp/2n2n2/3p4/2pP1B2/P3P3/3NNPPP/Rq2KB1R w KQkq - 0 12",
+          "side": "white",
+          "san": "Nxb1",
+          "uci": "d2b1",
+          "text": "Take back. You have a bishop for two pawns. Develop with Nc3 and Be2, then use your extra piece."
+        }
+      ],
+      "minEndEval": 150
+    }
+  ],
+  "takeaways": [
+    "Against ...c5, support d4 with c3.",
+    "Against ...Qb6, guard b2 with Qb3 or Qc2.",
+    "An early Qxb2 is risky for Black: develop and chase the queen."
+  ],
+  "recall": [
+    "main",
+    "early-grab",
+    "bf5"
+  ],
+  "openingTags": [
+    "Queens_Pawn_Game_London_System"
+  ]
+}

@@ -1,0 +1,4 @@
+parity/adapters/a02.old.ts
+parity/adapters/a03.old.ts
+scripts/parity/gen-store.ts
+scripts/parity/engine-agreement.ts

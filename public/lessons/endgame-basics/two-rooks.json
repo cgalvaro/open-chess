@@ -1,0 +1,135 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "endgame-basics.two-rooks",
+  "courseId": "endgame-basics",
+  "title": "The two-rook ladder mate",
+  "goal": "Learn to mate with two rooks without your king. The rooks take turns: one checks, the other holds the line, and the king is pushed rank by rank to the edge.",
+  "side": "white",
+  "startFen": "8/8/8/4k3/8/8/8/R3K2R w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Step by step to the edge",
+      "steps": [
+        {
+          "fen": "8/8/8/4k3/8/8/8/R3K2R w - - 0 1",
+          "side": "white",
+          "san": "Ra4",
+          "uci": "a1a4",
+          "text": "The a-rook holds the 4th rank: the black king cannot go below it.",
+          "squares": [
+            {
+              "square": "h4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "8/8/8/4k3/R7/8/8/4K2R b - - 1 1",
+          "side": "black",
+          "san": "Kf5",
+          "uci": "e5f5",
+          "text": "The king walks toward your h-rook."
+        },
+        {
+          "fen": "8/8/8/5k2/R7/8/8/4K2R w - - 2 2",
+          "side": "white",
+          "san": "Rh5+",
+          "uci": "h1h5",
+          "text": "Check from the other rook. Now the king must go up to the 6th rank or higher."
+        },
+        {
+          "fen": "8/8/8/5k1R/R7/8/8/4K3 b - - 3 2",
+          "side": "black",
+          "san": "Kg6",
+          "uci": "f5g6",
+          "text": "The king attacks your h5 rook."
+        },
+        {
+          "fen": "8/8/6k1/7R/R7/8/8/4K3 w - - 4 3",
+          "side": "white",
+          "san": "Rc5",
+          "uci": "h5c5",
+          "text": "Move the rook far from the king, but stay on the 5th rank. The king stays shut out of ranks 1 to 5.",
+          "squares": [
+            {
+              "square": "h5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "8/8/6k1/2R5/R7/8/8/4K3 b - - 5 3",
+          "side": "black",
+          "san": "Kf6",
+          "uci": "g6f6",
+          "text": "The king steps away."
+        },
+        {
+          "fen": "8/8/5k2/2R5/R7/8/8/4K3 w - - 6 4",
+          "side": "white",
+          "san": "Ra6+",
+          "uci": "a4a6",
+          "text": "Check one rank higher. The ladder goes up."
+        },
+        {
+          "fen": "8/8/R4k2/2R5/8/8/8/4K3 b - - 7 4",
+          "side": "black",
+          "san": "Ke7",
+          "uci": "f6e7",
+          "text": "The king goes to the 7th rank."
+        },
+        {
+          "fen": "8/4k3/R7/2R5/8/8/8/4K3 w - - 8 5",
+          "side": "white",
+          "san": "Rc7+",
+          "uci": "c5c7",
+          "text": "Check again, one rank higher."
+        },
+        {
+          "fen": "8/2R1k3/R7/8/8/8/8/4K3 b - - 9 5",
+          "side": "black",
+          "san": "Kd8",
+          "uci": "e7d8",
+          "text": "The king reaches the edge and attacks your c7 rook."
+        },
+        {
+          "fen": "3k4/2R5/R7/8/8/8/8/4K3 w - - 10 6",
+          "side": "white",
+          "san": "Rh7",
+          "uci": "c7h7",
+          "text": "Move the rook far away along the 7th rank. It still keeps the king on the 8th rank.",
+          "squares": [
+            {
+              "square": "a7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "3k4/7R/R7/8/8/8/8/4K3 b - - 11 6",
+          "side": "black",
+          "san": "Kc8",
+          "uci": "d8c8",
+          "text": "The king walks along."
+        },
+        {
+          "fen": "2k5/7R/R7/8/8/8/8/4K3 w - - 12 7",
+          "side": "white",
+          "san": "Ra8#",
+          "uci": "a6a8",
+          "text": "Checkmate! One rook checks on the 8th rank, the other covers the 7th."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "One rook holds a rank, the other checks one rank higher.",
+    "If the king attacks a rook, move it to the far side on the same rank.",
+    "Repeat until the king is on the edge, then mate."
+  ],
+  "recall": [
+    "main"
+  ]
+}

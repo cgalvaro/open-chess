@@ -1,0 +1,10 @@
+{
+ "adapter": "new",
+ "differences": 0,
+ "first": [],
+ "goldenRecordedAt": "f70bc5a",
+ "item": "a04",
+ "passed": true,
+ "rules": [{"mode":"abs","path":"\\.whiteBarPercentage$","tol":1e-9}],
+ "strict": false
+}

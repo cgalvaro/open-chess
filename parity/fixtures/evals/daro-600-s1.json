@@ -1,0 +1,462 @@
+{
+ "depth": 14,
+ "game": "daro-600-s1",
+ "multiPv": 3,
+ "positions": [
+  {
+   "bestmove": "e2e4",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "info": ["info depth 14 seldepth 24 multipv 1 score cp 42 nodes 233894 pv e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 g1f3 d8b6 f1e2 c5d4 c3d4 g8e7 b1c3 e7f5 c3a4","info depth 14 seldepth 22 multipv 2 score cp 20 nodes 233894 pv e2e3 d7d5 d2d4 e7e6 g1f3 g8f6 c2c4 f8e7 b1c3 e8g8 f1e2 d5c4 e2c4 a7a6 e1g1 b7b5 c4d3 c8b7","info depth 14 seldepth 23 multipv 3 score cp 19 nodes 233894 pv g1f3 d7d5 d2d4 e7e6 c2c4 g8f6 g2g3 d5c4"]
+  },
+  {
+   "bestmove": "e7e6",
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "info": ["info depth 14 seldepth 28 multipv 1 score cp -30 nodes 233306 pv e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 g1f3 d8b6 a2a3 c8d7 b2b4 c5d4 c3d4 g8e7 b1c3 e7f5 c3a4 b6c7 f1e2","info depth 14 seldepth 21 multipv 2 score cp -41 nodes 233306 pv e7e5 g1f3 g8f6 d2d4 f6e4 f1d3 d7d5 d4e5 b8c6 e1g1 f8e7 b1c3 e4c5 f1e1","info depth 14 seldepth 20 multipv 3 score cp -46 nodes 233306 pv c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 e7e6 c1e3 f8e7 d1d2 a7a6 f1e2"]
+  },
+  {
+   "bestmove": "d2d4",
+   "fen": "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+   "info": ["info depth 14 seldepth 22 multipv 1 score cp 46 nodes 434626 pv d2d4 d7d5 e4e5 c8f5 f1e2 e7e6 c2c3 g8e7 h2h4 h7h6 h4h5 f5h7 b1d2","info depth 14 seldepth 31 multipv 2 score cp 46 nodes 434626 pv g1f3 e7e5 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 f6d5 c2c4 d5b6 b1c3 f8b4 d1g4","info depth 14 seldepth 29 multipv 3 score cp 19 nodes 434626 pv b1c3 e7e5 g1f3 g8f6 d2d4 e5d4 f3d4 f8b4 f1b5 e8g8 c1g5 a7a6 b5e2"]
+  },
+  {
+   "bestmove": "e7e6",
+   "fen": "r1bqkbnr/pppppppp/2n5/8/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 2 2",
+   "info": ["info depth 14 seldepth 27 multipv 1 score cp 21 nodes 218722 pv e7e6 b1c3 g8f6 d2d3 d7d5 c4b5 c8d7 g1f3 a7a6 b5c6 d7c6 f3d4 d8d6 d4c6 d6c6 e4d5 f6d5 c3d5 c6d5 e1g1 f8d6 d1g4 e8g8 f1e1","info depth 14 seldepth 19 multipv 2 score cp 18 nodes 218722 pv g8f6 d2d3 e7e6 g1f3 d7d5 e4d5 e6d5 c4b5 f8b4 c2c3 d8e7 c1e3 b4c5 d3d4 c5d6 e1g1 f6e4 f1e1","info depth 14 seldepth 22 multipv 3 score cp 0 nodes 218722 pv e7e5 g1f3 g8f6 d2d3 f8c5 c2c3 d7d6 e1g1 c5b6 h2h3 h7h6"]
+  },
+  {
+   "bestmove": "g1f3",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 3",
+   "info": ["info depth 14 seldepth 25 multipv 1 score cp 30 nodes 280622 pv g1f3 g8f6 d2d3 f8c5 e1g1 e8g8 f1e1 d7d6 c2c3 c6a5 b2b4 a5c4 b4c5 c4a5 c5d6 c7d6","info depth 14 seldepth 24 multipv 2 score cp 24 nodes 280622 pv d2d3 d7d6 a2a4 g8f6 g1f3 f8e7 h2h3 d6d5 e4d5 f6d5 e1g1 e8g8","info depth 14 seldepth 23 multipv 3 score cp 7 nodes 280622 pv a2a4 g8f6 d2d3 d7d5 e4d5 f6d5 g1f3 f8e7 e1g1 c8g4 f1e1 e8g8 b1c3 d5f4"]
+  },
+  {
+   "bestmove": "g8f6",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 1 3",
+   "info": ["info depth 14 seldepth 19 multipv 1 score cp 2 nodes 288359 pv g8f6 d2d3 c6a5 c4b3 a5b3 a2b3 f8b4 g1f3 e8g8 e1g1 d7d5 e4d5 f6d5","info depth 14 seldepth 20 multipv 2 score cp -19 nodes 288359 pv f8c5 g1f3 g8f6 d2d3 d7d6 c3a4 c5b6 h2h3 h7h6 a4b6 a7b6","info depth 14 seldepth 20 multipv 3 score cp -27 nodes 288359 pv g7g6 h2h4 d7d6 h4h5 g6g5 h5h6 g8h6 d2d3"]
+  },
+  {
+   "bestmove": "g1f3",
+   "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 0 4",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp 36 nodes 161624 pv g1f3 f8e7 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 d1e2 a7a5 c1f4 a5a4 e1g1","info depth 14 seldepth 21 multipv 2 score cp 29 nodes 161624 pv a2a4 g7g6 d2d3 f8g7 a4a5 g8e7 h2h3 e8g8 g1f3 c8d7 e1g1 a7a6 c3e2","info depth 14 seldepth 22 multipv 3 score cp 24 nodes 161624 pv g1e2 c6a5 c4d3 g8f6 e1g1 a5c6 d3b5 a7a6 b5c6 b7c6 d2d4 f8e7 d4e5 d6e5 d1d8 e7d8"]
+  },
+  {
+   "bestmove": "g7g6",
+   "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1P3/P1N5/1PPP1PPP/R1BQK1NR b KQkq - 0 4",
+   "info": ["info depth 14 seldepth 17 multipv 1 score cp -21 nodes 206251 pv g7g6 d2d3 g8f6 g1e2 f8g7 h2h3 e8g8 c1g5 h7h6 g5e3 c6e7 d3d4 e5d4 e3d4","info depth 14 seldepth 27 multipv 2 score cp -22 nodes 206251 pv g8f6 d2d3 g7g6 h2h3 f8g7 g1e2 c6e7 e1g1 e8g8 c4a2 c8e6 c1g5","info depth 14 seldepth 25 multipv 3 score cp -33 nodes 206251 pv c8e6 d2d3 g8f6 c3d5 d8d7 g1e2 e6d5 e4d5 c6e7 e2c3 c7c6 d5c6 e7c6 c4a2 d6d5 c1g5 d5d4 c3e4 f6e4"]
+  },
+  {
+   "bestmove": "d2d3",
+   "fen": "r2qkbnr/pppb1ppp/2np4/4p3/2B1P3/P1N5/1PPP1PPP/R1BQK1NR w KQkq - 1 5",
+   "info": ["info depth 14 seldepth 28 multipv 1 score cp 46 nodes 318856 pv d2d3 g7g6 g1f3 h7h6 d3d4 e5d4 f3d4 f8g7 c1e3 g8f6 f2f3 e8g8 c4a2 d6d5 a2d5 c6d4","info depth 14 seldepth 28 multipv 2 score cp 46 nodes 318856 pv g1f3 g7g6 d2d3 h7h6 d3d4 e5d4 f3d4 f8g7 c1e3 g8f6 f2f3 e8g8 d1d2 d6d5","info depth 14 seldepth 21 multipv 3 score cp 40 nodes 318856 pv g1e2 g7g6 e1g1 f8g7 d2d3 g8e7 f2f4 e8g8 c4a2 d7e6 c3d5 c6d4 e2d4 e6d5 e4d5 e5d4 g2g4 d8d7 d1f3 a8e8"]
+  },
+  {
+   "bestmove": "e8f7",
+   "fen": "r2qkbnr/pppb1Bpp/2np4/4p3/4P3/P1N5/1PPP1PPP/R1BQK1NR b KQkq - 0 5",
+   "info": ["info depth 14 seldepth 19 multipv 1 score cp 261 nodes 18907 pv e8f7 d2d4 e5d4 c3d5 g8f6 g1e2 f6d5 e4d5 c6e7 e2d4 d8e8 d1f3 e7f5 d4e6 d7e6","info depth 14 seldepth 15 multipv 2 score cp -174 nodes 18907 pv e8e7 f7g8 h8g8 d2d4 e7e8 d4d5 c6e7 g1f3 g8h8 c1g5"]
+  },
+  {
+   "bestmove": "g1e2",
+   "fen": "r2q1bnr/pppb1kpp/2np4/4p3/4P3/P1N5/1PPP1PPP/R1BQK1NR w KQ - 0 6",
+   "info": ["info depth 14 seldepth 24 multipv 1 score cp -252 nodes 62476 pv g1e2 f7e8 d2d4 g8f6 d4d5 c6e7 e1g1 c7c6 c1g5 d8b6 g5f6 g7f6 d5c6 d7c6","info depth 14 seldepth 19 multipv 2 score cp -279 nodes 62476 pv g1f3 g8f6 e1g1 c6d4 f3d4 e5d4 c3d5 f6d5 d1h5 g7g6 h5d5 d7e6 d5d4 f8g7 d4d3 d8f6","info depth 14 seldepth 20 multipv 3 score cp -292 nodes 62476 pv d2d3 f7e8 g1f3 g8f6 d3d4 c6d4 f3d4 e5d4 d1d4 d8e7 c1g5 e7e5 g5f6 g7f6 c3d5 e8d8"]
+  },
+  {
+   "bestmove": "g8f6",
+   "fen": "r2q1bnr/pppb1kpp/2np4/4p3/4P3/P1N3P1/1PPP1P1P/R1BQK1NR b KQ - 0 6",
+   "info": ["info depth 14 seldepth 25 multipv 1 score cp 354 nodes 118216 pv g8f6 f2f4 f7e8 g1f3 d7h3 d2d4 e5d4 f3d4 d8d7","info depth 14 seldepth 21 multipv 2 score cp 348 nodes 118216 pv f7e8 d2d3 f8e7 f2f4 d7e6 c1e3 g8f6 g1f3 e6f7 h2h3 h7h6","info depth 14 seldepth 18 multipv 3 score cp 320 nodes 118216 pv h7h6 d2d3 g8f6 f2f4 f7e7 f4e5 d6e5 g1f3 d8e8"]
+  },
+  {
+   "bestmove": "d2d3",
+   "fen": "r2q1bnr/pppb1kp1/2np4/4p2p/4P3/P1N3P1/1PPP1P1P/R1BQK1NR w KQ - 0 7",
+   "info": ["info depth 14 seldepth 25 multipv 1 score cp -319 nodes 89066 pv d2d3 d7g4 f2f3 g4e6 f3f4 f7e8 g1f3 d8d7 c1e3 e6g4 f4f5 c6d4 e3d4 e5d4 c3d5 g8f6 d5f4","info depth 14 seldepth 20 multipv 2 score cp -320 nodes 89066 pv g1f3 f8e7 d2d3 e7f6 c3d5 f7e8 h2h3 d7e6 f3g5 f6g5 c1g5 d8g5 d5c7 e8d7 c7e6 d7e6","info depth 14 seldepth 24 multipv 3 score cp -327 nodes 89066 pv h2h3 f7e8 d2d3 d7e6 f2f4 d8d7 c1e3 f8e7 c3d5 e6d5 e4d5 c6d4 g1f3 d4f3 d1f3"]
+  },
+  {
+   "bestmove": "f7e8",
+   "fen": "r2q1bnr/pppb1kp1/2np4/4p2p/4P3/P1N2NP1/1PPP1P1P/R1BQK2R b KQ - 1 7",
+   "info": ["info depth 14 seldepth 18 multipv 1 score cp 326 nodes 80490 pv f7e8 d2d4 d7g4 h2h3 g4f3 d1f3 c6d4 f3d3 d8f6","info depth 14 seldepth 20 multipv 2 score cp 326 nodes 80490 pv f8e7 d2d3 f7e8 c1e3 d7e6 c3d5 d8d7 d3d4 e5d4 e3d4 c6d4 f3d4 e6d5 e4d5 g8f6","info depth 14 seldepth 18 multipv 3 score cp 322 nodes 80490 pv g8f6 d2d3 f7e8 h2h3 d7e6 f3g5 d8d7 f2f4 f8e7 c1e3 e6g8"]
+  },
+  {
+   "bestmove": "d2d4",
+   "fen": "r2q1bnr/ppp2kp1/2npb3/4p2p/4P3/P1N2NP1/1PPP1P1P/R1BQK2R w KQ - 2 8",
+   "info": ["info depth 14 seldepth 23 multipv 1 score cp -271 nodes 124548 pv d2d4 c6d4 f3d4 e5d4 d1d4 f8e7 h2h4 g8f6 c1g5 d8d7 e1c1 a8e8","info depth 14 seldepth 23 multipv 2 score cp -290 nodes 124548 pv c3b5 f7e8 d2d4 e5d4 b5d4 c6d4 f3d4 e6f7 e1g1 h5h4","info depth 14 seldepth 23 multipv 3 score cp -297 nodes 124548 pv h2h4 f8e7 d2d4 c6d4 f3d4 e5d4 d1d4 e7f6 d4d3 f6e5 c1g5 g8f6 c3d5"]
+  },
+  {
+   "bestmove": "f8e7",
+   "fen": "r2q1bnr/ppp2kp1/2npb3/4p2p/4P3/P1N2NP1/1PPP1P1P/1RBQK2R b K - 3 8",
+   "info": ["info depth 14 seldepth 24 multipv 1 score cp 364 nodes 64667 pv f8e7 d2d3 f7e8 c3d5 d8d7 b2b4 e7f6 f3g5 f6g5 c1g5 e6d5 e4d5 c6d4 e1g1 d4f5 d3d4","info depth 14 seldepth 18 multipv 2 score cp 361 nodes 64667 pv f7e8 d2d3 f8e7 c3d5 d8d7 b2b4 e7f6 f3g5 f6g5 c1g5 e6d5 e4d5","info depth 14 seldepth 21 multipv 3 score cp 317 nodes 64667 pv e6g4 h2h3 g4f3 d1f3 f7e8 d2d3 d8d7 c1e3"]
+  },
+  {
+   "bestmove": "b2b4",
+   "fen": "2rq1bnr/ppp2kp1/2npb3/4p2p/4P3/P1N2NP1/1PPP1P1P/1RBQK2R w K - 4 9",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp -305 nodes 72799 pv b2b4 e6g4 h2h3 g4f3 d1f3 g8f6 f3d3 d8d7","info depth 14 seldepth 19 multipv 2 score cp -316 nodes 72799 pv d2d3 f8e7 b2b4 d8d7 b4b5 c6d8 d3d4 e5d4 c3d5 e6d5 e4d5","info depth 14 seldepth 19 multipv 3 score cp -321 nodes 72799 pv c3b5 a7a6 d2d4 a6b5 f3g5 f7e7 g5e6 e7e6 d4d5 e6f7 d5c6 b7c6"]
+  },
+  {
+   "bestmove": "c6d4",
+   "fen": "2rq1bnr/ppp2kp1/2npb3/4p2p/N3P3/P4NP1/1PPP1P1P/1RBQK2R b K - 5 9",
+   "info": ["info depth 14 seldepth 27 multipv 1 score cp 389 nodes 158904 pv c6d4 f3d4 e5d4 b2b4 g8f6 d2d3 b7b5 a4b2 f7g8 c1g5 d8e8 e1g1 c7c5 b4c5 d6c5 f2f4 f6g4","info depth 14 seldepth 26 multipv 2 score cp 381 nodes 158904 pv f7e8 a4c3 f8e7 c3d5 d8d7 d2d4 e6d5","info depth 14 seldepth 24 multipv 3 score cp 373 nodes 158904 pv f8e7 a4c3 d8d7 b2b4 e7f6 b4b5 c6d4 f3d4 e5d4 c3e2 h5h4 d2d3"]
+  },
+  {
+   "bestmove": "d2d4",
+   "fen": "2rq1bnr/ppp2kp1/3pb3/n3p2p/N3P3/P4NP1/1PPP1P1P/1RBQK2R w K - 6 10",
+   "info": ["info depth 14 seldepth 23 multipv 1 score cp -227 nodes 265989 pv d2d4 e6g4 d4e5 d6e5 d1d8 c8d8 f3e5 f7e8 c1g5 g8f6 e1g1 a5c6 e5c6 b7c6 b1e1 f8d6","info depth 14 seldepth 27 multipv 2 score cp -276 nodes 265989 pv h2h4 f7e8 f3g5 d8d7 d2d4 e6g4 f2f3 d7a4 f3g4 a4d4","info depth 14 seldepth 30 multipv 3 score cp -281 nodes 265989 pv b2b4 a5c6 b4b5 c6d4 f3d4 e5d4 b1b4 d8d7 b4d4 d7b5 a4c3 b5d7 f2f4"]
+  },
+  {
+   "bestmove": "e6b3",
+   "fen": "2rq1bnr/ppp2kp1/3pb3/n3p2p/N3P3/P1P2NP1/1P1P1P1P/1RBQK2R b K - 0 10",
+   "info": ["info depth 14 seldepth 25 multipv 1 score cp 403 nodes 87939 pv e6b3 d1e2 g8f6 d2d4 f7g8 f3g5 d8d7 f2f4 c8e8 e1g1 b3a4 b2b4 a5c6","info depth 14 seldepth 16 multipv 2 score cp 355 nodes 87939 pv e6a2 d2d4 a2b1 c1g5 f8e7 d1b1 e7g5 b1a2 f7f8 d4e5 g5h6 a2e6 g8e7 e5d6 c7d6","info depth 14 seldepth 18 multipv 3 score cp 290 nodes 87939 pv f7e8 b2b4 a5c6 d2d4 e6g4 b4b5 c6e7 h2h3 g4f3 d1f3 g8f6 a4b2 d8d7"]
+  },
+  {
+   "bestmove": "e4d5",
+   "fen": "2rq1bnr/ppp2kp1/3p4/n2bp2p/N3P3/P1P2NP1/1P1P1P1P/1RBQK2R w K - 1 11",
+   "info": ["info depth 14 seldepth 22 multipv 1 score cp 138 nodes 176284 pv e4d5 e5e4 f3d4 g8f6 d2d3 e4d3 e1g1 d8d7 c1g5 f8e7 d1d3 d7a4 g5f6 e7f6 b2b4 f6d4","info depth 14 seldepth 27 multipv 2 score cp -104 nodes 176284 pv b2b4 d5e4 d2d3 e4c6 b4a5 d8f6 f3g5 f7e8 e1g1 h5h4 c3c4 f6g6 a4c3 f8e7 d1g4 c8a8","info depth 14 seldepth 27 multipv 3 score cp -211 nodes 176284 pv a4c5 g8f6 b2b4 d6c5 e4d5 d8d5 b4a5 d5e4 d1e2 e4b1 e2c4 f7e7 e1g1 b1g6"]
+  },
+  {
+   "bestmove": "d5b3",
+   "fen": "2rq1bnr/ppp2kp1/3p4/n2bp2p/N3P3/P1P2NP1/1P1P1P1P/1RBQ1RK1 b - - 2 11",
+   "info": ["info depth 14 seldepth 30 multipv 1 score cp 360 nodes 170866 pv d5b3 d1e2 g8f6 f3g5 f7g8 f2f4 d8e8 d2d3 e8a4 f4e5 d6e5 c1e3 a4e8 f1f5 h8h6","info depth 14 seldepth 29 multipv 2 score cp 287 nodes 170866 pv d5a2 b2b4 a2b1 d2d4 f7e8 b4a5 b1e4 f3g5 e4c6","info depth 14 seldepth 30 multipv 3 score cp 259 nodes 170866 pv d5e4 d2d4 e4f3 d1f3 g8f6 c1g5 a5c6 b1e1 d8e8 f3d1 b7b5 d1b3 e8e6 b3e6 f7e6 f2f4 e5e4 g5f6 e6f6"]
+  },
+  {
+   "bestmove": "b2b4",
+   "fen": "2rq1bnr/ppp2kp1/3p4/n3p2p/N3P3/P1P2NP1/bP1P1P1P/1RBQ1RK1 w - - 3 12",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp -258 nodes 91710 pv b2b4 a2b1 d2d3 b7b5 b4a5 b5a4 d1a4 b1d3 f1d1 d8e8 a4b3 f7g6","info depth 14 seldepth 21 multipv 2 score cp -263 nodes 91710 pv d2d4 a2b1 b2b4 b1a2 b4a5 f7e8 d4e5 d8d7 d1c2 a2e6 f1d1 g8h6","info depth 14 seldepth 21 multipv 3 score cp -278 nodes 91710 pv d2d3 a2b1 b2b4 b7b5 b4a5 b5a4 d1a4 b1d3 f1e1 d8e8 a4b3 f7g6"]
+  },
+  {
+   "bestmove": "a2b1",
+   "fen": "2rq1bnr/ppp2kp1/3p4/n3p2p/N3P3/P1P2NP1/bP1PQP1P/1RB2RK1 b - - 4 12",
+   "info": ["info depth 14 seldepth 28 multipv 1 score cp 308 nodes 138786 pv a2b1 b2b4 a5c6 d2d4 g8f6 f3g5 f7g8 f2f4 e5d4 e4e5 b1f5 e5f6","info depth 14 seldepth 22 multipv 2 score cp 302 nodes 138786 pv f7e8 b2b4 a2b1 b4a5 d8d7 a4c5 d6c5 f3e5 d7e6 e2b5 c7c6 b5b7 f8e7 d2d4","info depth 14 seldepth 21 multipv 3 score cp 265 nodes 138786 pv g8f6 b2b4 a2b1 b4a5 d8e8 f3g5 f7g8 d2d4 e8a4 f2f4 a4c2 e2f3 e5f4"]
+  },
+  {
+   "bestmove": "b2b4",
+   "fen": "2rq1bnr/ppp2kp1/3p4/n3p2p/N3P3/P1P2NP1/1P1PQP1P/1bB2RK1 w - - 0 13",
+   "info": ["info depth 14 seldepth 23 multipv 1 score cp -301 nodes 91099 pv b2b4 f7e8 b4a5 d8d7 a4c5 d6c5 f3e5 d7e6 e2b5 c7c6 b5b7 f8e7 d2d4 c5d4","info depth 14 seldepth 22 multipv 2 score cp -377 nodes 91099 pv d2d4 b1a2 b2b4 a2c4 e2c2 c4b3 c2e2 b3a4 b4a5","info depth 14 seldepth 22 multipv 3 score cp -390 nodes 91099 pv d2d3 a5c6 c1g5 d8d7 f1b1 b7b5 d3d4 b5a4 d4e5 d6e5 e2c4 f7e8"]
+  },
+  {
+   "bestmove": "a5c6",
+   "fen": "2rq1bnr/ppp2kp1/3p4/n3p2p/NP2P3/P1P2NP1/3PQP1P/1bB2RK1 b - - 0 13",
+   "info": ["info depth 14 seldepth 24 multipv 1 score cp 315 nodes 115691 pv a5c6 d2d4 g8f6 b4b5 c6a5 d4e5 d6e5 c1g5 d8e8 f1b1 f7g8 f3h4 e8f7 g5f6 f7f6","info depth 14 seldepth 24 multipv 2 score cp 292 nodes 115691 pv f7e8 b4a5 d8d7 a4b2 b1a2 d2d4 g8h6 d4e5 h6f7 a5a6 b7a6 f3g5","info depth 14 seldepth 20 multipv 3 score cp 273 nodes 115691 pv b1c2 b4a5 c2a4 e2c4 f7e8 c4a4 d8d7 a4b3 g8h6 d2d4 h6f7 f1d1 f8e7 d4e5"]
+  },
+  {
+   "bestmove": "e2e4",
+   "fen": "2rq1bnr/ppp2kp1/3p4/n3p2p/NP2b3/P1P2NP1/3PQP1P/2B2RK1 w - - 0 14",
+   "info": ["info depth 14 seldepth 22 multipv 1 score cp -263 nodes 105683 pv e2e4 g8f6 e4c2 a5c4 d2d3 b7b5 d3c4 b5a4 c1g5 f7g8 c4c5 d6d5 f3e5 d8e8 g5f6 g7f6","info depth 14 seldepth 25 multipv 2 score cp -374 nodes 105683 pv f3h4 e4d5 f2f4 e5e4 b4a5 g8f6 f4f5 f7g8 h4g6 d8e8 d2d4 b7b5 a5b6 a7b6","info depth 14 seldepth 23 multipv 3 score cp -408 nodes 105683 pv b4a5 e4f3 e2f3 g8f6 d2d4 d8d7 f3b7 f8e7 f2f4 e5e4 b7b3 d6d5 f4f5"]
+  },
+  {
+   "bestmove": "g8f6",
+   "fen": "2rq1bnr/ppp2kp1/3p4/n3p2p/NP2Q3/P1P2NP1/3P1P1P/2B2RK1 b - - 0 14",
+   "info": ["info depth 14 seldepth 24 multipv 1 score cp 252 nodes 146872 pv g8f6 e4c2 a5c4 d2d3 b7b5 a4c5 f7g8 d3c4 d6c5 f3e5 d8d6 e5g6 c8e8 f1d1 d6e6 c1g5 e6c4 g6f8 g8f8 g5f6 g7f6","info depth 14 seldepth 19 multipv 2 score cp 77 nodes 146872 pv f8e7 b4a5 g8f6 e4c2 b7b5 d2d4 b5a4 d4e5 d6e5 f3e5 f7g8","info depth 14 seldepth 33 multipv 3 score cp 74 nodes 146872 pv g8e7 b4a5 d8d7 e4c4 f7e8 f3g5 e7c6 d2d4 h5h4 d4e5 c6e5 f1e1 f8e7"]
+  },
+  {
+   "bestmove": "e4f5",
+   "fen": "2rq1bnr/1pp2kp1/p2p4/n3p2p/NP2Q3/P1P2NP1/3P1P1P/2B2RK1 w - - 0 15",
+   "info": ["info depth 14 seldepth 25 multipv 1 score cp 186 nodes 225994 pv e4f5 f7e8 f5g6 e8e7 f3g5 e7d7 g6f5 d7c6 b4a5 g8f6 g5f7 d8d7 f5d7 c6d7 f7h8 d7e6","info depth 14 seldepth 22 multipv 2 score cp 19 nodes 225994 pv b4a5 g8f6 e4b7 c8b8 b7a6 d8d7 d2d4 e5e4 a4c5 d7b5 f3g5 f7g6 a6b5 b8b5","info depth 14 seldepth 21 multipv 3 score cp 0 nodes 225994 pv e4d5 f7e8 d5e6 g8e7 f3g5 a5c6 e6f7 e8d7 a4c5 d6c5 f7e6 d7e8 e6f7 e8d7"]
+  },
+  {
+   "bestmove": "f7e8",
+   "fen": "2rq1bnr/1pp2kp1/p2p4/n2Qp2p/NP6/P1P2NP1/3P1P1P/2B2RK1 b - - 1 15",
+   "info": ["info depth 14 seldepth 26 multipv 1 score cp 19 nodes 326058 pv f7e8 d5e6 g8e7 f3g5 h8h6 e6f7 e8d7 b4a5 d8e8 f7b3 h5h4 b3b7 d7d8 b7b3 h6f6","info depth 14 seldepth 37 multipv 2 score cp -342 nodes 326058 pv f7f6 d2d4 d8e8 d4e5 d6e5 c1g5 f6f5 f1e1 a5c6 d5e4 f5e6 f3e5 g8f6","info depth 14 seldepth 40 multipv 3 score cp -409 nodes 326058 pv f7e7 f3g5 d8d7 d5f7 e7d8 g5e6 d7e6 f7e6 a5c6 f2f4 e5f4 d2d4 f8e7 c1f4 h5h4 g3g4 g8f6 f4g5 b7b5 a4b2 h8e8"]
+  },
+  {
+   "bestmove": "f3g5",
+   "fen": "2rq1bnr/1pp1k1p1/p2p4/n2Qp2p/NP6/P1P2NP1/3P1P1P/2B2RK1 w - - 2 16",
+   "info": ["info depth 14 seldepth 38 multipv 1 score cp 403 nodes 152273 pv f3g5 d8d7 d5f7 e7d8 g5e6 d7e6 f7e6 a5c6 f2f4 g8f6 f4e5 c6e5 f1f6","info depth 14 seldepth 17 multipv 2 score cp 20 nodes 152273 pv b4a5 g8f6 d5b7 c8b8 b7a6 d8d7 a6a7 b8e8 d2d4 d7a4 d4e5 d6e5 f3e5","info depth 14 seldepth 21 multipv 3 score cp 7 nodes 152273 pv d2d4 g8f6 d5a5 e5e4 f3g5 d8d7 f1e1 b7b5 a4b2 h5h4 b2d3 e7e8 a5a6 h4g3 f2g3"]
+  },
+  {
+   "bestmove": "h8g8",
+   "fen": "2rq1bQr/1pp1k1p1/p2p4/n3p2p/NP6/P1P2NP1/3P1P1P/2B2RK1 b - - 0 16",
+   "info": ["info depth 14 seldepth 19 multipv 1 score cp 435 nodes 68149 pv h8g8 d2d4 d8e8 b4a5 e8a4 d4e5 e7e8 f1e1 d6d5 f3g5 a4c4 c1d2 d5d4 h2h4 c4b5 e5e6","info depth 14 seldepth 24 multipv 2 score cp -330 nodes 68149 pv d8d7 g8h8 d7g4 b4a5 g4f3 h8h7 b7b5 a5b6","info depth 14 seldepth 25 multipv 3 score cp -344 nodes 68149 pv d8e8 g8h8 a5b3 h8g8 b3c1 f1c1 b7b5 f3g5 e8g6"]
+  },
+  {
+   "bestmove": "b4a5",
+   "fen": "2rq1br1/1pp1k1p1/p2p4/n3p2p/NP6/P1P2NP1/3P1P1P/2B2RK1 w - - 0 17",
+   "info": ["info depth 14 seldepth 16 multipv 1 score cp -488 nodes 203648 pv b4a5 d8d7 a4b2 e7e8 b2d3 f8e7 d3e5 d6e5 f3e5 d7f5","info depth 14 seldepth 24 multipv 2 score cp -498 nodes 203648 pv f1e1 d8d7 a4c5 d7g4 f3e5 d6e5 b4a5 e7f7 e1e5 f8c5","info depth 14 seldepth 28 multipv 3 score cp -511 nodes 203648 pv d2d4 d8d7 b4a5 d7a4 h2h4 a4a5 f1e1 a5c3"]
+  },
+  {
+   "bestmove": "d8d7",
+   "fen": "2rq1br1/1pp1k1p1/p2p4/P3p2p/N7/P1P2NP1/3P1P1P/2B2RK1 b - - 0 17",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp 501 nodes 155085 pv d8d7 d2d4 d7a4 c1d2 e7e8 d4e5 d6d5","info depth 14 seldepth 23 multipv 2 score cp 496 nodes 155085 pv d8e8 a4b2 e8c6 f3g5 e7e8 f2f4 c6c5 d2d4 c5c3 g5e6","info depth 14 seldepth 28 multipv 3 score cp 489 nodes 155085 pv e7e8 d2d4 d8d7 a4c5 d7c6 f3g5 d6c5 f1e1 f8e7 e1e5 e8d7 e5e1 c6d5 g5e4"]
+  },
+  {
+   "bestmove": "d2d4",
+   "fen": "2rq1br1/1pp1k3/p2p4/P3p1pp/N7/P1P2NP1/3P1P1P/2B2RK1 w - - 0 18",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp -443 nodes 165528 pv d2d4 d8d7 c1g5 e7e8 f1e1 d7a4 d4e5 a4a5 e5d6 e8d7 g5f6 f8d6 f3e5 d6e5 e1e5","info depth 14 seldepth 20 multipv 2 score cp -478 nodes 165528 pv d2d3 d8d7 c1g5 e7e8 g5h4 d7a4 f3g5 e8d7 g5e4 f8e7 h4e7","info depth 14 seldepth 33 multipv 3 score cp -486 nodes 165528 pv f1e1 g5g4 f3e5 d6e5 e1e5 e7f7 d2d4 d8d7 a4c5"]
+  },
+  {
+   "bestmove": "d8d7",
+   "fen": "2rq1br1/1pp1k3/p2p4/P3p1pp/N2P4/P1P2NP1/5P1P/2B2RK1 b - - 0 18",
+   "info": ["info depth 14 seldepth 24 multipv 1 score cp 457 nodes 109780 pv d8d7 c1g5 e7e8 f1e1 d7a4 d4e5 a4a5 e1e3 d6d5 e5e6 f8e7 h2h4","info depth 14 seldepth 18 multipv 2 score cp 435 nodes 109780 pv e7e8 c1g5 d8d7 f1e1 d7a4 d4e5 a4a5 e1e3 e8d7","info depth 14 seldepth 21 multipv 3 score cp 427 nodes 109780 pv d8e8 c1g5 g8g5 f3g5 e8a4 f1b1 a4a5 b1b7 a5d5 b7b4 d5g8 h2h4 d6d5 d4e5"]
+  },
+  {
+   "bestmove": "d4e5",
+   "fen": "2rq2r1/1pp1k3/p2p3b/P3p1pp/N2P4/P1P2NP1/5P1P/2B2RK1 w - - 1 19",
+   "info": ["info depth 14 seldepth 20 multipv 1 score cp -375 nodes 195270 pv d4e5 g8f8 f3g5 d6e5 g5h7 h6c1 h7f8 d8f8 f1c1 e7e8 c1e1","info depth 14 seldepth 20 multipv 2 score cp -406 nodes 195270 pv c1g5 h6g5 d4e5 d6e5 f1e1 g8e8 h2h4","info depth 14 seldepth 21 multipv 3 score cp -426 nodes 195270 pv h2h4 d8e8 h4g5 h6f8 f1e1 e7d8 a4c5 d6c5 d4c5 c7c6"]
+  },
+  {
+   "bestmove": "d8e8",
+   "fen": "2rq2r1/1pp1k3/p2p3b/P3p1pp/N2P4/P1P2NP1/1B3P1P/5RK1 b - - 2 19",
+   "info": ["info depth 14 seldepth 22 multipv 1 score cp 491 nodes 91909 pv d8e8 a4c5 e8c6 f3e5 d6e5 c5d3 c6c4 d3e5 c4f1 g1f1 c7c5 d4c5 e7e6","info depth 14 seldepth 20 multipv 2 score cp 485 nodes 91909 pv d8d7 a4b6 c7b6 d4e5 e7d8 e5d6 g8f8 f3e5 d7h7 d6d7","info depth 14 seldepth 15 multipv 3 score cp 456 nodes 91909 pv e5e4 f3d2 e7f7 f2f4 g5f4 d2e4 d6d5"]
+  },
+  {
+   "bestmove": "f3e5",
+   "fen": "2rq1r2/1pp1k3/p2p3b/P3p1pp/N2P4/P1P2NP1/1B3P1P/5RK1 w - - 3 20",
+   "info": ["info depth 14 seldepth 17 multipv 1 score cp -485 nodes 116240 pv f3e5 d6e5 a4c5 g5g4 c3c4 e7e8 c5e6 d8e7 e6f8","info depth 14 seldepth 20 multipv 2 score cp -500 nodes 116240 pv a4c5 f8f3 c5b7 d8f8 d4e5 d6e5 f1e1 f8f5 a3a4 f3f2","info depth 14 seldepth 21 multipv 3 score cp -517 nodes 116240 pv c3c4 f8f3 g1g2 f3f5 d4e5 d6e5"]
+  },
+  {
+   "bestmove": "d6e5",
+   "fen": "2rq1r2/1pp1k3/p2p3b/P3N1pp/N2P4/P1P3P1/1B3P1P/5RK1 b - - 0 20",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp 505 nodes 132926 pv d6e5 a4c5 d8d6 f1e1 c8e8 c5b7 e7f7 b7d6 c7d6","info depth 14 seldepth 24 multipv 2 score cp 491 nodes 132926 pv d8e8 a4c5 d6e5 a3a4 b7b6 c5d3 e8a4 d3e5 b6a5 f1e1 c8e8 b2c1 e7d8 c3c4 d8c8","info depth 14 seldepth 16 multipv 3 score cp 449 nodes 132926 pv e7e8 e5d3 e8f7 f2f4 f7g8 f1e1 g5f4"]
+  },
+  {
+   "bestmove": "f1e1",
+   "fen": "2rq1r2/1pp1k3/p6b/P3p1pp/N2P4/P1P3P1/1B3P1P/5RK1 w - - 0 21",
+   "info": ["info depth 14 seldepth 20 multipv 1 score cp -510 nodes 105506 pv f1e1 e7f7 a4c5 f8e8 c5d3 e5e4 d3e5 f7g8 g3g4 h5h4","info depth 14 seldepth 20 multipv 2 score cp -515 nodes 105506 pv a4c5 d8d6 f1e1 c8e8 b2c1 e7f7 c5e4 e5d4 h2h4","info depth 14 seldepth 23 multipv 3 score cp -531 nodes 105506 pv b2c1 d8d6 a4c5 c8e8 f1e1 e7f7 c5e4 d6c6 d4d5 c6d5 e4g5 f7g6 h2h4 h6g5 c1g5"]
+  },
+  {
+   "bestmove": "d8e8",
+   "fen": "2rq1r2/1pp1k3/p6b/P3p1pp/N2P4/P1P3P1/1B3P1P/5R1K b - - 1 21",
+   "info": ["info depth 14 seldepth 27 multipv 1 score cp 693 nodes 236880 pv d8e8 f1e1 e8a4 e1e5 e7f7 h1g1 c8e8 h2h4 f7g6","info depth 14 seldepth 19 multipv 2 score cp 636 nodes 236880 pv d8d5 h1g1 d5b3 b2c1 b3a4 h2h4 g5h4 c1h6 h4g3 f2f4 e5f4 h6f8 c8f8 f1e1 e7d7","info depth 14 seldepth 27 multipv 3 score cp 618 nodes 236880 pv e5d4 c3d4 d8d5 h1g1 c8e8 b2c1 e7d8 f1d1 e8e2 a4c5"]
+  },
+  {
+   "bestmove": "c3d4",
+   "fen": "2r2r2/1pp1k3/p6b/P3p1pp/N2q4/P1P3P1/1B3P1P/5R1K w - - 0 22",
+   "info": ["info depth 14 seldepth 25 multipv 1 score cp -321 nodes 98696 pv c3d4 e5d4 b2d4 f8f5 f1c1 g5g4 c1c4 e7e6 h1g2 h6f8 d4e3 f5a5 a4c5 f8c5","info depth 14 seldepth 16 multipv 2 score cp -619 nodes 98696 pv a4b6 d4e4 f2f3 c7b6 f3e4 f8f1 h1g2 f1f8 a5b6 e7e6 g2g1","info depth 14 seldepth 18 multipv 3 score cp -737 nodes 98696 pv h1g1 d4a4 c3c4 e7e6 f1e1 a4c4 b2e5"]
+  },
+  {
+   "bestmove": "e5d4",
+   "fen": "2r2r2/1pp1k3/p6b/P3p1pp/N2P4/P5P1/1B3P1P/5R1K b - - 0 22",
+   "info": ["info depth 14 seldepth 24 multipv 1 score cp 320 nodes 131265 pv e5d4 b2d4 f8f5 f1c1 g5g4 c1c4 e7e6 h1g2 c8d8 a4c5 e6d5 c4b4 d5c6 c5d3 h6f8 b4c4 c6d5","info depth 14 seldepth 28 multipv 2 score cp 310 nodes 131265 pv c8d8 d4e5 d8d2 h1g2 f8f5 h2h3 h6f8 g3g4 h5g4 h3g4 f5f4 b2c1 f4g4 g2f3","info depth 14 seldepth 24 multipv 3 score cp 288 nodes 131265 pv g5g4 d4e5 h6e3 h1g2 e3a7 b2c1 f8f3 c1f4 e7e6 h2h3 b7b5 a5b6 c7b6 h3g4 h5g4"]
+  },
+  {
+   "bestmove": "d4e5",
+   "fen": "2rr4/1pp1k3/p6b/P3p1pp/N2P4/P5P1/1B3P1P/5R1K w - - 1 23",
+   "info": ["info depth 14 seldepth 25 multipv 1 score cp -223 nodes 202339 pv d4e5 d8d5 f2f4 d5a5 a4c3 g5f4","info depth 14 seldepth 25 multipv 2 score cp -253 nodes 202339 pv f1e1 d8d5 b2c3 e7f7 d4e5 f7e6 h1g2 h6f8 c3b4 d5d4","info depth 14 seldepth 18 multipv 3 score cp -345 nodes 202339 pv f2f4 e5d4 a4c5 g5f4 c5d3"]
+  },
+  {
+   "bestmove": "c7b6",
+   "fen": "2rr4/1pp1k3/pN5b/P3p1pp/3P4/P5P1/1B3P1P/5R1K b - - 2 23",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp 435 nodes 62445 pv c7b6 f2f4 c8c2 f4g5 h6g5 f1e1 c2b2 h1g1 b6a5 e1e5 e7f7","info depth 14 seldepth 19 multipv 2 score cp 344 nodes 62445 pv c8b8 b6c4 e5d4 f2f4 e7e6 c4e5 g5f4 g3f4 e6d5","info depth 14 seldepth 21 multipv 3 score cp 76 nodes 62445 pv e5d4 b6c8 d8c8 b2d4 g5g4 f2f4 h6f8 f1b1 e7e6 b1b7"]
+  },
+  {
+   "bestmove": "b6c8",
+   "fen": "2rr4/1pp1k3/pN5b/P3p1p1/3P3p/P5P1/1B3P1P/5R1K w - - 0 24",
+   "info": ["info depth 14 seldepth 27 multipv 1 score cp 19 nodes 99456 pv b6c8 d8c8 f1e1 e7d7 e1e5 h4h3 h1g1 b7b5 g1f1 c8e8 e5e8 d7e8 f1e2 h6f8 e2f3 f8g7 f3e3","info depth 14 seldepth 20 multipv 2 score cp -324 nodes 99456 pv b6c4 e5d4 g3h4 g5h4 c4e5 h6g7 f1e1","info depth 14 seldepth 19 multipv 3 score cp -391 nodes 99456 pv b6a4 e5d4 a4c5 d8d5 a3a4 c8e8"]
+  },
+  {
+   "bestmove": "c7b6",
+   "fen": "2rr4/1pp1k3/pN5b/P3p1p1/3P3p/P5P1/5P1P/2B2R1K b - - 1 24",
+   "info": ["info depth 14 seldepth 16 multipv 1 score cp 446 nodes 43500 pv c7b6 g3h4 c8c1 f1c1 e5d4 h4g5 h6g5 c1g1 g5f6","info depth 14 seldepth 17 multipv 2 score cp 262 nodes 43500 pv c8b8 g3h4 c7b6 h4g5 h6g7 d4e5 b6a5 h1g2 g7e5 f2f4 e5d4","info depth 14 seldepth 23 multipv 3 score cp 27 nodes 43500 pv h4g3 b6c8 d8c8 d4e5 g3h2 h1h2 e7e6 h2g3 e6e5 f1e1 e5d5"]
+  },
+  {
+   "bestmove": "c1b2",
+   "fen": "2rr4/1p2k3/pp5b/P3p1p1/3P3p/P5P1/5P1P/2B2R1K w - - 0 25",
+   "info": ["info depth 14 seldepth 20 multipv 1 score cp -486 nodes 163806 pv c1b2 b6a5 f1e1 e5e4 g3h4 e7f7 e1e4 g5h4","info depth 14 seldepth 19 multipv 2 score cp -514 nodes 163806 pv c1d2 d8d4 d2e3 d4d6 g3h4 g5h4 f2f4 h6f4 f1g1 f4e3 g1g7 e7e6","info depth 14 seldepth 23 multipv 3 score cp -522 nodes 163806 pv d4e5 h4h3 c1e3 b6a5 f2f4 g5g4 e3b6 d8d2 b6e3 d2d7 f4f5 h6e3 f5f6 e7e6"]
+  },
+  {
+   "bestmove": "d8d4",
+   "fen": "2rr4/1p2k3/pp5b/P3p1p1/3P3p/P5P1/3B1P1P/5R1K b - - 1 25",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp 533 nodes 79060 pv d8d4 d2e3 h4h3 f2f4 g5g4 e3g1 d4d5 f1e1 b6a5 f4e5 c8c2 e5e6 c2c1","info depth 14 seldepth 20 multipv 2 score cp 509 nodes 79060 pv h4h3 f2f4 d8d4 f4g5 d4d2 g5h6 c8h8 h6h7 h8h7","info depth 14 seldepth 21 multipv 3 score cp 499 nodes 79060 pv c8c2 d2b4 e7e6 g3h4 g5h4 a5b6 d8d4 b4e1 h4h3"]
+  },
+  {
+   "bestmove": "g3h4",
+   "fen": "2r5/1p2k3/pp5b/P2rp1p1/3P3p/P5P1/3B1P1P/5R1K w - - 2 26",
+   "info": ["info depth 14 seldepth 19 multipv 1 score cp -495 nodes 157459 pv g3h4 g5h4 d2h6 e5d4 h6g5 d5g5 f2f4 g5d5","info depth 14 seldepth 21 multipv 2 score cp -511 nodes 157459 pv d2b4 e7e6 d4e5 d5d8 a5b6 c8c2 f2f4 h4g3","info depth 14 seldepth 18 multipv 3 score cp -515 nodes 157459 pv a3a4 d5d4 d2e3 b6a5 g3h4 e7f6 f1b1 f6f5 b1b6"]
+  },
+  {
+   "bestmove": "h4h3",
+   "fen": "2r5/1p2k3/pp5b/P2rp1p1/3P3p/P5P1/3B1PKP/5R2 b - - 3 26",
+   "info": ["info depth 14 seldepth 19 multipv 1 score cp 542 nodes 147144 pv h4h3 g2h3 g5g4 h3g2 h6d2 a3a4 d2b4 f2f4 c8c2 g2h1","info depth 14 seldepth 25 multipv 2 score cp 541 nodes 147144 pv d5d4 d2b4 d4b4 a3b4 g5g4 g3h4 b6a5 b4a5 h6f4","info depth 14 seldepth 20 multipv 3 score cp 528 nodes 147144 pv b6a5 f1b1 b7b5 d2a5 e7f7 g2g1"]
+  },
+  {
+   "bestmove": "d2b4",
+   "fen": "2r5/1p2k3/pp5b/P3p1p1/3r3p/P5P1/3B1PKP/5R2 w - - 0 27",
+   "info": ["info depth 14 seldepth 19 multipv 1 score cp -559 nodes 132542 pv d2b4 e7e6 a5b6 h4h3 g2h3 e6f5 h3g2 g5g4 f2f4 c8c2 g2h1","info depth 14 seldepth 24 multipv 2 score cp -565 nodes 132542 pv d2e3 h4h3 g2g1 b6a5 f1e1 d4d5 e3b6 g5g4 f2f3 g4f3","info depth 14 seldepth 19 multipv 3 score cp -568 nodes 132542 pv d2e1 b6a5 g3h4 g5h4 e1a5 d4d7 g2h1 e7e6"]
+  },
+  {
+   "bestmove": "g5g4",
+   "fen": "2r5/1p2k3/pp5b/P3p1p1/3r3p/P5PK/3B1P1P/5R2 b - - 1 27",
+   "info": ["info depth 14 seldepth 24 multipv 1 score cp 684 nodes 77081 pv g5g4 h3h4 h6d2 f2f4 g4f3 g3g4 d2f4 h4h5 c8h8 h5g6 d4d6 g6f5","info depth 14 seldepth 16 multipv 2 score cp 640 nodes 77081 pv d4d2 a5b6 g5g4 h3g4 c8g8 g4f3 d2c2 f1e1","info depth 14 seldepth 18 multipv 3 score cp 582 nodes 77081 pv b6a5 d2a5 g5g4 h3g2 c8c1 f1c1 h6c1 a5b4 d4b4"]
+  },
+  {
+   "bestmove": "d2e3",
+   "fen": "2r5/1p6/pp1k3b/P3p1p1/3r3p/P5PK/3B1P1P/5R2 w - - 2 28",
+   "info": ["info depth 14 seldepth 22 multipv 1 score cp -549 nodes 90661 pv d2e3 g5g4 h3h4 h6e3 f2e3 d4d2 h4g4 d6e6 h2h4 d2h2 a5b6 h2e2 f1f8 c8f8","info depth 14 seldepth 17 multipv 2 score cp -568 nodes 90661 pv f1b1 b6b5 d2e3 d6e6 e3d4 e5d4 b1e1 e6f7","info depth 14 seldepth 16 multipv 3 score cp -569 nodes 90661 pv d2b4 d6e6 h3g2 d4b4 f1d1 b4d4 d1d4"]
+  },
+  {
+   "bestmove": "h6g5",
+   "fen": "2r5/1p6/pp1k3b/P3p1B1/3r3p/P5PK/5P1P/5R2 b - - 0 28",
+   "info": ["info depth 14 seldepth 16 multipv 1 score cp 594 nodes 69848 pv h6g5 f1b1 b6a5 b1b6 d6d5 h3g2 h4g3 b6b7","info depth 14 seldepth 18 multipv 2 score cp 514 nodes 69848 pv h4g3 g5h6 g3h2 h3h2 c8h8 f1c1 h8h6 h2g2 h6g6 g2f3 b6a5 f3e2","info depth 14 seldepth 19 multipv 3 score cp 498 nodes 69848 pv h6g7 f2f4 e5f4 g5f4 d6e6 h3g4 h4g3 h2g3 b6b5"]
+  },
+  {
+   "bestmove": "a5b6",
+   "fen": "2r5/1p6/pp1k4/P3p1b1/3r3p/P5PK/5P1P/5R2 w - - 0 29",
+   "info": ["info depth 14 seldepth 16 multipv 1 score cp -615 nodes 233134 pv a5b6 c8c2 f2f3 g5h6 f1e1 d6d5 e1b1 d4d2","info depth 14 seldepth 20 multipv 2 score cp -634 nodes 233134 pv a3a4 d6d5 g3h4 g5h6 h3g2 b6a5 f1b1 d5e4","info depth 14 seldepth 22 multipv 3 score cp -637 nodes 233134 pv f1b1 b6b5 b1b2 d6d5 h3g2 g5d2 g3h4 d5e4 h4h5 d4d8 b2d2 d8g8 g2f1"]
+  },
+  {
+   "bestmove": "e5f4",
+   "fen": "2r5/1p6/pp1k4/P3p1b1/3r1P1p/P5PK/7P/5R2 b - - 0 29",
+   "info": ["info depth 14 seldepth 25 multipv 1 score cp 694 nodes 95629 pv e5f4 g3h4 g5h6 a5b6 f4f3 f1f2 d6e5 h3g3 c8g8 g3h3 g8g2 f2f3 g2c2 h4h5 d4d1 f3f7 d1d3 h3g4","info depth 14 seldepth 16 multipv 2 score cp 653 nodes 95629 pv g5f4 g3f4 e5f4 f1b1 d6d5 b1b6 f4f3 b6b7 f3f2 h3g2 f2f1b g2f1","info depth 14 seldepth 22 multipv 3 score cp 638 nodes 95629 pv g5f6 f4e5 f6e5 g3g4 b6a5 g4g5 c8c3 h3g2 d4d2 g2h1 d2h2 h1g1"]
+  },
+  {
+   "bestmove": "f4g5",
+   "fen": "3r4/1p6/pp1k4/P3p1b1/3r1P1p/P5PK/7P/5R2 w - - 1 30",
+   "info": ["info depth 14 seldepth 20 multipv 1 score cp -431 nodes 115164 pv f4g5 b6a5 f1f5 h4g3 h3g3 d6e6 f5f6 e6e7","info depth 14 seldepth 20 multipv 2 score cp -609 nodes 115164 pv f4f5 g5f6 a5b6 h4g3 h3g2 e5e4","info depth 14 seldepth 17 multipv 3 score cp -640 nodes 115164 pv g3h4 g5f4 h3g2 b6a5 h4h5 d6d5 g2f3 d8f8 f3g2 e5e4 h2h4 f4h6 f1f8 h6f8"]
+  },
+  {
+   "bestmove": "e5f4",
+   "fen": "3r4/1p6/pp1k4/P3p1b1/3r1P1p/P5PK/5R1P/8 b - - 2 30",
+   "info": ["info depth 14 seldepth 27 multipv 1 score cp 718 nodes 168185 pv e5f4 g3h4 g5h4 f2c2 b6a5 h3h4 d8g8 h4h3 f4f3 a3a4 f3f2","info depth 14 seldepth 23 multipv 2 score cp 696 nodes 168185 pv h4g3 h2g3 e5f4 f2b2 b6a5 g3f4 g5f4 h3g2 d6d5 b2b7 d5e4 b7e7 e4d3 e7e6 d8g8 g2f3 g8g3 f3f2","info depth 14 seldepth 19 multipv 3 score cp 660 nodes 168185 pv g5f6 f4e5 d6e5 f2e2 e5d5 a5b6 h4g3 h2g3 f6e5 e2e5 d5e5"]
+  },
+  {
+   "bestmove": "f4g5",
+   "fen": "3r4/1p6/pp1k4/P3p1b1/2r2P1p/P5PK/5R1P/8 w - - 3 31",
+   "info": ["info depth 14 seldepth 27 multipv 1 score cp -472 nodes 132874 pv f4g5 h4g3 h3g3 d6e7 f2f5 c4c3 g3g4 d8d4 g4h5 c3h3 h5g6 b6a5 f5e5 e7d8","info depth 14 seldepth 15 multipv 2 score cp -622 nodes 132874 pv f4f5 e5e4 f5f6 e4e3 f2f3 d6e5","info depth 14 seldepth 19 multipv 3 score cp -628 nodes 132874 pv h3g2 e5f4 f2e2 b6a5 g3h4 g5f6 h4h5 d8g8 g2f1 d6d5 e2d2 d5e5"]
+  },
+  {
+   "bestmove": "b6a5",
+   "fen": "3r4/1p6/pp1k4/P3p1P1/2r4p/P5PK/5R1P/8 b - - 0 31",
+   "info": ["info depth 14 seldepth 23 multipv 1 score cp 493 nodes 105162 pv b6a5 f2f6 d6e7 f6b6 c4c6 b6b7 e7e6 g3h4 c6c3 h3g4 c3c4 g4h5","info depth 14 seldepth 21 multipv 2 score cp 491 nodes 105162 pv h4g3 h3g3 d6e7 f2f3 e5e4 f3e3 e7e6","info depth 14 seldepth 19 multipv 3 score cp 488 nodes 105162 pv d6e7 g5g6 h4g3 f2f7 e7e6 f7b7 g3h2 b7b6 e6f5 h3h2 d8h8 h2g2 h8g8"]
+  },
+  {
+   "bestmove": "g5g6",
+   "fen": "3r4/1p6/pp1k4/P3p1P1/7p/P5PK/5R1P/2r5 w - - 1 32",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp -452 nodes 184016 pv g5g6 d6e6 h3h4 e5e4 g6g7 d8g8 f2f4 e4e3","info depth 14 seldepth 23 multipv 2 score cp -472 nodes 184016 pv h3g2 h4g3 f2d2 d6e7 d2d8 e7d8 h2h4 d8e7 h4h5 e7f7 a5b6 c1c2 g2g3 c2c6 g3g4 e5e4","info depth 14 seldepth 27 multipv 3 score cp -476 nodes 184016 pv f2f6 d6e7 f6b6 h4g3 h2g3 c1c6 b6b7 e7e6 g5g6 d8g8 h3g2 e5e4 b7b4 e6e5 b4b7 c6c2 g2h3 g8g6"]
+  },
+  {
+   "bestmove": "h4g3",
+   "fen": "3r4/1p3R2/pp1k4/P3p1P1/7p/P5PK/7P/2r5 b - - 2 32",
+   "info": ["info depth 14 seldepth 23 multipv 1 score cp 496 nodes 102626 pv h4g3 h2g3 d6e6 f7f6 e6d5 a5b6 d8g8 h3g4 e5e4 g5g6 e4e3 f6f5 d5e4","info depth 14 seldepth 26 multipv 2 score cp 490 nodes 102626 pv b6a5 f7f6 d6e7 f6b6 h4g3 h3g3 c1g1 g3f2 g1g5 b6b7 e7e6","info depth 14 seldepth 25 multipv 3 score cp 480 nodes 102626 pv b6b5 g5g6 h4g3 g6g7 d8g8 h2g3 d6e6 f7b7 e5e4 b7b6 e6f5"]
+  },
+  {
+   "bestmove": "f7f6",
+   "fen": "3r4/1p3R2/pp2k3/P3p1P1/7p/P5PK/7P/2r5 w - - 3 33",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp -467 nodes 89762 pv f7f6 e6e7 f6b6 h4g3 h2g3 c1c6 b6b3 e7e6 g3g4 d8h8 h3g2 c6c8 g2g3 e6d5 b3b7 e5e4 b7d7 d5e6","info depth 14 seldepth 21 multipv 2 score cp -496 nodes 89762 pv f7b7 b6b5 g5g6 e5e4 b7b6 e6f5 b6a6 e4e3 g3g4 f5e5","info depth 14 seldepth 20 multipv 3 score cp -511 nodes 89762 pv g5g6 h4g3 h2g3 e5e4 f7b7 e4e3 b7b6 e6e5 b6b7 e3e2"]
+  },
+  {
+   "bestmove": "h4g3",
+   "fen": "3r4/1p4R1/pp2k3/P3p1P1/7p/P5PK/7P/2r5 b - - 4 33",
+   "info": ["info depth 14 seldepth 22 multipv 1 score cp 560 nodes 91716 pv h4g3 h3g3 d8d3 g3g4 c1c4 g4h5 d3h3 h5g6 e5e4 g7b7 b6b5 b7b6 e6e5 b6b8 c4c6","info depth 14 seldepth 29 multipv 2 score cp 541 nodes 91716 pv b6b5 g3h4 c1c3 h3g4 c3c4 g4g3 d8d3 g3f2 c4c2 f2e1 d3d8 g7g6 e6f5 g6f6 f5e4 h4h5 c2g2 h5h6 g2g5","info depth 14 seldepth 19 multipv 3 score cp 534 nodes 91716 pv e5e4 g7h7 h4g3 h3g3 e6f5 h7f7 f5g5 h2h4 g5g6 f7f4"]
+  },
+  {
+   "bestmove": "g7g8",
+   "fen": "8/1p1r2R1/pp2k3/P3p1P1/7p/P5PK/7P/2r5 w - - 5 34",
+   "info": ["info depth 14 seldepth 20 multipv 1 score cp -518 nodes 100284 pv g7g8 b6a5 h3g4 h4g3 h2g3 d7d4 g4f3 e6f5 g8f8 f5g5","info depth 14 seldepth 27 multipv 2 score cp -533 nodes 100284 pv g7d7 e6d7 h3h4 d7e6 a5b6 e5e4 h4g4 c1c2 g4f4 e4e3 f4e3 c2h2 e3f3","info depth 14 seldepth 28 multipv 3 score cp -594 nodes 100284 pv g7g6 e6f5 g6f6 f5g5 f6f3 h4g3 h3g3 c1c4 h2h3 d7g7 g3f2 c4f4 f2e2 f4f3 h3h4 g5f5"]
+  },
+  {
+   "bestmove": "e6d7",
+   "fen": "8/1p1R4/pp2k3/P3p1P1/7p/P5PK/7P/2r5 b - - 0 34",
+   "info": ["info depth 14 seldepth 22 multipv 1 score cp 518 nodes 77372 pv e6d7 h3h4 e5e4 g5g6 d7e6 h4g5 e4e3 g5h6 c1c8 g6g7 e6f6 h6h7 e3e2 h2h3 e2e1r g7g8n f6f7","info depth 14 seldepth 20 multipv 2 score cp 18 nodes 77372 pv h4g3 d7b7 g3h2 h3h2 b6a5 g5g6 e6f6 g6g7 c1c8 b7a7 c8g8 a7a6 f6g7 a6a5","info depth 14 seldepth 10 multipv 3 score cp 0 nodes 77372 pv e5e4 d7d8 h4g3 h3g3 e6f5 d8d5 f5e6 d5d2 e6f5"]
+  },
+  {
+   "bestmove": "h3h4",
+   "fen": "8/1p1k4/pp6/P3p1P1/7p/P5PK/7P/2r5 w - - 0 35",
+   "info": ["info depth 14 seldepth 28 multipv 1 score cp -548 nodes 224265 pv h3h4 e5e4 h4g4 c1f1 g5g6 d7e7 g4h5 e7f8 h2h4 e4e3","info depth 14 seldepth 22 multipv 2 score cp -551 nodes 224265 pv g3g4 d7e6 h3h4 b6a5 g5g6 e6f6 g6g7 f6f7 h4g5 f7g7 h2h4 e5e4 g5f4 e4e3 f4e3 g7g8","info depth 14 seldepth 31 multipv 3 score cp -565 nodes 224265 pv h3g2 h4g3 h2h4 d7e6 h4h5 b6a5 g5g6 e6f6 g2g3 c1c8 g3g4 a5a4 g6g7 f6g7 g4f5 c8f8 f5e5"]
+  },
+  {
+   "bestmove": "h4g3",
+   "fen": "8/1p1k4/pp6/P3p1P1/7p/P5P1/6KP/2r5 b - - 1 35",
+   "info": ["info depth 14 seldepth 36 multipv 1 score cp 634 nodes 478204 pv h4g3 h2h4 b6a5 h4h5 d7e6 g5g6 e6f6 g2g3 f6g5 g3f3 c1c8 g6g7","info depth 14 seldepth 19 multipv 2 score cp 602 nodes 478204 pv d7e6 g3h4 e6f5 h2h3 b6a5 g2f2 b7b5 f2e3 c1c8 e3e2 c8g8 e2d3","info depth 14 seldepth 21 multipv 3 score cp 575 nodes 478204 pv c1c2 g2h3 h4g3 h3g3 d7e6 g5g6 c2c8 h2h4 e6f6 h4h5 f6g5 a5b6"]
+  },
+  {
+   "bestmove": "g2f3",
+   "fen": "8/1p1k4/pp6/P3p1P1/7p/P5P1/2r3KP/8 w - - 2 36",
+   "info": ["info depth 14 seldepth 28 multipv 1 score cp -640 nodes 210804 pv g2f3 h4g3 h2g3 d7e6 a5b6 c2c8 f3g4 c8g8 g4h5 e5e4","info depth 14 seldepth 30 multipv 2 score cp -655 nodes 210804 pv g2h3 h4g3 h3g3 d7e6 g3f3 c2h2 g5g6 h2h8 f3g4 h8g8 g4h5 b6a5 a3a4","info depth 14 seldepth 33 multipv 3 score cp -656 nodes 210804 pv g2f1 h4g3 h2h4 d7e6 h4h5 b6a5 g5g6 e6f6 a3a4 c2c8 f1g2 f6g5 g2g3 g5h5 g6g7 h5g6 g3h2"]
+  },
+  {
+   "bestmove": "h4g3",
+   "fen": "8/1p1k4/pp6/P3p1P1/7p/P5P1/2r4P/6K1 b - - 3 36",
+   "info": ["info depth 14 seldepth 27 multipv 1 score cp 690 nodes 182599 pv h4g3 h2g3 b6a5 g1h1 d7e6 g5g6 e6e7 g6g7 e7f7 g7g8r f7g8 g3g4 c2c8 h1g2 g8g7","info depth 14 seldepth 29 multipv 2 score cp 652 nodes 182599 pv h4h3 a5b6 d7e6 g5g6 e6f6 g6g7 f6g7 g1f1 e5e4","info depth 14 seldepth 30 multipv 3 score cp 642 nodes 182599 pv c2c1 g1g2 h4g3 h2h4 d7e6 h4h5 b6a5 g5g6 c1c8 g2g3 e6f5 g3f3 f5g5 g6g7"]
+  },
+  {
+   "bestmove": "g3h4",
+   "fen": "8/1p1k4/p7/p3p1P1/7p/P5P1/2r4P/6K1 w - - 0 37",
+   "info": ["info depth 14 seldepth 28 multipv 1 score cp -586 nodes 125374 pv g3h4 c2c8 h4h5 d7e6 g1g2 c8h8 h5h6 e6f5 h2h4 b7b5 g2f3 b5b4 a3b4 a5b4 f3g3 b4b3 h6h7 h8h7 g5g6 f5g6","info depth 14 seldepth 28 multipv 2 score cp -659 nodes 125374 pv g5g6 h4g3 h2h4 d7e6 h4h5 e6f6 g1f1 c2c8 f1g2 f6g5 g2g3 g5h5 g6g7 h5g6 g3f3","info depth 14 seldepth 24 multipv 3 score cp -676 nodes 125374 pv h2h3 h4g3 g5g6 d7e6 h3h4 e6f6 h4h5 c2c8 g1g2 f6g5 g2g3 g5h5 g6g7 h5g6 g3f3 g6g7 f3e3 g7f6 e3e4 c8g8 e4d5 f6f5 d5c5"]
+  },
+  {
+   "bestmove": "c2c4",
+   "fen": "8/1p1k4/p7/p3p1P1/7P/P7/2r4P/6K1 b - - 0 37",
+   "info": ["info depth 14 seldepth 19 multipv 1 score cp 596 nodes 148688 pv c2c4 g1f2 d7e6 f2g3 e6f5 g3f2 c4g4 f2f3 g4h4 f3g3","info depth 14 seldepth 16 multipv 2 score cp 595 nodes 148688 pv d7e6 g1h1 c2c4 h1g2 c4h4 g2g3 h4a4 g3f3","info depth 14 seldepth 23 multipv 3 score cp 562 nodes 148688 pv c2c8 h4h5 d7e6 g1f2 c8h8 h5h6 e6f5 h2h4 b7b5 f2e3 e5e4 e3d4 b5b4 h6h7 e4e3 d4e3"]
+  },
+  {
+   "bestmove": "g1h2",
+   "fen": "8/1p1k4/p7/p3p1P1/7P/P7/7r/6K1 w - - 0 38",
+   "info": ["info depth 14 seldepth 28 multipv 1 score cp -494 nodes 1275359 pv g1h2 d7e6 h2g2 b7b5 g2f3 b5b4 a3b4 a5a4 f3g4 a4a3 g4h5 a3a2 h5h6 a2a1r g5g6 a1b1","info depth 14 seldepth 30 multipv 2 score cp -745 nodes 1275359 pv a3a4 h2h4 g1g2 h4h5 g2g3 h5g5 g3h4 g5g8 h4h5 d7e6 h5h6 g8g1 h6h7 g1h1 h7g7","info depth 14 seldepth 28 multipv 3 score cp -788 nodes 1275359 pv g1f1 d7e6 g5g6 h2h4 g6g7 h4g4 f1e2 g4g7 e2d3 e6d5 a3a4 g7g5 d3d2 d5d4 d2e2 g5g7 e2e1 b7b6 e1f1"]
+  },
+  {
+   "bestmove": "b7b5",
+   "fen": "8/1p1k4/p7/p3p1P1/7P/P7/7K/8 b - - 0 38",
+   "info": ["info depth 14 seldepth 28 multipv 1 score cp 524 nodes 1287366 pv b7b5 h2g2 d7e6 g2f2 b5b4 a3b4 a5a4 g5g6 a4a3 f2f1 a3a2 g6g7","info depth 14 seldepth 21 multipv 2 score cp 524 nodes 1287366 pv d7e6 h2g2 b7b5 g2f2 b5b4 a3b4 a5a4 g5g6 a4a3 f2e2 a3a2 h4h5 e6f6 e2d3","info depth 14 seldepth 30 multipv 3 score cp 483 nodes 1287366 pv d7e7 h2g2 b7b5 g2f3 b5b4 f3f2 e7e6 a3b4 a5a4 g5g6 a4a3 f2e1"]
+  },
+  {
+   "bestmove": "h4h5",
+   "fen": "8/1p2k3/p7/p3p1P1/7P/P7/7K/8 w - - 1 39",
+   "info": ["info depth 14 seldepth 27 multipv 1 score cp -555 nodes 3733543 pv h4h5 b7b5 h2h3 e7f7 h3g4 b5b4 a3a4 b4b3 g4f5 b3b2 g5g6 f7g8 f5f6","info depth 14 seldepth 38 multipv 2 score cp -558 nodes 3733543 pv h2h3 b7b5 h3g3 e7e6 g3f2 b5b4 a3b4 a5a4 f2e2 a4a3 h4h5 a3a2 h5h6 e6f7 h6h7","info depth 14 seldepth 42 multipv 3 score cp -560 nodes 3733543 pv h2g1 b7b5 g1f2 b5b4 a3b4 a5a4 f2e3 a4a3 h4h5 a3a2 h5h6 a2a1q e3d2 e7f7 d2d3"]
+  },
+  {
+   "bestmove": "b7b5",
+   "fen": "8/1p2k3/p5P1/p3p3/7P/P7/7K/8 b - - 0 39",
+   "info": ["info depth 14 seldepth 35 multipv 1 score cp 597 nodes 474293 pv b7b5 h2g3 e7f6 g3f2 f6g6 f2e3 g6h5 e3e4 b5b4 a3a4 b4b3 e4d3 e5e4 d3d2 h5h4 d2c1","info depth 14 seldepth 28 multipv 2 score cp 587 nodes 474293 pv e7f6 h2g3 b7b5 g3f2 f6g6 f2e3 g6h5 e3e4 b5b4 a3a4 h5h4 e4d3 h4g5 d3c2 g5f5 c2b2 f5f4 b2a2","info depth 14 seldepth 32 multipv 3 score cp 431 nodes 474293 pv e7e6 h2g3 e6f6 g3g4 f6g6 h4h5 g6f6 g4f3 b7b5 f3e4 b5b4 a3a4 f6g5 e4e5 g5h5 e5e4"]
+  },
+  {
+   "bestmove": "h2g3",
+   "fen": "8/4k3/p5P1/pp2p3/7P/P7/7K/8 w - - 0 40",
+   "info": ["info depth 14 seldepth 26 multipv 1 score cp -644 nodes 1278614 pv h2g3 e7f6 g3f3 b5b4 f3e4 b4a3 g6g7 f6g7 e4e5 a3a2 e5f4 g7g6 f4g4 a2a1q g4g3","info depth 14 seldepth 30 multipv 2 score cp -670 nodes 1278614 pv h4h5 e7f6 h2g3 b5b4 h5h6 f6g6 a3a4 g6h6 g3f3 b4b3 f3e4 b3b2 e4e5 h6h5 e5f4 b2b1q f4e3","info depth 14 seldepth 32 multipv 3 score cp -670 nodes 1278614 pv h2g2 e7f6 g2g3 b5b4 g3g4 f6g6 h4h5 g6h6 g4f5 b4a3 f5e5 a3a2 e5d4 a2a1q"]
+  },
+  {
+   "bestmove": "e7f6",
+   "fen": "8/4k3/p5P1/pp2p2P/8/P7/7K/8 b - - 0 40",
+   "info": ["info depth 14 seldepth 44 multipv 1 score cp 706 nodes 272872 pv e7f6 h2g3 b5b4 g6g7 f6g7 a3a4 g7h6 g3f3 b4b3 f3e4 b3b2 e4e5 b2b1q e5d6 h6g5 d6d7","info depth 14 seldepth 23 multipv 2 score cp 424 nodes 272872 pv e7e6 h5h6 e6f6 g6g7 f6f7 h2g2 b5b4 a3a4 b4b3 g2f1 b3b2 f1e2 b2b1q","info depth 14 seldepth 18 multipv 3 score cp 392 nodes 272872 pv e7f8 h2g3 b5b4 a3b4 a5b4 g3f2 b4b3 f2e3 b3b2 h5h6 f8g8"]
+  },
+  {
+   "bestmove": "h2g3",
+   "fen": "8/8/p4kP1/pp2p2P/8/P7/7K/8 w - - 1 41",
+   "info": ["info depth 14 seldepth 21 multipv 1 score cp -687 nodes 628692 pv h2g3 b5b4 a3a4 b4b3 g3f3 b3b2 f3e4 b2b1q e4d5 b1c2 h5h6 c2g6 d5c6 g6h6","info depth 14 seldepth 36 multipv 2 score cp -765 nodes 628692 pv h2g2 b5b4 a3a4 b4b3 g6g7 f6g7 g2f3 b3b2 f3e4 g7h6 e4d5 b2b1q d5c4","info depth 14 seldepth 42 multipv 3 score cp -811 nodes 628692 pv h5h6 f6g6 h2g2 b5b4 a3a4 g6h6 g2f2 b4b3 f2g1"]
+  },
+  {
+   "bestmove": "b5b4",
+   "fen": "8/8/p4kP1/pp2p2P/8/P7/8/6K1 b - - 2 41",
+   "info": ["info depth 14 seldepth 30 multipv 1 score cp 879 nodes 551729 pv b5b4 a3a4 b4b3 g1g2 b3b2 h5h6 f6g6 h6h7 g6h7 g2f3 b2b1q f3f2 h7h6 f2g2 b1g6 g2f1","info depth 14 seldepth 43 multipv 2 score cp 589 nodes 551729 pv f6g7 g1f2 b5b4 a3b4 a5a4 f2e3 a4a3 e3e4 g7f6 e4d5 a3a2 d5c6 a2a1r","info depth 14 seldepth 25 multipv 3 score cp 586 nodes 551729 pv a5a4 g1h2 b5b4 a3b4 a4a3 h2g3 a3a2 g3h3 f6g7 h3h2 a2a1q h2g2 a1d4 g2f1"]
+  },
+  {
+   "bestmove": "g1f1",
+   "fen": "8/4k3/p5P1/pp2p2P/8/P7/8/6K1 w - - 3 42",
+   "info": ["info depth 14 seldepth 32 multipv 1 score cp -432 nodes 3787618 pv g1f1 b5b4 a3b4 a5b4 f1e2 a6a5 e2d3 e7f6 d3c4 e5e4 c4b3","info depth 14 seldepth 36 multipv 2 score cp -586 nodes 3787618 pv g1f2 b5b4 a3b4 a5b4 f2e3 e7f6 e3d3 a6a5 d3c4 f6g7 c4b3 e5e4 b3c4","info depth 14 seldepth 40 multipv 3 score cp -617 nodes 3787618 pv h5h6 e7f6 g6g7 f6f7 g1f2 b5b4 f2e3 b4a3 e3e4 a3a2 e4e5 a2a1q e5d5"]
+  },
+  {
+   "bestmove": "e7f6",
+   "fen": "8/4k3/p5PP/pp2p3/8/P7/8/6K1 b - - 0 42",
+   "info": ["info depth 14 seldepth 25 multipv 1 score cp 610 nodes 151424 pv e7f6 g6g7 f6f7 g1f2 b5b4 f2e3 b4a3 e3e4 a3a2 e4e5 a2a1q e5e4 a1f6 e4d3 f6g6 d3e3 g6h6 e3e2 f7g7","info depth 14 seldepth 18 multipv 2 score cp 190 nodes 151424 pv e7f8 g1f1 b5b4 a3b4 a5a4 f1f2 f8g8 f2g3 a4a3 h6h7 g8g7","info depth 14 seldepth 16 multipv 3 score cp -405 nodes 151424 pv e7e6 h6h7 e6f6 h7h8q f6g6 h8e5 g6h7 e5e7 h7g8"]
+  },
+  {
+   "bestmove": "h6h7",
+   "fen": "8/4k3/p5PP/pp6/4p3/P7/8/6K1 w - - 0 43",
+   "info": ["info depth 14 seldepth 22 multipv 1 score cp 539 nodes 710656 pv h6h7 e7f6 h7h8q f6g6 h8c8 g6h7 c8a6 b5b4 a6b7 h7g8 a3b4 e4e3 b7a8 g8g7 a8a5","info depth 14 seldepth 36 multipv 2 score cp -341 nodes 710656 pv g1f2 e7f6 f2e3 f6g6 e3e4 g6h7 e4d4 h7h6 d4c5 h6g6 c5d5 g6f5 a3a4 f5f4","info depth 14 seldepth 32 multipv 3 score cp -341 nodes 710656 pv g1h1 e7f8 h1g2 b5b4 a3b4 a5b4 g2f2"]
+  },
+  {
+   "bestmove": "e7f6",
+   "fen": "8/4k2P/p5P1/pp6/4p3/P7/8/6K1 b - - 0 43",
+   "info": ["info depth 14 seldepth 45 multipv 1 score cp -854 nodes 458408 pv e7f6 h7h8q f6g6 h8e5 g6h6 e5f4 h6h5 f4e4 a5a4 e4c6 b5b4 c6a6 b4a3 a6a5 h5g4 a5a4 g4f5","info depth 14 seldepth 31 multipv 2 score cp -1114 nodes 458408 pv e7d6 h7h8q d6c5 g6g7 c5b6 h8d8 b6c5 d8f6 a5a4 g7g8q","info depth 14 seldepth 30 multipv 3 score cp -1130 nodes 458408 pv b5b4 h7h8q b4a3 h8e5 e7d7 g6g7 a3a2 g7g8q a2a1q e5a1 e4e3 g8f7 d7c6 a1f6 c6b5 f6e5 b5b4"]
+  },
+  {
+   "bestmove": "g6g7",
+   "fen": "8/7P/p2k2P1/pp6/4p3/P7/8/6K1 w - - 1 44",
+   "info": ["info depth 14 seldepth 19 multipv 1 score cp 1182 nodes 66498 pv g6g7 e4e3 h7h8q e3e2 h8d8 d6c6 d8f6 c6b7 f6e7 b7b6 e7e2 b6c5 e2e5 c5b6 g7g8q a5a4 g8b8 b6c6","info depth 14 seldepth 23 multipv 2 score cp 1174 nodes 66498 pv h7h8q e4e3 h8f6 d6c7 g6g7 e3e2 f6e5 c7b7 e5e7 b7b6 e7e2 b6c5 e2e5 c5c4 g7g8q c4d3 g8g6 d3d2","info depth 14 seldepth 19 multipv 3 score cp 736 nodes 66498 pv g1f2 b5b4 h7h8q b4a3 h8f6 d6d7 g6g7 a3a2 f6d4 d7c7 d4c3 c7b6 g7g8q a2a1q c3a1"]
+  },
+  {
+   "bestmove": "e4e3",
+   "fen": "7Q/8/p2k2P1/pp6/4p3/P7/8/6K1 b - - 0 44",
+   "info": ["info depth 14 seldepth 22 multipv 1 score cp -1163 nodes 20143 pv e4e3 g6g7 e3e2 h8d8 d6c5 d8e7 c5d4 g7g8q e2e1q e7e1 b5b4 g8d8 d4c4 e1e2 c4c5","info depth 14 seldepth 17 multipv 2 score mate -8 nodes 20143 pv b5b4 g6g7 d6c5 g7g8q c5b5 g8e8 b5b6 h8f6 b6b7 f6f7 b7b6 e8d8 b6b5 f7d5 b5a4 d8a5","info depth 14 seldepth 17 multipv 3 score mate -8 nodes 20143 pv d6c5 g6g7 b5b4 g7g8q c5b5 g8e8 b5b6 h8f6 b6b7 f6f7 b7b6 e8d8 b6b5 f7d5 b5a4 d8a5"]
+  },
+  {
+   "bestmove": "h8e5",
+   "fen": "7Q/2k5/p5P1/pp6/4p3/P7/8/6K1 w - - 1 45",
+   "info": ["info depth 14 seldepth 10 multipv 1 score mate 5 nodes 21409 pv h8e5 c7b7 g6g7 e4e3 g7g8q b7b6 g8b8 b6c6 b8c7","info depth 14 seldepth 12 multipv 2 score mate 5 nodes 21409 pv g6g7 c7c6 g7g8q c6d6 g8d8 d6c6 h8f6 c6b7 f6b6","info depth 14 seldepth 23 multipv 3 score mate 11 nodes 21409 pv h8f6 e4e3 f6e5 c7b7 g6g7 e3e2 e5e2 b5b4 e2e7 b7b6 g7g8q b6b5 e7e5 b5a4 g8c4 a4a3 e5a5 a3b2 a5b4 b2a1 c4a6"]
+  },
+  {
+   "bestmove": "b5b4",
+   "fen": "8/2k5/p5P1/pp6/4p2Q/P7/8/6K1 b - - 2 45",
+   "info": ["info depth 14 seldepth 22 multipv 1 score mate -8 nodes 39812 pv b5b4 g6g7 c7b6 h4f6 b6b5 g7g8q b5a4 g8c4 e4e3 f6b6 a4a3 b6a5 a3b2 a5b4 b2a1 c4a6","info depth 14 seldepth 17 multipv 2 score mate -8 nodes 39812 pv e4e3 h4e7 c7c6 g6g7 e3e2 g7g8q e2e1q e7e1 b5b4 g8c8 c6b5 e1e5 b5a4 c8c4 a4a3 e5a1","info depth 14 seldepth 15 multipv 3 score mate -7 nodes 39812 pv c7c6 h4f6 c6c5 g6g7 b5b4 f6e5 c5c4 g7g8q c4d3 g8b3 d3d2 e5b2 d2e1 b2f2"]
+  },
+  {
+   "bestmove": "h4f6",
+   "fen": "8/8/pk4P1/pp6/4p2Q/P7/8/6K1 w - - 3 46",
+   "info": ["info depth 14 seldepth 14 multipv 1 score mate 7 nodes 22951 pv h4f6 b6c5 g6g7 b5b4 f6e5 c5c4 g7g8q c4d3 g8b3 d3d2 e5b2 d2e1 b2f2","info depth 14 seldepth 16 multipv 2 score mate 8 nodes 22951 pv g6g7 b5b4 h4f6 b6b5 g7g8q e4e3 f6e5 b5a4 g8e6 e3e2 e5e2 b4b3 e2c4 a4a3 c4b3","info depth 14 seldepth 20 multipv 3 score mate 8 nodes 22951 pv h4d8 b6c5 g6g7 c5c4 g7g8q c4c3 g8a2 e4e3 d8f6 c3d3 a2b3 d3d2 f6c3 d2e2 c3e3"]
+  }
+ ]
+}

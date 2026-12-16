@@ -1,0 +1,482 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "black-e5.fried-liver",
+  "courseId": "black-e5",
+  "title": "The Fried Liver defence done right",
+  "goal": "Play the Two Knights, 3...Nf6, without fear of Ng5. You block with d5 and answer exd5 with Na5, never Nxd5. You will learn three White tries: Bb5+, the calm d3, and the tricky Qf3.",
+  "side": "black",
+  "startFen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+  "lines": [
+    {
+      "id": "bb5",
+      "title": "Na5, then chase the pieces",
+      "steps": [
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Block the bishop's line to f7 with a pawn. Now only the knight attacks f7, and your king defends it.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            },
+            {
+              "square": "c4",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "h6",
+              "uci": "h7h6",
+              "why": "It attacks the knight but leaves f7 open. Nxf7 attacks your queen and rook at once.",
+              "refutation": [
+                {
+                  "san": "Nxf7",
+                  "uci": "g5f7"
+                },
+                {
+                  "san": "Qe7",
+                  "uci": "d8e7"
+                },
+                {
+                  "san": "Nxh8",
+                  "uci": "f7h8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "White takes the pawn."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "Na5",
+          "uci": "c6a5",
+          "text": "Attack the bishop. You give a pawn, but you avoid the Fried Liver and develop fast.",
+          "squares": [
+            {
+              "square": "c4",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nxd5",
+              "uci": "f6d5",
+              "why": "Natural but risky. Nxf7 Kxf7 Qf3+ drags your king into the open: the Fried Liver.",
+              "refutation": [
+                {
+                  "san": "Nxf7",
+                  "uci": "g5f7"
+                },
+                {
+                  "san": "Kxf7",
+                  "uci": "e8f7"
+                },
+                {
+                  "san": "Qf3+",
+                  "uci": "d1f3"
+                },
+                {
+                  "san": "Ke6",
+                  "uci": "f7e6"
+                },
+                {
+                  "san": "Nc3",
+                  "uci": "b1c3"
+                }
+              ],
+              "minLoss": 40
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6",
+          "side": "white",
+          "san": "Bb5+",
+          "uci": "c4b5",
+          "text": "The bishop checks."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/5n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R b KQkq - 2 6",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Block with a pawn. You offer it to open lines for your pieces."
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2p2n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "dxc6",
+          "uci": "d5c6",
+          "text": "White takes."
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2P2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R b KQkq - 0 7",
+          "side": "black",
+          "san": "bxc6",
+          "uci": "b7c6",
+          "text": "Take back. Your rook on a8 and bishop on c8 now have open lines."
+        },
+        {
+          "fen": "r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Be2",
+          "uci": "b5e2",
+          "text": "The bishop steps back."
+        },
+        {
+          "fen": "r1bqkb1r/p4ppp/2p2n2/n3p1N1/8/8/PPPPBPPP/RNBQK2R b KQkq - 1 8",
+          "side": "black",
+          "san": "h6",
+          "uci": "h7h6",
+          "text": "Chase the knight on g5. White has moved it twice already.",
+          "squares": [
+            {
+              "square": "g5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/p4pp1/2p2n1p/n3p1N1/8/8/PPPPBPPP/RNBQK2R w KQkq - 0 9",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g5f3",
+          "text": "The knight goes back."
+        },
+        {
+          "fen": "r1bqkb1r/p4pp1/2p2n1p/n3p3/8/5N2/PPPPBPPP/RNBQK2R b KQkq - 1 9",
+          "side": "black",
+          "san": "e4",
+          "uci": "e5e4",
+          "text": "Chase it again with the pawn. You gain space and time.",
+          "squares": [
+            {
+              "square": "f3",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/p4pp1/2p2n1p/n7/4p3/5N2/PPPPBPPP/RNBQK2R w KQkq - 0 10",
+          "side": "white",
+          "san": "Ne5",
+          "uci": "f3e5",
+          "text": "The knight jumps to e5."
+        },
+        {
+          "fen": "r1bqkb1r/p4pp1/2p2n1p/n3N3/4p3/8/PPPPBPPP/RNBQK2R b KQkq - 1 10",
+          "side": "black",
+          "san": "Bd6",
+          "uci": "f8d6",
+          "text": "Develop and attack the knight. You are a pawn down, but your pieces are active and you castle next.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Against the calm 6.d3",
+      "steps": [
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Block the line to f7."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "White takes."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "Na5",
+          "uci": "c6a5",
+          "text": "Attack the bishop.",
+          "squares": [
+            {
+              "square": "c4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6",
+          "side": "white",
+          "san": "d3",
+          "uci": "d2d3",
+          "text": "White keeps the bishop and the extra pawn."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/3P4/PPP2PPP/RNBQK2R b KQkq - 0 6",
+          "side": "black",
+          "san": "h6",
+          "uci": "h7h6",
+          "text": "Chase the knight on g5 first.",
+          "squares": [
+            {
+              "square": "g5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2pp1/5n1p/n2Pp1N1/2B5/3P4/PPP2PPP/RNBQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g5f3",
+          "text": "The knight goes back."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2pp1/5n1p/n2Pp3/2B5/3P1N2/PPP2PPP/RNBQK2R b KQkq - 1 7",
+          "side": "black",
+          "san": "e4",
+          "uci": "e5e4",
+          "text": "Kick the knight again. You gain time and space.",
+          "squares": [
+            {
+              "square": "f3",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2pp1/5n1p/n2P4/2B1p3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Qe2",
+          "uci": "d1e2",
+          "text": "White pins your e4 pawn to your king."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2pp1/5n1p/n2P4/2B1p3/3P1N2/PPP1QPPP/RNB1K2R b KQkq - 1 8",
+          "side": "black",
+          "san": "Nxc4",
+          "uci": "a5c4",
+          "text": "Take the bishop that was aiming at f7."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2pp1/5n1p/3P4/2n1p3/3P1N2/PPP1QPPP/RNB1K2R w KQkq - 0 9",
+          "side": "white",
+          "san": "dxc4",
+          "uci": "d3c4",
+          "text": "White takes back."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2pp1/5n1p/3P4/2P1p3/5N2/PPP1QPPP/RNB1K2R b KQkq - 0 9",
+          "side": "black",
+          "san": "Bc5",
+          "uci": "f8c5",
+          "text": "Develop with your bishop. You are a pawn down but ahead in development, and Black is doing well.",
+          "squares": [
+            {
+              "square": "f2",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qf3",
+      "title": "Against the tricky 8.Qf3",
+      "steps": [
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Block the line to f7."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "White takes."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "Na5",
+          "uci": "c6a5",
+          "text": "Attack the bishop.",
+          "squares": [
+            {
+              "square": "c4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6",
+          "side": "white",
+          "san": "Bb5+",
+          "uci": "c4b5",
+          "text": "The bishop checks."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/5n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R b KQkq - 2 6",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Block with a pawn."
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2p2n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "dxc6",
+          "uci": "d5c6",
+          "text": "White takes."
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2P2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R b KQkq - 0 7",
+          "side": "black",
+          "san": "bxc6",
+          "uci": "b7c6",
+          "text": "Take back."
+        },
+        {
+          "fen": "r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Qf3",
+          "uci": "d1f3",
+          "text": "White attacks the pawn on c6 and the rook on a8 behind it.",
+          "squares": [
+            {
+              "square": "a8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/5Q2/PPPP1PPP/RNB1K2R b KQkq - 1 8",
+          "side": "black",
+          "san": "cxb5",
+          "uci": "c6b5",
+          "text": "Take the bishop. You give the rook on a8, but get a bishop and fast development."
+        },
+        {
+          "fen": "r1bqkb1r/p4ppp/5n2/np2p1N1/8/5Q2/PPPP1PPP/RNB1K2R w KQkq - 0 9",
+          "side": "white",
+          "san": "Qxa8",
+          "uci": "f3a8",
+          "text": "White takes the rook."
+        },
+        {
+          "fen": "Q1bqkb1r/p4ppp/5n2/np2p1N1/8/8/PPPP1PPP/RNB1K2R b KQk - 0 9",
+          "side": "black",
+          "san": "Qc7",
+          "uci": "d8c7",
+          "text": "Threat: Bb7 hits the white queen in the corner, where it has almost no squares. White must run back at once.",
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "b7"
+            }
+          ],
+          "squares": [
+            {
+              "square": "a8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "Q1b1kb1r/p1q2ppp/5n2/np2p1N1/8/8/PPPP1PPP/RNB1K2R w KQk - 1 10",
+          "side": "white",
+          "san": "Qf3",
+          "uci": "a8f3",
+          "text": "White's queen runs back."
+        },
+        {
+          "fen": "2b1kb1r/p1q2ppp/5n2/np2p1N1/8/5Q2/PPPP1PPP/RNB1K2R b KQk - 2 10",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "a5c6",
+          "text": "Bring the knight back to the centre. It guards e5 and can jump to d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "2b1kb1r/p1q2ppp/2n2n2/1p2p1N1/8/5Q2/PPPP1PPP/RNB1K2R w KQk - 3 11",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "White takes d4 away from your knight."
+        },
+        {
+          "fen": "2b1kb1r/p1q2ppp/2n2n2/1p2p1N1/8/2P2Q2/PP1P1PPP/RNB1K2R b KQk - 0 11",
+          "side": "black",
+          "san": "Bg4",
+          "uci": "c8g4",
+          "text": "Develop with a threat: the bishop attacks the queen. Your knight on f6 guards the bishop.",
+          "squares": [
+            {
+              "square": "f3",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "4kb1r/p1q2ppp/2n2n2/1p2p1N1/6b1/2P2Q2/PP1P1PPP/RNB1K2R w KQk - 1 12",
+          "side": "white",
+          "san": "Qg3",
+          "uci": "f3g3",
+          "text": "The queen steps away."
+        },
+        {
+          "fen": "4kb1r/p1q2ppp/2n2n2/1p2p1N1/6b1/2P3Q1/PP1P1PPP/RNB1K2R b KQk - 2 12",
+          "side": "black",
+          "san": "Bf5",
+          "uci": "g4f5",
+          "text": "Step back to f5, where the bishop is safe and controls d3 and c2. You are an exchange (a rook for a bishop) and a pawn down, but White's queenside pieces are still at home: the position is roughly equal.",
+          "squares": [
+            {
+              "square": "c2",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against Ng5, block with d5.",
+    "After exd5, play Na5, not Nxd5.",
+    "A pawn down, chase White's pieces and develop fast."
+  ],
+  "recall": [
+    "bb5",
+    "d3",
+    "qf3"
+  ],
+  "openingTags": [
+    "Italian_Game",
+    "Italian_Game_Two_Knights_Defense"
+  ]
+}

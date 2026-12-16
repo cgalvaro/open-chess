@@ -1,0 +1,252 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "scotch-game.idea",
+  "courseId": "scotch-game",
+  "title": "3.d4: open the centre",
+  "goal": "Learn the idea of the Scotch: after 1.e4 e5 2.Nf3 Nc6 you strike at once with 3.d4. You take back on d4 with the knight, not the queen, and develop quickly against 4...Nf6 with Nc3, Nxc6, Bd3 and castling.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Nxd4, Nc3 and Bd3",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre with the king's pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "This is the Scotch. Strike in the centre at once: the pawn attacks e5 and opens lines for your pieces.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bc4",
+              "uci": "f1c4",
+              "note": "The Italian Game is also good."
+            },
+            {
+              "san": "Bb5",
+              "uci": "f1b5",
+              "note": "The Ruy Lopez is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+          "side": "black",
+          "san": "exd4",
+          "uci": "e5d4",
+          "text": "Black takes. This is Black's best: e5 could not be held."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "side": "white",
+          "san": "Nxd4",
+          "uci": "f3d4",
+          "text": "Take back with the knight. It stands in the centre and you keep your e4 pawn.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "good"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Qxd4",
+              "uci": "d1d4",
+              "why": "The knight on c6 attacks d4. After Nxd4 you get only a knight for your queen.",
+              "refutation": [
+                {
+                  "san": "Nxd4",
+                  "uci": "c6d4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops and attacks e4."
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Defend e4 with a knight and develop at the same time.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nxc6",
+              "uci": "d4c6",
+              "note": "Nxc6 first, then e5, is the sharp main line."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+          "side": "black",
+          "san": "Bb4",
+          "uci": "f8b4",
+          "text": "The bishop pins your knight: if it moves, your king is in check. Now e4 is in danger."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+          "side": "white",
+          "san": "Nxc6",
+          "uci": "d4c6",
+          "text": "Trade knights first. Black takes back toward the centre with the b-pawn."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2N2n2/8/1b2P3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 6",
+          "side": "black",
+          "san": "bxc6",
+          "uci": "b7c6",
+          "text": "Black takes back."
+        },
+        {
+          "fen": "r1bqk2r/p1pp1ppp/2p2n2/8/1b2P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "Develop and defend e4 a second time. Next you castle.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/p1pp1ppp/2p2n2/8/1b2P3/2NB4/PPP2PPP/R1BQK2R b KQkq - 1 7",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Black hits your e4 pawn again."
+        },
+        {
+          "fen": "r1bqk2r/p1p2ppp/2p2n2/3p4/1b2P3/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "Take the pawn. This opens lines for both sides, and you are ready to castle."
+        },
+        {
+          "fen": "r1bqk2r/p1p2ppp/2p2n2/3P4/1b6/2NB4/PPP2PPP/R1BQK2R b KQkq - 0 8",
+          "side": "black",
+          "san": "cxd5",
+          "uci": "c6d5",
+          "text": "Black takes back."
+        },
+        {
+          "fen": "r1bqk2r/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 9",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. Your king is safe before the centre opens more."
+        },
+        {
+          "fen": "r1bqk2r/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQ1RK1 b kq - 1 9",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles too."
+        },
+        {
+          "fen": "r1bq1rk1/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQ1RK1 w - - 2 10",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "Pin the knight on f6. The game is equal; plan Qf3, then Ne2 or Na4 and pressure on d5.",
+          "arrows": [
+            {
+              "from": "d1",
+              "to": "f3"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            },
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "h3",
+              "uci": "h2h3",
+              "note": "h3 is also good."
+            },
+            {
+              "san": "Qf3",
+              "uci": "d1f3",
+              "note": "Qf3 at once is also good."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "3.d4 opens the centre at once.",
+    "Take back on d4 with the knight, never the queen while a knight is on c6.",
+    "Develop fast: Nc3, Bd3, castle, Bg5."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Scotch_Game"
+  ]
+}

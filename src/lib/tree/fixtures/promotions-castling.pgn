@@ -1,0 +1,11 @@
+[Event "Promotions, en passant and castling"]
+[Site "?"]
+[Date "2025.01.01"]
+[Round "1"]
+[White "A"]
+[Black "B"]
+[Result "*"]
+
+1. e4 d5 2. e5 f5 3. exf6 (3. d4 e6 4. Nf3) 3... e6 4. fxg7 Bd6 5. gxh8=Q
+(5. gxh8=N!? Nf6) 5... Qh4 6. Qxg8+ Ke7 7. Qxh7+ Kd8 8. Nc3 Nc6 9. d3 Bd7 10.
+Bd2 Kc8 11. Qe2 a6 12. O-O-O *

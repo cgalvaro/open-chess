@@ -1,0 +1,7 @@
+{
+ "depth": 14,
+ "engine": "Stockfish 18 lite WASM (public/engines/stockfish-18/stockfish-18-lite-single.js) under Node",
+ "kept": "deepest info line per multipv; nps, time, hashfull, tbhits removed",
+ "multiPv": 3,
+ "threads": 1
+}

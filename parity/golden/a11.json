@@ -1,0 +1,89 @@
+{
+ "adapter": "parity/adapters/a11.old.ts",
+ "data": {
+  "data": {
+   "src/sections/analysis/panelBody/analysisTab/engineLines/index.tsx": {},
+   "src/sections/analysis/panelBody/analysisTab/engineLines/lineEvaluation.tsx": {},
+   "src/sections/analysis/panelBody/classificationTab/index.tsx": {},
+   "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/classificationRow.tsx": {"RECAP_COLUMNS":"minmax(0, 1fr) minmax(0, 7rem) minmax(0, 7rem)"},
+   "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx": {
+    "sortedMoveClassfications": ["splendid","perfect","best","excellent","okay","opening","inaccuracy","mistake","blunder"]
+   },
+   "src/sections/analysis/panelBody/graphTab/index.tsx": {},
+   "src/sections/analysis/panelBody/graphTab/tooltip.tsx": {},
+   "src/sections/analysis/panelHeader/index.tsx": {},
+   "src/sections/analysis/panelHeader/loadGame.tsx": {},
+   "src/sections/analysis/panelToolbar/index.tsx": {},
+   "src/sections/analysis/panelToolbar/saveButton.tsx": {},
+   "src/sections/engineSettings/arrowOptions.tsx": {},
+   "src/sections/engineSettings/engineSettingsDialog.tsx": {},
+   "src/sections/settings/engine.tsx": {}
+  },
+  "surface": {
+   "src/sections/analysis/panelBody/analysisTab/engineLines/index.tsx": [{"kind":"value","name":"default","signatures":[{"params":[],"returns":"element"}]}],
+   "src/sections/analysis/panelBody/analysisTab/engineLines/lineEvaluation.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [{"params":[["line: LineEval","top?: boolean"]],"returns":"element"}]
+    }
+   ],
+   "src/sections/analysis/panelBody/classificationTab/index.tsx": [{"kind":"value","name":"default","signatures":[{"params":[],"returns":"element"}]}],
+   "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/classificationRow.tsx": [
+    {"kind":"value","name":"RECAP_COLUMNS","type":"\"minmax(0, 1fr) minmax(0, 7rem) minmax(0, 7rem)\""},
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [{"params":[["classification: MoveClassification"]],"returns":"element"}]
+    }
+   ],
+   "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx": [
+    {"kind":"value","name":"default","signatures":[{"params":[],"returns":"element"}]},
+    {"kind":"value","name":"sortedMoveClassfications","type":"Array<MoveClassification>"}
+   ],
+   "src/sections/analysis/panelBody/graphTab/index.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [{"params":[["height?: number","label?: boolean"]],"returns":"element"}]
+    }
+   ],
+   "src/sections/analysis/panelBody/graphTab/tooltip.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [{"params":["TooltipProps<number, number>"],"returns":"element"}]
+    }
+   ],
+   "src/sections/analysis/panelHeader/index.tsx": [{"kind":"value","name":"default","signatures":[{"params":[],"returns":"element"}]}],
+   "src/sections/analysis/panelHeader/loadGame.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [{"params":[["variant?: \"contained\" | \"outlined\""]],"returns":"element"}]
+    }
+   ],
+   "src/sections/analysis/panelToolbar/index.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [{"params":[["compact?: boolean"]],"returns":"element"}]
+    }
+   ],
+   "src/sections/analysis/panelToolbar/saveButton.tsx": [{"kind":"value","name":"default","signatures":[{"params":[],"returns":"element"}]}],
+   "src/sections/engineSettings/arrowOptions.tsx": [{"kind":"value","name":"default","signatures":[{"params":[],"returns":"element"}]}],
+   "src/sections/engineSettings/engineSettingsDialog.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [{"params":[["onClose: () => void","open: boolean"]],"returns":"element"}]
+    }
+   ],
+   "src/sections/settings/engine.tsx": [{"kind":"value","name":"default","signatures":[{"params":[],"returns":"element"}]}]
+  }
+ },
+ "fixturesHash": "8cbaccd71848facba7b19c7f08d107b06c5a5247deda3210f7a501a147a95827",
+ "item": "a11",
+ "recordedAt": "3d084fb",
+ "sourceHash": "4e43d89bf04fdb3ea06ac53075d9ab234a92c3dc7afdc6ed8fd49e728233a9eb"
+}

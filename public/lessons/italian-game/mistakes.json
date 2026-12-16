@@ -1,0 +1,463 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "italian-game.mistakes",
+  "courseId": "italian-game",
+  "title": "Typical beginner mistakes",
+  "goal": "Learn the mistakes beginners make most often in the Italian, for both sides. You will see why grabbing pawns and lone attacks fail, and win a game in eight moves with Legal's mate when Black gets greedy.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "greed",
+      "title": "Do not grab defended pawns",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "The Italian bishop.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "Bc5",
+          "uci": "f8c5",
+          "text": "Black develops the bishop."
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Calm development. Before you take a pawn, count who defends it.",
+          "alternatives": [
+            {
+              "san": "d3",
+              "uci": "d2d3",
+              "note": "Also good."
+            },
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "note": "Also good."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nxe5",
+              "uci": "f3e5",
+              "why": "The knight on c6 defends e5. After Nxe5 you have lost a knight for a pawn.",
+              "refutation": [
+                {
+                  "san": "Nxe5",
+                  "uci": "c6e5"
+                }
+              ]
+            },
+            {
+              "san": "Ng5",
+              "uci": "f3g5",
+              "why": "A lone attack. Nothing protects the knight, and the black queen takes it.",
+              "refutation": [
+                {
+                  "san": "Qxg5",
+                  "uci": "d8g5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+          "side": "white",
+          "san": "d3",
+          "uci": "d2d3",
+          "text": "Protect e4. Do not rush.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "d4",
+              "uci": "d2d4",
+              "note": "The sharp break is also good."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Bxf7+",
+              "uci": "c4f7",
+              "why": "You win a pawn and give a check, but you lose the bishop. A bishop is worth about three pawns.",
+              "refutation": [
+                {
+                  "san": "Kxf7",
+                  "uci": "e8f7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Black supports e5."
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. Your king is safe and you can start the plan with Re1, Bb3 and Nbd2.",
+          "alternatives": [
+            {
+              "san": "Nbd2",
+              "uci": "b1d2",
+              "note": "Also good."
+            },
+            {
+              "san": "b4",
+              "uci": "b2b4",
+              "note": "Also playable."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Bxf7+",
+              "uci": "c4f7",
+              "why": "Again, a bishop for one pawn. The king simply takes it, the checks run out, and you are a piece down.",
+              "refutation": [
+                {
+                  "san": "Kxf7",
+                  "uci": "e8f7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legal-mate",
+      "title": "Legal's mate: punish a greedy pin",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "The Italian bishop.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Black defends e5 a second time."
+        },
+        {
+          "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Develop the second knight. It controls d5.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "note": "Also good."
+            },
+            {
+              "san": "c3",
+              "uci": "c2c3",
+              "note": "Also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 1 4",
+          "side": "black",
+          "san": "Bg4",
+          "uci": "c8g4",
+          "text": "Black pins your knight: if it moves, the bishop takes your queen."
+        },
+        {
+          "fen": "r2qkbnr/ppp2ppp/2np4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 2 5",
+          "side": "white",
+          "san": "h3",
+          "uci": "h2h3",
+          "text": "Ask the bishop a question. It must take the knight or step back.",
+          "squares": [
+            {
+              "square": "g4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "note": "Castling is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/ppp2ppp/2np4/4p3/2B1P1b1/2N2N1P/PPPP1PP1/R1BQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "Bh5",
+          "uci": "g4h5",
+          "text": "Black keeps the pin. This is the mistake: the pin is not as strong as it looks.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r2qkbnr/ppp2ppp/2np4/4p2b/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R w KQkq - 1 6",
+          "side": "white",
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "text": "Take the pawn and give the queen! If the bishop takes it, you have mate in two.",
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "e5"
+            },
+            {
+              "from": "h5",
+              "to": "d1",
+              "kind": "bad"
+            }
+          ],
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            },
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/ppp2ppp/2np4/4N2b/2B1P3/2N4P/PPPP1PP1/R1BQK2R b KQkq - 0 6",
+          "side": "black",
+          "san": "Bxd1",
+          "uci": "h5d1",
+          "text": "Black grabs the queen. That loses at once.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r2qkbnr/ppp2ppp/2np4/4N3/2B1P3/2N4P/PPPP1PP1/R1BbK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "Bxf7+",
+          "uci": "c4f7",
+          "text": "Check. The king has only one square, e7.",
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "f7"
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/ppp2Bpp/2np4/4N3/4P3/2N4P/PPPP1PP1/R1BbK2R b KQkq - 0 7",
+          "side": "black",
+          "san": "Ke7",
+          "uci": "e8e7",
+          "text": "The king steps up."
+        },
+        {
+          "fen": "r2q1bnr/ppp1kBpp/2np4/4N3/4P3/2N4P/PPPP1PP1/R1BbK2R w KQ - 1 8",
+          "side": "white",
+          "san": "Nd5#",
+          "uci": "c3d5",
+          "text": "Checkmate! Two knights and a bishop beat the queen because Black's king had no room."
+        }
+      ]
+    },
+    {
+      "id": "legal-defended",
+      "title": "If Black does not take the queen",
+      "startFen": "r2qkbnr/ppp2ppp/2np4/4p2b/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R w KQkq - 1 6",
+      "steps": [
+        {
+          "fen": "r2qkbnr/ppp2ppp/2np4/4p2b/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R w KQkq - 1 6",
+          "side": "white",
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "text": "Take the pawn and leave your queen. Look what happens if Black does not take it.",
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "e5"
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/ppp2ppp/2np4/4N2b/2B1P3/2N4P/PPPP1PP1/R1BQK2R b KQkq - 0 6",
+          "side": "black",
+          "san": "Nxe5",
+          "uci": "c6e5",
+          "text": "Black takes the knight instead. This is better for Black, but still bad."
+        },
+        {
+          "fen": "r2qkbnr/ppp2ppp/3p4/4n2b/2B1P3/2N4P/PPPP1PP1/R1BQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "Qxh5",
+          "uci": "d1h5",
+          "text": "Take the bishop. You have won back the knight and you are a pawn up."
+        },
+        {
+          "fen": "r2qkbnr/ppp2ppp/3p4/4n2Q/2B1P3/2N4P/PPPP1PP1/R1B1K2R b KQkq - 0 7",
+          "side": "black",
+          "san": "Nxc4",
+          "uci": "e5c4",
+          "text": "Black takes your bishop."
+        },
+        {
+          "fen": "r2qkbnr/ppp2ppp/3p4/7Q/2n1P3/2N4P/PPPP1PP1/R1B1K2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Qb5+",
+          "uci": "h5b5",
+          "text": "Check, and the queen also attacks the knight on c4. That is a fork: one piece attacks two.",
+          "squares": [
+            {
+              "square": "e8",
+              "kind": "key"
+            },
+            {
+              "square": "c4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/ppp2ppp/3p4/1Q6/2n1P3/2N4P/PPPP1PP1/R1B1K2R b KQkq - 1 8",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "Black blocks."
+        },
+        {
+          "fen": "r2qkbnr/pp3ppp/2pp4/1Q6/2n1P3/2N4P/PPPP1PP1/R1B1K2R w KQkq - 0 9",
+          "side": "white",
+          "san": "Qxc4",
+          "uci": "b5c4",
+          "text": "Take the knight back. You are a clean pawn up with a good position."
+        }
+      ],
+      "minEndEval": 150
+    }
+  ],
+  "takeaways": [
+    "Count defenders before you take a pawn.",
+    "Bxf7+ for one pawn usually loses a piece.",
+    "A pin on the queen is not always real: look for Legal's mate."
+  ],
+  "recall": [
+    "greed",
+    "legal-mate",
+    "legal-defended"
+  ],
+  "openingTags": [
+    "Italian_Game"
+  ]
+}

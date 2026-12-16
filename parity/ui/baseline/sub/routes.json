@@ -1,0 +1,356 @@
+{
+ "scenario": "routes",
+ "base": "http://127.0.0.1:3481/sub",
+ "tag": "sub",
+ "data": {
+  "results": {
+   "/": {
+    "status": 200,
+    "title": "Home · Chess.daro",
+    "h1": "Today",
+    "mainLinks": [
+     "/sub",
+     "/sub/play",
+     "/sub/puzzles",
+     "/sub/learn",
+     "/sub/analysis",
+     "/sub/explorer",
+     "/sub/games"
+    ],
+    "bodyHasText": true,
+    "consoleErrors": [],
+    "failedRequests": []
+   },
+   "/play": {
+    "status": 200,
+    "title": "Play · Chess.daro",
+    "h1": "Play",
+    "mainLinks": [
+     "/sub",
+     "/sub/play",
+     "/sub/puzzles",
+     "/sub/learn",
+     "/sub/analysis",
+     "/sub/explorer",
+     "/sub/games"
+    ],
+    "bodyHasText": true,
+    "consoleErrors": [],
+    "failedRequests": []
+   },
+   "/puzzles": {
+    "status": 200,
+    "title": "Puzzles · Chess.daro",
+    "h1": "",
+    "mainLinks": [
+     "/sub",
+     "/sub/play",
+     "/sub/puzzles",
+     "/sub/learn",
+     "/sub/analysis",
+     "/sub/explorer",
+     "/sub/games"
+    ],
+    "bodyHasText": true,
+    "consoleErrors": [],
+    "failedRequests": []
+   },
+   "/learn": {
+    "status": 200,
+    "title": "Learn · Chess.daro",
+    "h1": "Learn",
+    "mainLinks": [
+     "/sub",
+     "/sub/play",
+     "/sub/puzzles",
+     "/sub/learn",
+     "/sub/analysis",
+     "/sub/explorer",
+     "/sub/games",
+     "#group-openings",
+     "#group-principles",
+     "#group-tactics",
+     "#group-endgames"
+    ],
+    "bodyHasText": true,
+    "consoleErrors": [],
+    "failedRequests": []
+   },
+   "/analysis": {
+    "status": 200,
+    "title": "Analysis · Chess.daro",
+    "h1": "Analysis",
+    "mainLinks": [
+     "/sub",
+     "/sub/play",
+     "/sub/puzzles",
+     "/sub/learn",
+     "/sub/analysis",
+     "/sub/explorer",
+     "/sub/games"
+    ],
+    "bodyHasText": true,
+    "consoleErrors": [],
+    "failedRequests": []
+   },
+   "/explorer": {
+    "status": 200,
+    "title": "Explorer · Chess.daro",
+    "h1": "Explorer",
+    "mainLinks": [
+     "/sub",
+     "/sub/play",
+     "/sub/puzzles",
+     "/sub/learn",
+     "/sub/analysis",
+     "/sub/explorer",
+     "/sub/games"
+    ],
+    "bodyHasText": true,
+    "consoleErrors": [],
+    "failedRequests": []
+   },
+   "/games": {
+    "status": 200,
+    "title": "Games · Chess.daro",
+    "h1": "Games",
+    "mainLinks": [
+     "/sub",
+     "/sub/play",
+     "/sub/puzzles",
+     "/sub/learn",
+     "/sub/analysis",
+     "/sub/explorer",
+     "/sub/games"
+    ],
+    "bodyHasText": true,
+    "consoleErrors": [],
+    "failedRequests": []
+   },
+   "/settings": {
+    "status": 200,
+    "title": "Settings · Chess.daro",
+    "h1": "Settings",
+    "mainLinks": [
+     "/sub",
+     "/sub/play",
+     "/sub/puzzles",
+     "/sub/learn",
+     "/sub/analysis",
+     "/sub/explorer",
+     "/sub/games",
+     "#appearance",
+     "#engine",
+     "#accounts",
+     "#data",
+     "#sync",
+     "#about"
+    ],
+    "bodyHasText": true,
+    "consoleErrors": [],
+    "failedRequests": []
+   },
+   "/dev/ui": {
+    "status": 200,
+    "title": "UI kit, Chess.daro",
+    "h1": "Light",
+    "mainLinks": [
+     "/sub",
+     "/sub/play",
+     "/sub/puzzles",
+     "/sub/learn",
+     "/sub/analysis",
+     "/sub/explorer",
+     "/sub/games"
+    ],
+    "bodyHasText": true,
+    "consoleErrors": [],
+    "failedRequests": []
+   },
+   "/dev/board": {
+    "status": 200,
+    "title": "Board playground · Chess.daro",
+    "h1": "Board playground",
+    "mainLinks": [
+     "/sub",
+     "/sub/play",
+     "/sub/puzzles",
+     "/sub/learn",
+     "/sub/analysis",
+     "/sub/explorer",
+     "/sub/games"
+    ],
+    "bodyHasText": true,
+    "consoleErrors": [],
+    "failedRequests": []
+   },
+   "/this-route-does-not-exist": {
+    "status": 404
+   }
+  },
+  "screens": {
+   "/": [
+    {
+     "file": "routes_-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "routes_-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ],
+   "/play": [
+    {
+     "file": "routes_play-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_play-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "routes_play-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_play-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ],
+   "/puzzles": [
+    {
+     "file": "routes_puzzles-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_puzzles-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "routes_puzzles-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_puzzles-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ],
+   "/learn": [
+    {
+     "file": "routes_learn-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_learn-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "routes_learn-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_learn-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ],
+   "/analysis": [
+    {
+     "file": "routes_analysis-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_analysis-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "routes_analysis-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_analysis-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ],
+   "/explorer": [
+    {
+     "file": "routes_explorer-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_explorer-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "routes_explorer-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_explorer-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ],
+   "/games": [
+    {
+     "file": "routes_games-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_games-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "routes_games-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_games-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ],
+   "/settings": [
+    {
+     "file": "routes_settings-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_settings-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "routes_settings-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_settings-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ],
+   "/dev/ui": [
+    {
+     "file": "routes_dev_ui-390-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_dev_ui-390-dark.png",
+     "appliedMode": "dark"
+    },
+    {
+     "file": "routes_dev_ui-1440-light.png",
+     "appliedMode": "light"
+    },
+    {
+     "file": "routes_dev_ui-1440-dark.png",
+     "appliedMode": "dark"
+    }
+   ]
+  }
+ }
+}

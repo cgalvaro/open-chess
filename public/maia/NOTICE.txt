@@ -1,0 +1,30 @@
+Maia-2 model files in this folder
+
+maia2-rapid.onnx
+  The Maia-2 rapid human move prediction network by the University of
+  Toronto Computational Social Science Lab (CSSLab), as an ONNX file.
+  Model code and weights: https://github.com/CSSLab/maia2
+  (checked at commit f2a55e6d616907c092aad73cde7db9fbcb863515).
+  Licensed under the MIT License, weights included: the CSSLab/maia2
+  README says the Maia-2 code and the released weights (rapid_model.pt,
+  blitz_model.pt) are covered by the MIT License and may be shipped as a
+  converted copy, for example ONNX, if the copyright notice and licence
+  text are kept. The notice and licence text are in LICENSE-maia2.txt.
+  Copyright (c) 2024 CSSLab.
+  Size 93,246,338 bytes, SHA-256
+  027ddb8c1a8b7235b6e51827cffe325f9cb95fd4523dce65a131547c034ccfc9.
+  This ONNX conversion of the rapid weights was downloaded unchanged from
+  https://raw.githubusercontent.com/CSSLab/maia-platform-frontend/e23a50e/public/maia2/maia_rapid.onnx
+  (CSSLab's own hosting of the model). Only the model file was taken from
+  there; no code from that repository is used.
+  Paper: Tang et al., "Maia-2: A Unified Model for Human-AI Alignment in
+  Chess", NeurIPS 2024, https://arxiv.org/abs/2409.20553
+
+ort/
+  ONNX Runtime Web WebAssembly runtime, copied from the onnxruntime-web
+  npm package by scripts/copy-ort.mjs. Copyright Microsoft Corporation,
+  MIT License, https://github.com/microsoft/onnxruntime
+
+The move vocabulary, board encoding and Elo buckets the model expects are
+computed by src/lib/bots/maia/encoding.ts, written from the MIT CSSLab/maia2
+Python code (maia2/utils.py, maia2/inference.py).

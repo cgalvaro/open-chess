@@ -1,0 +1,211 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "caro-kann.classical-plan",
+  "courseId": "caro-kann",
+  "title": "The Classical plan against h4",
+  "goal": "Learn the main line of the Classical, where White pushes the h-pawn to chase your bishop. You will make room with ...h6, trade bishops, finish development, and know the plan for the middlegame.",
+  "side": "black",
+  "startFen": "rn1qkbnr/pp2pppp/2p3b1/8/3P4/6N1/PPP2PPP/R1BQKBNR w KQkq - 3 6",
+  "lines": [
+    {
+      "id": "main",
+      "title": "h6, Bh7 and a calm setup",
+      "steps": [
+        {
+          "fen": "rn1qkbnr/pp2pppp/2p3b1/8/3P4/6N1/PPP2PPP/R1BQKBNR w KQkq - 3 6",
+          "side": "white",
+          "san": "h4",
+          "uci": "h2h4",
+          "text": "White threatens h5 to chase your bishop.",
+          "squares": [
+            {
+              "square": "h5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6",
+          "side": "black",
+          "san": "h6",
+          "uci": "h7h6",
+          "text": "Make room. Now if h5 comes, the bishop can go back to h7.",
+          "squares": [
+            {
+              "square": "h7",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "e6",
+              "uci": "e7e6",
+              "why": "After h5 the bishop must move, and h7 is blocked by your own pawn. It goes to f5, the knight takes it, and your pawns are ruined.",
+              "refutation": [
+                {
+                  "san": "h5",
+                  "uci": "h4h5"
+                },
+                {
+                  "san": "Bf5",
+                  "uci": "g6f5"
+                },
+                {
+                  "san": "Nxf5",
+                  "uci": "g3f5"
+                },
+                {
+                  "san": "exf5",
+                  "uci": "e6f5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rn1qkbnr/pp2ppp1/2p3bp/8/3P3P/6N1/PPP2PP1/R1BQKBNR w KQkq - 0 7",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rn1qkbnr/pp2ppp1/2p3bp/8/3P3P/5NN1/PPP2PP1/R1BQKB1R b KQkq - 1 7",
+          "side": "black",
+          "san": "Nd7",
+          "uci": "b8d7",
+          "text": "Develop. The knight stops Ne5 and supports Ngf6.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/pp1nppp1/2p3bp/8/3P3P/5NN1/PPP2PP1/R1BQKB1R w KQkq - 2 8",
+          "side": "white",
+          "san": "h5",
+          "uci": "h4h5",
+          "text": "White chases the bishop."
+        },
+        {
+          "fen": "r2qkbnr/pp1nppp1/2p3bp/7P/3P4/5NN1/PPP2PP1/R1BQKB1R b KQkq - 0 8",
+          "side": "black",
+          "san": "Bh7",
+          "uci": "g6h7",
+          "text": "Step back to h7. The bishop is safe there and still watches the diagonal.",
+          "mistakes": [
+            {
+              "san": "Bf5",
+              "uci": "g6f5",
+              "why": "Nothing guards f5. The g3 knight takes the bishop for free.",
+              "refutation": [
+                {
+                  "san": "Nxf5",
+                  "uci": "g3f5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/pp1npppb/2p4p/7P/3P4/5NN1/PPP2PP1/R1BQKB1R w KQkq - 1 9",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "White offers a bishop trade."
+        },
+        {
+          "fen": "r2qkbnr/pp1npppb/2p4p/7P/3P4/3B1NN1/PPP2PP1/R1BQK2R b KQkq - 2 9",
+          "side": "black",
+          "san": "Bxd3",
+          "uci": "h7d3",
+          "text": "Trade. White's queen takes back, and your position gets easier."
+        },
+        {
+          "fen": "r2qkbnr/pp1nppp1/2p4p/7P/3P4/3b1NN1/PPP2PP1/R1BQK2R w KQkq - 0 10",
+          "side": "white",
+          "san": "Qxd3",
+          "uci": "d1d3",
+          "text": "White takes back."
+        },
+        {
+          "fen": "r2qkbnr/pp1nppp1/2p4p/7P/3P4/3Q1NN1/PPP2PP1/R1B1K2R b KQkq - 0 10",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "Open the f8 bishop and support the centre.",
+          "alternatives": [
+            {
+              "san": "Ngf6",
+              "uci": "g8f6",
+              "note": "10...Ngf6 is just as good."
+            }
+          ]
+        },
+        {
+          "fen": "r2qkbnr/pp1n1pp1/2p1p2p/7P/3P4/3Q1NN1/PPP2PP1/R1B1K2R w KQkq - 0 11",
+          "side": "white",
+          "san": "Bd2",
+          "uci": "c1d2",
+          "text": "White develops and prepares to castle long."
+        },
+        {
+          "fen": "r2qkbnr/pp1n1pp1/2p1p2p/7P/3P4/3Q1NN1/PPPB1PP1/R3K2R b KQkq - 1 11",
+          "side": "black",
+          "san": "Ngf6",
+          "uci": "g8f6",
+          "text": "Develop the last knight."
+        },
+        {
+          "fen": "r2qkb1r/pp1n1pp1/2p1pn1p/7P/3P4/3Q1NN1/PPPB1PP1/R3K2R w KQkq - 2 12",
+          "side": "white",
+          "san": "O-O-O",
+          "uci": "e1c1",
+          "text": "White castles on the queen's side."
+        },
+        {
+          "fen": "r2qkb1r/pp1n1pp1/2p1pn1p/7P/3P4/3Q1NN1/PPPB1PP1/2KR3R b kq - 3 12",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Develop and get ready to castle."
+        },
+        {
+          "fen": "r2qk2r/pp1nbpp1/2p1pn1p/7P/3P4/3Q1NN1/PPPB1PP1/2KR3R w kq - 4 13",
+          "side": "white",
+          "san": "Kb1",
+          "uci": "c1b1",
+          "text": "White tucks the king away."
+        },
+        {
+          "fen": "r2qk2r/pp1nbpp1/2p1pn1p/7P/3P4/3Q1NN1/PPPB1PP1/1K1R3R b kq - 5 13",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. The game is equal. Plan: c5 to open lines toward White's king, then Qb6 or Qa5.",
+          "arrows": [
+            {
+              "from": "c6",
+              "to": "c5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against h4, play ...h6 so the bishop can use h7.",
+    "Trade the light bishops on d3 and finish development.",
+    "When White castles long, play ...c5 to open lines."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Caro-Kann_Defense",
+    "Caro-Kann_Defense_Classical_Variation"
+  ]
+}

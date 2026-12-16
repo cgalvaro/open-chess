@@ -1,0 +1,570 @@
+{
+  "format": "chess.daro-lesson-catalogue",
+  "schemaVersion": 1,
+  "courses": [
+    {
+      "id": "opening-principles",
+      "title": "Opening principles",
+      "summary": "Six short rules for the first ten moves, each with a concrete example of how to punish the player who breaks it.",
+      "group": "principles",
+      "level": "beginner",
+      "order": 1,
+      "lessons": [
+        {
+          "id": "opening-principles.centre",
+          "title": "Take the centre",
+          "file": "opening-principles/centre.json"
+        },
+        {
+          "id": "opening-principles.develop",
+          "title": "Develop knights and bishops",
+          "file": "opening-principles/develop.json"
+        },
+        {
+          "id": "opening-principles.castle",
+          "title": "Castle early",
+          "file": "opening-principles/castle.json"
+        },
+        {
+          "id": "opening-principles.same-piece",
+          "title": "Do not move the same piece twice",
+          "file": "opening-principles/same-piece.json"
+        },
+        {
+          "id": "opening-principles.queen-early",
+          "title": "Do not bring the queen out early",
+          "file": "opening-principles/queen-early.json"
+        },
+        {
+          "id": "opening-principles.connect-rooks",
+          "title": "Connect the rooks",
+          "file": "opening-principles/connect-rooks.json"
+        }
+      ]
+    },
+    {
+      "id": "italian-game",
+      "title": "Italian Game",
+      "summary": "A classic opening for White after 1.e4 e5: the bishop on c4 aims at f7. Quiet plans, the d4 break, the Two Knights and the Fried Liver.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 1,
+      "openingTags": [
+        "Italian_Game"
+      ],
+      "lessons": [
+        {
+          "id": "italian-game.pianissimo",
+          "title": "The quiet Italian: c3 and d3",
+          "file": "italian-game/pianissimo.json"
+        },
+        {
+          "id": "italian-game.centre-break",
+          "title": "The c3 and d4 break",
+          "file": "italian-game/centre-break.json"
+        },
+        {
+          "id": "italian-game.two-knights",
+          "title": "Against the Two Knights",
+          "file": "italian-game/two-knights.json"
+        },
+        {
+          "id": "italian-game.fried-liver",
+          "title": "The Fried Liver attack",
+          "file": "italian-game/fried-liver.json"
+        },
+        {
+          "id": "italian-game.fried-liver-defence",
+          "title": "Defending against Ng5",
+          "file": "italian-game/fried-liver-defence.json"
+        },
+        {
+          "id": "italian-game.mistakes",
+          "title": "Typical beginner mistakes",
+          "file": "italian-game/mistakes.json"
+        }
+      ]
+    },
+    {
+      "id": "ruy-lopez",
+      "title": "Ruy Lopez",
+      "summary": "The Spanish opening for White after 1.e4 e5: the bishop on b5 puts pressure on e5. Main line, Exchange, Berlin and the traps to avoid.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 2,
+      "openingTags": [
+        "Ruy_Lopez"
+      ],
+      "lessons": [
+        {
+          "id": "ruy-lopez.idea",
+          "title": "The Spanish bishop: pressure on e5",
+          "file": "ruy-lopez/idea.json"
+        },
+        {
+          "id": "ruy-lopez.plan",
+          "title": "The main line plan: d4, d5 and Nf1-g3",
+          "file": "ruy-lopez/plan.json"
+        },
+        {
+          "id": "ruy-lopez.exchange",
+          "title": "The Exchange Variation: a simple choice",
+          "file": "ruy-lopez/exchange.json"
+        },
+        {
+          "id": "ruy-lopez.berlin",
+          "title": "Against the Berlin: 3...Nf6",
+          "file": "ruy-lopez/berlin.json"
+        },
+        {
+          "id": "ruy-lopez.traps",
+          "title": "Traps to avoid as White",
+          "file": "ruy-lopez/traps.json"
+        }
+      ]
+    },
+    {
+      "id": "queens-gambit",
+      "title": "Queen's Gambit",
+      "summary": "A classic opening for White after 1.d4 d5: the c-pawn attacks d5. Declined, Accepted, the Slav, the minority attack and two famous traps.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 3,
+      "openingTags": [
+        "Queens_Gambit_Declined",
+        "Queens_Gambit_Accepted",
+        "Slav_Defense"
+      ],
+      "lessons": [
+        {
+          "id": "queens-gambit.idea",
+          "title": "Why 2.c4: attack the d5 pawn",
+          "file": "queens-gambit/idea.json"
+        },
+        {
+          "id": "queens-gambit.declined",
+          "title": "Declined: the minority attack",
+          "file": "queens-gambit/declined.json"
+        },
+        {
+          "id": "queens-gambit.accepted",
+          "title": "Accepted: win the pawn back",
+          "file": "queens-gambit/accepted.json"
+        },
+        {
+          "id": "queens-gambit.slav",
+          "title": "The Slav in brief",
+          "file": "queens-gambit/slav.json"
+        },
+        {
+          "id": "queens-gambit.traps",
+          "title": "Two classic traps",
+          "file": "queens-gambit/traps.json"
+        }
+      ]
+    },
+    {
+      "id": "london-system",
+      "title": "London System",
+      "summary": "A solid setup for White with d4 and an early Bf4 that works against almost anything. The setup, the Ne5 attack, ...c5 and ...Qb6, and the King's Indian.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 4,
+      "openingTags": [
+        "Queens_Pawn_Game_London_System",
+        "Indian_Defense_London_System"
+      ],
+      "lessons": [
+        {
+          "id": "london-system.setup",
+          "title": "The London setup and move order",
+          "file": "london-system/setup.json"
+        },
+        {
+          "id": "london-system.attack",
+          "title": "The plan: Ne5, f4 and the kingside",
+          "file": "london-system/attack.json"
+        },
+        {
+          "id": "london-system.c5-qb6",
+          "title": "Against ...c5 and ...Qb6",
+          "file": "london-system/c5-qb6.json"
+        },
+        {
+          "id": "london-system.kings-indian",
+          "title": "Against the King's Indian setup",
+          "file": "london-system/kings-indian.json"
+        }
+      ]
+    },
+    {
+      "id": "scotch-game",
+      "title": "Scotch Game and the open centre",
+      "summary": "White opens the centre at once with 3.d4. The main recaptures, Black's usual replies, tactics on e5 and f2, and why open positions reward fast development.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 5,
+      "openingTags": [
+        "Scotch_Game"
+      ],
+      "lessons": [
+        {
+          "id": "scotch-game.idea",
+          "title": "3.d4: open the centre",
+          "file": "scotch-game/idea.json"
+        },
+        {
+          "id": "scotch-game.replies",
+          "title": "Against 4...Bc5 and 4...Nxd4",
+          "file": "scotch-game/replies.json"
+        },
+        {
+          "id": "scotch-game.tactics",
+          "title": "Typical tactics on e5 and f2",
+          "file": "scotch-game/tactics.json"
+        },
+        {
+          "id": "scotch-game.development",
+          "title": "Why open positions reward development",
+          "file": "scotch-game/development.json"
+        }
+      ]
+    },
+    {
+      "id": "black-e5",
+      "title": "Playing against 1.e4 with 1...e5",
+      "summary": "A simple, sound repertoire for Black: 1...e5 and 2...Nc6 against the Italian, the Ruy Lopez and the Scotch, early queen raids and the Fried Liver.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 6,
+      "openingTags": [
+        "Italian_Game",
+        "Ruy_Lopez",
+        "Scotch_Game",
+        "Kings_Pawn_Game"
+      ],
+      "lessons": [
+        {
+          "id": "black-e5.italian",
+          "title": "Against the Italian: 3...Bc5",
+          "file": "black-e5/italian.json"
+        },
+        {
+          "id": "black-e5.ruy-lopez",
+          "title": "Against the Ruy Lopez: 3...a6",
+          "file": "black-e5/ruy-lopez.json"
+        },
+        {
+          "id": "black-e5.scotch",
+          "title": "Against the Scotch: 4...Nf6",
+          "file": "black-e5/scotch.json"
+        },
+        {
+          "id": "black-e5.queen-raids",
+          "title": "Scholar's mate and early queen raids",
+          "file": "black-e5/queen-raids.json"
+        },
+        {
+          "id": "black-e5.fried-liver",
+          "title": "The Fried Liver defence done right",
+          "file": "black-e5/fried-liver.json"
+        }
+      ]
+    },
+    {
+      "id": "sicilian-defence",
+      "title": "Sicilian Defence basics",
+      "summary": "A fighting answer to 1.e4 for Black. One simple Open Sicilian setup, the Alapin, early queen and bishop tricks, and the Smith-Morra Gambit.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 7,
+      "openingTags": [
+        "Sicilian_Defense"
+      ],
+      "lessons": [
+        {
+          "id": "sicilian-defence.idea",
+          "title": "Why 1...c5 and the Open Sicilian",
+          "file": "sicilian-defence/idea.json"
+        },
+        {
+          "id": "sicilian-defence.alapin",
+          "title": "Against the Alapin: 2.c3",
+          "file": "sicilian-defence/alapin.json"
+        },
+        {
+          "id": "sicilian-defence.early-tricks",
+          "title": "Early Bc4, Qh5 and Qxd4",
+          "file": "sicilian-defence/early-tricks.json"
+        },
+        {
+          "id": "sicilian-defence.smith-morra",
+          "title": "The Smith-Morra Gambit accepted",
+          "file": "sicilian-defence/smith-morra.json"
+        },
+        {
+          "id": "sicilian-defence.plan",
+          "title": "The plan: ...a5, ...Nb4 and the ...d5 break",
+          "file": "sicilian-defence/plan.json"
+        }
+      ]
+    },
+    {
+      "id": "french-defence",
+      "title": "French Defence",
+      "summary": "A solid answer to 1.e4 with 1...e6 and 2...d5. The pawn chain, the Advance from both sides, the Exchange, the Rubinstein and the bad bishop.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 8,
+      "openingTags": [
+        "French_Defense"
+      ],
+      "lessons": [
+        {
+          "id": "french-defence.idea",
+          "title": "The pawn chain: attack its base",
+          "file": "french-defence/idea.json"
+        },
+        {
+          "id": "french-defence.advance-white",
+          "title": "Meeting the French with the Advance",
+          "file": "french-defence/advance-white.json"
+        },
+        {
+          "id": "french-defence.exchange",
+          "title": "The Exchange Variation: 3.exd5",
+          "file": "french-defence/exchange.json"
+        },
+        {
+          "id": "french-defence.rubinstein",
+          "title": "Against 3.Nc3 or 3.Nd2: the Rubinstein",
+          "file": "french-defence/rubinstein.json"
+        },
+        {
+          "id": "french-defence.bad-bishop",
+          "title": "The bad bishop and how to trade it",
+          "file": "french-defence/bad-bishop.json"
+        }
+      ]
+    },
+    {
+      "id": "caro-kann",
+      "title": "Caro-Kann Defence",
+      "summary": "A solid answer to 1.e4 with 1...c6 and 2...d5. Your light bishop gets out before ...e6. The Classical, the Advance, the Exchange and Panov, and typical traps.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 9,
+      "openingTags": [
+        "Caro-Kann_Defense"
+      ],
+      "lessons": [
+        {
+          "id": "caro-kann.idea",
+          "title": "Why 1...c6 and the Classical with ...Bf5",
+          "file": "caro-kann/idea.json"
+        },
+        {
+          "id": "caro-kann.advance",
+          "title": "The Advance: 3.e5",
+          "file": "caro-kann/advance.json"
+        },
+        {
+          "id": "caro-kann.exchange",
+          "title": "The Exchange and the Panov in brief",
+          "file": "caro-kann/exchange.json"
+        },
+        {
+          "id": "caro-kann.traps",
+          "title": "Typical traps",
+          "file": "caro-kann/traps.json"
+        },
+        {
+          "id": "caro-kann.classical-plan",
+          "title": "The Classical plan against h4",
+          "file": "caro-kann/classical-plan.json"
+        }
+      ]
+    },
+    {
+      "id": "kings-indian",
+      "title": "King's Indian setup",
+      "summary": "A fighting setup for Black against 1.d4: fianchetto the bishop, castle, strike with ...e5, then attack on the kingside. Also what to do against the London and an early e5.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 10,
+      "openingTags": [
+        "Kings_Indian_Defense"
+      ],
+      "lessons": [
+        {
+          "id": "kings-indian.setup",
+          "title": "The fianchetto setup and ...e5",
+          "file": "kings-indian/setup.json"
+        },
+        {
+          "id": "kings-indian.attack",
+          "title": "The plan: ...f5, ...f4 and ...g5",
+          "file": "kings-indian/attack.json"
+        },
+        {
+          "id": "kings-indian.london",
+          "title": "Against the London System",
+          "file": "kings-indian/london.json"
+        },
+        {
+          "id": "kings-indian.early-e5",
+          "title": "When White pushes e5 too early",
+          "file": "kings-indian/early-e5.json"
+        }
+      ]
+    },
+    {
+      "id": "qgd-black",
+      "title": "Queen's Gambit Declined for Black",
+      "summary": "A solid answer to 1.d4 and 2.c4: hold d5 with ...e6, develop, castle, then free your game with ...e5 or ...c5. Also the minority attack and a plan against the London.",
+      "group": "openings",
+      "level": "beginner",
+      "order": 11,
+      "openingTags": [
+        "Queens_Gambit_Declined"
+      ],
+      "lessons": [
+        {
+          "id": "qgd-black.setup",
+          "title": "The solid setup and the Elephant trap",
+          "file": "qgd-black/setup.json"
+        },
+        {
+          "id": "qgd-black.e5-break",
+          "title": "Free your game with ...e5",
+          "file": "qgd-black/e5-break.json"
+        },
+        {
+          "id": "qgd-black.c5-break",
+          "title": "Free your game with ...c5",
+          "file": "qgd-black/c5-break.json"
+        },
+        {
+          "id": "qgd-black.london",
+          "title": "Against the London System",
+          "file": "qgd-black/london.json"
+        },
+        {
+          "id": "qgd-black.minority",
+          "title": "The Exchange and the minority attack",
+          "file": "qgd-black/minority.json"
+        }
+      ]
+    },
+    {
+      "id": "endgame-basics",
+      "title": "Basic checkmates and endgames",
+      "summary": "The endgames every player must know: mate with queen, rook or two rooks, the back-rank mate, the square of the pawn, the opposition, and the Lucena and Philidor positions.",
+      "group": "endgames",
+      "level": "beginner",
+      "order": 1,
+      "lessons": [
+        {
+          "id": "endgame-basics.queen-mate",
+          "title": "King and queen against king",
+          "file": "endgame-basics/queen-mate.json"
+        },
+        {
+          "id": "endgame-basics.rook-mate",
+          "title": "King and rook against king",
+          "file": "endgame-basics/rook-mate.json"
+        },
+        {
+          "id": "endgame-basics.two-rooks",
+          "title": "The two-rook ladder mate",
+          "file": "endgame-basics/two-rooks.json"
+        },
+        {
+          "id": "endgame-basics.back-rank",
+          "title": "The back-rank mate",
+          "file": "endgame-basics/back-rank.json"
+        },
+        {
+          "id": "endgame-basics.square",
+          "title": "The square of the pawn",
+          "file": "endgame-basics/square.json"
+        },
+        {
+          "id": "endgame-basics.opposition",
+          "title": "King and pawn: the opposition",
+          "file": "endgame-basics/opposition.json"
+        },
+        {
+          "id": "endgame-basics.lucena",
+          "title": "The Lucena position: build a bridge",
+          "file": "endgame-basics/lucena.json"
+        },
+        {
+          "id": "endgame-basics.philidor",
+          "title": "The Philidor position: how to draw",
+          "file": "endgame-basics/philidor.json"
+        }
+      ]
+    },
+    {
+      "id": "tactics-basics",
+      "title": "Tactics fundamentals and simple plans",
+      "summary": "The tactics that win most games at club level: hanging pieces, forks, pins, skewers, discovered attacks, removing the defender and the back rank. Then four simple plans.",
+      "group": "tactics",
+      "level": "beginner",
+      "order": 1,
+      "lessons": [
+        {
+          "id": "tactics-basics.hanging",
+          "title": "Hanging pieces: count attackers and defenders",
+          "file": "tactics-basics/hanging.json"
+        },
+        {
+          "id": "tactics-basics.forks",
+          "title": "Forks: one piece attacks two",
+          "file": "tactics-basics/forks.json"
+        },
+        {
+          "id": "tactics-basics.pins-skewers",
+          "title": "Pins and skewers",
+          "file": "tactics-basics/pins-skewers.json"
+        },
+        {
+          "id": "tactics-basics.discovered",
+          "title": "Discovered attacks",
+          "file": "tactics-basics/discovered.json"
+        },
+        {
+          "id": "tactics-basics.remove-defender",
+          "title": "Remove the defender",
+          "file": "tactics-basics/remove-defender.json"
+        },
+        {
+          "id": "tactics-basics.back-rank",
+          "title": "Back-rank tactics",
+          "file": "tactics-basics/back-rank.json"
+        },
+        {
+          "id": "tactics-basics.open-files",
+          "title": "Plan: rooks on open files",
+          "file": "tactics-basics/open-files.json"
+        },
+        {
+          "id": "tactics-basics.outposts",
+          "title": "Plan: knights on outposts",
+          "file": "tactics-basics/outposts.json"
+        },
+        {
+          "id": "tactics-basics.trade-ahead",
+          "title": "Plan: trade pieces when ahead",
+          "file": "tactics-basics/trade-ahead.json"
+        },
+        {
+          "id": "tactics-basics.worst-piece",
+          "title": "Plan: improve your worst piece",
+          "file": "tactics-basics/worst-piece.json"
+        }
+      ]
+    }
+  ]
+}

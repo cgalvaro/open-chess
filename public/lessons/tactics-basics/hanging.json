@@ -1,0 +1,110 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-basics.hanging",
+  "courseId": "tactics-basics",
+  "title": "Hanging pieces: count attackers and defenders",
+  "goal": "Learn to spot a hanging piece, one that nothing defends, and to count attackers and defenders before you take. If you attack a piece more times than it is defended, you can win it.",
+  "side": "white",
+  "startFen": "6k1/5ppp/8/4n3/8/8/1B3PPP/6K1 w - - 0 1",
+  "lines": [
+    {
+      "id": "free",
+      "title": "Take the free piece",
+      "steps": [
+        {
+          "fen": "6k1/5ppp/8/4n3/8/8/1B3PPP/6K1 w - - 0 1",
+          "side": "white",
+          "san": "Bxe5",
+          "uci": "b2e5",
+          "text": "The knight on e5 has no defender: it hangs. Before every move, ask: what did my opponent leave unprotected?",
+          "arrows": [
+            {
+              "from": "b2",
+              "to": "e5",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "title": "Two attackers, one defender",
+      "startFen": "6k1/5ppp/2n5/4p3/2N5/5N2/5PPP/6K1 w - - 0 1",
+      "steps": [
+        {
+          "fen": "6k1/5ppp/2n5/4p3/2N5/5N2/5PPP/6K1 w - - 0 1",
+          "side": "white",
+          "san": "Nfxe5",
+          "uci": "f3e5",
+          "text": "Count. Two knights attack e5, and only the c6 knight defends it. Two against one: the pawn falls.",
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "e5"
+            },
+            {
+              "from": "c4",
+              "to": "e5"
+            },
+            {
+              "from": "c6",
+              "to": "e5",
+              "kind": "bad"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Ncxe5",
+              "uci": "c4e5",
+              "note": "Taking with the other knight wins the pawn too."
+            }
+          ]
+        },
+        {
+          "fen": "6k1/5ppp/2n5/4N3/2N5/8/5PPP/6K1 b - - 0 1",
+          "side": "black",
+          "san": "Nb4",
+          "uci": "c6b4",
+          "text": "Black does not take back: after Nxe5 Nxe5 the knights are traded and Black is still a pawn down."
+        },
+        {
+          "fen": "6k1/5ppp/8/4N3/1nN5/8/5PPP/6K1 w - - 1 2",
+          "side": "white",
+          "san": "Kf1",
+          "uci": "g1f1",
+          "text": "You are a pawn up. Bring the king toward the centre and keep your knights guarding each other.",
+          "alternatives": [
+            {
+              "san": "Nf3",
+              "uci": "e5f3",
+              "note": "Nf3, regrouping the knight, is also good."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A hanging piece has no defender: take it.",
+    "Count attackers and defenders before you capture.",
+    "More attackers than defenders usually wins the target."
+  ],
+  "recall": [
+    "free",
+    "count"
+  ]
+}

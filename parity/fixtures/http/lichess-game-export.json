@@ -1,0 +1,19 @@
+{
+ "clock": {"increment":3,"initial":300,"totalTime":420},
+ "createdAt": 1796900400000,
+ "id": "parityg01",
+ "lastMoveAt": 1796900880000,
+ "moves": "e4 e5 Qh5 Nc6 Bc4 Nf6 Qxf7#",
+ "opening": {"eco":"C20","name":"King's Pawn Game","ply":2},
+ "perf": "blitz",
+ "pgn": "[Event \"Rated Blitz game\"]\n[Site \"https://lichess.org/parityg01\"]\n[Date \"2026.12.11\"]\n[White \"Casey_Rook\"]\n[Black \"Lila_Fianchetto\"]\n[Result \"1-0\"]\n[WhiteElo \"1500\"]\n[BlackElo \"1480\"]\n[TimeControl \"300+3\"]\n[Termination \"Normal\"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0",
+ "players": {
+  "black": {"rating":1480,"ratingDiff":-6,"user":{"id":"lila_fianchetto","name":"Lila_Fianchetto"}},
+  "white": {"rating":1500,"ratingDiff":6,"user":{"id":"casey_rook","name":"Casey_Rook"}}
+ },
+ "rated": true,
+ "speed": "blitz",
+ "status": "mate",
+ "variant": "standard",
+ "winner": "white"
+}

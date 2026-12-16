@@ -1,0 +1,228 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "london-system.setup",
+  "courseId": "london-system",
+  "title": "The London setup and move order",
+  "goal": "Learn the London System setup: d4, Bf4 before e3, then Nf3, Bd3, c3 and Nbd2. You will know why the moves come in this order and what to do when Black offers to trade bishops.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Bf4 first, then the pawn triangle",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "Start with the queen's pawn. The queen defends it."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Bf4",
+          "uci": "c1f4",
+          "text": "This is the London System. Bring the bishop out first: once you play e3, the pawn would shut it in.",
+          "arrows": [
+            {
+              "from": "c1",
+              "to": "f4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e3",
+              "kind": "hint"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nf3",
+              "uci": "g1f3",
+              "note": "Nf3 first is also fine; Bf4 comes next."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops."
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+          "side": "white",
+          "san": "e3",
+          "uci": "e2e3",
+          "text": "Now e3. The pawn supports d4 and opens the way for the bishop on f1.",
+          "arrows": [
+            {
+              "from": "f1",
+              "to": "d3"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "Black opens the way for the bishop on f8."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop the knight. It guards d4 and can jump to e5 later.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 1 4",
+          "side": "black",
+          "san": "Bd6",
+          "uci": "f8d6",
+          "text": "Black offers to trade the dark-squared bishops."
+        },
+        {
+          "fen": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 2 5",
+          "side": "white",
+          "san": "Bg3",
+          "uci": "f4g3",
+          "text": "Keep your bishop. If Black takes on g3, take back with the h-pawn: the h-file opens for your rook.",
+          "arrows": [
+            {
+              "from": "f4",
+              "to": "g3"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nbd2",
+              "uci": "b1d2",
+              "note": "Nbd2 is also good: after Bxf4 exf4 you control e5."
+            },
+            {
+              "san": "Bd3",
+              "uci": "f1d3",
+              "note": "Bd3 is also good."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P4/4PNB1/PPP2PPP/RN1QKB1R b KQkq - 3 5",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles."
+        },
+        {
+          "fen": "rnbq1rk1/ppp2ppp/3bpn2/3p4/3P4/4PNB1/PPP2PPP/RN1QKB1R w KQ - 4 6",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "Develop the bishop. It aims at h7, next to the black king.",
+          "squares": [
+            {
+              "square": "h7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/ppp2ppp/3bpn2/3p4/3P4/3BPNB1/PPP2PPP/RN1QK2R b KQ - 5 6",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Black attacks your pawn on d4."
+        },
+        {
+          "fen": "rnbq1rk1/pp3ppp/3bpn2/2pp4/3P4/3BPNB1/PPP2PPP/RN1QK2R w KQ - 0 7",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Support d4 with c3. Your pawns on c3, d4 and e3 form a solid triangle.",
+          "squares": [
+            {
+              "square": "c3",
+              "kind": "good"
+            },
+            {
+              "square": "d4",
+              "kind": "good"
+            },
+            {
+              "square": "e3",
+              "kind": "good"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "dxc5",
+              "uci": "d4c5",
+              "note": "Taking on c5 is also fine."
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/pp3ppp/3bpn2/2pp4/3P4/2PBPNB1/PP3PPP/RN1QK2R b KQ - 0 7",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black adds pressure on d4."
+        },
+        {
+          "fen": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP3PPP/RN1QK2R w KQ - 1 8",
+          "side": "white",
+          "san": "Nbd2",
+          "uci": "b1d2",
+          "text": "Develop to d2, because your pawn already stands on c3. The setup is done: next come Ne5 and the kingside attack.",
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "e5"
+            }
+          ],
+          "squares": [
+            {
+              "square": "f3",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Play Bf4 before e3, so the bishop is not shut in.",
+    "Pawns on c3, d4 and e3; pieces on f4, d3, f3 and d2.",
+    "If Black offers Bd6, keep your bishop with Bg3."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Queens_Pawn_Game_London_System"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+ "base": "9622d50",
+ "similarity": 0.6,
+ "files": [
+  {
+   "path": "src/sections/layout/index.tsx",
+   "sha256": "66f1489b20f8f6d31268d69b5b9c310d4e3cab64613bc951b15a7f7ee02e61dc",
+   "lines": 96,
+   "dropped": 12,
+   "byBlame": 7,
+   "bySimilar": 5,
+   "gaps": [
+    {
+     "n": 1,
+     "from": 1,
+     "to": 1,
+     "spec": "A13 §6"
+    },
+    {
+     "n": 2,
+     "from": 3,
+     "to": 3,
+     "spec": "A13 §6"
+    },
+    {
+     "n": 3,
+     "from": 10,
+     "to": 10,
+     "spec": "A13 §6"
+    },
+    {
+     "n": 4,
+     "from": 16,
+     "to": 16,
+     "spec": "A13 §6"
+    },
+    {
+     "n": 5,
+     "from": 42,
+     "to": 42,
+     "spec": "A13 §6"
+    },
+    {
+     "n": 6,
+     "from": 70,
+     "to": 70,
+     "spec": "A13 §6"
+    },
+    {
+     "n": 7,
+     "from": 73,
+     "to": 75,
+     "spec": "A13 §6"
+    },
+    {
+     "n": 8,
+     "from": 93,
+     "to": 95,
+     "spec": "A13 §6"
+    }
+   ]
+  },
+  {
+   "path": "src/pages/index.tsx",
+   "sha256": "9ddb3d34cd3881b1fe9e47c2d980fbb3ff024cf4c19ebc744f47792355ec4c37",
+   "lines": 4,
+   "dropped": 1,
+   "byBlame": 0,
+   "bySimilar": 1,
+   "gaps": [
+    {
+     "n": 1,
+     "from": 1,
+     "to": 1,
+     "spec": "A13 §6"
+    }
+   ]
+  }
+ ]
+}

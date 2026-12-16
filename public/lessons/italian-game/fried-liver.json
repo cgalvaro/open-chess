@@ -1,0 +1,280 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "italian-game.fried-liver",
+  "courseId": "italian-game",
+  "title": "The Fried Liver attack",
+  "goal": "Learn the famous trap after 4.Ng5 d5 5.exd5 Nxd5. You give a knight on f7 to drag the black king into the open, then attack it with every piece.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Sacrifice on f7",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "The Italian bishop.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "The Two Knights Defence."
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "Ng5",
+          "uci": "f3g5",
+          "text": "Attack f7 with two pieces.",
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "f7"
+            }
+          ],
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Black blocks the bishop."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "Take the pawn."
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "text": "Black takes back with the knight. It looks natural, but it lets the bishop see f7 again.",
+          "opponentMistake": {
+            "minLoss": 60
+          }
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+          "side": "white",
+          "san": "Nxf7",
+          "uci": "g5f7",
+          "text": "The Fried Liver. The knight on f7 attacks the queen and the rook at once, so the king must take it and come out into the open.",
+          "arrows": [
+            {
+              "from": "g5",
+              "to": "f7"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d8",
+              "kind": "key"
+            },
+            {
+              "square": "h8",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "d4",
+              "uci": "d2d4",
+              "note": "The quieter d4 attack is also strong."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2Npp/2n5/3np3/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 6",
+          "side": "black",
+          "san": "Kxf7",
+          "uci": "e8f7",
+          "text": "The king takes and stands in the open."
+        },
+        {
+          "fen": "r1bq1b1r/ppp2kpp/2n5/3np3/2B5/8/PPPP1PPP/RNBQK2R w KQ - 0 7",
+          "side": "white",
+          "san": "Qf3+",
+          "uci": "d1f3",
+          "text": "Check. The queen also attacks the knight on d5, together with your bishop.",
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "d5"
+            }
+          ],
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            },
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nc3",
+              "uci": "b1c3",
+              "why": "Too slow. Without a check, Black has time to defend, and you are just a piece down.",
+              "refutation": [
+                {
+                  "san": "Be6",
+                  "uci": "c8e6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1b1r/ppp2kpp/2n5/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R b KQ - 1 7",
+          "side": "black",
+          "san": "Ke6",
+          "uci": "f7e6",
+          "text": "The king must step forward to keep defending the knight on d5."
+        },
+        {
+          "fen": "r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R w KQ - 2 8",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "Attack the knight on d5 a third time. Black can hold it with Nb4, but all your pieces join the attack and the black king stays in the open.",
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "d5"
+            },
+            {
+              "from": "c4",
+              "to": "d5"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        }
+      ],
+      "minEndEval": 50
+    },
+    {
+      "id": "castle",
+      "title": "Castle and watch c2",
+      "startFen": "r1bq1b1r/ppp3pp/4k3/3np3/1nB5/2N2Q2/PPPP1PPP/R1B1K2R w KQ - 4 9",
+      "steps": [
+        {
+          "fen": "r1bq1b1r/ppp3pp/4k3/3np3/1nB5/2N2Q2/PPPP1PPP/R1B1K2R w KQ - 4 9",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle to bring the rook. You have only one pawn for the knight, but the black king stands in the open. Next Re1 and d4 open more lines.",
+          "squares": [
+            {
+              "square": "e6",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bb3",
+              "uci": "c4b3",
+              "note": "Bb3 keeps the bishop safe and is also strong."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "a3",
+              "uci": "a2a3",
+              "why": "It looks like it chases the knight, but the knight jumps to c2 with check and takes your rook.",
+              "refutation": [
+                {
+                  "san": "Nxc2+",
+                  "uci": "b4c2"
+                },
+                {
+                  "san": "Kd1",
+                  "uci": "e1d1"
+                },
+                {
+                  "san": "Nxa1",
+                  "uci": "c2a1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "After 5...Nxd5, Nxf7 drags the king out.",
+    "Keep giving checks and attacking d5 with every piece.",
+    "Watch for the Nxc2+ fork: do not let a knight land there."
+  ],
+  "recall": [
+    "main",
+    "castle"
+  ],
+  "openingTags": [
+    "Italian_Game",
+    "Italian_Game_Two_Knights_Defense"
+  ]
+}

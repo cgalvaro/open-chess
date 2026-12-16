@@ -1,0 +1,352 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "qgd-black.setup",
+  "courseId": "qgd-black",
+  "title": "The solid setup and the Elephant trap",
+  "goal": "Learn the classic Queen's Gambit Declined setup: hold d5 with ...e6, develop the knights, put the bishop on e7 and castle. You will also learn the Elephant trap, which punishes White for grabbing the d5 pawn.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Hold d5, develop, castle",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Take your share of the centre."
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "c4",
+          "uci": "c2c4",
+          "text": "The Queen's Gambit. White offers the c4 pawn to pull your d5 pawn away from the centre.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "Decline the gambit. The e6 pawn holds d5 firmly and opens the f8 bishop.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White adds pressure on d5."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop and guard d5 again.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "White pins the f6 knight to your queen: if the knight moves, the queen on d8 is hit.",
+          "squares": [
+            {
+              "square": "d8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Break the pin. Now the knight is free again and you are one move from castling.",
+          "squares": [
+            {
+              "square": "f6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+          "side": "white",
+          "san": "e3",
+          "uci": "e2e3",
+          "text": "White opens the f1 bishop."
+        },
+        {
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. Your king is safe."
+        },
+        {
+          "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 2 6",
+          "side": "black",
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "text": "Develop the last knight. It supports ...e5 or ...c5 later.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "h6",
+              "uci": "h7h6",
+              "note": "6...h6, asking the bishop, is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7",
+          "side": "white",
+          "san": "Rc1",
+          "uci": "a1c1",
+          "text": "The rook goes to the c-file, where it may open later."
+        },
+        {
+          "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/2RQKB1R b K - 4 7",
+          "side": "black",
+          "san": "c6",
+          "uci": "c7c6",
+          "text": "A solid move. It guards d5 once more and gets ready for the plan in the next lesson.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "h6",
+              "uci": "h7h6",
+              "note": "7...h6 is also good."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elephant",
+      "title": "The Elephant trap",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Take your share."
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "c4",
+          "uci": "c2c4",
+          "text": "The Queen's Gambit."
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "Decline it and hold d5.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop and guard d5."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "side": "white",
+          "san": "Bg5",
+          "uci": "c1g5",
+          "text": "White pins the knight."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "side": "black",
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "text": "Develop the knight. This sets a trap: d5 looks weak, but it is not.",
+          "alternatives": [
+            {
+              "san": "Be7",
+              "uci": "f8e7",
+              "note": "4...Be7 is the safe main move."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppn1ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+          "side": "white",
+          "san": "cxd5",
+          "uci": "c4d5",
+          "text": "White swaps pawns."
+        },
+        {
+          "fen": "r1bqkb1r/pppn1ppp/4pn2/3P2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 0 5",
+          "side": "black",
+          "san": "exd5",
+          "uci": "e6d5",
+          "text": "Take back with the pawn."
+        },
+        {
+          "fen": "r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+          "side": "white",
+          "san": "Nxd5",
+          "uci": "c3d5",
+          "text": "White grabs d5, thinking the f6 knight is pinned. It is a mistake.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+          "side": "black",
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "text": "Take anyway! You give your queen for a moment, but you get much more back.",
+          "arrows": [
+            {
+              "from": "d8",
+              "to": "d5",
+              "kind": "alternative"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppn1ppp/8/3n2B1/3P4/8/PP2PPPP/R2QKBNR w KQkq - 0 7",
+          "side": "white",
+          "san": "Bxd8",
+          "uci": "g5d8",
+          "text": "White takes your queen."
+        },
+        {
+          "fen": "r1bBkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 7",
+          "side": "black",
+          "san": "Bb4+",
+          "uci": "f8b4",
+          "text": "Check! White's only block is the queen on d2, and there it is pinned to the king.",
+          "squares": [
+            {
+              "square": "e1",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP2PPPP/R2QKBNR w KQkq - 1 8",
+          "side": "white",
+          "san": "Qd2",
+          "uci": "d1d2",
+          "text": "White must block with the queen."
+        },
+        {
+          "fen": "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP1QPPPP/R3KBNR b KQkq - 2 8",
+          "side": "black",
+          "san": "Bxd2+",
+          "uci": "b4d2",
+          "text": "Take the queen. Queens are now off the board.",
+          "alternatives": [
+            {
+              "san": "Kxd8",
+              "uci": "e8d8",
+              "note": "Taking the bishop first also wins; the queen stays pinned."
+            }
+          ]
+        },
+        {
+          "fen": "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1bPPPP/R3KBNR w KQkq - 0 9",
+          "side": "white",
+          "san": "Kxd2",
+          "uci": "e1d2",
+          "text": "White takes back."
+        },
+        {
+          "fen": "r1bBk2r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR b kq - 0 9",
+          "side": "black",
+          "san": "Kxd8",
+          "uci": "e8d8",
+          "text": "Take the bishop. You are a piece for a pawn up. Plan: develop, castle by hand, and trade pieces."
+        }
+      ],
+      "minEndEval": 300
+    }
+  ],
+  "takeaways": [
+    "Hold d5 with ...e6, ...Nf6, ...c6.",
+    "Break the Bg5 pin with ...Be7, then castle.",
+    "Elephant trap: after Nxd5? Nxd5! Bxd8 Bb4+ you win material."
+  ],
+  "recall": [
+    "main",
+    "elephant"
+  ],
+  "openingTags": [
+    "Queens_Gambit_Declined",
+    "Queens_Gambit_Declined_Orthodox_Defense"
+  ]
+}

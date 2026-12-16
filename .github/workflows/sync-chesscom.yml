@@ -1,0 +1,101 @@
+# Archives the owner's recent chess.com games into the repository.
+# Setup and details: docs/CHESSCOM.md
+#
+# Repository variables (Settings > Secrets and variables > Actions > Variables):
+#   CHESSCOM_USERNAME       required; the workflow does nothing without it
+#   CHESSCOM_SYNC_BRANCH    optional, default "main" (the app's sync default)
+#   CHESSCOM_SYNC_FOLDER    optional, default "progress" (the app's sync default)
+name: Sync chess.com games
+
+on:
+  schedule:
+    # Every 6 hours, at an off-peak minute.
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Newest monthly archives to read (use a larger number once to backfill)"
+        default: "2"
+        required: false
+      max_games:
+        description: "Most games to write in this run"
+        default: "500"
+        required: false
+
+permissions:
+  contents: write
+
+# One run at a time; a new run waits instead of cancelling a push in progress.
+concurrency:
+  group: sync-chesscom
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: ${{ vars.CHESSCOM_USERNAME != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHESSCOM_USERNAME: ${{ vars.CHESSCOM_USERNAME }}
+      SYNC_BRANCH: ${{ vars.CHESSCOM_SYNC_BRANCH || 'main' }}
+      SYNC_FOLDER: ${{ vars.CHESSCOM_SYNC_FOLDER || 'progress' }}
+      CHESSCOM_MONTHS: ${{ inputs.months || '2' }}
+      CHESSCOM_MAX_GAMES: ${{ inputs.max_games || '500' }}
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate settings
+        run: |
+          git check-ref-format --branch "$SYNC_BRANCH" >/dev/null
+          case "$SYNC_FOLDER" in
+            ""|/*|*..*) echo "Unsafe CHESSCOM_SYNC_FOLDER"; exit 1 ;;
+          esac
+
+      - name: Keep the archive script from the default branch
+        # The target branch may not carry the script, or an older copy.
+        run: cp scripts/fetch-chesscom.mjs "$RUNNER_TEMP/fetch-chesscom.mjs"
+
+      - name: Select the target branch
+        run: |
+          # Use the branch if it exists, otherwise start it from the default branch.
+          if git ls-remote --exit-code --heads origin "$SYNC_BRANCH" >/dev/null 2>&1; then
+            git fetch --no-tags --depth=1 origin "$SYNC_BRANCH"
+            git checkout -B "$SYNC_BRANCH" "origin/$SYNC_BRANCH"
+          else
+            git checkout -B "$SYNC_BRANCH"
+          fi
+
+      - name: Fetch games, commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            node "$RUNNER_TEMP/fetch-chesscom.mjs"
+            git add -- "$SYNC_FOLDER/games"
+            if git diff --cached --quiet; then
+              echo "No new games."
+              exit 0
+            fi
+            count=$(git diff --cached --name-only | wc -l)
+            git commit -m "Archive $count new chess.com game(s)"
+            if git push origin "HEAD:refs/heads/$SYNC_BRANCH"; then
+              exit 0
+            fi
+            # The app's own sync (or another run) pushed first. Start again
+            # from the remote branch: the script only creates missing files,
+            # so there is nothing to merge.
+            echo "Push rejected (attempt $attempt), retrying."
+            sleep $((attempt * 5 + RANDOM % 5))
+            if git ls-remote --exit-code --heads origin "$SYNC_BRANCH" >/dev/null 2>&1; then
+              git fetch --no-tags --depth=1 origin "$SYNC_BRANCH"
+              git reset --hard "origin/$SYNC_BRANCH"
+            fi
+          done
+          echo "Could not push after 5 attempts."
+          exit 1

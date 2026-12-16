@@ -1,0 +1,207 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "qgd-black.london",
+  "courseId": "qgd-black",
+  "title": "Against the London System",
+  "goal": "Learn a simple plan against the London (Bf4, e3, Nf3, c3): ...d5, ...e6, ...c5 and ...Nc6, then trade off White's strong dark bishop with ...Bd6.",
+  "side": "black",
+  "startFen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+  "lines": [
+    {
+      "id": "main",
+      "title": "...c5, ...Nc6 and ...Bd6",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Bf4",
+          "uci": "c1f4",
+          "text": "The London System: the bishop comes out early."
+        },
+        {
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop."
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+          "side": "white",
+          "san": "e3",
+          "uci": "e2e3",
+          "text": "White builds a solid pawn base."
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "Open the f8 bishop and hold d5."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 1 4",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "Hit d4. This is your active plan against the London.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pp3ppp/4pn2/2pp4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 0 5",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "White supports d4."
+        },
+        {
+          "fen": "rnbqkb1r/pp3ppp/4pn2/2pp4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R b KQkq - 0 5",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Develop and add pressure on d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R w KQkq - 1 6",
+          "side": "white",
+          "san": "Nbd2",
+          "uci": "b1d2",
+          "text": "White develops."
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R b KQkq - 2 6",
+          "side": "black",
+          "san": "Bd6",
+          "uci": "f8d6",
+          "text": "Challenge the London bishop. It is White's best piece, so offer a trade.",
+          "squares": [
+            {
+              "square": "f4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pp3ppp/2nbpn2/2pp4/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R w KQkq - 3 7",
+          "side": "white",
+          "san": "Bg3",
+          "uci": "f4g3",
+          "text": "White keeps the bishop."
+        },
+        {
+          "fen": "r1bqk2r/pp3ppp/2nbpn2/2pp4/3P4/2P1PNB1/PP1N1PPP/R2QKB1R b KQkq - 4 7",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle."
+        },
+        {
+          "fen": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2P1PNB1/PP1N1PPP/R2QKB1R w KQ - 5 8",
+          "side": "white",
+          "san": "Bd3",
+          "uci": "f1d3",
+          "text": "White aims the bishop at your king."
+        },
+        {
+          "fen": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 6 8",
+          "side": "black",
+          "san": "b6",
+          "uci": "b7b6",
+          "text": "Prepare Bb7, the home for your light bishop.",
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "b7"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Qb6",
+              "uci": "d8b6",
+              "why": "The queen goes after b2, but it leaves your d6 bishop without a guard. Bxd6 wins a piece.",
+              "refutation": [
+                {
+                  "san": "Bxd6",
+                  "uci": "g3d6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/p4ppp/1pnbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 0 9",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1bq1rk1/p4ppp/1pnbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2Q1RK1 b - - 1 9",
+          "side": "black",
+          "san": "Bb7",
+          "uci": "c8b7",
+          "text": "The bishop looks along the long diagonal."
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1pnbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2Q1RK1 w - - 2 10",
+          "side": "white",
+          "san": "Qe2",
+          "uci": "d1e2",
+          "text": "White develops the queen."
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1pnbpn2/2pp4/3P4/2PBPNB1/PP1NQPPP/R4RK1 b - - 3 10",
+          "side": "black",
+          "san": "Bxg3",
+          "uci": "d6g3",
+          "text": "Trade the London bishop. White's pawn structure gets a little worse after hxg3."
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1pn1pn2/2pp4/3P4/2PBPNb1/PP1NQPPP/R4RK1 w - - 0 11",
+          "side": "white",
+          "san": "hxg3",
+          "uci": "h2g3",
+          "text": "White takes back."
+        },
+        {
+          "fen": "r2q1rk1/pb3ppp/1pn1pn2/2pp4/3P4/2PBPNP1/PP1NQPP1/R4RK1 b - - 0 11",
+          "side": "black",
+          "san": "Qc7",
+          "uci": "d8c7",
+          "text": "Connect your rooks. The game is equal. Plan: Rac8 and Rfd8, and later ...c4 or ...e5."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against the London: ...d5, ...e6, ...c5, ...Nc6.",
+    "Trade White's strong f4 bishop with ...Bd6.",
+    "Before a queen raid, check which piece the queen was guarding."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Queens_Pawn_Game_London_System",
+    "Indian_Defense_London_System"
+  ]
+}

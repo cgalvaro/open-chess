@@ -1,0 +1,477 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "black-e5.italian",
+  "courseId": "black-e5",
+  "title": "Against the Italian: 3...Bc5",
+  "goal": "Play Black against 3.Bc4 with 3...Bc5, the calm Giuoco Piano. You will build the same solid setup as White in the quiet line, answer the c3 and d4 break with Bb4+ and d5, and win a piece when White attacks f7 with a lone knight.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "quiet",
+      "title": "The quiet line: copy and improve",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Answer in the centre with your own pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White attacks e5."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Defend e5 with a knight. It also develops toward the centre.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "The Italian bishop aims at f7."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "Bc5",
+          "uci": "f8c5",
+          "text": "Put your bishop on c5. It aims at f2, the weak square next to the white king.",
+          "squares": [
+            {
+              "square": "f2",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nf6",
+              "uci": "g8f6",
+              "note": "The Two Knights is sharper, see the Fried Liver lesson."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "White prepares d4."
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop and attack e4.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+          "side": "white",
+          "san": "d3",
+          "uci": "d2d3",
+          "text": "White defends e4 with a pawn."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Support e5 and open the way for the bishop on c8.",
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "g4",
+              "kind": "idea"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. Your king is safe."
+        },
+        {
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+          "side": "white",
+          "san": "Re1",
+          "uci": "f1e1",
+          "text": "The rook defends e4."
+        },
+        {
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQR1K1 b - - 3 7",
+          "side": "black",
+          "san": "a6",
+          "uci": "a7a6",
+          "text": "Make a safe square on a7 for your bishop, so White's pawns cannot chase it with b4 or d4.",
+          "squares": [
+            {
+              "square": "a7",
+              "kind": "hint"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/1pp2ppp/p1np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQR1K1 w - - 0 8",
+          "side": "white",
+          "san": "Bb3",
+          "uci": "c4b3",
+          "text": "White's bishop steps back too."
+        },
+        {
+          "fen": "r1bq1rk1/1pp2ppp/p1np1n2/2b1p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 b - - 1 8",
+          "side": "black",
+          "san": "Ba7",
+          "uci": "c5a7",
+          "text": "Step back to a7. The bishop still aims at f2 and is safe from pawns.",
+          "squares": [
+            {
+              "square": "f2",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 2 9",
+          "side": "white",
+          "san": "h3",
+          "uci": "h2h3",
+          "text": "White stops Bg4."
+        },
+        {
+          "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 b - - 0 9",
+          "side": "black",
+          "san": "h6",
+          "uci": "h7h6",
+          "text": "Do the same: now Bg5 cannot pin your knight on f6.",
+          "squares": [
+            {
+              "square": "g5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 w - - 0 10",
+          "side": "white",
+          "san": "Nbd2",
+          "uci": "b1d2",
+          "text": "White develops the last knight."
+        },
+        {
+          "fen": "r1bq1rk1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP1N1PP1/R1BQR1K1 b - - 1 10",
+          "side": "black",
+          "san": "Re8",
+          "uci": "f8e8",
+          "text": "The rook supports e5. Plan: Be6 to trade White's strong bishop, then d5 in the centre.",
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "e6",
+              "kind": "idea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Against c3 and d4: Bb4+ and d5",
+      "startFen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+      "steps": [
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White strikes in the centre."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "exd4",
+          "uci": "e5d4",
+          "text": "Take the pawn. Your bishop on c5 was attacked."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "side": "white",
+          "san": "cxd4",
+          "uci": "c3d4",
+          "text": "White takes back with a big centre."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+          "side": "black",
+          "san": "Bb4+",
+          "uci": "c5b4",
+          "text": "Give check. The bishop gets out of the pawns' way and asks White to block.",
+          "squares": [
+            {
+              "square": "e1",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Bb6",
+              "uci": "c5b6",
+              "why": "White pushes e5 and kicks your knight. Then d5 comes too: White's pawns roll forward.",
+              "refutation": [
+                {
+                  "san": "e5",
+                  "uci": "e4e5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+          "side": "white",
+          "san": "Bd2",
+          "uci": "c1d2",
+          "text": "White blocks with the bishop."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+          "side": "black",
+          "san": "Bxd2+",
+          "uci": "b4d2",
+          "text": "Trade the bishops. Fewer white pieces means less danger."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/2BPP3/5N2/PP1b1PPP/RN1QK2R w KQkq - 0 8",
+          "side": "white",
+          "san": "Nbxd2",
+          "uci": "b1d2",
+          "text": "White takes back with the knight."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/8/2BPP3/5N2/PP1N1PPP/R2QK2R b KQkq - 0 8",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Hit the centre at once. This is the key move: it breaks the white pawn pair on d4 and e4.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            },
+            {
+              "square": "e4",
+              "kind": "key"
+            },
+            {
+              "square": "c4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2n2n2/3p4/2BPP3/5N2/PP1N1PPP/R2QK2R w KQkq - 0 9",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "White takes."
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2n2n2/3P4/2BP4/5N2/PP1N1PPP/R2QK2R b KQkq - 0 9",
+          "side": "black",
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "text": "Take back with the knight. It stands well in the centre.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2n5/3n4/2BP4/5N2/PP1N1PPP/R2QK2R w KQkq - 0 10",
+          "side": "white",
+          "san": "Qb3",
+          "uci": "d1b3",
+          "text": "White attacks your knight on d5 twice and eyes b7."
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2n5/3n4/2BP4/1Q3N2/PP1N1PPP/R3K2R b KQkq - 1 10",
+          "side": "black",
+          "san": "Nce7",
+          "uci": "c6e7",
+          "text": "Defend the knight on d5 with your other knight.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp1nppp/8/3n4/2BP4/1Q3N2/PP1N1PPP/R3K2R w KQkq - 2 11",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1bqk2r/ppp1nppp/8/3n4/2BP4/1Q3N2/PP1N1PPP/R4RK1 b kq - 3 11",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. The game is equal: White's d4 pawn is alone, and your knight on d5 blocks it.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ng5",
+      "title": "Punish the lone knight on g5",
+      "startFen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "steps": [
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "Ng5",
+          "uci": "f3g5",
+          "text": "White attacks f7 with knight and bishop. But nothing defends the knight.",
+          "opponentMistake": {}
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+          "side": "black",
+          "san": "Qxg5",
+          "uci": "d8g5",
+          "text": "Take the knight with your queen. The way from d8 to g5 is open.",
+          "arrows": [
+            {
+              "from": "d8",
+              "to": "g5"
+            }
+          ]
+        },
+        {
+          "fen": "r1b1k1nr/pppp1ppp/2n5/2b1p1q1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1b1k1nr/pppp1ppp/2n5/2b1p1q1/2B1P3/8/PPPP1PPP/RNBQ1RK1 b kq - 1 5",
+          "side": "black",
+          "san": "Qg6",
+          "uci": "g5g6",
+          "text": "Step off the line of the bishop on c1. If you stay, d4 attacks your bishop and opens that line to your queen.",
+          "arrows": [
+            {
+              "from": "c1",
+              "to": "g5",
+              "kind": "bad"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "d6",
+              "uci": "d7d6",
+              "why": "d4 attacks your bishop on c5 and opens the c1 bishop's line to your queen on g5. You lose a piece back.",
+              "refutation": [
+                {
+                  "san": "d4",
+                  "uci": "d2d4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1b1k1nr/pppp1ppp/2n3q1/2b1p3/2B1P3/8/PPPP1PPP/RNBQ1RK1 w kq - 2 6",
+          "side": "white",
+          "san": "d3",
+          "uci": "d2d3",
+          "text": "White opens the way for the bishop on c1."
+        },
+        {
+          "fen": "r1b1k1nr/pppp1ppp/2n3q1/2b1p3/2B1P3/3P4/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop the knight."
+        },
+        {
+          "fen": "r1b1k2r/pppp1ppp/2n2nq1/2b1p3/2B1P3/3P4/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White develops."
+        },
+        {
+          "fen": "r1b1k2r/pppp1ppp/2n2nq1/2b1p3/2B1P3/2NP4/PPP2PPP/R1BQ1RK1 b kq - 2 7",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Develop calmly. You are a piece up: castle, trade pieces and the win gets easier."
+        }
+      ],
+      "minEndEval": 300
+    }
+  ],
+  "takeaways": [
+    "Against 3.Bc4, 3...Bc5 aims at f2.",
+    "Against c3 and d4, check on b4, trade, then hit back with d5.",
+    "A lone knight on g5 can be taken by the queen."
+  ],
+  "recall": [
+    "quiet",
+    "d4",
+    "ng5"
+  ],
+  "openingTags": [
+    "Italian_Game",
+    "Italian_Game_Giuoco_Piano",
+    "Italian_Game_Giuoco_Pianissimo"
+  ]
+}

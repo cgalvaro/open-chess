@@ -1,0 +1,247 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "sicilian-defence.alapin",
+  "courseId": "sicilian-defence",
+  "title": "Against the Alapin: 2.c3",
+  "goal": "Learn a simple, safe answer to 2.c3: hit the centre with ...d5, take back with the queen, develop, and aim at White's isolated d4 pawn.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "lines": [
+    {
+      "id": "main",
+      "title": "...d5 and a target on d4",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "This is the Alapin. White wants d4 next, taking back with the c-pawn to keep two centre pawns."
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+          "side": "black",
+          "san": "d5",
+          "uci": "d7d5",
+          "text": "Hit e4 at once. White cannot defend it with Nc3, because the c3 pawn takes that square.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nf6",
+              "uci": "g8f6",
+              "note": "2...Nf6 is just as good, but it leads to other positions."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+          "side": "white",
+          "san": "exd5",
+          "uci": "e4d5",
+          "text": "White takes."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/8/2pP4/8/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+          "side": "black",
+          "san": "Qxd5",
+          "uci": "d8d5",
+          "text": "Take back with the queen. An early queen is often risky, but here White has no Nc3 to chase it."
+        },
+        {
+          "fen": "rnb1kbnr/pp2pppp/8/2pq4/8/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White builds the centre."
+        },
+        {
+          "fen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop. The knight also guards your queen on d5.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nc6",
+              "uci": "b8c6",
+              "note": "4...Nc6 is also good."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Bg4",
+              "uci": "c8g4",
+              "why": "Nothing defends the bishop on g4. White's queen takes it from d1 through e2 and f3.",
+              "refutation": [
+                {
+                  "san": "Qxg4",
+                  "uci": "d1g4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops."
+        },
+        {
+          "fen": "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
+          "side": "black",
+          "san": "Bg4",
+          "uci": "c8g4",
+          "text": "Pin the knight: if it moves, the queen on d1 is hit. The f3 knight defends d4, so the pin adds pressure on d4.",
+          "squares": [
+            {
+              "square": "f3",
+              "kind": "key"
+            },
+            {
+              "square": "d1",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rn2kb1r/pp2pppp/5n2/2pq4/3P2b1/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+          "side": "white",
+          "san": "Be2",
+          "uci": "f1e2",
+          "text": "White breaks the pin."
+        },
+        {
+          "fen": "rn2kb1r/pp2pppp/5n2/2pq4/3P2b1/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+          "side": "black",
+          "san": "e6",
+          "uci": "e7e6",
+          "text": "A solid pawn move. It opens the way for the bishop on f8.",
+          "arrows": [
+            {
+              "from": "f8",
+              "to": "e7"
+            }
+          ]
+        },
+        {
+          "fen": "rn2kb1r/pp3ppp/4pn2/2pq4/3P2b1/2P2N2/PP2BPPP/RNBQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "rn2kb1r/pp3ppp/4pn2/2pq4/3P2b1/2P2N2/PP2BPPP/RNBQ1RK1 b kq - 1 7",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Develop with pressure. Now the c5 pawn, the c6 knight and the d5 queen all attack d4.",
+          "arrows": [
+            {
+              "from": "c5",
+              "to": "d4"
+            },
+            {
+              "from": "d5",
+              "to": "d4"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r3kb1r/pp3ppp/2n1pn2/2pq4/3P2b1/2P2N2/PP2BPPP/RNBQ1RK1 w kq - 2 8",
+          "side": "white",
+          "san": "h3",
+          "uci": "h2h3",
+          "text": "White asks the bishop to decide."
+        },
+        {
+          "fen": "r3kb1r/pp3ppp/2n1pn2/2pq4/3P2b1/2P2N1P/PP2BPP1/RNBQ1RK1 b kq - 0 8",
+          "side": "black",
+          "san": "Bh5",
+          "uci": "g4h5",
+          "text": "Keep the pin. The bishop stays active and still watches f3."
+        },
+        {
+          "fen": "r3kb1r/pp3ppp/2n1pn2/2pq3b/3P4/2P2N1P/PP2BPP1/RNBQ1RK1 w kq - 1 9",
+          "side": "white",
+          "san": "Be3",
+          "uci": "c1e3",
+          "text": "White guards d4 with the bishop."
+        },
+        {
+          "fen": "r3kb1r/pp3ppp/2n1pn2/2pq3b/3P4/2P1BN1P/PP2BPP1/RN1Q1RK1 b kq - 2 9",
+          "side": "black",
+          "san": "cxd4",
+          "uci": "c5d4",
+          "text": "Trade now. After cxd4 White's d4 pawn has no pawns beside it on the c- or e-file. An isolated pawn like that is a long-term target."
+        },
+        {
+          "fen": "r3kb1r/pp3ppp/2n1pn2/3q3b/3p4/2P1BN1P/PP2BPP1/RN1Q1RK1 w kq - 0 10",
+          "side": "white",
+          "san": "cxd4",
+          "uci": "c3d4",
+          "text": "White takes back."
+        },
+        {
+          "fen": "r3kb1r/pp3ppp/2n1pn2/3q3b/3P4/4BN1P/PP2BPP1/RN1Q1RK1 b kq - 0 10",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Develop and get ready to castle."
+        },
+        {
+          "fen": "r3k2r/pp2bppp/2n1pn2/3q3b/3P4/4BN1P/PP2BPP1/RN1Q1RK1 w kq - 1 11",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White develops and hits your queen."
+        },
+        {
+          "fen": "r3k2r/pp2bppp/2n1pn2/3q3b/3P4/2N1BN1P/PP2BPP1/R2Q1RK1 b kq - 2 11",
+          "side": "black",
+          "san": "Qd6",
+          "uci": "d5d6",
+          "text": "Step back. The plan: castle, put rooks on c8 and d8, and press on the d4 pawn, which no pawn can ever defend.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Against 2.c3, strike with 2...d5: White cannot play Nc3.",
+    "The queen on d5 is safe here; develop around it with Nf6, Bg4, e6, Nc6.",
+    "After the trade on d4, White's isolated d4 pawn is your target."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Sicilian_Defense",
+    "Sicilian_Defense_Alapin_Variation"
+  ]
+}

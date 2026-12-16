@@ -1,0 +1,108 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "endgame-basics.philidor",
+  "courseId": "endgame-basics",
+  "title": "The Philidor position: how to draw",
+  "goal": "Learn the drawing method in a rook and pawn endgame when your king stands in front of the pawn. Keep your rook on the 6th rank until the pawn steps onto it, then check from behind. Here you play the defending side.",
+  "side": "black",
+  "startFen": "4k3/8/r7/3KP3/8/8/8/7R b - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Rook on the 6th, then checks from behind",
+      "steps": [
+        {
+          "fen": "4k3/8/r7/3KP3/8/8/8/7R b - - 0 1",
+          "side": "black",
+          "san": "Rb6",
+          "uci": "a6b6",
+          "text": "Keep the rook on the 6th rank. It stops the white king from reaching d6, e6 or f6.",
+          "squares": [
+            {
+              "square": "h6",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Kf7",
+              "uci": "e8f7",
+              "note": "Kf7 also holds."
+            }
+          ]
+        },
+        {
+          "fen": "4k3/8/1r6/3KP3/8/8/8/7R w - - 1 2",
+          "side": "white",
+          "san": "Rh7",
+          "uci": "h1h7",
+          "text": "White's rook takes the 7th rank."
+        },
+        {
+          "fen": "4k3/7R/1r6/3KP3/8/8/8/8 b - - 2 2",
+          "side": "black",
+          "san": "Ra6",
+          "uci": "b6a6",
+          "text": "Just wait on the 6th rank. White has no way forward without pushing the pawn."
+        },
+        {
+          "fen": "4k3/7R/r7/3KP3/8/8/8/8 w - - 3 3",
+          "side": "white",
+          "san": "e6",
+          "uci": "e5e6",
+          "text": "White pushes. Now the pawn stands on the 6th, and the white king has no shelter in front of it."
+        },
+        {
+          "fen": "4k3/7R/r3P3/3K4/8/8/8/8 b - - 0 3",
+          "side": "black",
+          "san": "Ra1",
+          "uci": "a6a1",
+          "text": "Now go behind. Your rook checks from far away, and the white king cannot hide from it.",
+          "squares": [
+            {
+              "square": "a8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "4k3/7R/4P3/3K4/8/8/8/r7 w - - 1 4",
+          "side": "white",
+          "san": "Kd6",
+          "uci": "d5d6",
+          "text": "White's king comes forward."
+        },
+        {
+          "fen": "4k3/7R/3KP3/8/8/8/8/r7 b - - 2 4",
+          "side": "black",
+          "san": "Rd1+",
+          "uci": "a1d1",
+          "text": "Check from behind."
+        },
+        {
+          "fen": "4k3/7R/3KP3/8/8/8/8/3r4 w - - 3 5",
+          "side": "white",
+          "san": "Ke5",
+          "uci": "d6e5",
+          "text": "The king steps back."
+        },
+        {
+          "fen": "4k3/7R/4P3/4K3/8/8/8/3r4 b - - 4 5",
+          "side": "black",
+          "san": "Re1+",
+          "uci": "d1e1",
+          "text": "Keep checking. The king can never escape the checks, so it is a draw."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Philidor: keep your king in front of the pawn and your rook on the 6th rank.",
+    "When the pawn reaches the 6th rank, send the rook back and check from behind.",
+    "Checks from far away are hard to escape."
+  ],
+  "recall": [
+    "main"
+  ]
+}

@@ -1,0 +1,317 @@
+{
+ "adapter": "parity/adapters/a02.old.ts",
+ "data": {
+  "constants": {
+   "CLASSIFICATION_COLORS": {
+    "best": "oklch(74% 0.12 150)",
+    "blunder": "oklch(65% 0.16 27)",
+    "excellent": "oklch(81% 0.1 135)",
+    "forced": "oklch(84% 0.01 100)",
+    "inaccuracy": "oklch(85% 0.12 90)",
+    "mistake": "oklch(75% 0.13 55)",
+    "okay": "oklch(84% 0.01 100)",
+    "opening": "oklch(77% 0.035 70)",
+    "perfect": "oklch(81% 0.1 135)",
+    "splendid": "oklch(74% 0.1 188)"
+   },
+   "DEFAULT_ENGINE": "stockfish_18_lite",
+   "ENGINE_LABELS": {"stockfish_18_lite":{"full":"Stockfish 18 Lite (7MB)","sizeMb":7,"small":"Stockfish 18 Lite"}},
+   "PIECE_SETS": ["celtic","chessnut","fantasy","firi","kiwen-suwi","rhosgfx","spatial"]
+  },
+  "enums": {
+   "Color": {"Black":"b","White":"w"},
+   "EngineName": {"Stockfish18Lite":"stockfish_18_lite"},
+   "GameOrigin": {"ChessCom":"chesscom","Lichess":"lichess","Pgn":"pgn"},
+   "MoveClassification": {
+    "Best": "best",
+    "Blunder": "blunder",
+    "Excellent": "excellent",
+    "Forced": "forced",
+    "Inaccuracy": "inaccuracy",
+    "Mistake": "mistake",
+    "Okay": "okay",
+    "Opening": "opening",
+    "Perfect": "perfect",
+    "Splendid": "splendid"
+   }
+  },
+  "store": {
+   "byteIdentical": true,
+   "described": "Added 47 records and 12 games.",
+   "describedSecond": "Nothing new: everything was already here.",
+   "fixtureSha256": "738bf226de892987fa3649d9be1876a0e6fb4c30a3682796ec698e427ad94981",
+   "recordCollections": ["activity","ladderGames","lessonProgress","puzzleAttempts","ratingEvents","settings","srsCards"],
+   "reexportSha256": "738bf226de892987fa3649d9be1876a0e6fb4c30a3682796ec698e427ad94981",
+   "secondImport": {
+    "byCollection": {
+     "activity": {"added":0,"unchanged":5,"updated":0},
+     "ladderGames": {"added":0,"unchanged":6,"updated":0},
+     "lessonProgress": {"added":0,"unchanged":5,"updated":0},
+     "puzzleAttempts": {"added":0,"unchanged":20,"updated":0},
+     "ratingEvents": {"added":0,"unchanged":6,"updated":0},
+     "settings": {"added":0,"unchanged":2,"updated":0},
+     "srsCards": {"added":0,"unchanged":3,"updated":0}
+    },
+    "games": {"added":0,"invalid":0,"unchanged":12,"updated":0},
+    "records": {"added":0,"invalid":0,"unchanged":47,"updated":0}
+   },
+   "storedGames": [
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 1,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 2,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","termination","timeControl","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 3,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000003"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 4,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000004"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 5,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","termination","timeControl","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000005"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 6,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","termination","timeControl","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000006"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 7,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","termination","timeControl","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000007"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 8,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","termination","timeControl","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000008"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 9,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","termination","timeControl","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000009"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 10,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000010"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 11,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000011"
+    },
+    {
+     "evalKeys": ["accuracy","estimatedElo","positions","settings"],
+     "id": 12,
+     "keys": ["black","date","deviceId","eval","evalUpdatedAt","event","id","pgn","result","round","site","uid","updatedAt","white"],
+     "uid": "00000000-0000-4000-8000-000000000012"
+    }
+   ],
+   "summary": {
+    "byCollection": {
+     "activity": {"added":5,"unchanged":0,"updated":0},
+     "ladderGames": {"added":6,"unchanged":0,"updated":0},
+     "lessonProgress": {"added":5,"unchanged":0,"updated":0},
+     "puzzleAttempts": {"added":20,"unchanged":0,"updated":0},
+     "ratingEvents": {"added":6,"unchanged":0,"updated":0},
+     "settings": {"added":2,"unchanged":0,"updated":0},
+     "srsCards": {"added":3,"unchanged":0,"updated":0}
+    },
+    "games": {"added":12,"invalid":0,"unchanged":0,"updated":0},
+    "records": {"added":47,"invalid":0,"unchanged":0,"updated":0}
+   }
+  },
+  "surface": {
+   "src/components/board/states.ts": [
+    {
+     "kind": "value",
+     "name": "boardHueAtom",
+     "storage": "key \"boardHue\", default 0",
+     "type": "WritableAtom<number, [SetStateActionWithReset<number>], void>"
+    },
+    {
+     "kind": "value",
+     "name": "pieceSetAtom",
+     "type": "WritableAtom<\"celtic\" | \"chessnut\" | \"fantasy\" | \"firi\" | \"kiwen-suwi\" | \"rhosgfx\" | \"spatial\", [next: \"celtic\" | \"chessnut\" | \"fantasy\" | \"firi\" | \"kiwen-suwi\" | \"rhosgfx\" | \"spatial\"], void>"
+    }
+   ],
+   "src/constants.ts": [
+    {"kind":"value","name":"CLASSIFICATION_COLORS","type":"Record<MoveClassification, string>"},
+    {"kind":"value","name":"DEFAULT_ENGINE","type":"EngineName"},
+    {
+     "kind": "value",
+     "name": "ENGINE_LABELS",
+     "type": "Record<EngineName, { small: string; full: string; sizeMb: number; }>"
+    },
+    {
+     "kind": "value",
+     "name": "PIECE_SETS",
+     "type": "[\"celtic\", \"chessnut\", \"fantasy\", \"firi\", \"kiwen-suwi\", \"rhosgfx\", \"spatial\"]"
+    },
+    {
+     "kind": "type",
+     "name": "PieceSet",
+     "type": "\"celtic\" | \"chessnut\" | \"fantasy\" | \"firi\" | \"kiwen-suwi\" | \"rhosgfx\" | \"spatial\""
+    },
+    {
+     "kind": "value",
+     "name": "normalizeEngineName",
+     "signatures": [{"params":["unknown"],"returns":"EngineName"}]
+    },
+    {
+     "kind": "value",
+     "name": "normalizePieceSet",
+     "signatures": [
+      {
+       "params": ["unknown"],
+       "returns": "\"celtic\" | \"chessnut\" | \"fantasy\" | \"firi\" | \"kiwen-suwi\" | \"rhosgfx\" | \"spatial\""
+      }
+     ]
+    }
+   ],
+   "src/sections/analysis/panelBody/graphTab/types.ts": [
+    {
+     "kind": "type",
+     "members": ["cp?: number","mate?: number","moveClassification?: MoveClassification","moveNb: number","value: number"],
+     "name": "ChartItemData"
+    }
+   ],
+   "src/sections/play/states.ts": [{"kind":"value","name":"gameAtom","type":"PrimitiveAtom<Chess> & WithInitialValue<Chess>"}],
+   "src/types/chessCom.ts": [
+    {
+     "kind": "type",
+     "members": ["black: ChessComPlayer","eco?: string","end_time: number","id: string","pgn: string","result: string","termination?: string","time_control: string","url: string","uuid: string","white: ChessComPlayer"],
+     "name": "ChessComGame"
+    }
+   ],
+   "src/types/engine.ts": [
+    {
+     "kind": "type",
+     "members": ["isReady: boolean","listen: (string) => void","onError?: (ErrorEvent) => void","terminate: () => void","uci: (string) => void"],
+     "name": "EngineWorker"
+    }
+   ],
+   "src/types/enums.ts": [
+    {"kind":"type+value","members":["White = \"w\"","Black = \"b\""],"name":"Color"},
+    {"kind":"type+value","members":["Stockfish18Lite = \"stockfish_18_lite\""],"name":"EngineName"},
+    {
+     "kind": "type+value",
+     "members": ["Pgn = \"pgn\"","ChessCom = \"chesscom\"","Lichess = \"lichess\""],
+     "name": "GameOrigin"
+    },
+    {
+     "kind": "type+value",
+     "members": ["Blunder = \"blunder\"","Mistake = \"mistake\"","Inaccuracy = \"inaccuracy\"","Okay = \"okay\"","Excellent = \"excellent\"","Best = \"best\"","Forced = \"forced\"","Opening = \"opening\"","Perfect = \"perfect\"","Splendid = \"splendid\""],
+     "name": "MoveClassification"
+    }
+   ],
+   "src/types/eval.ts": [
+    {"kind":"type","members":["black: number","white: number"],"name":"Accuracy"},
+    {
+     "kind": "type",
+     "members": ["currentMoveIdx?: number","eval?: PositionEval","lastEval?: PositionEval","lastMove?: Move","opening?: string"],
+     "name": "CurrentPosition"
+    },
+    {
+     "kind": "type",
+     "members": ["date: string","depth: number","engine: EngineName","multiPv: number"],
+     "name": "EngineSettings"
+    },
+    {"kind":"type","members":["black: number","white: number"],"name":"EstimatedElo"},
+    {
+     "kind": "type",
+     "members": ["depth?: number","fens: Array<string>","multiPv?: number","playersRatings?: { white?: number | undefined; black?: number | undefined; }","setEvaluationProgress?: (number) => void","uciMoves: Array<string>","workersNb?: number"],
+     "name": "EvaluateGameParams"
+    },
+    {
+     "kind": "type",
+     "members": ["depth?: number","fen: string","multiPv?: number","setPartialEval?: (PositionEval) => void"],
+     "name": "EvaluatePositionWithUpdateParams"
+    },
+    {
+     "kind": "type",
+     "members": ["accuracy: Accuracy","estimatedElo?: EstimatedElo","positions: Array<PositionEval>","settings: EngineSettings"],
+     "name": "GameEval"
+    },
+    {
+     "kind": "type",
+     "members": ["cp?: number","depth: number","mate?: number","multiPv: number","pv: Array<string>"],
+     "name": "LineEval"
+    },
+    {
+     "kind": "type",
+     "members": ["bestMove?: string","lines: Array<LineEval>","moveClassification?: MoveClassification","opening?: string"],
+     "name": "PositionEval"
+    },
+    {
+     "kind": "type",
+     "members": ["bestMove?: string","engine: EngineName","lines: Array<LineEval>"],
+     "name": "SavedEval"
+    },
+    {"kind":"type","name":"SavedEvals","type":"{ [x: string]: SavedEval | undefined; }"}
+   ],
+   "src/types/game.ts": [
+    {
+     "kind": "type",
+     "members": ["black: Player","date?: string","eval?: GameEval","event?: string","id: number","pgn: string","result?: string","round?: string","site?: string","termination?: string","timeControl?: string","white: Player"],
+     "name": "Game"
+    },
+    {
+     "kind": "type",
+     "members": ["black: Player","date?: string","id: string","movesNb?: number","pgn: string","result?: string","timeControl?: string","url?: string","white: Player"],
+     "name": "LoadedGame"
+    },
+    {
+     "kind": "type",
+     "members": ["avatarUrl?: string","name: string","rating?: number","title?: string"],
+     "name": "Player"
+    }
+   ],
+   "src/types/lichess.ts": [
+    {
+     "kind": "type+value",
+     "members": ["NotFound = \"No cloud evaluation available for that position\""],
+     "name": "LichessError"
+    },
+    {"kind":"type","members":["error: string"],"name":"LichessErrorBody"},
+    {
+     "kind": "type",
+     "members": ["depth: number","pvs: Array<{ moves: string; cp?: number | undefined; mate?: number | undefined; }>"],
+     "name": "LichessEvalBody"
+    },
+    {
+     "kind": "type",
+     "members": ["clock: LichessClock","createdAt: number","id: string","lastMoveAt: number","moves: string","pgn: string","players: { white: LichessPlayer; black: LichessPlayer; }","status: string","url?: string","winner?: \"white\" | \"black\""],
+     "name": "LichessGame"
+    },
+    {"kind":"type","name":"LichessResponse","type":"LichessErrorBody | T"}
+   ]
+  }
+ },
+ "fixturesHash": "8cbaccd71848facba7b19c7f08d107b06c5a5247deda3210f7a501a147a95827",
+ "item": "a02",
+ "recordedAt": "f47ae20",
+ "sourceHash": "bb0f8500cae24251bfba437eef2adcebc2410719608e12946685cd1ffd10edb4"
+}

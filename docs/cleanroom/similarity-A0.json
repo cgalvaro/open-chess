@@ -1,0 +1,611 @@
+{
+ "tool": "scripts/cleanroom/similarity.ts",
+ "head": "b3f26d64bbb06342d4238b95179e8d78ffe3a7ee",
+ "upstream": {
+  "ref": "upstream/main",
+  "tip": "9622d502ab9fc84fc1486e22310a7df229a37e93",
+  "commits": 18,
+  "blobs": 171
+ },
+ "params": {
+  "k": 10,
+  "window": 6,
+  "structureThreshold": 0.2,
+  "structureMinMatches": 5,
+  "textMinMatches": 8,
+  "scope": "new",
+  "normalised": "identifiers, strings and numbers collapsed (structure); kept (text)"
+ },
+ "scanned": 407,
+ "flagged": 32,
+ "pending": [],
+ "hits": [
+  {
+   "file": "src/sections/settings/engine.tsx",
+   "fingerprints": 167,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 58,
+   "containment": 0.347,
+   "jaccard": 0.181,
+   "rawMatched": 39,
+   "rawUpstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "verdict": "derived",
+   "note": "derived, as decided in the plan (section 1.1): 39 text fingerprints match the engine select block of upstream's engineSettingsDialog.tsx. Already on the denylist; rewritten in A11."
+  },
+  {
+   "file": "src/lib/engine/uciEngine.test.ts",
+   "fingerprints": 299,
+   "upstream": "src/lib/engine/worker.ts",
+   "upstreamPaths": [
+    "src/lib/engine/worker.ts"
+   ],
+   "upstreamCommit": "4b2efc9",
+   "matched": 16,
+   "containment": 0.054,
+   "jaccard": 0.042,
+   "rawMatched": 20,
+   "rawUpstream": "src/lib/engine/worker.ts",
+   "signal": [
+    "text"
+   ],
+   "verdict": "derived",
+   "note": "derived fragment. The `sendCommandsToWorker` mock (about 15 lines) is the upstream function from src/lib/engine/worker.ts with the onNewMessage hook removed. Action: the file is on the denylist (inventory.py MANUAL); A6 replaces it with a transcript harness written from the spec."
+  },
+  {
+   "file": "src/sections/ladder/CustomGameDialog.tsx",
+   "fingerprints": 287,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 62,
+   "containment": 0.216,
+   "jaccard": 0.142,
+   "rawMatched": 11,
+   "rawUpstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "signal": [
+    "structure",
+    "text"
+   ],
+   "verdict": "recheck",
+   "note": "boilerplate with one caveat: 25 shared lines, all MUI dialog scaffolding (import names, `interface Props` with open/onClose, FormControl/InputLabel/Select/MenuItem/OutlinedInput nesting, closing tags). Bodies, state and labels differ. The dialog follows the same widget layout as upstream's engine settings dialog and imports the derived `@/components/slider`. Accepted for now; re-read after A11 and A3 replace those two files."
+  },
+  {
+   "file": "src/sections/puzzles/usePuzzleKeys.ts",
+   "fingerprints": 128,
+   "upstream": "src/sections/analysis/panelToolbar/flipBoardButton.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelToolbar/flipBoardButton.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 9,
+   "containment": 0.07,
+   "jaccard": 0.054,
+   "rawMatched": 8,
+   "rawUpstream": "src/sections/analysis/panelToolbar/flipBoardButton.tsx",
+   "signal": [
+    "text"
+   ],
+   "verdict": "clear",
+   "note": "clear: the 8 matching fingerprints are the generic `useEffect` + `window.addEventListener(\"keydown\", onKeyDown)` + cleanup return pattern; the key handling (Enter, Space, H, S, arrows, isTyping, isActivatable) is original."
+  },
+  {
+   "file": "src/sections/analysis/moveTree/commentEditor.tsx",
+   "fingerprints": 124,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 28,
+   "containment": 0.226,
+   "jaccard": 0.091,
+   "rawMatched": 3,
+   "rawUpstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: shared lines are `import { useAtom }`, `interface Props {`, a `useEffect` opener, `return (` and two `</Button>` closers."
+  },
+  {
+   "file": "src/sections/analysis/hooks/useLinkedPosition.ts",
+   "fingerprints": 87,
+   "upstream": "src/sections/analysis/panelHeader/loadGame.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelHeader/loadGame.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 22,
+   "containment": 0.253,
+   "jaccard": 0.113,
+   "rawMatched": 2,
+   "rawUpstream": "src/hooks/useGameDatabase.ts",
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: shares import lines, `useRouter()`, `useSetAtom(gameEvalAtom)` and a `useEffect(() => {` opener. The behaviour (parse ?fen, ?pgn, ?moves, ?ply into a move tree) does not exist upstream, which loads a game id or a Lichess id; the shared lines are what any Next page hook with jotai writes."
+  },
+  {
+   "file": "src/sections/explorer/states.ts",
+   "fingerprints": 5,
+   "upstream": "src/sections/analysis/states.ts",
+   "upstreamPaths": [
+    "src/sections/analysis/states.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 1,
+   "jaccard": 0.143,
+   "rawMatched": 1,
+   "rawUpstream": "src/components/board/playerHeader.tsx",
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: the two shared lines are `import { atom } from \"jotai\"` and `import { Chess } from \"chess.js\"`; the rest of the file differs."
+  },
+  {
+   "file": "src/sections/learn/states.ts",
+   "fingerprints": 5,
+   "upstream": "src/sections/analysis/states.ts",
+   "upstreamPaths": [
+    "src/sections/analysis/states.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 1,
+   "jaccard": 0.143,
+   "rawMatched": 1,
+   "rawUpstream": "src/components/board/playerHeader.tsx",
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: the two shared lines are `import { atom } from \"jotai\"` and `import { Chess } from \"chess.js\"`; the rest of the file differs."
+  },
+  {
+   "file": "src/sections/puzzles/states.ts",
+   "fingerprints": 16,
+   "upstream": "src/components/board/index.tsx",
+   "upstreamPaths": [
+    "src/components/board/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.313,
+   "jaccard": 0.012,
+   "rawMatched": 1,
+   "rawUpstream": "src/components/board/playerHeader.tsx",
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: at most one shared line (an import); no shared logic."
+  },
+  {
+   "file": "scripts/lessons/courses/index.ts",
+   "fingerprints": 10,
+   "upstream": "src/sections/analysis/hooks/useCurrentPosition.ts",
+   "upstreamPaths": [
+    "src/sections/analysis/hooks/useCurrentPosition.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.5,
+   "jaccard": 0.02,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: array of course imports; zero shared lines."
+  },
+  {
+   "file": "src/pages/analysis.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 7,
+   "containment": 0.467,
+   "jaccard": 0.053,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/dev/board.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 7,
+   "containment": 0.467,
+   "jaccard": 0.053,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/explorer.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 7,
+   "containment": 0.467,
+   "jaccard": 0.053,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/learn/index.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 7,
+   "containment": 0.467,
+   "jaccard": 0.053,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/learn/lesson.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 7,
+   "containment": 0.467,
+   "jaccard": 0.053,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/play/game.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 7,
+   "containment": 0.467,
+   "jaccard": 0.053,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/pages/puzzles.tsx",
+   "fingerprints": 15,
+   "upstream": "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/analysisTab/moveInfo.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 7,
+   "containment": 0.467,
+   "jaccard": 0.053,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: boilerplate. The matching token runs are import and export statements and a bare `return (`; no logic or expression is shared. Thin route file."
+  },
+  {
+   "file": "src/lib/bots/hooks.ts",
+   "fingerprints": 42,
+   "upstream": "src/components/board/index.tsx",
+   "upstreamPaths": [
+    "src/components/board/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 17,
+   "containment": 0.405,
+   "jaccard": 0.04,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: at most one shared line (an import); no shared logic."
+  },
+  {
+   "file": "src/lib/storage/types.ts",
+   "fingerprints": 13,
+   "upstream": "src/types/eval.ts",
+   "upstreamPaths": [
+    "src/types/eval.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.385,
+   "jaccard": 0.089,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+  },
+  {
+   "file": "src/sections/layout/BrandMark.tsx",
+   "fingerprints": 19,
+   "upstream": "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx",
+   "upstreamPaths": [
+    "src/sections/analysis/panelBody/classificationTab/movesClassificationsRecap/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 7,
+   "containment": 0.368,
+   "jaccard": 0.09,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: only `return (` is shared; markup and props differ."
+  },
+  {
+   "file": "src/lib/explorer/types.ts",
+   "fingerprints": 29,
+   "upstream": "src/types/lichess.ts",
+   "upstreamPaths": [
+    "src/types/lichess.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 10,
+   "containment": 0.345,
+   "jaccard": 0.189,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+  },
+  {
+   "file": "src/lib/puzzles/types.ts",
+   "fingerprints": 28,
+   "upstream": "src/types/eval.ts",
+   "upstreamPaths": [
+    "src/types/eval.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 8,
+   "containment": 0.286,
+   "jaccard": 0.118,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+  },
+  {
+   "file": "src/lib/storage/index.ts",
+   "fingerprints": 19,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.263,
+   "jaccard": 0.022,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: barrel file of re-exports; zero shared lines."
+  },
+  {
+   "file": "src/lib/sync/index.ts",
+   "fingerprints": 19,
+   "upstream": "src/components/board/index.tsx",
+   "upstreamPaths": [
+    "src/components/board/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.263,
+   "jaccard": 0.012,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: barrel file of re-exports; zero shared lines."
+  },
+  {
+   "file": "src/lib/chesscom/index.ts",
+   "fingerprints": 20,
+   "upstream": "src/sections/engineSettings/engineSettingsDialog.tsx",
+   "upstreamPaths": [
+    "src/sections/engineSettings/engineSettingsDialog.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.25,
+   "jaccard": 0.022,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: barrel file of re-exports; zero shared lines."
+  },
+  {
+   "file": "src/theme/AppThemeProvider.tsx",
+   "fingerprints": 65,
+   "upstream": "src/components/board/index.tsx",
+   "upstreamPaths": [
+    "src/components/board/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 16,
+   "containment": 0.246,
+   "jaccard": 0.035,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: shares an import opener, two `useEffect(() => {` openers and `return (`; the bodies differ."
+  },
+  {
+   "file": "scripts/lessons/courses/endgame-basics.ts",
+   "fingerprints": 33,
+   "upstream": "next.config.ts",
+   "upstreamPaths": [
+    "next.config.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 8,
+   "containment": 0.242,
+   "jaccard": 0.119,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: data literals and object-shape tokens only; zero shared lines."
+  },
+  {
+   "file": "scripts/lessons/courses/tactics-basics.ts",
+   "fingerprints": 33,
+   "upstream": "next.config.ts",
+   "upstreamPaths": [
+    "next.config.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 8,
+   "containment": 0.242,
+   "jaccard": 0.119,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: data literals and object-shape tokens only; zero shared lines."
+  },
+  {
+   "file": "src/lib/bots/maia/protocol.ts",
+   "fingerprints": 26,
+   "upstream": "src/types/eval.ts",
+   "upstreamPaths": [
+    "src/types/eval.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 6,
+   "containment": 0.231,
+   "jaccard": 0.088,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: interface declarations with different names and fields; the match is the token shape `name: string;`."
+  },
+  {
+   "file": "src/components/ui/EngineLine.tsx",
+   "fingerprints": 47,
+   "upstream": "src/components/ToolbarButton.tsx",
+   "upstreamPaths": [
+    "src/components/ToolbarButton.tsx"
+   ],
+   "upstreamCommit": "4b2efc9",
+   "matched": 10,
+   "containment": 0.213,
+   "jaccard": 0.123,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: only `return (` is shared; markup and props differ."
+  },
+  {
+   "file": "scripts/maia/calibratePredict.ts",
+   "fingerprints": 24,
+   "upstream": "src/components/board/index.tsx",
+   "upstreamPaths": [
+    "src/components/board/index.tsx"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 5,
+   "containment": 0.208,
+   "jaccard": 0.012,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: at most one shared line (an import); no shared logic."
+  },
+  {
+   "file": "src/lib/bots/maia/model.ts",
+   "fingerprints": 29,
+   "upstream": "src/lib/chess.ts",
+   "upstreamPaths": [
+    "src/lib/chess.ts"
+   ],
+   "upstreamCommit": "aece5db",
+   "matched": 6,
+   "containment": 0.207,
+   "jaccard": 0.012,
+   "rawMatched": 0,
+   "signal": [
+    "structure"
+   ],
+   "verdict": "clear",
+   "note": "clear: at most one shared line (an import); no shared logic."
+  }
+ ]
+}

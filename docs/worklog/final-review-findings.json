@@ -1,0 +1,308 @@
+[
+ {
+  "id": "TR-1",
+  "owner": "training",
+  "severity": "high",
+  "title": "Export/import and sync drop the owner's usernames, so restored or second-device data loses every owner-based view",
+  "evidence": "Reproduced (stepE.js). Before export: Games shows results W0 D0 L1, average accuracy 21, the row 'L Opp_Fixture'; Home shows Key moment '3...Nf6 turned a balanced game into a lost one'. After importing the same export into a fresh profile: Games says 'Shown once a game has you as a player. Add your chess.com or Lichess name in Settings', accuracy 'Not yet', row '1-0 Opp_Fixture against Casey_Test', and Home Key moment says 'No reviewed game yet'. localStorage keys lost: chesscom-username, chessdaro-chesscom-sync, preferred-game-origin. The owner's side is read only from localStorage (src/sections/games/gameSummary.ts:9 readKnownUsernames). buildExport (src/lib/storage/exportImport.ts:25) exports only IndexedDB, and the reserved COLLECTIONS.settings (src/lib/storage/collections.ts:31) is never written anywhere. So My mistakes, the Home review nudge (pickGameToReview needs ownerKnown), the Key moment, Games results and accuracy, and explorer My games all vanish after a restore or on a synced second device. Appearance settings (notation, board colours, piece set, theme) are also lost, though the task asks for settings to round-trip.",
+  "suggestedFix": "Store the linked usernames (and the appearance and notation choices) as records in the 'settings' collection through the storage layer, have readKnownUsernames read them, and keep localStorage only as a fallback or migration. Keep the token out.",
+  "reviewer": "review-training"
+ },
+ {
+  "id": "TR-2",
+  "owner": "training",
+  "severity": "high",
+  "title": "An orphaned My mistakes retry card makes Home lead with 'puzzle to retry' forever while the review page has nothing to show",
+  "evidence": "Reproduced (stepF.js): an export holding a due 'mine-' srsCard was imported into a fresh profile with no username, which is exactly the TR-1 situation. Home's lead block says '1 puzzle to retry / Retry puzzles' and the plan row says '1 to retry'. /puzzles?mode=review then shows 'Nothing to review right now. 2 missed puzzles are waiting. The next one is due tomorrow', while the tab says 'Review 1' and the panel says '1 missed puzzle is due'. Cause: usePuzzleDueCount counts every due card (src/sections/puzzles/hooks.ts:149-152, dueCards over all puzzle cards), but pickNextPuzzle skips a 'mine' card whose puzzle is not in ctx.mistakes (src/sections/puzzles/data.ts:96-103). The same happens whenever the source game is deleted or re-reviewed with a different best move, and nothing ever clears the card, so chooseNext keeps returning 'review-puzzles' (src/lib/home/nextAction.ts:47) and Home never moves on to lessons or puzzles.",
+  "suggestedFix": "Compute the due count from cards that resolve to a puzzle (mine cards need a matching extracted mistake), and retire or tombstone a mine card when its game is deleted. Make the empty-review copy count only cards that can actually be shown.",
+  "reviewer": "review-training"
+ },
+ {
+  "id": "TR-3",
+  "owner": "training",
+  "severity": "medium",
+  "title": "A deleted chess.com game that was saved by pasting its PGN comes back on the next automatic import",
+  "evidence": "Reproduced (stepI.js): a chess.com PGN with [Link \".../game/live/999000111\"] was pasted through Games > Add a game > PGN, which gives it a random uid. Deleting it in Games leaves a tombstone. After the automatic import ran with an intercepted archive holding that game, the Games page shows the game again ('1 saved on this device, 1 waiting for a review') under uid chesscom-77777777-.... Cause: makeTombstone (src/lib/storage/games.ts:224) blanks pgn and keeps no url or uuid, and importChessComGames adds only `uid:` keys to the dead set (src/lib/chesscom/importer.ts:72-73). So the Link, uuid and game-id identity of a deleted game is forgotten. This breaks 'deleted games stay deleted'.",
+  "suggestedFix": "Keep the chess.com identity keys (url, chessComUuid, or the game id from the Link header) on the tombstone, or add every identityKeys() entry of a deleted game to the dead set before tombstoning.",
+  "reviewer": "review-training"
+ },
+ {
+  "id": "TR-4",
+  "owner": "workspace",
+  "severity": "medium",
+  "title": "Pasting a PGN, or saving from analysis, a chess.com game the auto import already stored creates a duplicate",
+  "evidence": "From the code; not run in Playwright. In the dialog's PGN tab, handleAddGame calls addGame(gameToAdd, pgn) with no identity check (src/sections/loadGame/loadGameDialog.tsx:73-74 into useGameDatabase.addGame and storage addGame, which assigns newId()). The analysis Save button does the same (src/sections/analysis/panelToolbar/saveButton.tsx:83). Only the Chess.com tab goes through importChessComGames' identityKeys dedupe. A PGN copied from chess.com carries a [Link] header that identityKeys already recognises, but these two paths never consult it. So when a game was already auto-imported as chesscom-<uuid>, pasting or saving it again stores a second copy, which doubles it in Games, Home recent games, explorer My games counts and My mistakes sources.",
+  "suggestedFix": "Before addGame, when the PGN has a chess.com Link (or Site/Link identity), check identityKeys against stored games (tombstones included) and open or skip the existing one. A shared helper in src/lib/chesscom or src/lib/storage keeps the rule in one place.",
+  "reviewer": "review-training"
+ },
+ {
+  "id": "TR-5",
+  "owner": "training",
+  "severity": "low",
+  "title": "Home plan marks an in-progress lesson 'Done' once any lesson was finished today",
+  "evidence": "Reproduced (stepG.js): after finishing black-e5.fried-liver and leaving italian-game lesson 1 at step 7, Home's plan row reads 'The quiet Italian: c3 and d3 / Italian Game, step 7 of 19 / Done'. src/sections/home/hooks/useHomeData.ts:422-430 sets state 'done' and chip 'Done' from lessonDoneToday, before the 'In progress' branch, so a half-played lesson is labelled done.",
+  "suggestedFix": "Show 'In progress' (or 'Done today' with the finished lesson's title) when l.kind is 'continue', and keep 'Done' for when the shown lesson itself was completed.",
+  "reviewer": "review-training"
+ },
+ {
+  "id": "TR-6",
+  "owner": "training",
+  "severity": "low",
+  "title": "Explorer My games summary says '1 of your game reached this position'",
+  "evidence": "Seen in Playwright (stepJ.js) at the start position and after 1.e4 e5 2.Bc4 Nc6 3.Qh5. The wording comes from src/sections/explorer/PositionMoves.tsx:236-237, which singularises the noun after 'of your'.",
+  "suggestedFix": "Use '1 of your games reached this position' or 'One of your games reached this position', and keep the plural noun after 'of your'.",
+  "reviewer": "review-training"
+ },
+ {
+  "id": "WS-1",
+  "owner": "workspace",
+  "severity": "high",
+  "title": "A review that finishes after the main line was edited is attached to the new main line (wrong verdicts, wrong accuracy, stale engine lines)",
+  "evidence": "src/sections/analysis/panelHeader/analyzeButton.tsx:47-75. handleAnalyze captures `tree` at start. When evaluateGame resolves, it calls setEval(newGameEval) and setReviewedLine with the OLD fens and moves without checking the current tree. Nothing blocks edits while a review runs (only Load and Save hide). Reproduction (/tmp/claude-0/s/231766693465/scratchpad/review/ana4.js, Stockfish 17 Lite at depth 20 to slow the review): open /analysis?pgn=<1.e4 e5 2.Nf3 ... 30 plies>&ply=0, press \"Analyze game\", play 1.d4 on the board, then \"Make main line\" from the move menu. When the review ends, the board shows \"Last move d4\" but the verdict reads \"1.d4 is a book move, King's Pawn Game\", accuracy and Played-like figures are shown for the e4 game, and the engine panel shows the e4 position's lines, half of them printed as raw UCI (\"3.d2d4 c5d4 4.f3d4\") because they are illegal in the d4 position. setTreeAtom only checks reviewStillValid on the next edit, so the wrong review stays until then.",
+  "suggestedFix": "When evaluateGame resolves, compare the reviewed line (params.fens[0] and uciMoves) with the current tree via reviewStillValid(store.get(treeAtom)). Drop the result if it no longer matches, or freeze tree edits while evaluationProgress is set.",
+  "reviewer": "review-workspaces"
+ },
+ {
+  "id": "WS-2",
+  "owner": "workspace",
+  "severity": "high",
+  "title": "The default analysis engine (Stockfish 18 Lite) crashes during normal arrow-key navigation, shows a stale line and then stays at \"depth 0, Thinking\" for good",
+  "evidence": "Extends the known \"RuntimeError: unreachable seen once\" item: it is reproducible and fatal. Script /tmp/claude-0/s/231766693465/scratchpad/review/ana2b.js opens /analysis?moves=<30 plies>&ply=0 and steps through it with arrow keys 400 ms apart (slower than a held key). With the default stockfish_18_lite, 2 of 2 runs threw page errors (\"null function\" and \"unreachable\", 15 to 115 of them). The first run showed a line from an earlier position (top move printed as raw \"g1f3\" at ply 3, Black to move). After a few seconds every position showed \"Stockfish 18 Lite, depth 0 of 14, Thinking\" with no lines until reload. The same script with localStorage engine-name=stockfish_17_lite gave 0 errors and 30 of 30 legal top moves. Likely trigger: useCurrentPosition.ts:62-157 fires stopAllCurrentJobs on cleanup without awaiting it. The old getPositionEval keeps running a second evaluatePositionWithUpdate for the previous FEN with no active flag, so \"stop\", \"position\" and \"go\" go to the single SF18 worker interleaved.",
+  "suggestedFix": "Give the effect an active flag (or AbortController) and skip setCurrentPosition and the follow-up eval once it is stale. Serialise stop and start in UciEngine so no new go is sent before readyok. Until SF18 Lite survives the ana2b.js run, make 17 Lite the default again.",
+  "reviewer": "review-workspaces"
+ },
+ {
+  "id": "WS-3",
+  "owner": "workspace",
+  "severity": "high",
+  "title": "Reviewing a game where the owner had Black opens from White's side when a chess.com or Lichess username is linked",
+  "evidence": "src/sections/play/usePlayController.ts:89-91 writes the linked chess.com or Lichess username as the player name in the PGN. src/sections/analysis/panelHeader/loadGame.tsx:94-100 flips the board only when the Black name is literally \"You\". isMyName() in accountsStore.ts exists for this but is not used. Reproduction (/tmp/claude-0/s/231766693465/scratchpad/review/orient.js, with the chess.com API blocked): set localStorage chesscom-username to an invented name, play a custom game with Black, resign, press \"Review this game\". The top-left square in /analysis is a8, so White is at the bottom. The same applies to every auto-imported chess.com game played with Black. The owner links an account, so this hits every review played as Black.",
+  "suggestedFix": "In LoadGame, flip when isMyName(black.name) && !isMyName(white.name), and keep the \"You\" checks for unlinked owners.",
+  "reviewer": "review-workspaces"
+ },
+ {
+  "id": "WS-4",
+  "owner": "workspace",
+  "severity": "medium",
+  "title": "After the owner resigns, the bot's pending move is still played on the board, which then differs from the saved game",
+  "evidence": "usePlayController.ts:410-420: resign() sets session.end but does not abort the in-flight bot request. The move effect's AbortController (line 365) is aborted only when the FEN changes. The .then at 377-391 checks only controller.signal.aborted, so the bot's reply is animated onto the board after the game is over. Reproduction (/tmp/claude-0/s/231766693465/scratchpad/review/play2.js, Pip ladder game 2): open the resign dialog while Pip is thinking and confirm. The stored session and the saved PGN have 6 plies (\"1. e4 Nf6 2. e5 b6 3. exf6 gxf6 1-0\"), but the board and the Moves list show a 7th ply, 4.Bb5, under \"You resigned\" (play2-end.png).",
+  "suggestedFix": "Keep the current AbortController in a ref and abort it in resign(). In the .then, also return when sessionRef.current?.end is set.",
+  "reviewer": "review-workspaces"
+ },
+ {
+  "id": "WS-5",
+  "owner": "workspace",
+  "severity": "medium",
+  "title": "The Maia worker and its model stay alive after leaving the game page",
+  "evidence": "ladder.ts:227-236 keeps a module-level shared Maia client. MaiaBot.dispose() (maiaBot.ts:103-108) does nothing for a shared client, and usePlayController.ts calls disposeSharedMaiaClient only on cancelDownload (line 324). Reproduction (/tmp/claude-0/s/231766693465/scratchpad/review/workers.js): start /play/game?custom=1&opponent=ines, play e4, get Maia's reply, then click the sidebar link to /play. page.workers() still lists the maia.worker chunk 3 s later. For Pip (Daro) and Stockfish custom games the worker list is empty after leaving. This breaks the rule that no worker or engine stays alive in the background, and it keeps the ONNX session (about 46 MB of model plus runtime memory) loaded for the rest of the visit.",
+  "suggestedFix": "Dispose the shared client when the game page unmounts (or after an idle timeout). getSharedMaiaClient already re-creates it on demand, and the model comes back from Cache Storage.",
+  "reviewer": "review-workspaces"
+ },
+ {
+  "id": "WS-6",
+  "owner": "workspace",
+  "severity": "low",
+  "title": "Arrow keys move the analysis board behind an open move menu",
+  "evidence": "useBoardKeys.ts:26-37 ignores keys only while a modal dialog is open. The move actions MUI Menu is a popover, not role=dialog aria-modal, and MenuList does not prevent ArrowLeft or ArrowRight. Reproduction (/tmp/claude-0/s/231766693465/scratchpad/review/keys.js): /analysis?moves=e4,e5,Nf3,Nc6&ply=2, open \"Actions for e5\", press ArrowLeft. The status reads \"Last move e4.\" while the menu for e5 stays open. Typing in the comment editor was correctly ignored (F and Home did nothing).",
+  "suggestedFix": "Also skip board keys when the event target is inside [role='menu'], or when a menu is open.",
+  "reviewer": "review-workspaces"
+ },
+ {
+  "id": "PF-1",
+  "owner": "platform",
+  "severity": "high",
+  "title": "Daro bot cannot move in the production build once the service worker is active",
+  "evidence": "On the served out/ build, with the service worker active (a reload after install), I started Ladder game 1 vs Pip and played e4, both online and offline. The panel then shows \"The opponent could not move / The engine could not start.\" and the console logs \"Missing worker bootstrap config\" from _next/static/chunks/turbopack-worker-0sjn--fhq~1cg.js. That script reads the `#params=` fragment (or ?params) of its own location. The identical script with serviceWorkers:'block' plays and replies without error. scripts/sw-template.js sends every same-origin, non-navigation GET through cacheFirst, so the worker script is answered from Cache Storage. The likely cause is that the response served by the service worker loses the fragment, so the worker URL has no params. src/lib/engines/daro/client.ts and src/lib/bots/maia/client.ts both create Turbopack workers.",
+  "suggestedFix": "In sw-template.js, skip respondWith for request.destination === 'worker' or 'sharedworker', or for URLs under _next/static/chunks/turbopack-worker-*, so the browser handles them natively. Then repeat the bot flow on the built app with the worker active, and check Maia too.",
+  "reviewer": "review-platform"
+ },
+ {
+  "id": "PF-2",
+  "owner": "platform",
+  "severity": "high",
+  "title": "Puzzles, Learn and Explorer do not work offline after only the first load",
+  "evidence": "Fresh profile, loaded / and waited until all 297 files were precached (14.7 MB), then offline and reload. /puzzles shows \"Puzzles could not load: Failed to fetch\" (puzzles/index.json failed). /explorer fails on explorer/index.json. /learn lists lessons but lessons/*.json requests fail, and /learn/lesson shows \"Could not load the lesson files\". The precache in generate-sw.mjs isPrecached() excludes puzzles/, explorer/, lessons/ and openings/ (about 16 MB in total); they are cached only when first visited. README and the About text say the app keeps working offline after the first load. The same flows work offline once each was visited online first.",
+  "suggestedFix": "Precache the small index and lesson files, or add a 'Make everything available offline' action in Settings that fetches puzzles, explorer, lessons and openings into the cache. At minimum, correct the README and About wording.",
+  "reviewer": "review-platform"
+ },
+ {
+  "id": "PF-3",
+  "owner": "platform",
+  "severity": "medium",
+  "title": "Each deploy wipes the offline copy of puzzles, explorer, lessons and extra piece sets",
+  "evidence": "scripts/sw-template.js names the runtime cache `chessdaro-runtime-${MANIFEST.version}`. The version is a hash of the precached files, so any build changes it, and the activate handler deletes every chessdaro- cache not in the keep set. All data chunks, non-default piece sets and icons cached on first use are discarded on every update, even though the data files are unchanged. After an update the user is offline-broken on those routes again until each is revisited online. Because of skipWaiting and clients.claim, a tab left open across a deploy also loses its old _next/static chunks, which are served from the deleted runtime cache and may be gone from the host.",
+  "suggestedFix": "Keep data and piece files in an unversioned runtime cache and prune by manifest, or key them by content. Optionally show an update-ready prompt or reload on controllerchange instead of silently swapping the worker mid-session.",
+  "reviewer": "review-platform"
+ },
+ {
+  "id": "PF-4",
+  "owner": "platform",
+  "severity": "medium",
+  "title": "README credits the wrong Maia model and licence; About page omits Maia and Lichess",
+  "evidence": "README.md line 55 says \"the Maia-2 model (MIT)\". The shipped file is public/maia/maia3-simplified.onnx, and public/maia/NOTICE.txt and src/lib/bots/maia/model.ts say Maia-3, licence AGPL-3.0. docs/MAIA.md still describes Maia-2 as the MIT choice. src/sections/settings/about.tsx credits only Chesskit and Stockfish, with no Maia (CSSLab) or Lichess (CC0 puzzles, openings, broadcast games) credit.",
+  "suggestedFix": "Correct README and docs/MAIA.md to Maia-3 (AGPL-3.0, CSSLab). Add Maia and Lichess data credits with their licences to the About section and to the README credits.",
+  "reviewer": "review-platform"
+ },
+ {
+  "id": "PF-5",
+  "owner": "platform",
+  "severity": "medium",
+  "title": "Upstream AWS and Docker deployment leftovers are still branded Chesskit and wired into npm scripts",
+  "evidence": "package.json `deploy` runs `npm run lint && npm run build && cdk deploy`. cdk.json has profile \"chesskit\"; cdk/app.ts and app-stack.ts use eu-west-3, the chesskit.org domain and pagePaths [\"play\",\"database\"]. docker/ has docker-compose files with image chesskit:0.1.0, an nginx config for chesskit.org and database routes, and committed docker/certs/chesskit.org.key.autosigned and .pem.autosigned (a private key file, upstream self-signed). Also aws-cdk, aws-cdk-lib and constructs are devDependencies. docs/AUDIT.md itself says this stack 'is useless for a private personal deployment'. A user running npm run deploy would hit a foreign account profile.",
+  "suggestedFix": "Delete cdk/, cdk.json, docker/ (with the certs) and the deploy script and CDK devDependencies, or rewrite them for this app. Add a short hosting note to the README.",
+  "reviewer": "review-platform"
+ },
+ {
+  "id": "PF-6",
+  "owner": "platform",
+  "severity": "medium",
+  "title": "Unused dependency and dead Chesskit pieces remain in package.json and src",
+  "evidence": "`tinycolor2` and `@types/tinycolor2` are not imported anywhere in src, scripts or cdk. `@mui/lab` and `@mui/x-data-grid` appear in src only as type-only theme augmentation imports in src/theme/muiTheme.ts lines 2-3, so they ship nothing used at runtime. src/pages/database.tsx still builds out/database.html and, as seen in the route list, its title is 'Games'. Also CONTRIBUTING.md still sends contributors to the Chesskit Discord and Notion board, and COPYING.md is headed 'Copying Chesskit' and says the code is part of chesskit.",
+  "suggestedFix": "Remove tinycolor2 and its types, and @mui/lab and @mui/x-data-grid if the augmentations are not needed. Rewrite CONTRIBUTING.md for this repo and adjust COPYING.md to credit Chesskit as upstream.",
+  "reviewer": "review-platform"
+ },
+ {
+  "id": "PF-7",
+  "owner": "platform",
+  "severity": "low",
+  "title": "Vendored Hallmark tooling is committed (187 files in .claude/skills/hallmark plus .hallmark records) while the design authority is design.md",
+  "evidence": "git ls-files lists 187 files under .claude/skills/hallmark and .hallmark/log.json and preflight.json. No doc, README, CLAUDE.md or design.md mentions Hallmark, so nothing points at it wrongly. But the folders add noise and about 7 MB, and the .hallmark records describe a superseded design process.",
+  "suggestedFix": "Remove them from the repo, or add one line to CLAUDE.md saying they are historical and design.md is authoritative.",
+  "reviewer": "review-platform"
+ },
+ {
+  "id": "PF-8",
+  "owner": "platform",
+  "severity": "low",
+  "title": "chess.com workflow fails every run for an account with no games, and assumes the sync branch carries the script",
+  "evidence": "scripts/fetch-chesscom.mjs getJson throws on any non-OK status other than 429 or 5xx, so a 404 on the archives list (a valid username with no games yet, or a typo) makes the job exit 1 on every 6-hourly run. The 'Select the target branch' step checks out CHESSCOM_SYNC_BRANCH before running node scripts/fetch-chesscom.mjs, so a custom branch that does not contain the script, or has an older copy, breaks the run. docs/CHESSCOM.md says the target branch 'can be another one' without that caveat. Permissions (contents: write only), the username validation (regex, passed via env, not interpolated into the shell), the no-commit-when-unchanged logic and the retry/backoff all look correct.",
+  "suggestedFix": "Treat a 404 on the archives list as an empty result with a clear message. Run the script from the default-branch checkout (for example copy it to $RUNNER_TEMP before switching branches), or document the requirement.",
+  "reviewer": "review-platform"
+ },
+ {
+  "id": "PF-9",
+  "owner": "platform",
+  "severity": "low",
+  "title": "Manifest icons declare the same file as both 'any' and 'maskable'",
+  "evidence": "public/site.webmanifest (also in out/) sets \"purpose\": \"any maskable\" on both android-chrome PNGs. A single image tagged for both purposes gets cropped on Android adaptive icons unless it has a safe zone. The icons are already known to show the old look, so this is only the manifest part.",
+  "suggestedFix": "Provide separate 'any' and 'maskable' icons, or list only 'any'.",
+  "reviewer": "review-platform"
+ },
+ {
+  "id": "DS-1",
+  "owner": "training",
+  "severity": "high",
+  "title": "Home plan marks a lesson Done (check icon, Done chip) when that lesson has not been done",
+  "evidence": "With one lesson finished today (Castle early, lesson 3), Home's plan shows 'Take the centre / Opening principles, lesson 1 of 6' with a check icon and a 'Done' chip (pop-home-1440-light.png). The same profile's /learn says 'Next: Take the centre' and the course page shows lesson 1 as 'Up next' and '1 of 6 done' (pop-learn-1440-light.png, pop-learn-course-opening-principles-1440-light.png). Cause: src/sections/home/hooks/useHomeData.ts:412-431 takes the title from lesson.item, which is the next lesson not yet done, but sets state 'done' and chip 'Done' whenever lessonDoneToday is true. So the row claims the next lesson is done.",
+  "suggestedFix": "When a lesson was done today, either show that lesson's title with Done, or keep the next lesson's title with 'To do' and add '1 done today' to the meta. Never pair the next lesson's title with Done.",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-2",
+  "owner": "training",
+  "severity": "medium",
+  "title": "Lesson wrong-move feedback says 'look at the arrows' when there are no arrows, and the idea text it points to has disappeared",
+  "evidence": "In /learn/lesson?id=opening-principles.develop I played 1.a3 at the first step. The feedback reads 'Not this one: 1.a3. Read the idea again and look at the arrows. Stuck? Take a hint.' (flow-lesson-wrong-1440-light.png, flow-lesson-wrong-390-light.png). The board has no arrows, because that step in public/lessons/opening-principles/develop.json has no arrows. The intro paragraph shown before the move (flow-lesson-step-1440-light.png) is gone after the wrong move, so 'Read the idea again' points at nothing. The copy is static in src/sections/learn/lesson/LessonPanel.tsx:432.",
+  "suggestedFix": "Mention arrows only when the step draws some, for example 'Read the hint above the board' or 'Look at the arrows' depending on the step. Keep the step text visible next to the feedback.",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-3",
+  "owner": "training",
+  "severity": "medium",
+  "title": "Games empty state sends the owner to a dead end with stale Chesskit-era copy",
+  "evidence": "Empty /games says '2 Play Stockfish and save the game from the result screen' with a 'Play Stockfish' TextLink to /play/game (empty-games-1440-light.png; src/sections/games/GamesPage.tsx:205 and 214). Play is now a bot ladder, and finished games save themselves (saveFinishedGame in src/sections/play/sessionStore.ts:65-70), so the copy is wrong. The link opens /play/game, which shows 'No game in progress' and a 'Go to the ladder' button (flow-play-start-1440-light.png). That empty state is also a lone block at x=432 on an otherwise blank workspace.",
+  "suggestedFix": "Change step 2 to 'Play a bot on the ladder; finished games are saved here' and link to /play.",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-4",
+  "owner": "training",
+  "severity": "medium",
+  "title": "Unreviewed games show 'Not recorded' for the opening, including every game played in the app",
+  "evidence": "/games shows 'Not recorded' in the Opening column for the drawn 1.d4 d5 2.c4 e6 game against Stockfish 1500, while every reviewed game has a name (pop-games-1440-light.png, pop-games-1440-dark.png). getOpening in src/sections/games/gameSummary.ts:108-125 reads only the PGN Opening or ECOUrl headers and then the review. Games from the ladder have neither, so they read 'Not recorded' until reviewed, even though the app ships an openings book (src/lib/openings) that can name the position from the moves on the device.",
+  "suggestedFix": "Fall back to naming the deepest matching position from the moves with the local openings data, and show 'Not recorded' only when nothing matches.",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-5",
+  "owner": "workspace",
+  "severity": "medium",
+  "title": "Engine settings dialog and Settings name the same options differently, and the dialog adds a Board hue control that overrides the board colours",
+  "evidence": "The engine settings dialog (flow-dlg-engine-1440-light.png; src/sections/engineSettings/engineSettingsDialog.tsx:174-254) uses 'Maximum depth', 'Lines shown' and 'Threads'. Settings > Engine (src/sections/settings/engine.tsx:131-165) uses 'Search depth', 'Engine lines' and 'Engine workers' for the same atoms, with different help text. The dialog also has a Piece set select and a 'Board hue' slider, which applies hue-rotate filters to the board (src/components/board/index.tsx:494, squareRenderer.tsx:91). Settings says 'The choice applies to every board in the app' and design.md fixes the board colours. The slider values also use two faces: depth, lines and threads in Epilogue, Board hue '0' in mono. The 'Online' group sits below the fold with no sign that the dialog scrolls; only its heading shows at 1440x900.",
+  "suggestedFix": "Use one set of labels and help text in both places. Drop Board hue (and probably Piece set) from the dialog, keeping the link to Settings. Show all slider values in one face.",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-6",
+  "owner": "workspace",
+  "severity": "medium",
+  "title": "Many analysis and Home controls are well under the 44 px target",
+  "evidence": "Tab audit at 1440 (/tmp/claude-0/s/231766693465/scratchpad/review/ds/focus.log): engine-line move buttons are 24x28 px; the summary's error-count buttons ('1 inaccuracy by White, go to...') are 28x30; 'Load another', 'Analyze again' and 'Next error' are 32 px tall; Engine settings is 36x36; Home TextLinks ('All games', 'Open in analysis', 'All 5 games', 'Open the ladder') are 23 px tall. The same components render on phones (flow-ana-error-390-light.png). CLAUDE.md and design.md require 44 px targets on every control.",
+  "suggestedFix": "Give EngineLine move buttons, the error-count buttons and TextLink a 44 px hit area through padding or a pseudo-element, without changing how they look. Raise the analysis header buttons to the 40 px size with a 44 px hit area.",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-7",
+  "owner": "workspace",
+  "severity": "medium",
+  "title": "At 1024x768 the analysis engine panel is clipped under the toolbar while empty space sits above it",
+  "evidence": "flow-ana-error-1024-light.png: after the four move rows there is about 150 px of empty panel, yet the engine panel is pushed to the bottom. Its header is truncated to 'Stockfish 18 Lite, depth 14 of ...', each line shows only about three moves, and the second line is cut by the toolbar. pop-analysis-gameId-1-1024-light.png shows the same clipping with the first line cut to '3.e5..'. design.md says that at 1024x768 the verdict, eight moves and the first engine line fit. This is the 1024 case, separate from the known 1440 summary cut.",
+  "suggestedFix": "Let the moves area shrink to its content so the engine panel follows it. Keep the engine header on one line without truncation, for example by putting depth in a muted second span or dropping 'of 14'.",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-8",
+  "owner": "training",
+  "severity": "medium",
+  "title": "The next-action hero looks different on Home, Learn and Play, and Learn's version uses an eyebrow label",
+  "evidence": "Home uses a green-tint Panel with the primary plus a green TextLink ('All games') (pop-home-1440-light.png). Learn uses a grey paper-2 Panel, a muted kicker line above the heading ('Opening principles, lesson 1 of 6', then 'Next: Take the centre'), and an ink text button ('See the course') as the secondary (pop-learn-1440-light.png). Play uses a grey panel with no secondary (pop-play-1440-light.png). The lesson screen repeats the kicker as a green 'Opening principles' plus 'lesson 2 of 6' above the title (flow-lesson-step-1440-light.png). design.md forbids eyebrow labels and keeps tone='tint' for the one thing to do now.",
+  "suggestedFix": "Make one NextAction recipe: the same panel tone, heading first with the course and lesson as a muted line under it, and the same secondary style (TextLink) on every screen.",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-9",
+  "owner": "workspace",
+  "severity": "low",
+  "title": "After a game ends on a phone, the board drops below the result panel and the whole move list",
+  "evidence": "At 390x844, mid-game shows the board first (flow-play-mid-390-light.png). After resigning, the order flips: result panel, then moves, then the board at the bottom, and the page sits at scrollY 327 (play-end-390-full.png, flow-play-end-390-light.png). The cause is order: session.end ? -1 : 0 in src/sections/play/workspace.tsx:149. design.md says under 960 px the order is board, toolbar, then the panel. After a long game the final position ends up far down the page.",
+  "suggestedFix": "Keep the board first and scroll the result panel into view under it, or place the result directly under the board and above the moves.",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-10",
+  "owner": "workspace",
+  "severity": "low",
+  "title": "The resign confirmation uses the green primary fill for a destructive action",
+  "evidence": "The 'Resign this game?' dialog's confirm button is the green primary ('Resign'), with 'Keep playing' as a text button (flow-play-resign-dlg-390-light.png). design.md makes green the 'in' and selection colour, and the kit has error tokens. Here the loss-confirming action carries the positive accent.",
+  "suggestedFix": "Make 'Keep playing' the primary and 'Resign' a danger or secondary button, or style Resign with the error-soft tokens.",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-11",
+  "owner": "training",
+  "severity": "low",
+  "title": "My mistakes tab: the count badge disagrees with the list, and the copy says 'all 1 positions'",
+  "evidence": "The tab reads 'My mistakes 0' while it lists one position ('Move 3, you played Nf6', Solved). The empty state says 'You have tried all 1 positions from your games.' (flow-puz-mistakes-1440-light.png). The Review tab has the same pattern: 'Review 0' above a queue of two puzzles (flow-puz-review-1440-light.png).",
+  "suggestedFix": "Label the counts as due or new, or drop the 0, and pluralise the copy ('the one position', 'all 3 positions').",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-12",
+  "owner": "training",
+  "severity": "low",
+  "title": "Keyboard hints shown on phones",
+  "evidence": "At 390x844 the explorer ends with 'Press [right arrow] to play the most common move' (pop-explorer-390-light-full.png). The puzzle solution shows 'Back [left arrow]' and 'Forward [right arrow]' key chips (flow-puz-solution-390-light.png). Primary buttons carry key chips on the phone Home ('Review game N', pop-home-390-light-full.png).",
+  "suggestedFix": "Hide KeyHint and key-only sentences under (hover: none) or (pointer: coarse).",
+  "reviewer": "review-design"
+ },
+ {
+  "id": "DS-13",
+  "owner": "workspace",
+  "severity": "low",
+  "title": "Mixed spelling of analyse and analyze in UI copy",
+  "evidence": "The buttons say 'Analyze game', 'Analyze again' (src/sections/analysis/panelHeader/analyzeButton.tsx:135) and 'Analyze' (src/sections/explorer/ExplorerPage.tsx:374). The prose says 'analyse' (engineSettingsDialog.tsx:199 and 273, settings/engine.tsx:175), and the rest of the app uses British spelling (colours, centre, favourite).",
+  "suggestedFix": "Pick British spelling throughout: 'Analyse game', 'Analyse again', 'Analyse'.",
+  "reviewer": "review-design"
+ }
+]

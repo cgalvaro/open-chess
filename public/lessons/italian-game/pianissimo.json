@@ -1,0 +1,291 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "italian-game.pianissimo",
+  "courseId": "italian-game",
+  "title": "The quiet Italian: c3 and d3",
+  "goal": "Learn the calm setup with c3 and d3 that many strong players use. You build a solid centre, castle, and improve your pieces slowly, with a clear plan for the middlegame.",
+  "side": "white",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Build, castle, regroup",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "Take the centre with the king's pawn."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Black answers in the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "Develop and attack e5.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Black defends e5."
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "side": "white",
+          "san": "Bc4",
+          "uci": "f1c4",
+          "text": "This is the Italian Game. The bishop aims at f7, the weakest square near the black king.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "side": "black",
+          "san": "Bc5",
+          "uci": "f8c5",
+          "text": "Black puts a bishop on c5 too. It aims at your f2 square."
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "side": "white",
+          "san": "c3",
+          "uci": "c2c3",
+          "text": "Prepare d4 one day, and take d4 away from the black knight.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "d3",
+              "uci": "d2d3",
+              "note": "Playing d3 first is just as good."
+            },
+            {
+              "san": "O-O",
+              "uci": "e1g1",
+              "note": "Castling first is also fine."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Ng5",
+              "uci": "f3g5",
+              "why": "The knight attacks f7 alone and nothing defends it. The black queen takes it from d8.",
+              "refutation": [
+                {
+                  "san": "Qxg5",
+                  "uci": "d8g5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Black develops and attacks e4."
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+          "side": "white",
+          "san": "d3",
+          "uci": "d2d3",
+          "text": "Defend e4 with a pawn. This is the quiet setup: a solid centre with pawns on c3, d3 and e4.",
+          "squares": [
+            {
+              "square": "c3",
+              "kind": "good"
+            },
+            {
+              "square": "d3",
+              "kind": "good"
+            },
+            {
+              "square": "e4",
+              "kind": "good"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "d4",
+              "uci": "d2d4",
+              "note": "The sharp d4 break is the next lesson."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "Black builds the same kind of centre."
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "Castle. The king is safe and the rook joins the game.",
+          "alternatives": [
+            {
+              "san": "Nbd2",
+              "uci": "b1d2",
+              "note": "Developing the knight first is also good."
+            },
+            {
+              "san": "b4",
+              "uci": "b2b4",
+              "note": "Gaining space on the queenside is also playable."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Black castles too."
+        },
+        {
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+          "side": "white",
+          "san": "Re1",
+          "uci": "f1e1",
+          "text": "The rook defends e4. Now the knight on f3 is free to move later.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Bg5",
+              "uci": "c1g5",
+              "note": "Pinning the knight is also good."
+            },
+            {
+              "san": "h3",
+              "uci": "h2h3",
+              "note": "Stopping Bg4 first is also good."
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQR1K1 b - - 3 7",
+          "side": "black",
+          "san": "a6",
+          "uci": "a7a6",
+          "text": "Black prepares b5 to chase your bishop."
+        },
+        {
+          "fen": "r1bq1rk1/1pp2ppp/p1np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQR1K1 w - - 0 8",
+          "side": "white",
+          "san": "Bb3",
+          "uci": "c4b3",
+          "text": "Step back before you are pushed. On b3 the bishop still aims at f7 and is safe from b5 and d5.",
+          "squares": [
+            {
+              "square": "f7",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "a4",
+              "uci": "a2a4",
+              "note": "Stopping b5 with a pawn is also good."
+            },
+            {
+              "san": "Nbd2",
+              "uci": "b1d2",
+              "note": "Developing first is also fine."
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/1pp2ppp/p1np1n2/2b1p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 b - - 1 8",
+          "side": "black",
+          "san": "Ba7",
+          "uci": "c5a7",
+          "text": "Black also keeps the bishop safe."
+        },
+        {
+          "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 2 9",
+          "side": "white",
+          "san": "h3",
+          "uci": "h2h3",
+          "text": "A small but useful move. Black cannot play Bg4 to pin your knight, and Ng4 is also stopped.",
+          "squares": [
+            {
+              "square": "g4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 b - - 0 9",
+          "side": "black",
+          "san": "h6",
+          "uci": "h7h6",
+          "text": "Black makes the same kind of move."
+        },
+        {
+          "fen": "r1bq1rk1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 w - - 0 10",
+          "side": "white",
+          "san": "Nbd2",
+          "uci": "b1d2",
+          "text": "Develop the last knight. The plan: Nf1, then Ng3, and push d4 when you are ready.",
+          "squares": [
+            {
+              "square": "f1",
+              "kind": "key"
+            },
+            {
+              "square": "g3",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "c3 and d3 build a solid centre behind the bishop on c4.",
+    "Castle, play Re1, and put the bishop on b3 before Black chases it.",
+    "Plan: Nbd2 to f1 and g3, then d4 when you are ready."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Italian_Game",
+    "Italian_Game_Giuoco_Pianissimo"
+  ]
+}

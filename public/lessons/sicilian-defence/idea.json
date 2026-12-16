@@ -1,0 +1,260 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "sicilian-defence.idea",
+  "courseId": "sicilian-defence",
+  "title": "Why 1...c5 and the Open Sicilian",
+  "goal": "Learn why 1...c5 is a good fighting move and how to reach a safe Open Sicilian. This course uses one simple setup, the Classical: knights on c6 and f6, pawns on d6 and e5, bishop on e7, then castle.",
+  "side": "black",
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "The Classical setup",
+      "steps": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "side": "white",
+          "san": "e4",
+          "uci": "e2e4",
+          "text": "White takes the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "side": "black",
+          "san": "c5",
+          "uci": "c7c5",
+          "text": "This is the Sicilian. The c5 pawn fights for d4 from the side. The position is unbalanced, so both sides can play for a win.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "e5",
+              "uci": "e7e5",
+              "note": "1...e5 is also a fine reply, but this course is about 1...c5."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "side": "white",
+          "san": "Nf3",
+          "uci": "g1f3",
+          "text": "White develops and prepares d4."
+        },
+        {
+          "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "side": "black",
+          "san": "d6",
+          "uci": "d7d6",
+          "text": "The d6 pawn guards e5, so White's e-pawn cannot push forward easily. It also opens a path for the bishop on c8.",
+          "squares": [
+            {
+              "square": "e5",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "Nc6",
+              "uci": "b8c6",
+              "note": "2...Nc6 is just as good and often reaches the same position."
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+          "side": "white",
+          "san": "d4",
+          "uci": "d2d4",
+          "text": "White opens the centre."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+          "side": "black",
+          "san": "cxd4",
+          "uci": "c5d4",
+          "text": "Take. You swap a side pawn for White's centre pawn. That is the deal of the Sicilian: you keep two centre pawns, d6 and e7, against one.",
+          "alternatives": [
+            {
+              "san": "Nf6",
+              "uci": "g8f6",
+              "note": "3...Nf6 first is also good; you take on d4 next move."
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "e5",
+              "uci": "e7e5",
+              "why": "This leaves e5 loose. After dxe5 dxe5 the queens come off with check, you lose the right to castle and White wins the e5 pawn.",
+              "refutation": [
+                {
+                  "san": "dxe5",
+                  "uci": "d4e5"
+                },
+                {
+                  "san": "dxe5",
+                  "uci": "d6e5"
+                },
+                {
+                  "san": "Qxd8+",
+                  "uci": "d1d8"
+                },
+                {
+                  "san": "Kxd8",
+                  "uci": "e8d8"
+                },
+                {
+                  "san": "Nxe5",
+                  "uci": "f3e5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "side": "white",
+          "san": "Nxd4",
+          "uci": "f3d4",
+          "text": "White takes back. The c-file now has no black pawn, so your rooks can use it later."
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+          "side": "black",
+          "san": "Nf6",
+          "uci": "g8f6",
+          "text": "Develop with a threat: the knight attacks the e4 pawn, so White must spend a move to defend it.",
+          "squares": [
+            {
+              "square": "e4",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+          "side": "white",
+          "san": "Nc3",
+          "uci": "b1c3",
+          "text": "White defends e4 with the knight."
+        },
+        {
+          "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+          "side": "black",
+          "san": "Nc6",
+          "uci": "b8c6",
+          "text": "Develop the other knight. It attacks the knight on d4 and controls e5 and d4.",
+          "squares": [
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "alternatives": [
+            {
+              "san": "a6",
+              "uci": "a7a6",
+              "note": "5...a6 is the Najdorf, a great but sharper choice."
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp2pppp/2np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+          "side": "white",
+          "san": "Be2",
+          "uci": "f1e2",
+          "text": "A calm move. White gets ready to castle."
+        },
+        {
+          "fen": "r1bqkb1r/pp2pppp/2np1n2/8/3NP3/2N5/PPP1BPPP/R1BQK2R b KQkq - 4 6",
+          "side": "black",
+          "san": "e5",
+          "uci": "e7e5",
+          "text": "Kick the d4 knight and take space. The d5 square is now a hole: no black pawn can guard it, so keep pieces watching it.",
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "bad"
+            },
+            {
+              "square": "d4",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nxe4",
+              "uci": "f6e4",
+              "why": "The e4 pawn is not free: the knight on c3 defends it. After Nxe4 you have given a knight for one pawn.",
+              "refutation": [
+                {
+                  "san": "Nxe4",
+                  "uci": "c3e4"
+                },
+                {
+                  "san": "d5",
+                  "uci": "d6d5"
+                },
+                {
+                  "san": "Ng3",
+                  "uci": "e4g3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2np1n2/4p3/3NP3/2N5/PPP1BPPP/R1BQK2R w KQkq - 0 7",
+          "side": "white",
+          "san": "Nb3",
+          "uci": "d4b3",
+          "text": "The knight steps back to a safe square."
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2np1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQK2R b KQkq - 1 7",
+          "side": "black",
+          "san": "Be7",
+          "uci": "f8e7",
+          "text": "Develop the bishop. On e7 it guards the d6 pawn and clears the way to castle.",
+          "squares": [
+            {
+              "square": "d6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pp2bppp/2np1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQK2R w KQkq - 2 8",
+          "side": "white",
+          "san": "O-O",
+          "uci": "e1g1",
+          "text": "White castles."
+        },
+        {
+          "fen": "r1bqk2r/pp2bppp/2np1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 b kq - 3 8",
+          "side": "black",
+          "san": "O-O",
+          "uci": "e8g8",
+          "text": "Castle. Your king is safe and your pieces are out. The position is equal and full of play. The plan comes in the last lesson."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "1...c5 trades a side pawn for White's d4 pawn: you keep two centre pawns.",
+    "Classical setup: Nf6, Nc6, d6, e5, Be7, castle.",
+    "After ...e5, the d5 square is a hole: keep pieces watching it."
+  ],
+  "recall": [
+    "main"
+  ],
+  "openingTags": [
+    "Sicilian_Defense",
+    "Sicilian_Defense_Classical_Variation"
+  ]
+}

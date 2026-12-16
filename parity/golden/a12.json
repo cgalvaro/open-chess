@@ -1,0 +1,83 @@
+{
+ "adapter": "parity/adapters/a12.old.ts",
+ "data": {
+  "data": {
+   "src/sections/loadGame/chessComInput.tsx": {},
+   "src/sections/loadGame/gameItem/index.tsx": {},
+   "src/sections/loadGame/gamePgnInput.tsx": {},
+   "src/sections/loadGame/lichessInput.tsx": {},
+   "src/sections/loadGame/loadGameButton.tsx": {},
+   "src/sections/loadGame/loadGameDialog.tsx": {}
+  },
+  "surface": {
+   "src/sections/loadGame/chessComInput.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [
+      {
+       "params": [["onSelect: (string, boolean | undefined?, ChessComSavedGame | undefined?) => void"]],
+       "returns": "element"
+      }
+     ]
+    }
+   ],
+   "src/sections/loadGame/gameItem/index.tsx": [
+    {
+     "kind": "value",
+     "name": "GameItem",
+     "signatures": [
+      {
+       "params": [["game: LoadedGame","onClick: () => void","perspectiveUserColor: \"white\" | \"black\""]],
+       "returns": "element"
+      }
+     ]
+    }
+   ],
+   "src/sections/loadGame/gamePgnInput.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [{"params":[["error?: string","pgn: string","setPgn: (string) => void"]],"returns":"element"}]
+    }
+   ],
+   "src/sections/loadGame/lichessInput.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [{"params":[["onSelect: (string, boolean | undefined?) => void"]],"returns":"element"}]
+    }
+   ],
+   "src/sections/loadGame/loadGameButton.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [
+      {
+       "params": [
+        ["label?: string","setGame?: (Chess, string) => Promise<void>","size?: \"small\" | \"medium\" | \"large\"","variant?: OverridableStringUnion<\"text\" | \"outlined\" | \"contained\", ButtonPropsVariantOverrides>"]
+       ],
+       "returns": "element"
+      }
+     ]
+    }
+   ],
+   "src/sections/loadGame/loadGameDialog.tsx": [
+    {
+     "kind": "value",
+     "name": "default",
+     "signatures": [
+      {
+       "params": [["onClose: () => void","open: boolean","setGame?: (Chess, string) => Promise<void>"]],
+       "returns": "element"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "fixturesHash": "8cbaccd71848facba7b19c7f08d107b06c5a5247deda3210f7a501a147a95827",
+ "item": "a12",
+ "recordedAt": "3d084fb",
+ "sourceHash": "4099f014ba9d998e7a78618f5cd823e16a303e529343f32518fd27fffa72d8b1"
+}
