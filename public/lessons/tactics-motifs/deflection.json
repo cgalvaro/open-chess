@@ -1,0 +1,133 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-motifs.deflection",
+  "courseId": "tactics-motifs",
+  "title": "Deflection: drag the defender away",
+  "goal": "Learn deflection: force a guarding piece to leave its post so that the square, or the piece, it protected falls. You will play as Black and use a rook sacrifice to pull a knight away from the back rank.",
+  "side": "black",
+  "startFen": "4r3/pp2r1k1/6p1/3Q1b2/5b2/P4N2/1PP2P2/4RK2 b - - 1 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Check, then the rook sacrifice",
+      "steps": [
+        {
+          "fen": "4r3/pp2r1k1/6p1/3Q1b2/5b2/P4N2/1PP2P2/4RK2 b - - 1 1",
+          "side": "black",
+          "san": "Bh3+",
+          "uci": "f5h3",
+          "text": "First a check that pushes the king off f1. The bishop on h3 now covers f1 and g2, so the king has one square.",
+          "arrows": [
+            {
+              "from": "f5",
+              "to": "h3",
+              "kind": "best"
+            },
+            {
+              "from": "h3",
+              "to": "f1"
+            }
+          ],
+          "squares": [
+            {
+              "square": "g1",
+              "kind": "hint"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Rxe1+",
+              "uci": "e7e1",
+              "why": "Taking at once fails: the king is still on f1. White takes with the knight and Black has just lost a rook.",
+              "refutation": [
+                {
+                  "san": "Nxe1",
+                  "uci": "f3e1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "4r3/pp2r1k1/6p1/3Q4/5b2/P4N1b/1PP2P2/4RK2 w - - 2 2",
+          "side": "white",
+          "san": "Kg1",
+          "uci": "f1g1",
+          "text": "The only square. Ke2 is covered by the rooks and f1 by the bishop."
+        },
+        {
+          "fen": "4r3/pp2r1k1/6p1/3Q4/5b2/P4N1b/1PP2P2/4R1K1 b - - 3 2",
+          "side": "black",
+          "san": "Rxe1+",
+          "uci": "e7e1",
+          "text": "The deflection. The knight on f3 is the only piece guarding e1, so offer it a rook. It has to take.",
+          "arrows": [
+            {
+              "from": "e7",
+              "to": "e1",
+              "kind": "best"
+            },
+            {
+              "from": "f3",
+              "to": "e1"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e1",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "4r3/pp4k1/6p1/3Q4/5b2/P4N1b/1PP2P2/4r1K1 w - - 0 3",
+          "side": "white",
+          "san": "Nxe1",
+          "uci": "f3e1",
+          "text": "Forced. The king cannot capture, and h2 is covered by the bishop on f4."
+        },
+        {
+          "fen": "4r3/pp4k1/6p1/3Q4/5b2/P6b/1PP2P2/4N1K1 b - - 0 3",
+          "side": "black",
+          "san": "Rxe1#",
+          "uci": "e8e1",
+          "text": "Checkmate! The knight left f3, so e1 has no defender. The bishops cover f1, g2 and h2, and the rook covers the rest.",
+          "arrows": [
+            {
+              "from": "e8",
+              "to": "e1",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "f1",
+              "kind": "bad"
+            },
+            {
+              "square": "g2",
+              "kind": "bad"
+            },
+            {
+              "square": "h2",
+              "kind": "bad"
+            },
+            {
+              "square": "h1",
+              "kind": "bad"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Deflection: force a defender to leave the square it guards.",
+    "Find the one piece that guards a key square, then offer it something it must take.",
+    "A check first can take escape squares away before the sacrifice."
+  ],
+  "recall": [
+    "main"
+  ]
+}

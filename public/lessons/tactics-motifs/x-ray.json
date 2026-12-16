@@ -1,0 +1,125 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-motifs.x-ray",
+  "courseId": "tactics-motifs",
+  "title": "The x-ray: a piece that sees through a piece",
+  "goal": "Learn the x-ray: a long-range piece that stands behind another piece on the same line. When the front piece is traded off, the one behind takes over at once. You will sacrifice a rook because the queen behind it recaptures with check.",
+  "side": "black",
+  "startFen": "3r2k1/5ppp/8/4P3/5Q2/8/6PP/q1R4K b - - 1 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Rook sacrifice, queen recaptures",
+      "steps": [
+        {
+          "fen": "3r2k1/5ppp/8/4P3/5Q2/8/6PP/q1R4K b - - 1 1",
+          "side": "black",
+          "san": "Rd1+",
+          "uci": "d8d1",
+          "text": "Look at the queen on a1: through White's rook on c1 it already eyes d1. After a rook trade on d1, the queen takes over with check.",
+          "arrows": [
+            {
+              "from": "d8",
+              "to": "d1",
+              "kind": "best"
+            },
+            {
+              "from": "a1",
+              "to": "d1"
+            }
+          ],
+          "squares": [
+            {
+              "square": "c1",
+              "kind": "key"
+            },
+            {
+              "square": "d1",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Qxc1+",
+              "uci": "a1c1",
+              "why": "Taking the rook with the queen loses it: the queen on f4 recaptures on c1.",
+              "refutation": [
+                {
+                  "san": "Qxc1",
+                  "uci": "f4c1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "6k1/5ppp/8/4P3/5Q2/8/6PP/q1Rr3K w - - 2 2",
+          "side": "white",
+          "san": "Rxd1",
+          "uci": "c1d1",
+          "text": "White has to take; nothing else answers the check."
+        },
+        {
+          "fen": "6k1/5ppp/8/4P3/5Q2/8/6PP/q2R3K b - - 0 2",
+          "side": "black",
+          "san": "Qxd1+",
+          "uci": "a1d1",
+          "text": "The queen recaptures along the first rank. Check!",
+          "arrows": [
+            {
+              "from": "a1",
+              "to": "d1",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d1",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "6k1/5ppp/8/4P3/5Q2/8/6PP/3q3K w - - 0 3",
+          "side": "white",
+          "san": "Qf1",
+          "uci": "f4f1",
+          "text": "The queen blocks the check. It is the only way to stop mate."
+        },
+        {
+          "fen": "6k1/5ppp/8/4P3/8/8/6PP/3q1Q1K b - - 1 3",
+          "side": "black",
+          "san": "Qxf1#",
+          "uci": "d1f1",
+          "text": "Checkmate! The back rank has no escape and the g2 and h2 pawns box the king in.",
+          "arrows": [
+            {
+              "from": "d1",
+              "to": "f1",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "h1",
+              "kind": "bad"
+            },
+            {
+              "square": "g1",
+              "kind": "bad"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "An x-ray is a piece looking through another piece on the same line.",
+    "A rook sacrifice can open the line for the queen behind it.",
+    "Before a trade, check which of your pieces stand behind the trading piece."
+  ],
+  "recall": [
+    "main"
+  ]
+}

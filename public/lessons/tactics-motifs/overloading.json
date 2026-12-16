@@ -1,0 +1,118 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-motifs.overloading",
+  "courseId": "tactics-motifs",
+  "title": "Overloaded defenders: one piece, two jobs",
+  "goal": "Learn to spot an overloaded piece: a defender with two jobs, which cannot do both. Take one of the things it guards and the other job fails. You will win a rook because a knight guards a queen and shields a rook.",
+  "side": "white",
+  "startFen": "3r2k1/6pp/1q3p2/p1rn4/8/PQ1R2P1/1P3P1P/R5K1 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Take the queen, win the rook",
+      "steps": [
+        {
+          "fen": "3r2k1/6pp/1q3p2/p1rn4/8/PQ1R2P1/1P3P1P/R5K1 w - - 0 1",
+          "side": "white",
+          "san": "Qxb6",
+          "uci": "b3b6",
+          "text": "Offer a queen trade. The knight on d5 guards b6, but it also stands between my rook on d3 and the black rook on d8. It has two jobs.",
+          "arrows": [
+            {
+              "from": "b3",
+              "to": "b6",
+              "kind": "best"
+            },
+            {
+              "from": "d3",
+              "to": "d8"
+            },
+            {
+              "from": "d5",
+              "to": "b6"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d5",
+              "kind": "key"
+            },
+            {
+              "square": "d8",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Rxd5",
+              "uci": "d3d5",
+              "why": "My queen on b3 is not protected. Black takes it, and the rook on d5 is not enough payment.",
+              "refutation": [
+                {
+                  "san": "Qxb3",
+                  "uci": "b6b3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "3r2k1/6pp/1Q3p2/p1rn4/8/P2R2P1/1P3P1P/R5K1 b - - 0 1",
+          "side": "black",
+          "san": "Nxb6",
+          "uci": "d5b6",
+          "text": "Black recaptures with the knight. That is the only way to keep material level, but the knight has left d5."
+        },
+        {
+          "fen": "3r2k1/6pp/1n3p2/p1r5/8/P2R2P1/1P3P1P/R5K1 w - - 0 2",
+          "side": "white",
+          "san": "Rxd8+",
+          "uci": "d3d8",
+          "text": "The knight no longer blocks the file, and nothing guards d8. The rook takes with check.",
+          "arrows": [
+            {
+              "from": "d3",
+              "to": "d8",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "d8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "3R2k1/6pp/1n3p2/p1r5/8/P5P1/1P3P1P/R5K1 b - - 0 2",
+          "side": "black",
+          "san": "Kf7",
+          "uci": "g8f7",
+          "text": "The king steps out of check."
+        },
+        {
+          "fen": "3R4/5kpp/1n3p2/p1r5/8/P5P1/1P3P1P/R5K1 w - - 1 3",
+          "side": "white",
+          "san": "Rdd1",
+          "uci": "d8d1",
+          "text": "Keep the rook safe and keep the extra rook. White is a full rook up and can trade pieces from here.",
+          "arrows": [
+            {
+              "from": "d8",
+              "to": "d1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "An overloaded piece guards two things. Take one and the other falls.",
+    "Ask of every defender: what else does it protect, or block?",
+    "A trade offer is often the way to start the combination."
+  ],
+  "recall": [
+    "main"
+  ]
+}

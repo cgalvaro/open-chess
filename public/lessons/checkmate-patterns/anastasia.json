@@ -1,0 +1,106 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "checkmate-patterns.anastasia",
+  "courseId": "checkmate-patterns",
+  "title": "Anastasia's mate: knight and rook",
+  "goal": "Learn Anastasia's mate. A knight takes away the squares next to the king, the king's own pawn blocks another, and a rook finishes on an open file. You will play it against a king that castled on the kingside.",
+  "side": "white",
+  "startFen": "5rk1/5pp1/8/3N4/8/8/6K1/R7 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Ne7+ and Rh1",
+      "steps": [
+        {
+          "fen": "5rk1/5pp1/8/3N4/8/8/6K1/R7 w - - 0 1",
+          "side": "white",
+          "san": "Ne7+",
+          "uci": "d5e7",
+          "text": "Check. The knight on e7 also covers g6 and g8, two squares the king would like to use. The rook on f8 blocks f8.",
+          "arrows": [
+            {
+              "from": "d5",
+              "to": "e7",
+              "kind": "best"
+            },
+            {
+              "from": "e7",
+              "to": "g6"
+            },
+            {
+              "from": "e7",
+              "to": "g8"
+            }
+          ],
+          "squares": [
+            {
+              "square": "g6",
+              "kind": "key"
+            },
+            {
+              "square": "g8",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Nf6+",
+              "uci": "d5f6",
+              "why": "A check that gives the knight away: the pawn on g7 simply takes it.",
+              "refutation": [
+                {
+                  "san": "gxf6",
+                  "uci": "g7f6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "5rk1/4Npp1/8/8/8/8/6K1/R7 b - - 1 1",
+          "side": "black",
+          "san": "Kh8",
+          "uci": "g8h8",
+          "text": "The king goes to the corner. Kh7 loses to the same mate."
+        },
+        {
+          "fen": "5r1k/4Npp1/8/8/8/8/6K1/R7 w - - 2 2",
+          "side": "white",
+          "san": "Rh1#",
+          "uci": "a1h1",
+          "text": "Checkmate! The rook uses the open h-file. The knight guards g8 and g6, and the king's own pawn on g7 takes the last square.",
+          "arrows": [
+            {
+              "from": "a1",
+              "to": "h1",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "g7",
+              "kind": "bad"
+            },
+            {
+              "square": "g8",
+              "kind": "bad"
+            },
+            {
+              "square": "h7",
+              "kind": "bad"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Anastasia's mate needs a knight, a rook and an open h-file (or a-file).",
+    "The king's own pawn on g7 helps to trap it.",
+    "Check with the knight first, then bring the rook to the open file."
+  ],
+  "recall": [
+    "main"
+  ]
+}

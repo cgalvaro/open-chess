@@ -1,0 +1,98 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "tactics-motifs.zwischenzug",
+  "courseId": "tactics-motifs",
+  "title": "The in-between move: capture with check first",
+  "goal": "Learn the zwischenzug, a German word for an in-between move: instead of the obvious reply, you play a stronger forcing move first, and the original idea is still waiting afterwards. Here a check wins a queen before the bishop is taken.",
+  "side": "white",
+  "startFen": "r4q1k/pp4p1/2p3p1/8/2QP4/P7/1P2b1PP/5RK1 w - - 0 2",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Take the queen with check first",
+      "steps": [
+        {
+          "fen": "r4q1k/pp4p1/2p3p1/8/2QP4/P7/1P2b1PP/5RK1 w - - 0 2",
+          "side": "white",
+          "san": "Rxf8+",
+          "uci": "f1f8",
+          "text": "The bishop on e2 attacks my queen and my rook. Before I touch it, I take Black's queen with check. Black must answer the check.",
+          "arrows": [
+            {
+              "from": "f1",
+              "to": "f8",
+              "kind": "best"
+            },
+            {
+              "from": "e2",
+              "to": "c4"
+            },
+            {
+              "from": "e2",
+              "to": "f1"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e2",
+              "kind": "key"
+            },
+            {
+              "square": "f8",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Qxe2",
+              "uci": "c4e2",
+              "why": "Taking the bishop at once lets the black queen leave the f-file and the game stays level.",
+              "refutation": [
+                {
+                  "san": "Qd6",
+                  "uci": "f8d6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "r4R1k/pp4p1/2p3p1/8/2QP4/P7/1P2b1PP/6K1 b - - 0 2",
+          "side": "black",
+          "san": "Rxf8",
+          "uci": "a8f8",
+          "text": "Black has to recapture, and has no time for anything else."
+        },
+        {
+          "fen": "5r1k/pp4p1/2p3p1/8/2QP4/P7/1P2b1PP/6K1 w - - 0 3",
+          "side": "white",
+          "san": "Qxe2",
+          "uci": "c4e2",
+          "text": "Now the queen takes the bishop, which has nothing left to protect it. White has won a queen and a bishop for a rook.",
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "e2",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e2",
+              "kind": "key"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Before you recapture, ask: is there a check or a capture I can play first?",
+    "A forcing move gives the opponent no time to react to your real idea.",
+    "The original threat stays on the board while you cash in the extra move."
+  ],
+  "recall": [
+    "main"
+  ]
+}

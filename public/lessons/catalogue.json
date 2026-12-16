@@ -565,6 +565,81 @@
           "file": "tactics-basics/worst-piece.json"
         }
       ]
+    },
+    {
+      "id": "checkmate-patterns",
+      "title": "Checkmate patterns",
+      "summary": "Four mating nets worth knowing by heart: the smothered mate, Anastasia's mate, the Arabian mate and Boden's mate. Recognise the shape and the attack nearly plays itself.",
+      "group": "tactics",
+      "level": "beginner",
+      "order": 2,
+      "lessons": [
+        {
+          "id": "checkmate-patterns.smothered",
+          "title": "Smothered mate: the knight in the corner",
+          "file": "checkmate-patterns/smothered.json"
+        },
+        {
+          "id": "checkmate-patterns.anastasia",
+          "title": "Anastasia's mate: knight and rook",
+          "file": "checkmate-patterns/anastasia.json"
+        },
+        {
+          "id": "checkmate-patterns.arabian",
+          "title": "The Arabian mate: rook and knight in the corner",
+          "file": "checkmate-patterns/arabian.json"
+        },
+        {
+          "id": "checkmate-patterns.boden",
+          "title": "Boden's mate: two crossing bishops",
+          "file": "checkmate-patterns/boden.json"
+        }
+      ]
+    },
+    {
+      "id": "tactics-motifs",
+      "title": "More tactical motifs",
+      "summary": "Four ideas that win material or mate: deflection, overloaded defenders, the in-between move and the x-ray. Each lesson shows one clear example to learn the shape.",
+      "group": "tactics",
+      "level": "intermediate",
+      "order": 3,
+      "lessons": [
+        {
+          "id": "tactics-motifs.deflection",
+          "title": "Deflection: drag the defender away",
+          "file": "tactics-motifs/deflection.json"
+        },
+        {
+          "id": "tactics-motifs.overloading",
+          "title": "Overloaded defenders: one piece, two jobs",
+          "file": "tactics-motifs/overloading.json"
+        },
+        {
+          "id": "tactics-motifs.zwischenzug",
+          "title": "The in-between move: capture with check first",
+          "file": "tactics-motifs/zwischenzug.json"
+        },
+        {
+          "id": "tactics-motifs.x-ray",
+          "title": "The x-ray: a piece that sees through a piece",
+          "file": "tactics-motifs/x-ray.json"
+        }
+      ]
+    },
+    {
+      "id": "endgame-essentials",
+      "title": "Key endgame ideas",
+      "summary": "Pawn endgames are decided by king placement. Learn the key squares, the squares your king must reach to promote a pawn by force.",
+      "group": "endgames",
+      "level": "beginner",
+      "order": 2,
+      "lessons": [
+        {
+          "id": "endgame-essentials.key-squares",
+          "title": "Key squares: where the king must go",
+          "file": "endgame-essentials/key-squares.json"
+        }
+      ]
     }
   ]
 }

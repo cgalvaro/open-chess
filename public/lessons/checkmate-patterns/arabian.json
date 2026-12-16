@@ -1,0 +1,114 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "checkmate-patterns.arabian",
+  "courseId": "checkmate-patterns",
+  "title": "The Arabian mate: rook and knight in the corner",
+  "goal": "Learn the Arabian mate. A king in the corner is mated by a rook next to it, supported by a knight two squares away. You will play the knight first, so that the rook's check on h7 cannot be taken.",
+  "side": "white",
+  "startFen": "7k/3R4/6p1/8/4N3/8/8/6K1 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Knight to f6, rook to h7",
+      "steps": [
+        {
+          "fen": "7k/3R4/6p1/8/4N3/8/8/6K1 w - - 0 1",
+          "side": "white",
+          "san": "Nf6",
+          "uci": "e4f6",
+          "text": "A quiet move. The knight now guards h7 and g8. The rook on d7 already takes g7, so the king has no squares at all.",
+          "arrows": [
+            {
+              "from": "e4",
+              "to": "f6",
+              "kind": "best"
+            },
+            {
+              "from": "f6",
+              "to": "h7"
+            },
+            {
+              "from": "f6",
+              "to": "g8"
+            },
+            {
+              "from": "d7",
+              "to": "g7"
+            }
+          ],
+          "squares": [
+            {
+              "square": "h7",
+              "kind": "key"
+            },
+            {
+              "square": "g8",
+              "kind": "key"
+            },
+            {
+              "square": "g7",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Rh7+",
+              "uci": "d7h7",
+              "why": "The rook is not guarded yet, so the king takes it. The knight must go to f6 first.",
+              "refutation": [
+                {
+                  "san": "Kxh7",
+                  "uci": "h8h7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "7k/3R4/5Np1/8/8/8/8/6K1 b - - 1 1",
+          "side": "black",
+          "san": "g5",
+          "uci": "g6g5",
+          "text": "Black has no king move, so a pawn must move."
+        },
+        {
+          "fen": "7k/3R4/5N2/6p1/8/8/8/6K1 w - - 0 2",
+          "side": "white",
+          "san": "Rh7#",
+          "uci": "d7h7",
+          "text": "Checkmate! The rook on h7 is guarded by the knight, so the king cannot take it. g8 is covered by the knight and g7 by the rook.",
+          "arrows": [
+            {
+              "from": "d7",
+              "to": "h7",
+              "kind": "best"
+            },
+            {
+              "from": "f6",
+              "to": "h7"
+            }
+          ],
+          "squares": [
+            {
+              "square": "g8",
+              "kind": "bad"
+            },
+            {
+              "square": "g7",
+              "kind": "bad"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "The Arabian mate: rook on h7 next to the king, knight on f6 guarding it.",
+    "Play the knight first, then give the rook check.",
+    "A rook on the 7th rank takes squares away from a king in the corner."
+  ],
+  "recall": [
+    "main"
+  ]
+}

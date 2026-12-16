@@ -14,6 +14,9 @@ import { kingsIndian } from "./kings-indian";
 import { qgdBlack } from "./qgd-black";
 import { endgameBasics } from "./endgame-basics";
 import { tacticsBasics } from "./tactics-basics";
+import { checkmatePatterns } from "./checkmate-patterns";
+import { tacticsMotifs } from "./tactics-motifs";
+import { endgameEssentials } from "./endgame-essentials";
 
 export const COURSES: CourseSource[] = [
   openingPrinciples,
@@ -30,4 +33,7 @@ export const COURSES: CourseSource[] = [
   qgdBlack,
   endgameBasics,
   tacticsBasics,
+  checkmatePatterns,
+  tacticsMotifs,
+  endgameEssentials,
 ];

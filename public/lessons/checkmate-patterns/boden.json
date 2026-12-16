@@ -1,0 +1,114 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "checkmate-patterns.boden",
+  "courseId": "checkmate-patterns",
+  "title": "Boden's mate: two crossing bishops",
+  "goal": "Learn Boden's mate. Two bishops on crossing diagonals mate a king on the queenside, once its own pieces block the escape squares. You will sacrifice the queen to open the diagonal for the second bishop.",
+  "side": "white",
+  "startFen": "2kr4/pp1n1ppp/2p5/8/4QB2/8/5PPP/5BK1 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Queen sacrifice on c6",
+      "steps": [
+        {
+          "fen": "2kr4/pp1n1ppp/2p5/8/4QB2/8/5PPP/5BK1 w - - 0 1",
+          "side": "white",
+          "san": "Qxc6+",
+          "uci": "e4c6",
+          "text": "Sacrifice the queen on c6! The b7 pawn is the only piece that can take, and when it does it leaves b7 empty for the bishop's check.",
+          "arrows": [
+            {
+              "from": "e4",
+              "to": "c6",
+              "kind": "best"
+            },
+            {
+              "from": "f1",
+              "to": "a6"
+            },
+            {
+              "from": "f4",
+              "to": "c7"
+            },
+            {
+              "from": "f4",
+              "to": "b8"
+            }
+          ],
+          "squares": [
+            {
+              "square": "b7",
+              "kind": "key"
+            },
+            {
+              "square": "c7",
+              "kind": "key"
+            },
+            {
+              "square": "b8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "2kr4/pp1n1ppp/2Q5/8/5B2/8/5PPP/5BK1 b - - 0 1",
+          "side": "black",
+          "san": "bxc6",
+          "uci": "b7c6",
+          "text": "Black has to take. The bishop on f4 already covers c7 and b8."
+        },
+        {
+          "fen": "2kr4/p2n1ppp/2p5/8/5B2/8/5PPP/5BK1 w - - 0 2",
+          "side": "white",
+          "san": "Ba6#",
+          "uci": "f1a6",
+          "text": "Boden's mate! The bishop on a6 checks along the diagonal. The other bishop covers c7 and b8, and the knight and rook block d7 and d8.",
+          "arrows": [
+            {
+              "from": "f1",
+              "to": "a6",
+              "kind": "best"
+            },
+            {
+              "from": "f4",
+              "to": "b8",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "b8",
+              "kind": "bad"
+            },
+            {
+              "square": "c7",
+              "kind": "bad"
+            },
+            {
+              "square": "d7",
+              "kind": "bad"
+            },
+            {
+              "square": "d8",
+              "kind": "bad"
+            },
+            {
+              "square": "b7",
+              "kind": "bad"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Boden's mate uses two bishops on crossing diagonals.",
+    "The king's own pieces on d7 and d8 take away its last squares.",
+    "A queen sacrifice that pulls the b7 pawn away opens the diagonal."
+  ],
+  "recall": [
+    "main"
+  ]
+}

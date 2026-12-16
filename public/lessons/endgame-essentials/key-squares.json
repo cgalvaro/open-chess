@@ -1,0 +1,177 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "endgame-essentials.key-squares",
+  "courseId": "endgame-essentials",
+  "title": "Key squares: where the king must go",
+  "goal": "Learn the key squares in a king and pawn endgame. For a pawn on the 4th rank they are the three squares two ranks in front of it. If your king reaches one, the pawn promotes, whoever moves first.",
+  "side": "white",
+  "startFen": "8/3k4/8/2K5/3P4/8/8/8 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Take the key square e6",
+      "steps": [
+        {
+          "fen": "8/3k4/8/2K5/3P4/8/8/8 w - - 0 1",
+          "side": "white",
+          "san": "Kd5",
+          "uci": "c5d5",
+          "text": "Do not push the pawn. Walk the king in front of it toward the key squares c6, d6 and e6. From d5 it can reach both c6 and e6.",
+          "arrows": [
+            {
+              "from": "d5",
+              "to": "c6"
+            },
+            {
+              "from": "d5",
+              "to": "e6"
+            }
+          ],
+          "squares": [
+            {
+              "square": "c6",
+              "kind": "key"
+            },
+            {
+              "square": "d6",
+              "kind": "key"
+            },
+            {
+              "square": "e6",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "d5",
+              "uci": "d4d5",
+              "why": "Pushing the pawn too early lets the black king stand in front of it and gives a draw.",
+              "refutation": [
+                {
+                  "san": "Kc7",
+                  "uci": "d7c7"
+                },
+                {
+                  "san": "d6+",
+                  "uci": "d5d6"
+                },
+                {
+                  "san": "Kd7",
+                  "uci": "c7d7"
+                },
+                {
+                  "san": "Kd5",
+                  "uci": "c5d5"
+                },
+                {
+                  "san": "Kd8",
+                  "uci": "d7d8"
+                }
+              ]
+            },
+            {
+              "san": "Kb5",
+              "uci": "c5b5",
+              "why": "The king goes the wrong way, away from the key squares. Black's king holds the draw.",
+              "refutation": [
+                {
+                  "san": "Kd6",
+                  "uci": "d7d6"
+                },
+                {
+                  "san": "Kc4",
+                  "uci": "b5c4"
+                },
+                {
+                  "san": "Kc6",
+                  "uci": "d6c6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "8/3k4/8/3K4/3P4/8/8/8 b - - 1 1",
+          "side": "black",
+          "san": "Kc7",
+          "uci": "d7c7",
+          "text": "Black's king heads to the other side."
+        },
+        {
+          "fen": "8/2k5/8/3K4/3P4/8/8/8 w - - 2 2",
+          "side": "white",
+          "san": "Ke6",
+          "uci": "d5e6",
+          "text": "The king reaches a key square. From here it escorts the pawn: with the king on the key squares the pawn always promotes.",
+          "arrows": [
+            {
+              "from": "d5",
+              "to": "e6",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "e6",
+              "kind": "good"
+            },
+            {
+              "square": "d6",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "8/2k5/4K3/8/3P4/8/8/8 b - - 3 2",
+          "side": "black",
+          "san": "Kb6",
+          "uci": "c7b6",
+          "text": "The black king cannot stop the plan from here."
+        },
+        {
+          "fen": "8/8/1k2K3/8/3P4/8/8/8 w - - 4 3",
+          "side": "white",
+          "san": "Kd7",
+          "uci": "e6d7",
+          "text": "The king steps ahead of the pawn, to the 7th rank. Now the pawn can advance with its king in front.",
+          "squares": [
+            {
+              "square": "d7",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "fen": "8/3K4/1k6/8/3P4/8/8/8 b - - 5 3",
+          "side": "black",
+          "san": "Kb7",
+          "uci": "b6b7",
+          "text": "Black waits."
+        },
+        {
+          "fen": "8/1k1K4/8/8/3P4/8/8/8 w - - 6 4",
+          "side": "white",
+          "san": "d5",
+          "uci": "d4d5",
+          "text": "Now the pawn can go: the king stays ahead of it and protects the squares in front. The pawn marches to d8.",
+          "arrows": [
+            {
+              "from": "d4",
+              "to": "d5",
+              "kind": "best"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Key squares for a pawn on the 4th rank: the three squares two ranks in front of it.",
+    "Bring the king to a key square before you push the pawn.",
+    "Pushing the pawn first lets the defending king block it and draw."
+  ],
+  "recall": [
+    "main"
+  ]
+}

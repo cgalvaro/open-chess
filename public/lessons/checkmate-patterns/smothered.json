@@ -1,0 +1,169 @@
+{
+  "format": "chess.daro-lesson",
+  "schemaVersion": 1,
+  "id": "checkmate-patterns.smothered",
+  "courseId": "checkmate-patterns",
+  "title": "Smothered mate: the knight in the corner",
+  "goal": "Learn the smothered mate. When a king sits in the corner behind its own rook and pawns, a knight check cannot be answered. You will sacrifice the queen to force the rook into the corner and finish with the knight.",
+  "side": "white",
+  "startFen": "4r2k/6pp/8/6N1/8/1Q6/6PP/6K1 w - - 0 1",
+  "lines": [
+    {
+      "id": "main",
+      "title": "Check, double check, queen sacrifice",
+      "steps": [
+        {
+          "fen": "4r2k/6pp/8/6N1/8/1Q6/6PP/6K1 w - - 0 1",
+          "side": "white",
+          "san": "Nf7+",
+          "uci": "g5f7",
+          "text": "A knight check that the king cannot answer by capturing: the queen on b3 guards f7. The king has one square, g8.",
+          "arrows": [
+            {
+              "from": "g5",
+              "to": "f7",
+              "kind": "best"
+            },
+            {
+              "from": "b3",
+              "to": "f7"
+            }
+          ],
+          "squares": [
+            {
+              "square": "h8",
+              "kind": "key"
+            }
+          ],
+          "mistakes": [
+            {
+              "san": "Qg8+",
+              "uci": "b3g8",
+              "why": "The queen is given away too soon. Nothing guards g8 yet, so the king simply takes it.",
+              "refutation": [
+                {
+                  "san": "Kxg8",
+                  "uci": "h8g8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fen": "4r2k/5Npp/8/8/8/1Q6/6PP/6K1 b - - 1 1",
+          "side": "black",
+          "san": "Kg8",
+          "uci": "h8g8",
+          "text": "The only legal move."
+        },
+        {
+          "fen": "4r1k1/5Npp/8/8/8/1Q6/6PP/6K1 w - - 2 2",
+          "side": "white",
+          "san": "Nh6+",
+          "uci": "f7h6",
+          "text": "A double check: the knight and the queen both give check, so the king must move. It can only go back to h8 (or to f8, which allows Qf7#).",
+          "arrows": [
+            {
+              "from": "h6",
+              "to": "g8",
+              "kind": "best"
+            },
+            {
+              "from": "b3",
+              "to": "g8",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "h8",
+              "kind": "hint"
+            },
+            {
+              "square": "f8",
+              "kind": "hint"
+            }
+          ]
+        },
+        {
+          "fen": "4r1k1/6pp/7N/8/8/1Q6/6PP/6K1 b - - 3 2",
+          "side": "black",
+          "san": "Kh8",
+          "uci": "g8h8",
+          "text": "The king goes back to the corner."
+        },
+        {
+          "fen": "4r2k/6pp/7N/8/8/1Q6/6PP/6K1 w - - 4 3",
+          "side": "white",
+          "san": "Qg8+",
+          "uci": "b3g8",
+          "text": "The queen sacrifice! The knight on h6 guards g8, so the king cannot take. Only the rook can capture.",
+          "arrows": [
+            {
+              "from": "b3",
+              "to": "g8",
+              "kind": "best"
+            },
+            {
+              "from": "h6",
+              "to": "g8"
+            }
+          ],
+          "squares": [
+            {
+              "square": "g8",
+              "kind": "key"
+            }
+          ]
+        },
+        {
+          "fen": "4r1Qk/6pp/7N/8/8/8/6PP/6K1 b - - 5 3",
+          "side": "black",
+          "san": "Rxg8",
+          "uci": "e8g8",
+          "text": "Forced. The rook now blocks its own king."
+        },
+        {
+          "fen": "6rk/6pp/7N/8/8/8/6PP/6K1 w - - 0 4",
+          "side": "white",
+          "san": "Nf7#",
+          "uci": "h6f7",
+          "text": "Smothered mate! The king is boxed in by its own rook and pawns, and nothing can capture the knight.",
+          "arrows": [
+            {
+              "from": "h6",
+              "to": "f7",
+              "kind": "best"
+            }
+          ],
+          "squares": [
+            {
+              "square": "h8",
+              "kind": "bad"
+            },
+            {
+              "square": "g8",
+              "kind": "bad"
+            },
+            {
+              "square": "g7",
+              "kind": "bad"
+            },
+            {
+              "square": "h7",
+              "kind": "bad"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A smothered mate is a knight check against a king boxed in by its own pieces.",
+    "Sacrifice the queen on g8 to drag the rook next to its king.",
+    "Look for it when the king sits in the corner behind pawns on g7 and h7."
+  ],
+  "recall": [
+    "main"
+  ]
+}
