@@ -2,6 +2,8 @@
 
 A private, offline-first chess trainer for one player. It has no ads, no accounts and no server: everything runs in the browser, progress stays on the device, and after the first visit the app keeps working without a network.
 
+**Use it:** https://cgalvaro.github.io/open-chess/ (deployed to GitHub Pages from `main` by `.github/workflows/pages.yml`).
+
 ## What it does
 
 | Route | What you find there |
