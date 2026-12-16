@@ -52,7 +52,7 @@ Non-negotiable:
 - Colours and fonts only through the tokens (CSS variables or the MUI theme). No literal colour or font family in feature code.
 - Light is the default mode; dark is derived from the same roles and fully designed. The accent is the chess green: the primary fill, the current selection and the "in" state.
 - Epilogue for everything you read, headings at 600 in sentence case; IBM Plex Mono only for evaluations, clocks and codes. Moves always go through `MoveText` or `MoveSequence` (figurines or letters, per the setting).
-- Regions are parted by whitespace and a plain heading. Lists and tables are airy rows (`RowList`, `DataTable`): comfortable height, a soft hover wash, at most a faint separator. Soft panels (`Panel`) only for content of another kind, never a panel inside a panel, never border plus fill plus shadow.
+- Solid and tactile: three surface levels (page, raised card, recessed inset); anything pressable is raised on a solid darker edge and drops when pressed (see "Elevation" and "Card" in `design.md`). Rows (`RowList`, `DataTable`, `GameRow`) are 64 px with a clear separator. One hero action per screen, docked in `StickyActionBar` on phones. Original flat SVG illustrations from `src/components/ui/illustrations`, never copied art.
 - No gradients or glows, no italic or coloured words in headings, no tracked uppercase or eyebrow labels, no middle-dot meta strings, no emoji icons, no `transition: all`.
 - Move quality and results never rely on colour alone: every state carries a glyph, letter or word.
 - Every control has visible focus, hover, active and disabled states and a 44 px target; motion is state only, transform and opacity, with a reduced-motion fallback.

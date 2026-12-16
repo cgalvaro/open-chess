@@ -37,7 +37,7 @@ const rowStyles = {
     paddingTop: 0,
     paddingBottom: "var(--space-2xs)",
     fontSize: "var(--text-xs)",
-    fontWeight: 500,
+    fontWeight: 600,
     color: "var(--color-muted)",
     whiteSpace: "nowrap",
   },
@@ -65,7 +65,7 @@ export interface DataTableProps<T> {
 }
 
 /**
- * A table with airy rows: column labels small and muted with no rule under
+ * A table of rows: column labels small and muted with no rule under
  * them, comfortable rows with a faint separator and a hover wash. Columns
  * drop out by the table's own width (container queries), so the same table
  * fits a side column and a full page.

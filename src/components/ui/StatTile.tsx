@@ -30,7 +30,7 @@ const Value = styled("div", {
       ? "var(--text-2xl)"
       : "var(--text-xl)",
   lineHeight: empty ? 1.4 : 1,
-  fontWeight: empty ? 500 : 600,
+  fontWeight: empty ? 500 : "var(--figure-weight)",
   letterSpacing: empty ? 0 : "var(--tracking-display)",
   fontVariantNumeric: "tabular-nums lining-nums",
   color: empty ? "var(--color-ink-2)" : "var(--color-ink)",

@@ -50,3 +50,19 @@ export { AccuracyBar } from "./Progress";
 export type { AccuracyBarProps } from "./Progress";
 export { parseSan, moveNumberLabel, sideOfPly, PIECE_NAMES } from "./san";
 export type { ParsedSan, SanPart, SanPiece } from "./san";
+export { Card, Tile, TileRow } from "./Card";
+export type {
+  CardProps,
+  CardTone,
+  CardPadding,
+  TileProps,
+  TileRowProps,
+} from "./Card";
+export { ResultBadge } from "./ResultBadge";
+export type { ResultBadgeProps } from "./ResultBadge";
+export { GameRow, TIME_CLASS } from "./GameRow";
+export type { GameRowProps, TimeClass } from "./GameRow";
+export { StickyActionBar } from "./StickyActionBar";
+export type { StickyActionBarProps } from "./StickyActionBar";
+export { Illustration, ILLUSTRATION_NAMES } from "./illustrations";
+export type { IllustrationName, IllustrationProps } from "./illustrations";

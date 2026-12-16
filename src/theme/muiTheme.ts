@@ -30,6 +30,13 @@ declare module "@mui/material/styles" {
   }
 }
 
+declare module "@mui/material/Button" {
+  interface ButtonPropsSizeOverrides {
+    /** The main action of a screen: 56px (60 on touch), full weight. */
+    hero: true;
+  }
+}
+
 declare module "@mui/material/Typography" {
   interface TypographyPropsVariantOverrides {
     stat: true;
@@ -46,7 +53,7 @@ const palette = (t: ColorTokens, mode: "dark" | "light") => {
   const h = (value: string) => oklchToHex(value);
   return {
     mode,
-    background: { default: h(t.paper), paper: h(t.paper) },
+    background: { default: h(t.paper), paper: h(t.surface) },
     text: { primary: h(t.ink), secondary: h(t.ink2), disabled: h(t.muted) },
     // MUI's "primary" is the chess green: the one filled action and the selection.
     primary: {
@@ -113,6 +120,23 @@ const head = (size: keyof typeof typeScale, line: number): HeadStyle => ({
 /** Hover on the green fill: the accent a step toward the ink, from tokens only. */
 const accentHover = `color-mix(in oklch, ${c("accent")} 86%, ${c("ink")})`;
 
+/** Coarse pointers (phones, tablets) get the taller control heights. */
+const TOUCH = "@media (pointer: coarse)";
+
+/** A solid lower edge of `px` in the colour role `role`, plus optional rings. */
+const edge = (role: string, px: string, ...rings: string[]) =>
+  [...rings, `0 ${px} 0 0 ${c(role)}`].join(", ");
+
+/** Pressed: the face drops by --edge-press and the edge shrinks by as much. */
+const pressed = (role: string, rings: string[] = []): CSSObject => ({
+  transform: "translateY(var(--edge-press))",
+  boxShadow: edge(
+    role,
+    "calc(var(--edge-button) - var(--edge-press))",
+    ...rings
+  ),
+});
+
 const disabled: CSSObject = {
   opacity: 0.55,
   cursor: "not-allowed",
@@ -139,8 +163,8 @@ export const createAppTheme = (): Theme =>
       fontWeightRegular: 400,
       fontWeightMedium: 600,
       fontWeightBold: 700,
-      h1: head("2xl", 1.1),
-      h2: head("xl", 1.15),
+      h1: { ...head("2xl", 1.1), fontWeight: 700 },
+      h2: { ...head("xl", 1.15), fontWeight: 700 },
       h3: head("lg", 1.2),
       h4: head("md", 1.3),
       h5: head("md", 1.3),
@@ -151,8 +175,8 @@ export const createAppTheme = (): Theme =>
       body2: { fontSize: rem("sm"), lineHeight: 1.55 },
       caption: { fontSize: rem("xs"), lineHeight: 1.4 },
       button: {
-        fontSize: rem("sm"),
-        fontWeight: 600,
+        fontSize: rem("md"),
+        fontWeight: 700,
         textTransform: "none",
         letterSpacing: 0,
         lineHeight: 1,
@@ -167,6 +191,7 @@ export const createAppTheme = (): Theme =>
       },
       stat: {
         ...head("2xl", 1),
+        fontWeight: 700,
         fontVariantNumeric: "tabular-nums lining-nums",
       },
       notation: {
@@ -222,13 +247,16 @@ export const createAppTheme = (): Theme =>
         styleOverrides: {
           root: {
             position: "relative",
-            height: 40,
-            padding: "0 18px",
-            borderRadius: radius.control,
+            height: 44,
+            padding: "0 20px",
+            borderRadius: radius.button,
             border: "1px solid transparent",
-            fontWeight: 600,
+            fontSize: rem("md"),
+            fontWeight: 700,
             whiteSpace: "nowrap",
-            transition: transition("background-color, border-color, color"),
+            // Colour changes are instant state; only the press moves, by transform.
+            transition: transition("transform"),
+            [TOUCH]: { height: 48 },
             "&:active": { transform: "translateY(1px)" },
             "&.Mui-disabled": disabled,
             // 44px hit target without changing the look.
@@ -237,43 +265,86 @@ export const createAppTheme = (): Theme =>
               position: "absolute",
               inset: "-4px 0",
             },
+            "@media (prefers-reduced-motion: reduce)": {
+              transition: "none",
+            },
           },
-          sizeSmall: { height: 32, padding: "0 12px", fontSize: rem("sm") },
-          sizeLarge: { height: 46, padding: "0 22px", fontSize: rem("md") },
+          sizeSmall: {
+            height: 36,
+            padding: "0 14px",
+            fontSize: rem("sm"),
+            borderRadius: radius.control,
+            [TOUCH]: { height: 44 },
+          },
+          sizeLarge: {
+            height: 52,
+            padding: "0 24px",
+            fontSize: rem("md"),
+            [TOUCH]: { height: 54 },
+          },
           startIcon: { marginRight: 8, marginLeft: -2 },
           endIcon: { marginLeft: 8, marginRight: -2 },
         },
         variants: [
           {
+            props: { size: "hero" },
+            style: {
+              height: 56,
+              padding: "0 28px",
+              fontSize: rem("lg"),
+              borderRadius: radius.button + 2,
+              [TOUCH]: { height: 60 },
+            },
+          },
+          {
+            // Primary: the green fill standing on its darker edge.
             props: { variant: "contained" },
             style: {
               backgroundColor: c("accent"),
               borderColor: c("accent"),
               color: c("accent-ink"),
+              boxShadow: edge("accent-edge", "var(--edge-button)"),
+              marginBottom: "var(--edge-button)",
               "&:hover": {
                 backgroundColor: accentHover,
                 borderColor: accentHover,
+                boxShadow: edge("accent-edge", "var(--edge-button)"),
               },
+              "&:active": pressed("accent-edge"),
               "&.Mui-disabled": {
-                backgroundColor: c("accent"),
-                color: c("accent-ink"),
+                opacity: 1,
+                backgroundColor: c("paper-3"),
+                borderColor: c("paper-3"),
+                color: c("muted"),
+                boxShadow: "none",
+                transform: "translateY(var(--edge-press))",
               },
             },
           },
           {
+            // Secondary: a solid surface on the neutral edge.
             props: { variant: "outlined" },
             style: {
-              backgroundColor: c("paper"),
+              backgroundColor: c("surface"),
               borderColor: c("rule"),
               color: c("ink"),
+              boxShadow: edge("edge", "var(--edge-button)"),
+              marginBottom: "var(--edge-button)",
               "&:hover": {
                 backgroundColor: c("paper-2"),
                 borderColor: c("rule"),
               },
-              "&:active": { backgroundColor: c("paper-3") },
+              "&:active": {
+                ...pressed("edge"),
+                backgroundColor: c("paper-2"),
+              },
               "&.Mui-disabled": {
-                borderColor: c("rule"),
-                color: c("ink"),
+                opacity: 1,
+                backgroundColor: c("paper-2"),
+                borderColor: c("rule-2"),
+                color: c("muted"),
+                boxShadow: "none",
+                transform: "translateY(var(--edge-press))",
               },
             },
           },
@@ -281,7 +352,7 @@ export const createAppTheme = (): Theme =>
             props: { variant: "outlined", color: "error" },
             style: {
               color: c("error"),
-              "&:hover": { backgroundColor: c("paper-3") },
+              "&:hover": { backgroundColor: c("error-soft") },
             },
           },
           {
@@ -289,19 +360,23 @@ export const createAppTheme = (): Theme =>
             style: {
               backgroundColor: c("error"),
               borderColor: c("error"),
-              color: c("paper"),
+              color: c("on-solid"),
+              boxShadow: edge("error-edge", "var(--edge-button)"),
               "&:hover": {
-                backgroundColor: c("error"),
-                borderColor: c("ink"),
+                backgroundColor: `color-mix(in oklch, ${c("error")} 88%, ${c("ink")})`,
+                borderColor: c("error"),
+                boxShadow: edge("error-edge", "var(--edge-button)"),
               },
+              "&:active": pressed("error-edge"),
             },
           },
           {
             props: { variant: "text" },
             style: {
               color: c("ink"),
-              padding: "0 10px",
+              padding: "0 12px",
               "&:hover": { backgroundColor: c("paper-2") },
+              "&:active": { backgroundColor: c("paper-3") },
             },
           },
           {
@@ -325,11 +400,12 @@ export const createAppTheme = (): Theme =>
       },
       MuiToggleButtonGroup: {
         styleOverrides: {
+          // A recessed well; the chosen segment is a raised surface inside it.
           root: {
-            backgroundColor: c("paper-2"),
+            backgroundColor: c("inset"),
             borderRadius: radius.control,
-            padding: 2,
-            gap: 2,
+            padding: 3,
+            gap: 3,
           },
           grouped: {
             border: 0,
@@ -341,7 +417,9 @@ export const createAppTheme = (): Theme =>
         defaultProps: { disableRipple: true },
         styleOverrides: {
           root: {
-            height: 32,
+            height: 36,
+            [TOUCH]: { height: 40 },
+            padding: "0 14px",
             textTransform: "none",
             border: 0,
             color: c("muted"),
@@ -349,10 +427,11 @@ export const createAppTheme = (): Theme =>
             fontSize: rem("sm"),
             "&:hover": { backgroundColor: c("paper-3"), color: c("ink") },
             "&.Mui-selected": {
-              backgroundColor: c("paper"),
+              backgroundColor: c("surface"),
               color: c("ink"),
-              boxShadow: `inset 0 0 0 1px ${c("rule")}`,
-              "&:hover": { backgroundColor: c("paper") },
+              fontWeight: 700,
+              boxShadow: edge("edge", "2px", `0 0 0 1px ${c("rule-2")}`),
+              "&:hover": { backgroundColor: c("surface") },
             },
             "&.Mui-disabled": { ...disabled, border: 0 },
           },
@@ -363,7 +442,7 @@ export const createAppTheme = (): Theme =>
         styleOverrides: {
           root: {
             backgroundImage: "none",
-            backgroundColor: c("paper"),
+            backgroundColor: c("surface"),
             color: c("ink-2"),
           },
           outlined: { borderColor: c("rule") },
@@ -372,12 +451,13 @@ export const createAppTheme = (): Theme =>
       MuiCard: {
         defaultProps: { elevation: 0 },
         styleOverrides: {
-          // A card is a soft panel: a paper step, no border, no shadow.
+          // A card is a raised surface on its solid lower edge.
           root: {
-            backgroundColor: c("paper-2"),
+            backgroundColor: c("surface"),
             border: "none",
-            borderRadius: radius.panel,
-            boxShadow: "none",
+            borderRadius: radius.card,
+            boxShadow: v("elev-raised"),
+            marginBottom: "var(--edge-card)",
           },
         },
       },
@@ -441,8 +521,8 @@ export const createAppTheme = (): Theme =>
             },
           },
           indicator: {
-            height: 2,
-            borderRadius: 2,
+            height: 3,
+            borderRadius: 3,
             backgroundColor: c("accent"),
           },
         },
@@ -451,9 +531,9 @@ export const createAppTheme = (): Theme =>
         defaultProps: { disableRipple: true },
         styleOverrides: {
           root: {
-            minHeight: 40,
+            minHeight: 44,
             "@media (pointer: coarse), (max-width: 959.95px)": {
-              minHeight: 44,
+              minHeight: 48,
             },
             minWidth: 0,
             padding: "8px 2px",
@@ -464,7 +544,7 @@ export const createAppTheme = (): Theme =>
             color: c("muted"),
             transition: transition("color"),
             "&:hover": { color: c("ink") },
-            "&.Mui-selected": { color: c("ink") },
+            "&.Mui-selected": { color: c("ink"), fontWeight: 700 },
             "&.Mui-focusVisible": { ...focusRing, outlineOffset: -2 },
             "&.Mui-disabled": disabled,
           },
@@ -473,10 +553,10 @@ export const createAppTheme = (): Theme =>
       MuiDialog: {
         styleOverrides: {
           paper: {
-            backgroundColor: c("paper"),
-            border: `1px solid ${c("rule")}`,
+            backgroundColor: c("surface"),
+            border: "none",
             borderRadius: radius.panel,
-            boxShadow: v("shadow-card"),
+            boxShadow: v("elev-overlay"),
             backgroundImage: "none",
           },
         },
@@ -525,9 +605,9 @@ export const createAppTheme = (): Theme =>
       MuiPopover: {
         styleOverrides: {
           paper: {
-            backgroundColor: c("paper"),
-            border: `1px solid ${c("rule")}`,
-            boxShadow: v("shadow-card"),
+            backgroundColor: c("surface"),
+            border: "none",
+            boxShadow: v("elev-overlay"),
             borderRadius: radius.card,
           },
         },
@@ -535,9 +615,9 @@ export const createAppTheme = (): Theme =>
       MuiMenu: {
         styleOverrides: {
           paper: {
-            backgroundColor: c("paper"),
-            border: `1px solid ${c("rule")}`,
-            boxShadow: v("shadow-card"),
+            backgroundColor: c("surface"),
+            border: "none",
+            boxShadow: v("elev-overlay"),
             borderRadius: radius.card,
           },
           list: { padding: 4 },
@@ -548,7 +628,8 @@ export const createAppTheme = (): Theme =>
           root: {
             fontSize: rem("sm"),
             borderRadius: radius.sm + 2,
-            minHeight: 36,
+            minHeight: 40,
+            [TOUCH]: { minHeight: 48 },
             color: c("ink-2"),
             "&:hover": { backgroundColor: c("paper-2") },
             "&.Mui-selected": {
@@ -608,7 +689,7 @@ export const createAppTheme = (): Theme =>
           // to the border colour and the outline, never the border width.
           root: {
             borderRadius: radius.control,
-            backgroundColor: c("paper"),
+            backgroundColor: c("surface"),
             color: c("ink"),
             border: `1px solid ${c("muted")}`,
             outline: "2px solid transparent",
@@ -623,20 +704,21 @@ export const createAppTheme = (): Theme =>
             "&.Mui-disabled": {
               opacity: 0.55,
               cursor: "not-allowed",
-              backgroundColor: c("paper"),
+              backgroundColor: c("paper-2"),
             },
           },
           // Labels sit above the field and the root draws the edge: no fieldset.
           notchedOutline: { display: "none" },
           input: {
-            height: 34,
+            height: 42,
+            [TOUCH]: { height: 46 },
             boxSizing: "border-box",
             padding: "0 12px",
             fontSize: rem("md"),
             "&::placeholder": { color: c("muted"), opacity: 1 },
             "&.Mui-disabled": { cursor: "not-allowed" },
           },
-          inputSizeSmall: { height: 34, padding: "0 12px" },
+          inputSizeSmall: { height: 36, padding: "0 12px" },
           multiline: { padding: "8px 12px" },
           inputMultiline: { height: "auto" },
         },
@@ -646,8 +728,8 @@ export const createAppTheme = (): Theme =>
           select: {
             display: "flex",
             alignItems: "center",
-            height: 34,
-            minHeight: 34,
+            height: 42,
+            minHeight: 42,
             boxSizing: "border-box",
             paddingTop: 0,
             paddingBottom: 0,
@@ -719,11 +801,11 @@ export const createAppTheme = (): Theme =>
       MuiLinearProgress: {
         styleOverrides: {
           root: {
-            height: 4,
-            borderRadius: 2,
-            backgroundColor: c("paper-3"),
+            height: 8,
+            borderRadius: 4,
+            backgroundColor: c("inset"),
           },
-          bar: { borderRadius: 2, backgroundColor: c("accent") },
+          bar: { borderRadius: 4, backgroundColor: c("accent") },
         },
       },
       MuiCircularProgress: {
@@ -747,7 +829,7 @@ export const createAppTheme = (): Theme =>
       MuiDrawer: {
         styleOverrides: {
           paper: {
-            backgroundColor: c("paper"),
+            backgroundColor: c("surface"),
             borderColor: c("rule"),
             backgroundImage: "none",
           },
@@ -758,7 +840,8 @@ export const createAppTheme = (): Theme =>
           root: {
             borderRadius: radius.card,
             border: "none",
-            backgroundColor: c("paper-2"),
+            backgroundColor: c("surface"),
+            boxShadow: v("elev-raised"),
             color: c("ink-2"),
             fontSize: rem("sm"),
           },
@@ -824,10 +907,10 @@ export const createAppTheme = (): Theme =>
       MuiTableCell: {
         styleOverrides: {
           root: {
-            borderBottom: `1px solid ${c("rule-2")}`,
+            borderBottom: `1px solid ${c("rule")}`,
             fontSize: rem("sm"),
             color: c("ink-2"),
-            padding: "14px 12px",
+            padding: "18px 12px",
           },
           head: {
             fontSize: rem("xs"),

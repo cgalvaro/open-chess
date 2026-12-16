@@ -4,6 +4,7 @@ import {
   ThemeMode,
   board,
   colorsByMode,
+  elevation,
   fonts,
   motion,
   moveQuality,
@@ -79,6 +80,9 @@ export const modeVars = (mode: ThemeMode): Record<string, string> => {
     vars[`--q-text-${q}`] = value;
   }
   vars["--shadow-card"] = shadows[mode].float;
+  vars["--elev-flat"] = elevation[mode].flat;
+  vars["--elev-raised"] = elevation[mode].raised;
+  vars["--elev-overlay"] = elevation[mode].overlay;
   vars["--focus-ring"] =
     "0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-focus)";
   // The accent keeps the hue of the light accent; the old name points at the role.
@@ -107,25 +111,35 @@ export const sharedVars = (): Record<string, string> => {
   vars["--font-body"] = fonts.body;
   vars["--font-outlier"] = fonts.outlier;
   vars["--display-weight"] = "600";
+  vars["--title-weight"] = "700";
   vars["--figure-weight"] = "700";
   vars["--tracking-display"] = "-0.022em";
   vars["--tracking-head"] = "-0.012em";
   vars["--radius-sm"] = `${radius.sm}px`;
   vars["--radius-control"] = `${radius.control}px`;
+  vars["--radius-button"] = `${radius.button}px`;
   vars["--radius-card"] = `${radius.card}px`;
   vars["--radius-panel"] = `${radius.panel}px`;
   vars["--radius-pill"] = `${radius.pill}px`;
   vars["--rule-hair"] = "1px";
-  vars["--control-h"] = "40px";
-  vars["--control-h-sm"] = "32px";
+  vars["--control-h"] = "44px";
+  vars["--control-h-sm"] = "36px";
+  vars["--control-h-touch"] = "48px";
+  vars["--control-h-hero"] = "56px";
   vars["--hit"] = "44px";
-  // Airy rows: list and table rows share one height and padding.
-  vars["--row-h"] = "56px";
-  vars["--row-h-compact"] = "44px";
+  // Solid edges under raised surfaces and buttons (see elevation in tokens.ts).
+  vars["--edge-card"] = `${elevation.edge.card}px`;
+  vars["--edge-button"] = `${elevation.edge.button}px`;
+  vars["--edge-press"] = `${elevation.edge.press}px`;
+  // Rows: list and table rows share one height and padding.
+  vars["--row-h"] = "64px";
+  vars["--row-h-compact"] = "48px";
   vars["--row-pad-x"] = "var(--space-sm)";
   // Space between the regions of a screen, and inside a soft panel.
-  vars["--region-gap"] = "var(--space-2xl)";
+  vars["--region-gap"] = "var(--space-xl)";
   vars["--panel-pad"] = "var(--space-lg)";
+  vars["--card-pad"] = "var(--space-lg)";
+  vars["--card-pad-phone"] = "var(--space-md)";
   vars["--container"] = `${shell.container}px`;
   vars["--dur-micro"] = `${motion.durations.micro}ms`;
   vars["--dur-short"] = `${motion.durations.short}ms`;

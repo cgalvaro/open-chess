@@ -24,6 +24,9 @@ const ROLES: (keyof ColorTokens)[] = [
   "paper",
   "paper2",
   "paper3",
+  "surface",
+  "edge",
+  "inset",
   "ink",
   "ink2",
   "muted",
@@ -33,15 +36,31 @@ const ROLES: (keyof ColorTokens)[] = [
   "accentInk",
   "accentSoft",
   "accentSoftInk",
+  "accentEdge",
+  "accentSoftEdge",
   "focus",
   "error",
   "errorSoft",
   "errorSoftInk",
+  "errorEdge",
+  "onSolid",
   "success",
   "warning",
   "scrim",
   "evalWhite",
   "evalBlack",
+  "illoLine",
+  "illoCream",
+  "illoCreamEdge",
+  "illoInk",
+  "illoInkEdge",
+  "illoGold",
+  "illoGoldEdge",
+  "illoGreen",
+  "illoGreenEdge",
+  "illoSky",
+  "illoSkyEdge",
+  "illoSpot",
 ];
 
 const hue = (value: string) =>
@@ -116,6 +135,42 @@ describe("the token block", () => {
     );
   });
 
+  it("sets cards clearly apart from the page in both modes", () => {
+    for (const t of [lightColors, darkColors]) {
+      // A raised card is a visible step from the page, and its edge is darker than both.
+      expect(contrast(t.surface, t.paper)).toBeGreaterThan(1.12);
+      expect(lightness(t.edge)).toBeLessThan(lightness(t.paper));
+      expect(lightness(t.edge)).toBeLessThan(lightness(t.surface));
+      expect(lightness(t.accentEdge)).toBeLessThan(lightness(t.accent));
+      expect(lightness(t.errorEdge)).toBeLessThan(lightness(t.error));
+      expect(hue(t.accentEdge)).toBe(hue(t.accent));
+      // Wells sit below the card they are in.
+      expect(contrast(t.inset, t.surface)).toBeGreaterThan(1.1);
+      for (const role of ["surface", "edge", "inset"] as const) {
+        expect(chroma(t[role]), role).toBeLessThanOrEqual(0.015);
+      }
+    }
+    // Dark: a card rises lighter than the page; the edge drops below it.
+    expect(lightness(darkColors.surface)).toBeGreaterThan(
+      lightness(darkColors.paper)
+    );
+    expect(lightness(lightColors.surface)).toBeGreaterThan(
+      lightness(lightColors.paper)
+    );
+  });
+
+  it("declares the elevation steps as solid edges, never a blur at rest", () => {
+    for (const mode of ["light", "dark"] as const) {
+      const vars = modeVars(mode);
+      expect(vars["--elev-flat"]).toBe("none");
+      // Raised: a hairline ring and a hard offset edge with no blur.
+      expect(vars["--elev-raised"]).toMatch(/0 3px 0 0 var\(--color-edge\)/);
+    }
+    expect(modeVars("dark")["--elev-overlay"]).not.toMatch(
+      /\d+px \d+px -?\d+px oklch/
+    );
+  });
+
   it("keeps fonts to Epilogue and IBM Plex Mono", () => {
     const shared = sharedVars();
     expect(shared["--font-display"]).toMatch(/^"Epilogue Variable"/);
@@ -151,6 +206,14 @@ describe("contrast holds in both modes", () => {
       // The soft tint must still read as a selection against the page.
       expect(contrast(t.accentSoft, t.paper)).toBeGreaterThan(1.08);
       expect(contrast(t.errorSoftInk, t.errorSoft)).toBeGreaterThanOrEqual(4.5);
+      // Text on raised cards.
+      expect(contrast(t.ink, t.surface)).toBeGreaterThanOrEqual(12);
+      expect(contrast(t.muted, t.surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(t.accent, t.surface)).toBeGreaterThanOrEqual(4.5);
+      // Glyphs on the solid result badges: win, loss, draw.
+      for (const fill of [t.accent, t.error, t.muted]) {
+        expect(contrast(t.onSolid, fill)).toBeGreaterThanOrEqual(4.5);
+      }
       // Text on a soft panel (paper-2) keeps its contrast.
       expect(contrast(t.accent, t.paper2)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(t.ink, t.paper2)).toBeGreaterThanOrEqual(12);
@@ -216,6 +279,27 @@ describe("the board", () => {
     expect(
       contrast(board.coordinates.onDark, board.darkSquare)
     ).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("illustrations", () => {
+  it("outline every shape so it reads on the spot, the card and the page", () => {
+    for (const t of [lightColors, darkColors]) {
+      for (const fill of [t.illoCream, t.illoGold, t.illoSky, t.illoGreen]) {
+        expect(contrast(t.illoLine, fill)).toBeGreaterThanOrEqual(4.5);
+      }
+      for (const [fill, edge] of [
+        [t.illoCream, t.illoCreamEdge],
+        [t.illoInk, t.illoInkEdge],
+        [t.illoGold, t.illoGoldEdge],
+        [t.illoSky, t.illoSkyEdge],
+        [t.illoGreen, t.illoGreenEdge],
+      ]) {
+        expect(lightness(edge)).toBeLessThan(lightness(fill));
+      }
+      // A white piece and a black piece stay apart.
+      expect(contrast(t.illoCream, t.illoInk)).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });
 

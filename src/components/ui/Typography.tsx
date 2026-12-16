@@ -116,7 +116,7 @@ export const CardTitle = styled("h2")({
   margin: 0,
   fontFamily: "var(--font-display)",
   fontSize: "var(--text-section)",
-  fontWeight: 600,
+  fontWeight: "var(--title-weight)",
   lineHeight: 1.2,
   letterSpacing: "var(--tracking-head)",
   color: "var(--color-ink)",

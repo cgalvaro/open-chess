@@ -242,6 +242,33 @@ const paths = {
       <path d="M7 10h.01M10.3 10h.01M13.6 10h.01M17 10h.01M8 14h8" />
     </>
   ),
+  bolt: <path d="M13.5 3L5.5 13.5h6l-1 7.5 8-10.5h-6z" />,
+  bullet: (
+    <>
+      <path d="M5 15.5l7.5-7.5a4.2 4.2 0 0 1 6 6L11 21.5" />
+      <path d="M5 15.5l3.5 3.5" />
+      <path d="M3 21l3-3" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="4" y="5.5" width="16" height="14.5" rx="1.5" />
+      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+    </>
+  ),
+  trophy: (
+    <>
+      <path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0z" />
+      <path d="M7.5 6H4.5c0 3 1.2 4.5 3.3 4.8M16.5 6h3c0 3-1.2 4.5-3.3 4.8" />
+      <path d="M12 14v3.5M8.5 20.5h7M9.5 17.5h5v3h-5z" />
+    </>
+  ),
+  flag: (
+    <>
+      <path d="M6 21V4" />
+      <path d="M6 4.5h11l-2.5 4 2.5 4H6" />
+    </>
+  ),
 } as const;
 
 export type UiIconName = keyof typeof paths;

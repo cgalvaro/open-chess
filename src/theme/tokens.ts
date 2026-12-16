@@ -7,12 +7,18 @@ export type ThemeMode = "dark" | "light";
 
 /** Colour roles. Values are OKLCH strings; `oklchToHex` converts them for MUI. */
 export interface ColorTokens {
-  /** Page ground: a warm paper. */
+  /** Page ground: a warm paper, a clear step below the cards that sit on it. */
   paper: string;
-  /** First paper step: soft panels, the sidebar, row hover. */
+  /** First paper step: the sidebar, row hover, wells inside a card. */
   paper2: string;
   /** Second paper step: pressed rows, tracks, tags at rest. */
   paper3: string;
+  /** Raised surface: cards, tiles, menus, dialogs, the bottom bar. */
+  surface: string;
+  /** The solid lower edge of a raised neutral surface (cards, secondary buttons). */
+  edge: string;
+  /** Recessed wells: progress tracks, segmented controls. */
+  inset: string;
   /** Headings and primary text. */
   ink: string;
   /** Body text. */
@@ -29,66 +35,132 @@ export interface ColorTokens {
   /** Soft green tint for selected rows and nav items, with its text colour. */
   accentSoft: string;
   accentSoftInk: string;
+  /** The solid lower edge of the green fill (primary buttons, win badges). */
+  accentEdge: string;
+  /** The lower edge of the soft green tint (the "do this now" card). */
+  accentSoftEdge: string;
   focus: string;
   error: string;
   /** Soft red tint for a lost game or a destructive state, with its text colour. */
   errorSoft: string;
   errorSoftInk: string;
+  /** The solid lower edge of the red fill. */
+  errorEdge: string;
+  /** Text and glyphs on solid fills (green, red, the draw grey). */
+  onSolid: string;
   success: string;
   warning: string;
   /** Overlay behind dialogs and sheets. */
   scrim: string;
   evalWhite: string;
   evalBlack: string;
+  /* Illustration palette: flat fills, each with a darker solid edge. */
+  /** Outline of every illustration shape. */
+  illoLine: string;
+  /** A white piece, a page, a cloud. */
+  illoCream: string;
+  illoCreamEdge: string;
+  /** A black piece. */
+  illoInk: string;
+  illoInkEdge: string;
+  /** Trophies, stars, the spark of a good move. */
+  illoGold: string;
+  illoGoldEdge: string;
+  /** The green of grass, flags and good marks in a scene (lighter than the accent). */
+  illoGreen: string;
+  illoGreenEdge: string;
+  /** A second supporting hue: lenses, water, the "idea" mark. */
+  illoSky: string;
+  illoSkyEdge: string;
+  /** The spot behind a scene. */
+  illoSpot: string;
 }
 
 export const lightColors: ColorTokens = {
-  paper: "oklch(98.8% 0.005 85)",
-  paper2: "oklch(96.3% 0.008 85)",
-  paper3: "oklch(93.2% 0.01 85)",
-  ink: "oklch(22% 0.01 75)",
-  ink2: "oklch(34% 0.01 75)",
-  muted: "oklch(49% 0.012 75)",
-  rule: "oklch(88.5% 0.01 85)",
-  rule2: "oklch(93.8% 0.008 85)",
+  paper: "oklch(95.2% 0.008 85)",
+  paper2: "oklch(93% 0.01 85)",
+  paper3: "oklch(90.2% 0.012 85)",
+  surface: "oklch(99.4% 0.003 85)",
+  edge: "oklch(84.5% 0.014 85)",
+  inset: "oklch(91.8% 0.011 85)",
+  ink: "oklch(21% 0.01 75)",
+  ink2: "oklch(33% 0.01 75)",
+  muted: "oklch(46.5% 0.012 75)",
+  rule: "oklch(86.5% 0.012 85)",
+  rule2: "oklch(91.5% 0.01 85)",
   accent: "oklch(49% 0.1 152)",
   accentInk: "oklch(98.8% 0.005 85)",
-  accentSoft: "oklch(93.5% 0.04 152)",
-  accentSoftInk: "oklch(32% 0.07 152)",
+  accentSoft: "oklch(90% 0.058 152)",
+  accentSoftInk: "oklch(31% 0.07 152)",
+  accentEdge: "oklch(36% 0.085 152)",
+  accentSoftEdge: "oklch(82% 0.07 152)",
   focus: "oklch(49% 0.1 152)",
   error: "oklch(50% 0.17 27)",
-  errorSoft: "oklch(94% 0.028 27)",
-  errorSoftInk: "oklch(39% 0.13 27)",
+  errorSoft: "oklch(93.5% 0.03 27)",
+  errorSoftInk: "oklch(38% 0.13 27)",
+  errorEdge: "oklch(38% 0.14 27)",
+  onSolid: "oklch(99% 0.004 85)",
   success: "oklch(48% 0.1 152)",
-  warning: "oklch(50% 0.1 70)",
+  warning: "oklch(48% 0.1 70)",
   scrim: "oklch(22% 0.01 75 / 0.32)",
   evalWhite: "oklch(97% 0.006 85)",
   evalBlack: "oklch(30% 0.01 75)",
+  illoLine: "oklch(27% 0.02 75)",
+  illoCream: "oklch(98% 0.012 90)",
+  illoCreamEdge: "oklch(83% 0.03 85)",
+  illoInk: "oklch(36% 0.015 75)",
+  illoInkEdge: "oklch(24% 0.012 75)",
+  illoGold: "oklch(82% 0.14 85)",
+  illoGoldEdge: "oklch(64% 0.13 70)",
+  illoGreen: "oklch(72% 0.13 150)",
+  illoGreenEdge: "oklch(50% 0.11 152)",
+  illoSky: "oklch(76% 0.09 230)",
+  illoSkyEdge: "oklch(58% 0.1 240)",
+  illoSpot: "oklch(91% 0.05 152)",
 };
 
 /** Derived, never inverted: elevation gets lighter, the accent gains lightness and loses a little chroma, hues hold. */
 export const darkColors: ColorTokens = {
-  paper: "oklch(18.5% 0.006 80)",
-  paper2: "oklch(22% 0.007 80)",
-  paper3: "oklch(26% 0.008 80)",
+  paper: "oklch(16% 0.006 80)",
+  paper2: "oklch(20.5% 0.007 80)",
+  paper3: "oklch(25% 0.008 80)",
+  surface: "oklch(22.5% 0.008 80)",
+  edge: "oklch(10.5% 0.005 80)",
+  inset: "oklch(14% 0.006 80)",
   ink: "oklch(94% 0.006 85)",
   ink2: "oklch(85.5% 0.006 85)",
-  muted: "oklch(70% 0.008 85)",
+  muted: "oklch(71% 0.008 85)",
   rule: "oklch(33% 0.008 80)",
-  rule2: "oklch(25.5% 0.007 80)",
+  rule2: "oklch(28% 0.008 80)",
   accent: "oklch(75% 0.11 152)",
-  accentInk: "oklch(18.5% 0.006 80)",
-  accentSoft: "oklch(30% 0.045 152)",
+  accentInk: "oklch(16% 0.006 80)",
+  accentSoft: "oklch(30% 0.05 152)",
   accentSoftInk: "oklch(89% 0.06 152)",
+  accentEdge: "oklch(52% 0.09 152)",
+  accentSoftEdge: "oklch(19% 0.035 152)",
   focus: "oklch(75% 0.11 152)",
   error: "oklch(72% 0.13 27)",
   errorSoft: "oklch(29% 0.05 27)",
   errorSoftInk: "oklch(87% 0.06 27)",
+  errorEdge: "oklch(50% 0.12 27)",
+  onSolid: "oklch(16% 0.006 80)",
   success: "oklch(75% 0.1 152)",
   warning: "oklch(80% 0.1 80)",
   scrim: "oklch(8% 0.005 80 / 0.6)",
   evalWhite: "oklch(82% 0.006 85)",
   evalBlack: "oklch(11% 0.005 80)",
+  illoLine: "oklch(13% 0.008 80)",
+  illoCream: "oklch(92% 0.014 90)",
+  illoCreamEdge: "oklch(70% 0.03 85)",
+  illoInk: "oklch(40% 0.015 75)",
+  illoInkEdge: "oklch(27% 0.012 75)",
+  illoGold: "oklch(80% 0.13 85)",
+  illoGoldEdge: "oklch(58% 0.12 70)",
+  illoGreen: "oklch(70% 0.12 150)",
+  illoGreenEdge: "oklch(48% 0.1 152)",
+  illoSky: "oklch(72% 0.09 230)",
+  illoSkyEdge: "oklch(52% 0.1 240)",
+  illoSpot: "oklch(27% 0.045 152)",
 };
 
 export const colorsByMode: Record<ThemeMode, ColorTokens> = {
@@ -210,7 +282,7 @@ export const fonts = {
   outlier: '"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace',
 } as const;
 
-/** The fixed app type scale, in rem: 13, 15, 16, 19, 23, 29, 36 px. Rows read at sm (15). */
+/** The fixed app type scale, in rem: 13, 15, 16, 19, 23, 29, 36, 44 px. Rows read at md (16). */
 export const typeScale = {
   xs: 0.8125,
   sm: 0.9375,
@@ -219,9 +291,13 @@ export const typeScale = {
   xl: 1.4375,
   "2xl": 1.8125,
   "3xl": 2.25,
+  "4xl": 2.75,
 } as const;
 
-/** Headings use semibold (600); bold (700) is kept for figures only. */
+/**
+ * Headings are semibold (600) up to region level, page titles and big figures
+ * bold (700). Labels and row titles sit at 600 so they hold on a phone.
+ */
 export const fontWeights = {
   regular: 400,
   medium: 500,
@@ -244,21 +320,45 @@ export const space = {
 } as const;
 
 export const radius = {
-  /** Kbd, result letters, evaluation chips. */
+  /** Kbd, result badges, evaluation chips. */
   sm: 6,
-  /** Buttons, inputs, rows, menu items. */
-  control: 10,
-  /** Dialogs and menus. */
-  card: 14,
-  /** Soft panels. */
-  panel: 18,
+  /** Inputs, rows, menu items, small buttons. */
+  control: 12,
+  /** Buttons. */
+  button: 14,
+  /** Cards, tiles, menus. */
+  card: 20,
+  /** Dialogs and sheets (and the legacy panel name, now a card). */
+  panel: 20,
   pill: 999,
 } as const;
 
-/** Shadow only under something that floats (menus, dialogs). Never at rest; none in dark. */
+/**
+ * Elevation: three steps, all solid. Raised surfaces stand on a hard lower
+ * edge (an offset shadow with no blur) in the darker `edge` role, so a card
+ * or a button reads as a thing you can press. Only overlays (menus, dialogs,
+ * sheets) get a soft drop, and only in light. No glows, no gradients.
+ */
+export const elevation = {
+  /** Height of the solid lower edge, px. Buttons drop by `press` when pressed. */
+  edge: { card: 3, button: 4, press: 2 },
+  light: {
+    flat: "none",
+    raised: "0 0 0 1px var(--color-rule-2), 0 3px 0 0 var(--color-edge)",
+    overlay:
+      "0 0 0 1px var(--color-rule), 0 18px 36px -12px oklch(20% 0 0 / 0.28)",
+  },
+  dark: {
+    flat: "none",
+    raised: "0 0 0 1px var(--color-rule-2), 0 3px 0 0 var(--color-edge)",
+    overlay: "0 0 0 1px var(--color-rule), 0 4px 0 0 var(--color-edge)",
+  },
+} as const;
+
+/** Shadow under something that floats (menus, dialogs): the overlay step. */
 export const shadows = {
-  light: { float: "0 20px 40px oklch(20% 0 0 / 0.16)" },
-  dark: { float: "none" },
+  light: { float: elevation.light.overlay },
+  dark: { float: elevation.dark.overlay },
 } as const;
 
 export const motion = {
@@ -292,7 +392,7 @@ export const zIndex = {
 export const shell = {
   sidebarWidth: 224,
   railWidth: 64,
-  mobileBarHeight: 60,
+  mobileBarHeight: 68,
   mobileTopBarHeight: 52,
   /** Below this width the shell switches to the top bar and the bottom tab bar (60rem). */
   mobileMax: 959,

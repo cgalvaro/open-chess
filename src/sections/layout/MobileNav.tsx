@@ -71,8 +71,10 @@ const Bar = styled("nav")({
     zIndex: "var(--z-sticky-nav)",
     height: `calc(${shell.mobileBarHeight}px + env(safe-area-inset-bottom))`,
     paddingBottom: "env(safe-area-inset-bottom)",
-    background: "var(--color-paper)",
-    boxShadow: "0 -1px 0 var(--color-rule-2)",
+    paddingLeft: "env(safe-area-inset-left)",
+    paddingRight: "env(safe-area-inset-right)",
+    background: "var(--color-surface)",
+    boxShadow: "0 -1px 0 var(--color-rule)",
   },
 });
 
@@ -82,36 +84,62 @@ const tab = {
   flexDirection: "column" as const,
   alignItems: "center",
   justifyContent: "center",
-  gap: 4,
+  gap: 3,
   height: shell.mobileBarHeight,
   border: "none",
   background: "transparent",
   color: "var(--color-muted)",
   fontFamily: "var(--font-body)",
-  fontSize: "var(--text-xs)",
-  fontWeight: 500,
+  fontSize: "0.75rem",
+  fontWeight: 600,
+  lineHeight: 1.2,
   textDecoration: "none",
   cursor: "pointer",
-  "&:active": { background: "var(--color-paper-2)" },
   "&:focus-visible": {
     outlineOffset: -4,
     borderRadius: "var(--radius-control)",
   },
-  // The current tab: the icon sits in a small soft green pill, the label in ink.
   "& .tab-icon": {
     display: "grid",
     placeItems: "center",
-    width: 52,
-    height: 28,
+    width: 56,
+    height: 32,
     borderRadius: "var(--radius-pill)",
+    transition: "transform var(--dur-micro) var(--ease-out)",
   },
+  "&:active .tab-icon": {
+    background: "var(--color-paper-3)",
+    transform: "scale(0.94)",
+  },
+  // The indicator: a short green bar on the top edge of the current tab.
+  "&::before": {
+    content: '""',
+    position: "absolute",
+    top: 0,
+    left: "50%",
+    width: 32,
+    height: 3,
+    marginLeft: -16,
+    borderRadius: "0 0 3px 3px",
+    background: "var(--color-accent)",
+    transform: "scaleX(0)",
+    transition: "transform var(--dur-short) var(--ease-out)",
+  },
+  // The current tab: the icon filled in a solid green pill, the label in ink at 700.
   "&[aria-current='page'], &[data-active='true']": {
     color: "var(--color-ink)",
-    fontWeight: 600,
+    fontWeight: 700,
+    "&::before": { transform: "scaleX(1)" },
     "& .tab-icon": {
-      background: "var(--color-accent-soft)",
-      color: "var(--color-accent-soft-ink)",
+      background: "var(--color-accent)",
+      color: "var(--color-accent-ink)",
+      boxShadow: "0 2px 0 0 var(--color-accent-edge)",
     },
+    "& .tab-icon svg": { strokeWidth: 2.2 },
+  },
+  "@media (prefers-reduced-motion: reduce)": {
+    "& .tab-icon, &::before": { transition: "none" },
+    "&:active .tab-icon": { transform: "none" },
   },
 };
 
@@ -135,7 +163,7 @@ const SheetLink = styled(NextLink)({
   display: "flex",
   alignItems: "center",
   gap: 14,
-  height: 48,
+  height: 52,
   padding: "0 var(--space-sm)",
   borderRadius: "var(--radius-control)",
   color: "var(--color-ink-2)",
@@ -201,7 +229,7 @@ export function MobileBottomBar({ pathname }: { pathname: string }) {
             aria-current={isItemActive(item, pathname) ? "page" : undefined}
           >
             <span className="tab-icon">
-              <UiIcon name={item.icon} size={20} />
+              <UiIcon name={item.icon} size={24} strokeWidth={1.8} />
             </span>
             {item.label}
           </TabLink>
@@ -214,7 +242,7 @@ export function MobileBottomBar({ pathname }: { pathname: string }) {
           onClick={() => setMoreOpen(true)}
         >
           <span className="tab-icon">
-            <UiIcon name="more" size={20} />
+            <UiIcon name="more" size={24} strokeWidth={1.8} />
           </span>
           More
         </TabButton>
@@ -228,7 +256,7 @@ export function MobileBottomBar({ pathname }: { pathname: string }) {
           paper: {
             sx: {
               borderRadius: "var(--radius-panel) var(--radius-panel) 0 0",
-              backgroundColor: "var(--color-paper)",
+              backgroundColor: "var(--color-surface)",
             },
           },
         }}

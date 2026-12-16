@@ -21,7 +21,7 @@ const Title = styled("h1", {
   fontFamily: "var(--font-display)",
   fontSize: compact ? "var(--text-xl)" : "var(--text-display)",
   lineHeight: 1.15,
-  fontWeight: 600,
+  fontWeight: "var(--title-weight)",
   letterSpacing: "var(--tracking-display)",
   color: "var(--color-ink)",
   textWrap: "balance",

@@ -6,7 +6,7 @@ const Track = styled("div", {
   position: "relative",
   height,
   minWidth: 24,
-  background: "var(--color-paper-3)",
+  background: "var(--color-inset)",
   borderRadius: height / 2,
   overflow: "hidden",
 }));
@@ -32,11 +32,11 @@ export interface ProgressBarProps {
   className?: string;
 }
 
-/** Thin determinate bar on paper-3, the fill in the accent. */
+/** A determinate bar in a recessed track, the fill in the accent. */
 export function ProgressBar({
   value,
   color = "var(--color-accent)",
-  height = 4,
+  height = 6,
   label,
   className,
 }: ProgressBarProps) {

@@ -6,9 +6,9 @@ import { CardTitle } from "./Typography";
 /*
  * A region of a screen: a plain heading row, then the content. Regions are
  * parted by whitespace (--region-gap between them), never by a rule.
- * tone="sunken" and tone="accent" render the region as a soft panel (a paper
- * step, or the green tint) for content of another kind. No panel inside a
- * panel: a sunken Section inside a Panel stays plain.
+ * tone="sunken" and tone="accent" render the region as a card (a raised
+ * surface, or the green card) for content of another kind. No card inside a
+ * card: a sunken Section inside a Card or Panel stays plain.
  */
 const Root = styled("section", {
   shouldForwardProp: (p) => p !== "tone",
@@ -19,12 +19,19 @@ const Root = styled("section", {
   flexDirection: "column",
   ...(tone !== "default" && {
     background:
-      tone === "accent" ? "var(--color-accent-soft)" : "var(--color-paper-2)",
-    borderRadius: "var(--radius-panel)",
-    padding: "var(--space-lg)",
-    "@media (max-width: 599px)": { padding: "var(--space-md)" },
-    "[data-panel] &, & &": {
+      tone === "accent" ? "var(--color-accent-soft)" : "var(--color-surface)",
+    boxShadow:
+      tone === "accent"
+        ? "0 var(--edge-card) 0 0 var(--color-accent-soft-edge)"
+        : "var(--elev-raised)",
+    marginBottom: "var(--edge-card)",
+    borderRadius: "var(--radius-card)",
+    padding: "var(--card-pad)",
+    "@media (max-width: 599px)": { padding: "var(--card-pad-phone)" },
+    "[data-panel] &, [data-card] &, & &": {
       background: "transparent",
+      boxShadow: "none",
+      marginBottom: 0,
       padding: 0,
       borderRadius: 0,
     },
@@ -107,7 +114,7 @@ export function Section({
 }: SectionProps) {
   const hasHeader = !!(title || note);
   return (
-    <Root tone={tone} {...rest}>
+    <Root tone={tone} data-card={tone !== "default" ? "" : undefined} {...rest}>
       {hasHeader && (
         <Header>
           <TitleWrap>

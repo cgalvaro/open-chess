@@ -3,9 +3,10 @@ import NextLink from "next/link";
 import { ComponentPropsWithoutRef, ReactNode } from "react";
 
 /*
- * Airy rows: the list recipe. Comfortable height, generous inline padding, a
- * soft hover wash with rounded corners, at most a very faint separator. No
- * ruled table look. Tables (DataTable, GamesTable) share these values.
+ * Rows: the list recipe. A tall row (64px, 48 compact) with generous inline
+ * padding, a clear inset separator between rows, a hover wash with rounded
+ * corners and a pressed step. Tables (DataTable, GamesTable) share these
+ * values. Lists of rows usually sit inside a Card.
  */
 
 /** Shared row recipe, also used by the table rows. */
@@ -17,15 +18,16 @@ export const rowRecipe = {
   transition: "background-color var(--dur-micro) var(--ease-out)",
 };
 
-/** The hover wash for interactive rows. */
+/** The hover wash and pressed step for interactive rows. */
 export const rowHover = {
+  cursor: "pointer",
   "@media (hover: hover)": {
     "&:hover": { background: "var(--color-paper-2)" },
   },
   "&:active": { background: "var(--color-paper-3)" },
 };
 
-/** The faint separator between rows, inset so it never runs edge to edge. */
+/** The separator between rows: a clear 1px rule, inset so it never runs edge to edge. */
 export const rowSeparator = {
   content: '""',
   position: "absolute" as const,
@@ -33,7 +35,7 @@ export const rowSeparator = {
   right: "var(--row-pad-x)",
   top: -1,
   height: 1,
-  background: "var(--color-rule-2)",
+  background: "var(--color-rule)",
 };
 
 const List = styled("ul", {
@@ -66,7 +68,7 @@ export interface RowListProps extends ComponentPropsWithoutRef<"ul"> {
   ordered?: boolean;
 }
 
-/** A list of airy rows. Children are RowItem elements. */
+/** A list of rows. Children are RowItem or GameRow elements. */
 export function RowList({
   separators = true,
   bleed = true,
@@ -126,7 +128,7 @@ const Main = styled("span")({ minWidth: 0, display: "block" });
 const Title = styled("span")({
   display: "block",
   fontSize: "var(--text-md)",
-  fontWeight: 500,
+  fontWeight: 600,
   lineHeight: 1.35,
   color: "var(--color-ink)",
   overflow: "hidden",
@@ -170,7 +172,7 @@ export interface RowItemProps {
   "aria-label"?: string;
 }
 
-/** One airy row: leading mark, title and meta, trailing figure or action. */
+/** One row: leading mark, title and meta, trailing figure or action. */
 export function RowItem({
   leading,
   title,

@@ -20,7 +20,15 @@ import Head from "next/head";
 import { ReactNode, useState } from "react";
 import {
   AccuracyBar,
+  Card,
   CardTitle,
+  GameRow,
+  Illustration,
+  ILLUSTRATION_NAMES,
+  ResultBadge,
+  StickyActionBar,
+  Tile,
+  TileRow,
   DataTable,
   EmptyState,
   EngineLine,
@@ -120,6 +128,10 @@ const SWATCHES = [
   "paper",
   "paper-2",
   "paper-3",
+  "surface",
+  "inset",
+  "edge",
+  "accent-edge",
   "rule",
   "muted",
   "ink-2",
@@ -128,6 +140,12 @@ const SWATCHES = [
   "accent-soft",
   "error",
   "error-soft",
+  "illo-cream",
+  "illo-ink",
+  "illo-gold",
+  "illo-sky",
+  "illo-green",
+  "illo-spot",
 ];
 
 function Group({ name, children }: { name: string; children: ReactNode }) {
@@ -168,8 +186,16 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
               key={s}
               style={{
                 background: `var(--color-${s})`,
-                color: ["ink", "ink-2", "muted", "accent", "error"].includes(s)
-                  ? "var(--color-paper)"
+                color: [
+                  "ink",
+                  "ink-2",
+                  "muted",
+                  "accent",
+                  "error",
+                  "accent-edge",
+                  "illo-ink",
+                ].includes(s)
+                  ? "var(--color-surface)"
                   : "var(--color-ink)",
               }}
             >
@@ -226,6 +252,9 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
           </Button>
           <Button variant="contained" size="large">
             Large
+          </Button>
+          <Button variant="contained" size="small">
+            Small
           </Button>
           <Tooltip title="Flip board">
             <Button
@@ -289,6 +318,181 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
           aria-label="Depth"
           valueLabelDisplay="auto"
           sx={{ maxWidth: 320 }}
+        />
+      </Group>
+
+      <Group name="Hero button and action bar">
+        <Button variant="contained" size="hero" fullWidth>
+          Play
+        </Button>
+        <Row>
+          <Button variant="outlined" size="hero">
+            Secondary hero
+          </Button>
+          <Button variant="contained" size="hero" disabled>
+            Disabled
+          </Button>
+        </Row>
+        <Meta>
+          Press any button: the face drops onto its solid edge. With reduced
+          motion the edge still shrinks, without the movement.
+        </Meta>
+        <StickyActionBar placement="inline" label="Sample main action">
+          <Button variant="outlined" size="large">
+            Settings
+          </Button>
+          <Button variant="contained" size="large">
+            Play
+          </Button>
+        </StickyActionBar>
+      </Group>
+
+      <Group name="Elevation">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+            gap: 12,
+          }}
+        >
+          <Card tone="inset" padding="md">
+            <Meta>Inset: a recessed well</Meta>
+          </Card>
+          <Card tone="flat" padding="md">
+            <Meta>Flat: a surface, no edge</Meta>
+          </Card>
+          <Card padding="md">
+            <Meta>Raised: on its solid edge</Meta>
+          </Card>
+        </div>
+      </Group>
+
+      <Group name="Cards and tiles">
+        <Card
+          href="/play"
+          tone="tint"
+          illustration={<Illustration name="play" size={112} />}
+        >
+          <CardTitle as="h4">Your next opponent</CardTitle>
+          <Meta style={{ marginTop: 6 }}>
+            A pressable hero card with a spot illustration. The whole card is
+            the link.
+          </Meta>
+        </Card>
+        <Card illustration={<Illustration name="puzzles" size={104} />}>
+          <CardTitle as="h4">Daily puzzles</CardTitle>
+          <Meta style={{ marginTop: 6 }}>12 left today</Meta>
+          <div style={{ marginTop: 12 }}>
+            <ProgressBar value={40} height={8} label="Sample puzzles done" />
+          </div>
+        </Card>
+        <TileRow aria-label="Sample ratings">
+          <Tile
+            icon="clock"
+            value={814}
+            label="Rapid"
+            corner="+12"
+            href="/play"
+          />
+          <Tile
+            icon="bolt"
+            value={702}
+            label="Blitz"
+            corner="−8"
+            href="/play"
+          />
+          <Tile icon="puzzle" value={1290} label="Puzzles" progress={64} />
+          <Tile
+            icon="bullet"
+            label="Bullet"
+            emptyValue="Not rated"
+            sub="Play one game"
+          />
+        </TileRow>
+        <Card href="/learn" padding="md">
+          <Row style={{ justifyContent: "space-between" }}>
+            <Row>
+              <UiIcon name="learn" size={22} />
+              <ItemTitle as="span">A pressable card row</ItemTitle>
+            </Row>
+            <UiIcon name="chevronRight" size={20} />
+          </Row>
+        </Card>
+      </Group>
+
+      <Group name="Game history">
+        <Row>
+          <ResultBadge outcome="win" />
+          <ResultBadge outcome="draw" />
+          <ResultBadge outcome="loss" />
+          <ResultBadge outcome="win" size={24} />
+          <Meta>Won, drawn, lost: a glyph on a solid square.</Meta>
+        </Row>
+        <Card padding="sm">
+          <RowList aria-label="Sample games" bleed={false}>
+            <GameRow
+              href="/games"
+              outcome="win"
+              opponent="Sample player"
+              rating={1480}
+              timeClass="rapid"
+              meta="Italian Game, Today"
+              accuracy={84.2}
+            />
+            <GameRow
+              href="/games"
+              outcome="loss"
+              opponent="Another sample with a long name"
+              rating={1522}
+              timeClass="blitz"
+              meta="Caro-Kann Defence, Yesterday"
+            />
+            <GameRow
+              outcome="draw"
+              opponent="Bot level 4"
+              timeClass="daily"
+              meta="London System, 3 days ago"
+              reviewHref="/analysis"
+            />
+          </RowList>
+        </Card>
+      </Group>
+
+      <Group name="Illustrations">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))",
+            gap: 12,
+          }}
+        >
+          {ILLUSTRATION_NAMES.map((n) => (
+            <figure
+              key={n}
+              style={{
+                margin: 0,
+                display: "grid",
+                justifyItems: "center",
+                gap: 4,
+              }}
+            >
+              <Illustration name={n} size={112} />
+              <Meta as="figcaption">{n}</Meta>
+            </figure>
+          ))}
+        </div>
+        <Row>
+          <Illustration name="review" size={64} />
+          <Illustration name="games" size={64} />
+          <Illustration name="allDone" size={64} />
+          <Meta>At 64 px</Meta>
+        </Row>
+        <EmptyState
+          size="card"
+          title="No saved games yet"
+          description="Play a bot or import from chess.com or Lichess."
+          illustration={<Illustration name="emptyGames" size={140} />}
+          actions={<Button variant="contained">Import a game</Button>}
         />
       </Group>
 
@@ -430,28 +634,30 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
       </Group>
 
       <Group name="Rows and tables">
-        <RowList aria-label="Sample rows">
-          <RowItem
-            href="/games"
-            leading={<ResultTile outcome="win" />}
-            title="Sample player"
-            meta="Italian Game, Today"
-            trailing={<AccuracyBar value={84} />}
-          />
-          <RowItem
-            href="/games"
-            leading={<ResultTile outcome="loss" />}
-            title="Another sample"
-            meta="Caro-Kann Defence, Yesterday"
-            trailing={<StatusChip label="To review" size="sm" />}
-          />
-          <RowItem
-            leading={<UiIcon name="puzzle" size={20} />}
-            title="A static row with an icon"
-            meta="No hover wash: nothing to open"
-            current
-          />
-        </RowList>
+        <Card padding="sm">
+          <RowList aria-label="Sample rows" bleed={false}>
+            <RowItem
+              href="/games"
+              leading={<ResultTile outcome="win" />}
+              title="Sample player"
+              meta="Italian Game, Today"
+              trailing={<AccuracyBar value={84} />}
+            />
+            <RowItem
+              href="/games"
+              leading={<ResultTile outcome="loss" />}
+              title="Another sample"
+              meta="Caro-Kann Defence, Yesterday"
+              trailing={<StatusChip label="To review" size="sm" />}
+            />
+            <RowItem
+              leading={<UiIcon name="puzzle" size={20} />}
+              title="A static row with an icon"
+              meta="No hover wash: nothing to open"
+              current
+            />
+          </RowList>
+        </Card>
         <DataTable
           label="Sample table"
           rows={SAMPLE_ROWS}
@@ -488,13 +694,16 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
         />
       </Group>
 
-      <Group name="Soft panel">
+      <Group name="Panel (a card)">
         <Panel>
-          <CardTitle as="h4">A soft panel</CardTitle>
+          <CardTitle as="h4">A panel</CardTitle>
           <Meta style={{ marginTop: 8 }}>
-            A paper step, a generous radius, no border, no shadow. Only for
-            content of another kind.
+            Panel is a raised Card kept under its old name: a surface on its
+            solid edge. A panel inside it flattens.
           </Meta>
+          <Panel padding="md">
+            <Meta>Nested: flattened to plain content.</Meta>
+          </Panel>
         </Panel>
         <Panel tone="tint" padding="md">
           <Meta>The tint tone, for the one thing to do now.</Meta>

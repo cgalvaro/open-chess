@@ -2,9 +2,17 @@
  * generated from src/theme/tokens.ts by cssVars.ts and injected at :root;
  * this file holds only the element defaults. design.md describes the system. */
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-html, body, .overflow-x-clip { overflow-x: clip; }
+html,
+body,
+.overflow-x-clip {
+  overflow-x: clip;
+}
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -27,19 +35,41 @@ body {
   caret-color: var(--color-accent);
 }
 
-[data-theme="dark"] body { font-weight: 350; }
+[data-theme="dark"] body {
+  font-weight: 350;
+}
 
-::selection { background: var(--color-accent-soft); color: var(--color-accent-soft-ink); }
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+}
 
-:focus { outline: none; }
-:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
 
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-a:active { color: var(--color-ink-2); }
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:active {
+  color: var(--color-ink-2);
+}
 
-button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   margin: 0;
   line-height: 1.25;
   font-family: var(--font-display);
@@ -50,31 +80,70 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-p { margin: 0; text-wrap: pretty; }
+h1 {
+  font-weight: var(--title-weight);
+}
 
-button, input, select, textarea { font: inherit; }
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
 
-kbd, code, samp { font-family: var(--font-outlier); }
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
 
-.tnum, .num { font-variant-numeric: tabular-nums lining-nums; }
+kbd,
+code,
+samp {
+  font-family: var(--font-outlier);
+}
+
+.tnum,
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
 
 /* Theme-dependent visibility without a hydration flash. */
-[data-theme="light"] .only-dark { display: none !important; }
-[data-theme="dark"] .only-light { display: none !important; }
+[data-theme="light"] .only-dark {
+  display: none !important;
+}
+[data-theme="dark"] .only-light {
+  display: none !important;
+}
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .only-light { display: none !important; }
+  :root:not([data-theme]) .only-light {
+    display: none !important;
+  }
 }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .only-dark { display: none !important; }
+  :root:not([data-theme]) .only-dark {
+    display: none !important;
+  }
 }
 
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: var(--color-rule); border-radius: var(--radius-pill); border: 3px solid transparent; background-clip: content-box; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-rule);
+  border-radius: var(--radius-pill);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
