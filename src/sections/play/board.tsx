@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState, type Ref } from "react";
+import { useEffect, useRef, type Ref } from "react";
 import Board, { type BoardHandle } from "@/components/board";
 import { Color } from "@/types/enums";
 import { ENGINE_NAMES } from "./newSession";
 import { PlaySession, turnColor } from "./session";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { playGameEndSound } from "@/lib/sounds";
 import EndCard from "./endCard";
-import { gameAtom } from "./states";
+import { endCardDismissedAtom, gameAtom } from "./states";
 interface Props {
   session: PlaySession;
   thinking: boolean;
@@ -42,7 +42,7 @@ export default function PlayBoard({
   };
   // The end card shows once per game; a game that was already over when the
   // page opened (a reload) gets no sound.
-  const [dismissed, setDismissed] = useState<string | null>(null);
+  const [dismissed, setDismissed] = useAtom(endCardDismissedAtom);
   const endedAtMount = useRef(!!session.end);
   const ended = !!session.end;
   useEffect(() => {

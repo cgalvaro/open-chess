@@ -1,25 +1,52 @@
+import { Button } from "@mui/material";
 import { styled } from "@mui/material/styles";
+import NextLink from "next/link";
 import { PageTitle } from "@/components/pageTitle";
-import { PageHeader } from "@/components/ui";
+import { StickyActionBar } from "@/components/ui";
+import { shell } from "@/theme/tokens";
 import { useHomeData } from "./hooks";
 import { KeyMoment } from "./KeyMoment";
 import { NextUp } from "./NextUp";
-import { Progress } from "./Progress";
+import { LadderCard, StreakCard } from "./Progress";
+import { PuzzlesCard } from "./PuzzlesCard";
+import { Ratings } from "./Ratings";
 import { RecentGames } from "./RecentGames";
 import { TodayPlan } from "./TodayPlan";
 
 /*
- * The one next step leads. Under it two columns that flow on their own: the
- * plan and the games on the left, figures and the key moment on the right.
- * On a phone the columns dissolve into one in the order: plan, progress,
- * key moment, games.
+ * The one next step leads, full width. Under it two columns: the puzzles,
+ * ratings and games on the left; the plan, ladder, streak and key moment on
+ * the right. On a phone the columns dissolve into one flow ordered: plan,
+ * puzzles, ratings, games, ladder, streak, key moment.
  */
+const Title = styled("header")({
+  display: "flex",
+  alignItems: "baseline",
+  flexWrap: "wrap",
+  gap: "0 var(--space-md)",
+  marginBottom: "var(--space-lg)",
+  "& h1": {
+    margin: 0,
+    fontFamily: "var(--font-display)",
+    fontSize: "var(--text-display)",
+    lineHeight: 1.15,
+    fontWeight: "var(--title-weight)",
+    letterSpacing: "var(--tracking-display)",
+    color: "var(--color-ink)",
+  },
+  "& p": {
+    margin: 0,
+    fontSize: "var(--text-md)",
+    color: "var(--color-muted)",
+  },
+});
+
 const Grid = styled("div")({
   display: "grid",
   gridTemplateColumns: "minmax(0, 1fr) minmax(0, 400px)",
   columnGap: "var(--space-3xl)",
   alignItems: "start",
-  marginTop: "var(--region-gap)",
+  marginTop: "var(--space-xl)",
   "@media (max-width: 1099px)": {
     columnGap: "var(--space-xl)",
     gridTemplateColumns: "minmax(0, 1fr) minmax(0, 340px)",
@@ -27,25 +54,39 @@ const Grid = styled("div")({
   "@media (max-width: 799px)": {
     display: "flex",
     flexDirection: "column",
+    alignItems: "stretch",
     gap: "var(--space-2xl)",
-    marginTop: "var(--space-2xl)",
+    marginTop: "var(--space-xl)",
   },
 });
 
 const Column = styled("div")({
   display: "flex",
   flexDirection: "column",
-  gap: "var(--region-gap)",
+  gap: "var(--space-xl)",
   minWidth: 0,
   "@media (max-width: 799px)": { display: "contents" },
 });
 
-/* The figures stay in view while the left column scrolls. */
-const Aside = styled("div")({
-  position: "sticky",
-  top: "var(--space-xl)",
+const Aside = styled(Column)({
+  "@media (min-width: 800px)": {
+    position: "sticky",
+    top: "var(--space-xl)",
+  },
+});
+
+/* A block of a column, with its place in the one-column phone order. */
+const Block = styled("div", {
+  shouldForwardProp: (p) => p !== "phone",
+})<{ phone: number }>(({ phone }) => ({
   minWidth: 0,
-  "@media (max-width: 799px)": { position: "static", order: 2 },
+  "&:empty": { display: "none" },
+  "@media (max-width: 799px)": { order: phone },
+}));
+
+/* The bar is for phones, and only when the hero card has no action of its own. */
+const Phones = styled("div")({
+  [`@media (min-width: ${shell.mobileMax + 1}px)`]: { display: "none" },
 });
 
 const dateLine = (d: Date | null) =>
@@ -58,24 +99,52 @@ export default function HomePage() {
   return (
     <>
       <PageTitle title="Home" />
-      <PageHeader title="Today" description={dateLine(data.today) || " "} />
+      <Title>
+        <h1>Today</h1>
+        <p>{dateLine(data.today) || " "}</p>
+      </Title>
       <NextUp state={data.next} />
       <Grid>
         <Column>
-          <div style={{ order: 1 }}>
-            <TodayPlan state={data.plan} />
-          </div>
-          <div style={{ order: 3 }}>
-            <KeyMoment state={data.keyMoment} />
-          </div>
-          <div style={{ order: 4 }}>
+          <Block phone={2}>
+            <PuzzlesCard data={data} />
+          </Block>
+          <Block phone={3}>
+            <Ratings data={data} />
+          </Block>
+          <Block phone={4}>
             <RecentGames state={data.recent} total={data.gameCount} />
-          </div>
+          </Block>
         </Column>
         <Aside>
-          <Progress data={data} />
+          <Block phone={1}>
+            <TodayPlan state={data.plan} />
+          </Block>
+          <Block phone={5}>
+            <LadderCard data={data} />
+          </Block>
+          <Block phone={6}>
+            <StreakCard data={data} />
+          </Block>
+          <Block phone={7}>
+            <KeyMoment state={data.keyMoment} />
+          </Block>
         </Aside>
       </Grid>
+      {data.next.status === "error" && (
+        <Phones>
+          <StickyActionBar label="Play">
+            <Button
+              component={NextLink}
+              href="/play"
+              variant="contained"
+              size="hero"
+            >
+              Play
+            </Button>
+          </StickyActionBar>
+        </Phones>
+      )}
     </>
   );
 }

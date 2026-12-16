@@ -8,92 +8,53 @@ import {
   DialogTitle,
 } from "@mui/material";
 import { useAtomValue } from "jotai";
-import NextLink from "next/link";
 import { useRouter } from "next/router";
 import { ReactNode, useState } from "react";
 import {
-  KeyHint,
   Meta,
   Panel,
   ProgressBar,
-  ResultTile,
+  ResultBadge,
+  Card,
   StatusChip,
   TextLink,
   UiIcon,
   useKeyboardShortcut,
+  VisuallyHidden,
 } from "@/components/ui";
 import { getLadderBot, MAIA_DOWNLOAD_MB, useLadderState } from "@/lib/bots";
 import { BotMark } from "@/sections/ladder/BotMark";
 import { colorWord, recordLine, signed } from "@/sections/ladder/labels";
 import { RecordMarks } from "@/sections/ladder/RecordMarks";
 import { recapActions } from "./endActions";
+import { EndButtons } from "./endButtons";
 import PlayMoves from "./moves";
 import { ENGINE_NAMES, substituteEngines } from "./newSession";
 import { endSentence, PlaySession, turnColor } from "./session";
-import { gameAtom } from "./states";
+import { endCardDismissedAtom, gameAtom } from "./states";
 import type { PlayController } from "./usePlayController";
 
 /** Decimal megabytes, as the download size is quoted. */
 const MB = 1_000_000;
 
-/** Who the opponent is and what kind of game this is. */
+/** What kind of game this is, and what it counts for. The name and rating sit above the board. */
 function GameHeader({ session }: { session: PlaySession }) {
   const context =
     session.mode === "ladder"
-      ? `Ladder game ${session.gameNumber ?? 1}`
+      ? `Ladder game ${session.gameNumber ?? 1}. Counts for the ladder and your rating.`
       : session.mode === "friendly"
-        ? "Friendly game, rated"
-        : "Custom game, not rated";
+        ? "Friendly game. Counts for your rating, not for the ladder."
+        : "Custom game. Not rated and not on the ladder.";
   return (
-    <Box
-      component="header"
-      sx={{ display: "flex", alignItems: "center", gap: "var(--space-md)" }}
-    >
-      {session.botId ? (
-        <BotMark botId={session.botId} size={52} />
-      ) : (
-        <Box
-          aria-hidden
-          sx={{
-            width: 52,
-            height: 52,
-            flex: "none",
-            display: "grid",
-            placeItems: "center",
-            borderRadius: "var(--radius-card)",
-            background: "var(--color-paper-2)",
-            color: "var(--color-ink-2)",
-          }}
-        >
-          <UiIcon name="cpu" size={24} />
-        </Box>
-      )}
-      <Box sx={{ minWidth: 0 }}>
-        <Box
-          component="h1"
-          sx={{
-            margin: 0,
-            fontFamily: "var(--font-display)",
-            fontWeight: "var(--display-weight)",
-            fontSize: "var(--text-xl)",
-            lineHeight: 1.2,
-            letterSpacing: "var(--tracking-display)",
-            color: "var(--color-ink)",
-          }}
-        >
-          {session.botId ? session.opponentName : "Stockfish"}{" "}
-          <Box
-            component="span"
-            sx={{ color: "var(--color-muted)", fontWeight: 500 }}
-          >
-            {session.opponentElo}
-          </Box>
-        </Box>
-        <Meta style={{ margin: "2px 0 0" }}>
-          {context}. You play {colorWord(session.playerColor)}.
-        </Meta>
-      </Box>
-    </Box>
+    <header>
+      <VisuallyHidden as="h1">
+        Game against {session.botId ? session.opponentName : "Stockfish"},{" "}
+        {session.opponentElo}
+      </VisuallyHidden>
+      <Meta style={{ margin: 0 }}>
+        {context} You play {colorWord(session.playerColor)}.
+      </Meta>
+    </header>
   );
 }
 
@@ -277,63 +238,66 @@ function InGame({
         </Box>
       )}
 
-      {session.mode !== "custom" && botState && (
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--space-sm)",
-            flexWrap: "wrap",
-          }}
-        >
-          <RecordMarks record={botState.record} size={26} />
-          <Box
-            component="span"
-            sx={{
-              fontSize: "var(--text-sm)",
-              color: "var(--color-ink-2)",
-              fontWeight: 500,
-            }}
-          >
-            {recordLine(botState.record)}
-          </Box>
-        </Box>
-      )}
-
-      {bot && (
-        <Box
-          sx={{
-            display: "flex",
-            gap: "var(--space-xs)",
-            alignItems: "flex-start",
-            fontSize: "var(--text-sm)",
-            lineHeight: 1.5,
-            color: "var(--color-ink-2)",
-          }}
-        >
-          <Box
-            component="span"
-            sx={{ color: "var(--color-accent)", paddingTop: "1px" }}
-          >
-            <UiIcon name="bulb" size={18} />
-          </Box>
-          <span>
+      <Card padding="md" as="section" aria-label="About this opponent">
+        <Box sx={{ display: "grid", gap: "var(--space-md)" }}>
+          {session.mode !== "custom" && botState && (
             <Box
-              component="span"
-              sx={{ fontWeight: 600, color: "var(--color-ink)" }}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "var(--space-sm)",
+                flexWrap: "wrap",
+              }}
             >
-              How to beat {bot.name}:
-            </Box>{" "}
-            {bot.habit}
-          </span>
-        </Box>
-      )}
+              <RecordMarks record={botState.record} size={26} />
+              <Box
+                component="span"
+                sx={{
+                  fontSize: "var(--text-sm)",
+                  color: "var(--color-ink-2)",
+                  fontWeight: 500,
+                }}
+              >
+                {recordLine(botState.record)}
+              </Box>
+            </Box>
+          )}
 
-      <Box sx={{ display: "flex", gap: "var(--space-xs)", flexWrap: "wrap" }}>
+          {bot && (
+            <Box
+              sx={{
+                display: "flex",
+                gap: "var(--space-xs)",
+                alignItems: "flex-start",
+                fontSize: "var(--text-sm)",
+                lineHeight: 1.5,
+                color: "var(--color-ink-2)",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ color: "var(--color-accent)", paddingTop: "1px" }}
+              >
+                <UiIcon name="bulb" size={18} />
+              </Box>
+              <span>
+                <Box
+                  component="span"
+                  sx={{ fontWeight: 600, color: "var(--color-ink)" }}
+                >
+                  How to beat {bot.name}:
+                </Box>{" "}
+                {bot.habit}
+              </span>
+            </Box>
+          )}
+        </Box>
+      </Card>
+
+      <Box sx={{ display: "flex", gap: "var(--space-sm)", flexWrap: "wrap" }}>
         {session.mode === "custom" && (
           <Button
             variant="outlined"
-            size="small"
             onClick={controller.takeBack}
             disabled={!controller.canTakeBack}
             startIcon={<UiIcon name="undo" size={16} />}
@@ -341,7 +305,12 @@ function InGame({
             Take back
           </Button>
         )}
-        <Button variant="text" size="small" onClick={() => setConfirm(true)}>
+        <Button
+          variant="outlined"
+          color="error"
+          onClick={() => setConfirm(true)}
+          startIcon={<UiIcon name="flag" size={16} />}
+        >
           Resign
         </Button>
       </Box>
@@ -408,7 +377,7 @@ function Recap({
     !!reviewHref
   );
 
-  const { statusText, record, next, nextBot } = recapActions(session);
+  const { statusText, record, nextBot } = recapActions(session);
 
   const ratingDelta =
     outcome?.ratingAfter !== undefined && outcome.ratingBefore !== undefined
@@ -416,12 +385,17 @@ function Recap({
       : undefined;
 
   return (
-    <Panel padding="lg" as="section" aria-label="Result">
+    <Card
+      padding="lg"
+      as="section"
+      aria-label="Result"
+      tone={end.result === "win" ? "tint" : "raised"}
+    >
       <Box sx={{ display: "grid", gap: "var(--space-lg)" }}>
         <Box
           sx={{ display: "flex", alignItems: "center", gap: "var(--space-sm)" }}
         >
-          <ResultTile outcome={end.result} size={40} />
+          <ResultBadge outcome={end.result} size={48} />
           <Box
             component="p"
             role="status"
@@ -561,27 +535,23 @@ function Recap({
           </Box>
         )}
 
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: "var(--space-xs)" }}>
-          <Button
-            variant="contained"
-            component={NextLink}
-            href={reviewHref ?? "#"}
-            disabled={!reviewHref}
-          >
-            Review this game
-            <KeyHint keys={["R"]} tone="onAccent" />
-          </Button>
-          {next && (
-            <Button variant="outlined" component={NextLink} href={next.href}>
-              {next.label}
-            </Button>
-          )}
+        <Box
+          sx={{
+            display: "grid",
+            gap: "var(--space-sm)",
+            gridTemplateColumns: {
+              xs: "1fr",
+              sm: "repeat(auto-fit, minmax(190px, max-content))",
+            },
+          }}
+        >
+          <EndButtons session={session} size="hero" hint />
         </Box>
         <Box>
           <TextLink href="/play">Back to ladder</TextLink>
         </Box>
       </Box>
-    </Panel>
+    </Card>
   );
 }
 
@@ -596,13 +566,16 @@ export default function PlayPanel({
   session: PlaySession;
   controller: PlayController;
 }) {
+  const dismissed = useAtomValue(endCardDismissedAtom);
   return (
     <Box
-      sx={{ display: "grid", gap: "var(--space-xl)", alignContent: "start" }}
+      sx={{ display: "grid", gap: "var(--space-lg)", alignContent: "start" }}
     >
       <GameHeader session={session} />
       {session.end ? (
-        <Recap session={session} controller={controller} />
+        dismissed === session.uid || controller.finalizeError ? (
+          <Recap session={session} controller={controller} />
+        ) : null
       ) : (
         <InGame session={session} controller={controller} />
       )}

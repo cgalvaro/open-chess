@@ -1,9 +1,9 @@
 import { Box, Button } from "@mui/material";
 import { keyframes } from "@mui/material/styles";
-import NextLink from "next/link";
-import { ResultTile } from "@/components/ui";
+import { ResultBadge } from "@/components/ui";
 import { signed } from "@/sections/ladder/labels";
-import { endHeadline, recapActions } from "./endActions";
+import { endHeadline } from "./endActions";
+import { EndButtons } from "./endButtons";
 import type { PlaySession } from "./session";
 
 const rise = keyframes({
@@ -25,10 +25,6 @@ export default function EndCard({ session, onDismiss }: Props) {
   const end = session.end;
   if (!end) return null;
   const { outcome } = session;
-  const reviewHref = outcome?.savedGameId
-    ? `/analysis?gameId=${outcome.savedGameId}`
-    : undefined;
-  const { next } = recapActions(session);
   const delta =
     outcome?.ratingAfter !== undefined && outcome.ratingBefore !== undefined
       ? outcome.ratingAfter - outcome.ratingBefore
@@ -53,12 +49,14 @@ export default function EndCard({ session, onDismiss }: Props) {
         sx={{
           pointerEvents: "auto",
           width: "min(100%, 320px)",
+          maxHeight: "100%",
+          overflowY: "auto",
           display: "grid",
           gap: "var(--space-sm)",
           padding: "var(--space-md)",
           borderRadius: "var(--radius-card)",
-          background: "var(--color-paper)",
-          boxShadow: "var(--shadow-overlay)",
+          background: "var(--color-surface)",
+          boxShadow: "var(--elev-overlay)",
           animation: `${rise} 250ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
           "@media (prefers-reduced-motion: reduce)": { animation: "none" },
         }}
@@ -66,7 +64,7 @@ export default function EndCard({ session, onDismiss }: Props) {
         <Box
           sx={{ display: "flex", alignItems: "center", gap: "var(--space-sm)" }}
         >
-          <ResultTile outcome={end.result} size={36} />
+          <ResultBadge outcome={end.result} size={44} />
           <Box sx={{ minWidth: 0 }}>
             <Box
               component="p"
@@ -97,19 +95,7 @@ export default function EndCard({ session, onDismiss }: Props) {
           </Box>
         </Box>
         <Box sx={{ display: "grid", gap: "var(--space-xs)" }}>
-          <Button
-            variant="contained"
-            component={NextLink}
-            href={reviewHref ?? "#"}
-            disabled={!reviewHref}
-          >
-            Review this game
-          </Button>
-          {next && (
-            <Button variant="outlined" component={NextLink} href={next.href}>
-              {next.label}
-            </Button>
-          )}
+          <EndButtons session={session} size="large" />
           <Button variant="text" onClick={onDismiss}>
             View the board
           </Button>

@@ -2,15 +2,14 @@ import { styled } from "@mui/material/styles";
 import { useMemo } from "react";
 import {
   buildWeek,
-  Panel,
-  Sparkline,
-  StatTile,
+  Card,
+  Illustration,
   TextLink,
   WeekStrip,
 } from "@/components/ui";
 import { BotMark } from "@/sections/ladder/BotMark";
 import { RecordMarks } from "@/sections/ladder/RecordMarks";
-import { HomeData, RatingStat } from "./hooks";
+import { HomeData } from "./hooks";
 import { Block, RowsSkeleton } from "./parts";
 
 const Heading = styled("h2")({
@@ -27,18 +26,6 @@ const Group = styled("div")({
   flexDirection: "column",
   gap: "var(--space-sm)",
   "& + &": { marginTop: "var(--space-xl)" },
-});
-
-const Label = styled("div")({
-  fontSize: "var(--text-sm)",
-  color: "var(--color-muted)",
-});
-
-const Pair = styled("div")({
-  display: "grid",
-  gridTemplateColumns: "1fr 1fr",
-  gap: "var(--space-lg)",
-  "@media (max-width: 420px)": { gridTemplateColumns: "1fr" },
 });
 
 const Big = styled("div")({
@@ -71,6 +58,18 @@ const Marks = styled("div")({
   // One line at 390 px: ten marks and nine small gaps fit the panel.
   flexWrap: "nowrap",
   gap: 4,
+  // Locked bots stay legible in dark mode: a ring and less fade.
+  "& [data-locked] > span": {
+    opacity: 0.85,
+    boxShadow: "inset 0 0 0 1.5px var(--color-rule)",
+  },
+});
+
+/* Empty days of the week strip need an edge on the card in dark mode. */
+const Week = styled("div")({
+  "& li:not([aria-label*='today']) i:empty": {
+    boxShadow: "inset 0 0 0 1.5px var(--color-rule)",
+  },
 });
 
 const Next = styled("div")({
@@ -81,48 +80,11 @@ const Next = styled("div")({
   "& .name": { fontWeight: 600, color: "var(--color-ink)" },
 });
 
-function Rating({
-  label,
-  stat,
-  empty,
-  hint,
-}: {
-  label: string;
-  stat?: RatingStat;
-  empty: string;
-  hint: string;
-}) {
-  return (
-    <StatTile
-      size="md"
-      label={label}
-      value={stat?.value}
-      emptyValue={empty}
-      delta={stat?.delta30d}
-      sub={
-        stat
-          ? `${stat.delta30d !== undefined ? "in 30 days, " : ""}${stat.note}`
-          : hint
-      }
-      sparkline={
-        stat && stat.history.length > 1 ? (
-          <Sparkline
-            data={stat.history}
-            width={72}
-            height={30}
-            label={`${label} over time, now ${stat.value}`}
-          />
-        ) : undefined
-      }
-    />
-  );
-}
-
 const days = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
 
-/** Ratings, the training streak and the ladder: one soft panel of figures. */
-export function Progress({ data }: { data: HomeData }) {
-  const { today, ratings, streak, ladder } = data;
+/** The training streak and its week. */
+export function StreakCard({ data }: { data: HomeData }) {
+  const { today, streak } = data;
   const week = useMemo(() => {
     if (!today || streak.status !== "ready") return [];
     return buildWeek(today, new Set(streak.data.trainedDates), {
@@ -131,38 +93,10 @@ export function Progress({ data }: { data: HomeData }) {
       today: "today, not trained yet",
     });
   }, [today, streak]);
-
   return (
-    <Panel as="section" aria-label="Your progress">
-      <Heading>Your progress</Heading>
-
-      <Group style={{ marginTop: "var(--space-lg)" }}>
-        <Block
-          state={ratings}
-          skeleton={<RowsSkeleton rows={1} />}
-          what="Your ratings"
-        >
-          {(r) => (
-            <Pair>
-              <Rating
-                label="Play rating"
-                stat={r.play}
-                empty="Not rated"
-                hint="Play a bot to get one"
-              />
-              <Rating
-                label="Puzzle rating"
-                stat={r.puzzle}
-                empty="Not rated"
-                hint="Solve a puzzle to get one"
-              />
-            </Pair>
-          )}
-        </Block>
-      </Group>
-
-      <Group>
-        <Label>Training streak</Label>
+    <Card as="section" aria-label="Training streak">
+      <Heading>Training streak</Heading>
+      <Group style={{ marginTop: "var(--space-md)" }}>
         <Block
           state={streak}
           skeleton={<RowsSkeleton rows={1} />}
@@ -174,7 +108,9 @@ export function Progress({ data }: { data: HomeData }) {
                 {days(s.current)}
                 {s.best > s.current && <small>best {days(s.best)}</small>}
               </Big>
-              <WeekStrip days={week} label="This week" />
+              <Week>
+                <WeekStrip days={week} label="This week" />
+              </Week>
               <Note>
                 {s.current === 0
                   ? "Finish a lesson, a puzzle or a game today to start one."
@@ -186,48 +122,75 @@ export function Progress({ data }: { data: HomeData }) {
           )}
         </Block>
       </Group>
+    </Card>
+  );
+}
 
-      <Group>
-        <Label>Bot ladder</Label>
-        {ladder.loading ? (
-          <RowsSkeleton rows={1} />
-        ) : ladder.error ? (
-          <Note role="alert">The ladder could not be read on this device.</Note>
-        ) : (
-          <>
-            <Big>
-              {ladder.beaten} of {ladder.total}
-              <small>bots beaten</small>
-            </Big>
-            <Marks aria-label="Bots on the ladder">
-              {ladder.rungs.map((r) => (
-                <span
-                  key={r.bot.id}
-                  title={`${r.bot.name}, ${r.status === "beaten" ? "beaten" : r.status === "locked" ? "locked" : "next"}`}
-                >
-                  <BotMark
-                    botId={r.bot.id}
-                    size={26}
-                    locked={r.status === "locked"}
-                  />
-                </span>
-              ))}
-            </Marks>
-            {ladder.current && !ladder.complete ? (
-              <Next>
-                <div className="who">
-                  <span className="name">{ladder.current.bot.name}</span> is
-                  next. {ladder.current.recordText}.
-                </div>
-                <RecordMarks record={ladder.current.record} size={22} />
-              </Next>
-            ) : ladder.complete ? (
-              <Note>You beat every bot on the ladder.</Note>
-            ) : null}
-            <TextLink href="/play">Open the ladder</TextLink>
-          </>
-        )}
-      </Group>
-    </Panel>
+const Top = styled("div")({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "var(--space-md)",
+});
+
+/** Progress up the bot ladder. */
+export function LadderCard({ data }: { data: HomeData }) {
+  const { ladder } = data;
+  return (
+    <Card as="section" aria-label="Bot ladder">
+      <Top>
+        <div style={{ minWidth: 0 }}>
+          <Heading>Bot ladder</Heading>
+          <Group style={{ marginTop: "var(--space-sm)" }}>
+            {ladder.loading ? (
+              <RowsSkeleton rows={1} />
+            ) : ladder.error ? (
+              <Note role="alert">
+                The ladder could not be read on this device.
+              </Note>
+            ) : (
+              <Big>
+                {ladder.beaten} of {ladder.total}
+                <small>bots beaten</small>
+              </Big>
+            )}
+          </Group>
+        </div>
+        <span aria-hidden style={{ flex: "none", display: "grid" }}>
+          <Illustration name="play" size={88} />
+        </span>
+      </Top>
+      {!ladder.loading && !ladder.error && (
+        <Group style={{ marginTop: "var(--space-md)" }}>
+          <Marks aria-label="Bots on the ladder">
+            {ladder.rungs.map((r) => (
+              <span
+                key={r.bot.id}
+                data-locked={r.status === "locked" ? "" : undefined}
+                title={`${r.bot.name}, ${r.status === "beaten" ? "beaten" : r.status === "locked" ? "locked" : "next"}`}
+              >
+                <BotMark
+                  botId={r.bot.id}
+                  size={26}
+                  locked={r.status === "locked"}
+                />
+              </span>
+            ))}
+          </Marks>
+          {ladder.current && !ladder.complete ? (
+            <Next>
+              <div className="who">
+                <span className="name">{ladder.current.bot.name}</span> is next.{" "}
+                {ladder.current.recordText}.
+              </div>
+              <RecordMarks record={ladder.current.record} size={22} />
+            </Next>
+          ) : ladder.complete ? (
+            <Note>You beat every bot on the ladder.</Note>
+          ) : null}
+          <TextLink href="/play">Open the ladder</TextLink>
+        </Group>
+      )}
+    </Card>
   );
 }

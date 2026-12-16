@@ -1,15 +1,15 @@
 import { Box } from "@mui/material";
-import { ResultTile } from "@/components/ui";
+import { ResultBadge } from "@/components/ui";
 import type { GameRecord } from "@/lib/bots";
 import { recordWords } from "./labels";
 
 /**
- * Wins, draws and losses against one bot: a result glyph and a count for
- * each non-zero kind, with the words for assistive technology.
+ * Wins, draws and losses against one bot: a result badge (+ = −) and a
+ * count for each non-zero kind, with the words for assistive technology.
  */
 export function RecordMarks({
   record,
-  size = 20,
+  size = 24,
 }: {
   record: GameRecord;
   size?: number;
@@ -25,8 +25,9 @@ export function RecordMarks({
         display: "inline-flex",
         gap: "var(--space-sm)",
         fontVariantNumeric: "tabular-nums",
-        color: "var(--color-ink-2)",
-        fontWeight: 500,
+        color: "var(--color-ink)",
+        fontWeight: 700,
+        fontSize: size >= 28 ? "var(--text-md)" : "var(--text-sm)",
       }}
     >
       {(
@@ -42,9 +43,9 @@ export function RecordMarks({
             key={outcome}
             component="span"
             aria-hidden
-            sx={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
+            sx={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
-            <ResultTile outcome={outcome} size={size} />
+            <ResultBadge outcome={outcome} size={size} />
             {n}
           </Box>
         ))}

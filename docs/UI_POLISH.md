@@ -15,8 +15,8 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 | Area | State |
 |---|---|
 | Design system (phase 1) | Done, `8bfb87b` |
-| Home | In progress (2026-12-16 23:30 UTC) |
-| Play / ladder, in-game panel, end card | In progress (2026-12-16 23:30 UTC) |
+| Home | Done (phase 2, first pass), see log 00:30 |
+| Play / ladder, in-game panel, end card | Done (phase 2, first pass), see log 00:30 |
 | Puzzles | To do |
 | Games | To do |
 | Learn | To do |
@@ -26,6 +26,14 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 | Usability passes | To do |
 
 ## Log
+
+### 2026-12-17 00:30 UTC: Home and Play redesigned (phase 2)
+- Home: hero card with illustration for the next step (one primary action per phone screen; the docked Play bar shows only when the hero has no action), Puzzles card (rating with "?" while provisional and an explanation, today's progress, streak), rating tiles in a 2-column grid (chess.com Rapid only when linked), Today's plan with chevrons and clear status, recent games with result badges and accuracy (opening wraps, no ellipsis), ladder and streak cards; key moment hidden when empty. Phone order: hero, plan, puzzles, ratings, games, ladder, streak. Desktop: balanced two columns.
+- Play: next-opponent hero with illustration, record badges and colour on one line, opening on a chip, "How to beat" collapsible on phones; Play/Custom docked on phones; rating, opponents beaten and ladder-games tiles in a 2-column grid; ladder weakest first with the current row highlighted, quiet "Play friendly" on locked rows. In game: no duplicate opponent header; Resign is a red outlined button. End: the centred card is the only result while open (recap after "View the board"); on a resign Play again is primary; copy says whether the game counts for rating and ladder.
+- Independent reviews (separate agents, screenshots only): Home "clearly better (~85%)", Play "clearly better". All their top fixes applied; viewport checks at 390x844 top/middle/bottom, light and dark, seeded and new user: nothing hidden behind the docked bars, no horizontal scroll, targets 44 px+.
+- Kit: `GameRow` meta wraps instead of truncating (affects every screen using it).
+- Gates: lint clean, 1,563 tests, webpack build.
+- Still open (next pass): streak and key-moment cards are plain; the phone Puzzles card is tall; a new user sees nine locked ladder rows; locked-row meta wraps on 390 px; dark "To do" chips could be stronger.
 
 ### 2026-12-16 23:30 UTC: phase 2 started
 - Started Home and Play/ladder in parallel (separate agents, disjoint files). Each takes before/after screenshots and checks the flows; an independent review follows before anything ships.

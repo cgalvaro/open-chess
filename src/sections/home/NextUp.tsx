@@ -3,24 +3,37 @@ import { styled } from "@mui/material/styles";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
 import {
+  Card,
+  Illustration,
+  IllustrationName,
   KeyHint,
-  MiniBoard,
-  Panel,
-  ResultTile,
+  ResultBadge,
   TextLink,
   useKeyboardShortcut,
 } from "@/components/ui";
 import { sourceLabel } from "@/lib/home/recentGames";
 import { BlockState, NextAction } from "./hooks";
 
-const Lead = styled("div")({
+/* Phone: the picture sits beside the title, the copy runs the full width.
+   Desktop: the picture stands at the left of the copy, close to it. */
+const Layout = styled("div")({
   display: "grid",
+  gridTemplateAreas: '"title art" "body body"',
   gridTemplateColumns: "minmax(0, 1fr) auto",
+  columnGap: "var(--space-md)",
   alignItems: "center",
-  gap: "var(--space-xl)",
-  "@media (max-width: 719px)": {
-    gridTemplateColumns: "minmax(0, 1fr)",
-    gap: "var(--space-lg)",
+  "& .title": { gridArea: "title", minWidth: 0 },
+  "& .art": { gridArea: "art", display: "grid", placeItems: "center" },
+  "& .art .big": { display: "none" },
+  "& .body": { gridArea: "body", minWidth: 0 },
+  "@media (min-width: 720px)": {
+    gridTemplateAreas: '"art title" "art body"',
+    gridTemplateColumns: "auto minmax(0, 1fr)",
+    columnGap: "var(--space-xl)",
+    alignItems: "start",
+    "& .art": { alignSelf: "center", gridRow: "1 / span 2" },
+    "& .art .small": { display: "none" },
+    "& .art .big": { display: "block" },
   },
 });
 
@@ -30,19 +43,27 @@ const Words = styled("div")({
     margin: 0,
     fontFamily: "var(--font-display)",
     fontSize: "var(--text-xl)",
-    lineHeight: 1.25,
-    fontWeight: 600,
+    lineHeight: 1.2,
+    fontWeight: "var(--title-weight)",
     letterSpacing: "var(--tracking-display)",
     color: "var(--color-ink)",
-    textWrap: "pretty",
+    textWrap: "balance",
   },
   "& p": {
-    margin: "var(--space-xs) 0 0",
-    maxWidth: "52ch",
+    margin: 0,
+    maxWidth: "56ch",
     fontSize: "var(--text-md)",
-    lineHeight: 1.55,
-    color: "var(--color-ink-2)",
+    lineHeight: 1.5,
+    color: "var(--color-accent-soft-ink)",
     textWrap: "pretty",
+    "@media (max-width: 719px)": {
+      marginTop: "var(--space-sm)",
+      fontSize: "var(--text-sm)",
+      display: "-webkit-box",
+      WebkitLineClamp: 3,
+      WebkitBoxOrient: "vertical",
+      overflow: "hidden",
+    },
   },
 });
 
@@ -50,9 +71,10 @@ const Facts = styled("div")({
   display: "flex",
   alignItems: "center",
   gap: "var(--space-xs)",
-  marginTop: "var(--space-md)",
+  marginTop: "var(--space-sm)",
   fontSize: "var(--text-sm)",
-  color: "var(--color-ink-2)",
+  fontWeight: 600,
+  color: "var(--color-accent-soft-ink)",
 });
 
 const Actions = styled("div")({
@@ -60,26 +82,26 @@ const Actions = styled("div")({
   alignItems: "center",
   flexWrap: "wrap",
   gap: "var(--space-md)",
-  marginTop: "var(--space-lg)",
+  marginTop: "var(--space-md)",
+  "& > .MuiButton-root": { marginBottom: "var(--edge-button)" },
   "@media (hover: none)": { "& .hint": { display: "none" } },
-});
-
-const Diagram = styled("div")({
-  width: 208,
-  "@media (max-width: 599px)": { display: "none" },
+  "@media (max-width: 599px)": {
+    "& > .MuiButton-root": { flex: "1 1 100%" },
+  },
 });
 
 const Ghost = styled("div")({
-  minHeight: 196,
+  minHeight: 168,
   "& i": {
     display: "block",
-    height: 20,
-    width: "46%",
+    height: 22,
+    width: "52%",
     borderRadius: 6,
-    background: "var(--color-paper-3)",
+    background: "var(--color-accent-soft-edge)",
+    opacity: 0.25,
     marginBottom: "var(--space-sm)",
   },
-  "& i + i": { width: "70%", height: 14 },
+  "& i + i": { width: "74%", height: 14 },
 });
 
 const SECONDARY: Partial<
@@ -88,9 +110,22 @@ const SECONDARY: Partial<
   "review-game": { label: "All games", href: "/games" },
 };
 
+const SCENE: Record<NextAction["kind"], IllustrationName> = {
+  "review-game": "review",
+  "review-puzzles": "puzzles",
+  "review-lessons": "learn",
+  lesson: "learn",
+  puzzles: "puzzles",
+  ladder: "play",
+  play: "play",
+};
+
+const scene = (n: NextAction): IllustrationName =>
+  n.doneForToday ? "allDone" : (SCENE[n.kind] ?? "play");
+
 /**
- * The one thing to do now: a soft green panel with the primary action of the
- * screen. Which thing is decided by chooseNext (src/lib/home/nextAction.ts).
+ * The one thing to do now: the green hero card with one hero button. Which
+ * thing is decided by chooseNext (src/lib/home/nextAction.ts).
  */
 export function NextUp({ state }: { state: BlockState<NextAction> }) {
   const router = useRouter();
@@ -101,39 +136,54 @@ export function NextUp({ state }: { state: BlockState<NextAction> }) {
 
   if (state.status === "loading") {
     return (
-      <Panel tone="tint" aria-busy aria-label="Next up">
+      <Card as="section" tone="tint" aria-busy aria-label="Next up">
         <Ghost aria-hidden>
           <i />
           <i />
         </Ghost>
-      </Panel>
+      </Card>
     );
   }
   if (!next) {
     return (
-      <Panel tone="tint" role="alert">
+      <Card
+        as="section"
+        tone="tint"
+        role="alert"
+        illustration={<Illustration name="offline" size={104} />}
+      >
         <Words>
           <h2>Your next step could not be worked out</h2>
-          <p>
+          <p style={{ marginTop: "var(--space-sm)" }}>
             Something on this device could not be read. Reload the page, or pick
             a step from the plan below.
           </p>
         </Words>
-      </Panel>
+      </Card>
     );
   }
 
   const g = next.game;
   const secondary = SECONDARY[next.kind];
   return (
-    <Panel as="section" tone="tint" aria-label="Next up">
-      <Lead>
-        <Words>
+    <Card as="section" tone="tint" aria-label="Next up">
+      <Layout>
+        <Words className="title">
           <h2>{next.title}</h2>
+        </Words>
+        <div className="art" aria-hidden>
+          <span className="small">
+            <Illustration name={scene(next)} size={80} />
+          </span>
+          <span className="big">
+            <Illustration name={scene(next)} size={144} />
+          </span>
+        </div>
+        <Words className="body">
           <p>{next.description}</p>
           {g && (
             <Facts>
-              {g.outcome && <ResultTile outcome={g.outcome} />}
+              {g.outcome && <ResultBadge outcome={g.outcome} size={24} />}
               <span>
                 {sourceLabel(g)}
                 {g.moves > 0 ? `, ${g.moves} moves` : ""}
@@ -145,7 +195,7 @@ export function NextUp({ state }: { state: BlockState<NextAction> }) {
               component={NextLink}
               href={next.href}
               variant="contained"
-              size="large"
+              size="hero"
               endIcon={
                 <span className="hint">
                   <KeyHint keys={["N"]} tone="onAccent" />
@@ -159,15 +209,7 @@ export function NextUp({ state }: { state: BlockState<NextAction> }) {
             )}
           </Actions>
         </Words>
-        <Diagram>
-          <MiniBoard
-            fen={next.fen}
-            size="100%"
-            orientation={next.orientation}
-            label="Position for this step"
-          />
-        </Diagram>
-      </Lead>
-    </Panel>
+      </Layout>
+    </Card>
   );
 }

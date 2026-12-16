@@ -1,13 +1,6 @@
 import { Box, Button } from "@mui/material";
 import { useMemo, useState } from "react";
-import {
-  Meta,
-  ProgressBar,
-  ResultTile,
-  Sparkline,
-  StatTile,
-  TextLink,
-} from "@/components/ui";
+import { Meta, Sparkline, TextLink, Tile } from "@/components/ui";
 import type { LadderState } from "@/lib/bots";
 import { getChessComAccountSummary } from "@/lib/chesscom";
 import { foldRatings, ratingEvents, ratingSeries } from "@/lib/rating";
@@ -94,7 +87,7 @@ function SeedQuestion({ username }: { username: string }) {
   );
 }
 
-/** The play rating with its history, the ladder record and progress. */
+/** The play rating, the ladder progress and the games played, as tiles. */
 export function RatingSummary({
   ladder,
   ladderLoading,
@@ -132,51 +125,57 @@ export function RatingSummary({
     }),
     { wins: 0, draws: 0, losses: 0 }
   );
+  const played = totals.wins + totals.draws + totals.losses;
+  const total = ladder.bots.length;
 
-  let ratingBlock: React.ReactNode;
+  let ratingTile: React.ReactNode;
   if (loading) {
-    ratingBlock = <StatTile label="Play rating" emptyValue="Loading" />;
+    ratingTile = (
+      <Tile icon="trophy" label="Play rating" emptyValue="Loading" />
+    );
   } else if (error) {
-    ratingBlock = (
-      <StatTile
+    ratingTile = (
+      <Tile
+        icon="trophy"
         label="Play rating"
         emptyValue="Not available"
-        sub="Your ratings could not be read on this device."
+        sub="Could not be read on this device"
       />
     );
   } else if (view.unseeded) {
-    ratingBlock = (
-      <Box sx={{ display: "grid", gap: "var(--space-md)" }}>
-        <StatTile
-          label="Play rating"
-          emptyValue="Not rated yet"
-          sub={
-            username
-              ? undefined
-              : `Starts at ${DEFAULT_START_RATING} with your first ladder game.`
-          }
-        />
-        {username ? (
-          <SeedQuestion username={username} />
-        ) : (
-          <Meta style={{ margin: 0 }}>
-            Link chess.com in <TextLink href="/settings">Settings</TextLink> to
-            start from your rating there.
-          </Meta>
-        )}
-      </Box>
+    ratingTile = (
+      <Tile
+        icon="trophy"
+        label="Play rating"
+        emptyValue="Not rated yet"
+        sub={`Starts at ${DEFAULT_START_RATING} with your first game`}
+      />
     );
   } else {
     const r = Math.round(view.rating.rating);
-    ratingBlock = (
-      <StatTile
+    ratingTile = (
+      <Tile
+        icon="trophy"
         label="Play rating"
         value={r}
-        delta={view.games > 0 ? view.delta : undefined}
+        corner={
+          view.series.length > 1 ? (
+            <Sparkline
+              data={view.series}
+              width={72}
+              height={32}
+              label={`Play rating after each game, now ${r}`}
+            />
+          ) : undefined
+        }
         sub={
           view.games === 0
             ? seedWords(view.seed)
             : `${
+                view.delta !== undefined
+                  ? `${view.delta > 0 ? "+" : view.delta < 0 ? "\u2212" : "\u00b1"}${Math.abs(view.delta)} `
+                  : ""
+              }${
                 view.since30
                   ? "in 30 days"
                   : view.seed
@@ -184,110 +183,77 @@ export function RatingSummary({
                     : "since your first game"
               }${view.rating.provisional ? ", still settling" : ""}`
         }
-        sparkline={
-          <Sparkline
-            data={view.series}
-            width={84}
-            height={36}
-            label={`Play rating after each game, now ${r}`}
-          />
-        }
       />
     );
   }
 
-  const played = totals.wins + totals.draws + totals.losses;
-
+  const cell = { minWidth: 0 };
   return (
     <Box
       component="section"
       aria-label="Your rating and ladder progress"
-      sx={{ display: "grid", gap: "var(--space-xl)", alignContent: "start" }}
+      sx={{ display: "grid", gap: "var(--space-md)", alignContent: "start" }}
     >
-      {ratingBlock}
-
-      <Box sx={{ display: "grid", gap: "var(--space-xs)" }}>
-        <Box sx={{ fontSize: "var(--text-sm)", color: "var(--color-muted)" }}>
-          Ladder
+      <Box
+        role="list"
+        sx={{
+          display: "grid",
+          gap: "var(--space-sm)",
+          gridTemplateColumns: {
+            xs: "repeat(2, minmax(0, 1fr))",
+            sm: "repeat(3, minmax(0, 1fr))",
+            lg: "minmax(0, 1fr)",
+          },
+          "& > [role=listitem]": cell,
+          "@media (max-width: 599px)": {
+            "& > [role=listitem]:last-of-type": { gridColumn: "1 / -1" },
+          },
+        }}
+      >
+        <Box role="listitem">{ratingTile}</Box>
+        <Box role="listitem">
+          {ladderLoading ? (
+            <Tile icon="flag" label="Ladder" emptyValue="Loading" />
+          ) : (
+            <Tile
+              icon="flag"
+              value={`${ladder.beaten} of ${total}`}
+              label="Opponents beaten"
+              progress={(ladder.beaten / total) * 100}
+              progressLabel={`${ladder.beaten} of ${total} opponents beaten`}
+            />
+          )}
         </Box>
-        {ladderLoading ? (
-          <Meta style={{ margin: 0 }}>Loading</Meta>
-        ) : (
-          <>
-            <Box
-              sx={{
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-xl)",
-                fontWeight: 600,
-                letterSpacing: "var(--tracking-display)",
-                color: "var(--color-ink)",
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              {ladder.beaten} of {ladder.bots.length}{" "}
-              <Box
-                component="span"
-                sx={{
-                  fontSize: "var(--text-md)",
-                  fontWeight: 500,
-                  color: "var(--color-ink-2)",
-                  letterSpacing: 0,
-                }}
-              >
-                beaten
-              </Box>
-            </Box>
-            <Box sx={{ maxWidth: 240 }}>
-              <ProgressBar
-                value={(ladder.beaten / ladder.bots.length) * 100}
-                label={`${ladder.beaten} of ${ladder.bots.length} opponents beaten`}
-              />
-            </Box>
-          </>
-        )}
-      </Box>
-
-      <Box sx={{ display: "grid", gap: "var(--space-xs)" }}>
-        <Box sx={{ fontSize: "var(--text-sm)", color: "var(--color-muted)" }}>
-          Your ladder games
+        <Box role="listitem">
+          {ladderLoading ? (
+            <Tile icon="swords" label="Ladder games" emptyValue="Loading" />
+          ) : (
+            <Tile
+              icon="swords"
+              value={played === 0 ? undefined : played}
+              emptyValue="None yet"
+              label="Ladder games"
+              sub={
+                played === 0
+                  ? "Your first one is waiting"
+                  : `${totals.wins} won, ${totals.draws} drawn, ${totals.losses} lost`
+              }
+            />
+          )}
         </Box>
-        {played === 0 ? (
-          <Meta style={{ margin: 0 }}>None yet.</Meta>
-        ) : (
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: "var(--space-md)",
-              fontSize: "var(--text-md)",
-              fontWeight: 600,
-              color: "var(--color-ink)",
-              fontVariantNumeric: "tabular-nums",
-            }}
-          >
-            {(
-              [
-                ["win", totals.wins],
-                ["draw", totals.draws],
-                ["loss", totals.losses],
-              ] as const
-            ).map(([outcome, n]) => (
-              <Box
-                key={outcome}
-                component="span"
-                sx={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                }}
-              >
-                <ResultTile outcome={outcome} size={22} />
-                {n}
-              </Box>
-            ))}
-          </Box>
-        )}
       </Box>
+      {!loading && !error && view.unseeded && (
+        <Box>
+          {username ? (
+            <SeedQuestion username={username} />
+          ) : (
+            <Meta style={{ margin: 0 }}>
+              Link chess.com in <TextLink href="/settings">Settings</TextLink>{" "}
+              to start from your rating there.
+            </Meta>
+          )}
+        </Box>
+      )}
     </Box>
   );
 }

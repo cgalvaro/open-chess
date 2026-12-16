@@ -1,20 +1,23 @@
 import { styled } from "@mui/material/styles";
 import {
-  AccuracyBar,
+  Card,
   EmptyState,
+  GameRow,
+  Illustration,
   ResultTile,
   RowItem,
   RowList,
   Section,
-  StatusChip,
   TextLink,
+  TimeClass,
 } from "@/components/ui";
-import { HomeGame, sourceLabel } from "@/lib/home/recentGames";
+import { HomeGame } from "@/lib/home/recentGames";
 import { analysisHref } from "@/sections/games/GamesTable";
 import { BlockState } from "./hooks";
 import { Block, RowsSkeleton } from "./parts";
 
-const COUNT = 6;
+const COUNT = 5;
+const CLASSES = ["bullet", "blitz", "rapid", "classical", "daily"];
 
 const RawResult = styled("span")({
   display: "inline-grid",
@@ -28,47 +31,20 @@ const RawResult = styled("span")({
   color: "var(--color-ink-2)",
 });
 
-const Who = styled("span")({
-  "& .rating": {
-    marginLeft: 8,
-    fontWeight: 400,
-    color: "var(--color-muted)",
-    fontVariantNumeric: "tabular-nums",
-  },
-  "& .vs": { fontWeight: 400, color: "var(--color-muted)" },
-});
-
-const Trail = styled("span")({
-  display: "inline-flex",
-  justifyContent: "flex-end",
-  minWidth: 96,
-  "@media (max-width: 519px)": { display: "none" },
-});
-
-/* On a phone the review state moves under the meta line, so the title and
-   the opening keep the full width of the row. */
-const Under = styled("span")({
-  display: "none",
-  marginTop: "var(--space-2xs)",
-  "@media (max-width: 519px)": { display: "inline-flex" },
-});
-
-const status = (g: HomeGame) =>
-  g.reviewed && g.accuracy !== undefined ? (
-    <AccuracyBar value={g.accuracy} />
-  ) : g.reviewed ? (
-    <StatusChip label="Reviewed" variant="ok" size="sm" />
-  ) : g.ownerKnown && g.finished ? (
-    <StatusChip label="To review" size="sm" />
-  ) : null;
-
 const rawText = (r?: string) =>
   r === "1/2-1/2" ? "½" : r === "1-0" || r === "0-1" ? r : "?";
 
-const meta = (g: HomeGame) =>
-  [sourceLabel(g), g.opening, g.dateLabel].filter(Boolean).join(", ");
+const timeClass = (g: HomeGame): TimeClass | undefined =>
+  g.timeClass && CLASSES.includes(g.timeClass)
+    ? (g.timeClass as TimeClass)
+    : undefined;
 
-/** The newest games, from every source, with result, opening and review. */
+const meta = (g: HomeGame) =>
+  [g.source === "here" ? "Played here" : undefined, g.opening, g.dateLabel]
+    .filter(Boolean)
+    .join(", ");
+
+/** The newest games, from every source, with result, opponent and review. */
 export function RecentGames({
   state,
   total,
@@ -81,9 +57,7 @@ export function RecentGames({
       title="Recent games"
       note={
         total > 0 ? (
-          <TextLink href="/games">
-            {total === 1 ? "Games" : `All ${total} games`}
-          </TextLink>
+          <TextLink href="/games">View all games</TextLink>
         ) : undefined
       }
     >
@@ -94,52 +68,57 @@ export function RecentGames({
       >
         {(games) =>
           games.length === 0 ? (
-            <EmptyState
-              size="inline"
-              icon="games"
-              title="No games yet"
-              description="Play a bot, or link your chess.com account in Settings and your latest games arrive here by themselves. Each one can be reviewed to find the move that decided it."
-              actions={
-                <>
-                  <TextLink href="/play">Play a bot</TextLink>{" "}
-                  <TextLink href="/settings#accounts">Link chess.com</TextLink>
-                </>
-              }
-            />
+            <Card>
+              <EmptyState
+                size="inline"
+                illustration={<Illustration name="emptyGames" size={120} />}
+                title="No games yet"
+                description="Play a bot, or link your chess.com account in Settings and your latest games arrive here by themselves. Each one can be reviewed to find the move that decided it."
+                actions={
+                  <>
+                    <TextLink href="/play">Play a bot</TextLink>{" "}
+                    <TextLink href="/settings#accounts">
+                      Link chess.com
+                    </TextLink>
+                  </>
+                }
+              />
+            </Card>
           ) : (
-            <RowList aria-label="Recent games">
-              {games.slice(0, COUNT).map((g) => (
-                <RowItem
-                  key={g.id}
-                  href={analysisHref(g.id)}
-                  leading={
+            <Card padding="sm">
+              <RowList aria-label="Recent games" bleed={false}>
+                {games
+                  .slice(0, COUNT)
+                  .map((g) =>
                     g.outcome ? (
-                      <ResultTile outcome={g.outcome} />
+                      <GameRow
+                        key={g.id}
+                        href={analysisHref(g.id)}
+                        outcome={g.outcome}
+                        opponent={g.title}
+                        rating={g.rating}
+                        timeClass={timeClass(g)}
+                        meta={meta(g)}
+                        accuracy={g.accuracy}
+                      />
                     ) : (
-                      <RawResult>{rawText(g.result)}</RawResult>
+                      <RowItem
+                        key={g.id}
+                        href={analysisHref(g.id)}
+                        leading={
+                          g.outcome ? (
+                            <ResultTile outcome={g.outcome} />
+                          ) : (
+                            <RawResult>{rawText(g.result)}</RawResult>
+                          )
+                        }
+                        title={g.title}
+                        meta={meta(g)}
+                      />
                     )
-                  }
-                  title={
-                    <Who>
-                      {g.ownerKnown ? (
-                        <>
-                          {g.title}
-                          {g.rating ? (
-                            <span className="rating">{g.rating}</span>
-                          ) : null}
-                        </>
-                      ) : (
-                        g.title
-                      )}
-                    </Who>
-                  }
-                  meta={meta(g)}
-                  trailing={<Trail>{status(g)}</Trail>}
-                >
-                  <Under>{status(g)}</Under>
-                </RowItem>
-              ))}
-            </RowList>
+                  )}
+              </RowList>
+            </Card>
           )
         }
       </Block>

@@ -66,18 +66,16 @@ const Name = styled("span")({
 
 const Meta = styled("span")({
   display: "flex",
-  alignItems: "center",
+  alignItems: "flex-start",
   gap: 6,
   marginTop: 3,
   minWidth: 0,
   fontSize: "var(--text-sm)",
   lineHeight: 1.35,
   color: "var(--color-muted)",
-  "& .t": {
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
-  },
+  // The second line may wrap: an opening name is never cut with an ellipsis.
+  "& svg": { flex: "none", marginTop: 2 },
+  "& .t": { minWidth: 0, overflowWrap: "anywhere" },
 });
 
 const Figure = styled("span")({

@@ -6,6 +6,10 @@ import { HomeGame, SourceFields, toHomeGame } from "@/lib/home/recentGames";
 import { localDay, Streak, trainingStreak } from "@/lib/home/streak";
 import { foldRatings, ratingEvents, ratingSeries } from "@/lib/rating";
 import { COLLECTIONS, useRecords } from "@/lib/storage";
+import {
+  getChessComStatus,
+  subscribeChessComStatus,
+} from "@/sections/appServices/chessComSync";
 import { useGameSummaries } from "@/sections/games/useGameSummaries";
 import { lessonPlanRow } from "../planLesson";
 import { useContinueLesson, useDueLessonReviews } from "@/sections/learn";
@@ -64,6 +68,8 @@ export interface RatingStat {
   delta30d?: number;
   history: number[];
   note: string;
+  /** The rating is still settling: show it with a "?". */
+  provisional?: boolean;
 }
 
 export interface RatingsSummary {
@@ -126,7 +132,27 @@ export interface HomeData {
   keyMoment: ReturnType<typeof useKeyMoment>;
   /** Nothing has been done in the app yet: show how to start. */
   firstRun: boolean;
+  /** Clean puzzle solves today against the daily goal. */
+  puzzlesDay: BlockState<{ solved: number; goal: number }>;
+  /** The linked chess.com account, from what the last sync stored. */
+  chessCom: { linked: boolean; username?: string; rapid?: number };
 }
+
+/** The linked chess.com account and its last known rapid rating (read from this device only). */
+const useChessCom = (): HomeData["chessCom"] => {
+  const [c, setC] = useState<HomeData["chessCom"]>({ linked: false });
+  useEffect(() => {
+    const read = (s: ReturnType<typeof getChessComStatus>) =>
+      setC({
+        linked: !!s.username,
+        username: s.username,
+        rapid: s.ratings?.rapid,
+      });
+    read(getChessComStatus());
+    return subscribeChessComStatus(read);
+  }, []);
+  return c;
+};
 
 /** Everything Home shows, read once so each store is subscribed to once. */
 export const useHomeData = (): HomeData => {
@@ -143,6 +169,7 @@ export const useHomeData = (): HomeData => {
   const events = useRecords(ratingEvents);
   const activity = useRecords<{ kinds?: string[] }>(COLLECTIONS.activity);
 
+  const chessCom = useChessCom();
   const todayId = today ? localDay(today) : undefined;
 
   const recent = useMemo((): BlockState<HomeGame[]> => {
@@ -198,6 +225,7 @@ export const useHomeData = (): HomeData => {
           games > 0 && series.length > 1
             ? Math.round(rating.rating - (before?.rating ?? series[0].rating))
             : undefined,
+        provisional: rating.provisional,
         history: series.map((p) => Math.round(p.rating)),
         note:
           games === 0
@@ -212,6 +240,7 @@ export const useHomeData = (): HomeData => {
       out.puzzle = {
         value: p.rating,
         delta30d: p.delta30d,
+        provisional: p.provisional,
         history: p.history,
         note: `${plural(p.games, "puzzle", "puzzles")} rated${p.provisional ? ", still settling" : ""}`,
       };
@@ -398,8 +427,8 @@ export const useHomeData = (): HomeData => {
     rows.push({
       kind: "puzzles",
       icon: "puzzle",
-      title: puzzleSession.data.label,
-      meta: `${solved} of ${DAILY_PUZZLE_GOAL} solved today`,
+      title: puzzleSession.data.label.replace(/\s+near\s+\d+\s*$/i, ""),
+      meta: `${puzzleSession.data.label.match(/near\s+(\d+)/i) ? `Near ${puzzleSession.data.label.match(/near\s+(\d+)/i)![1]}, ` : ""}${solved} of ${DAILY_PUZZLE_GOAL} solved today`,
       state: due > 0 ? "due" : solved >= DAILY_PUZZLE_GOAL ? "done" : "todo",
       chip:
         due > 0
@@ -504,6 +533,16 @@ export const useHomeData = (): HomeData => {
     ladder,
     keyMoment,
     firstRun,
+    puzzlesDay:
+      puzzlesToday.status === "ready"
+        ? ready({
+            solved: puzzlesToday.data.solved,
+            goal: DAILY_PUZZLE_GOAL,
+          })
+        : puzzlesToday.status === "error"
+          ? failed(puzzlesToday.error)
+          : loading(),
+    chessCom,
   };
 };
 

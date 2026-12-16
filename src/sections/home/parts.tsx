@@ -72,4 +72,9 @@ export const IconStep = styled("span")({
     background: "var(--color-accent-soft)",
     color: "var(--color-accent-soft-ink)",
   },
+  // Done is a solid green square with a check, so it reads at a glance.
+  "[data-state='done'] &": {
+    background: "var(--color-accent)",
+    color: "var(--color-accent-ink)",
+  },
 });
