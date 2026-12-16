@@ -4,13 +4,14 @@
  * it can be tested without an audio device.
  */
 
-export type SoundName = "move" | "capture" | "illegalMove";
+export type SoundName = "move" | "capture" | "illegalMove" | "gameEnd";
 
 /** Length in seconds of each sound. */
 const DURATION: Record<SoundName, number> = {
   move: 0.09,
   capture: 0.14,
   illegalMove: 0.2,
+  gameEnd: 0.28,
 };
 
 /** Small linear congruential generator in [-1, 1): same noise every time. */
@@ -86,6 +87,30 @@ const refusal = (rate: number): Float32Array => {
   return normalise(out, 0.8);
 };
 
+/** Two soft notes, a fourth apart, the second longer: "the game is over". */
+const ending = (rate: number): Float32Array => {
+  const length = Math.round(DURATION.gameEnd * rate);
+  const out = new Float32Array(length);
+  const notes = [
+    { start: 0, freq: 392 },
+    { start: 0.1, freq: 294 },
+  ];
+  for (let i = 0; i < length; i++) {
+    const t = i / rate;
+    let v = 0;
+    for (const n of notes) {
+      const local = t - n.start;
+      if (local < 0) continue;
+      v +=
+        Math.sin(2 * Math.PI * n.freq * local) *
+        Math.min(1, local / 0.008) *
+        Math.exp(-11 * local);
+    }
+    out[i] = v;
+  }
+  return normalise(out, 0.8);
+};
+
 /** Last 8 ms fade to silence, so no sound ends on a click. */
 const fadeOut = (data: Float32Array, rate: number): Float32Array => {
   const fade = Math.min(data.length, Math.round(0.008 * rate));
@@ -102,5 +127,7 @@ export const renderSound = (name: SoundName, rate: number): Float32Array => {
       return fadeOut(tap(rate, true), rate);
     case "illegalMove":
       return fadeOut(refusal(rate), rate);
+    case "gameEnd":
+      return fadeOut(ending(rate), rate);
   }
 };

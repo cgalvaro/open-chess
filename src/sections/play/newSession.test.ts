@@ -124,12 +124,12 @@ describe("requirePlayableBot", () => {
   it("returns the current bot", () => {
     expect(requirePlayableBot(bots, "pip").bot.id).toBe("pip");
   });
-  it("refuses a locked bot with an expected error", () => {
+  it("lets a locked bot be played as a friendly game", () => {
     const locked = bots.find((b) => !b.playable)!;
-    expect(() => requirePlayableBot(bots, locked.bot.id)).toThrow(
-      BotUnavailableError
-    );
-    expect(() => requirePlayableBot(bots, locked.bot.id)).toThrow(/locked/);
+    const state = requirePlayableBot(bots, locked.bot.id);
+    expect(state.bot.id).toBe(locked.bot.id);
+    const session = ladderSession(state, { name: "You" }, "u", "now");
+    expect(session.mode).toBe("friendly");
   });
   it("refuses an unknown bot", () => {
     expect(() => requirePlayableBot(bots, "nobody")).toThrow(

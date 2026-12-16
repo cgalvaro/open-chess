@@ -11,6 +11,10 @@ export interface SquareVisual {
   lastMove?: boolean;
   selected?: boolean;
   check?: boolean;
+  /** The checkmated king: a stronger mark than check, with a "#" badge. */
+  mate?: boolean;
+  /** From or to square of the queued premove. */
+  premove?: boolean;
   /** Legal destination of the selected piece. */
   dot?: boolean;
   /** Legal destination that captures. */
@@ -107,8 +111,27 @@ export const BoardSquare = forwardRef<HTMLDivElement, CustomSquareProps>(
             }}
           />
         )}
-        {v?.check && (
+        {v?.premove && (
+          <div
+            style={{
+              ...layer,
+              background:
+                "color-mix(in srgb, var(--arrow-alt) 46%, transparent)",
+              boxShadow: "inset 0 0 0 2px var(--arrow-alt)",
+            }}
+          />
+        )}
+        {v?.check && !v.mate && (
           <div style={{ ...layer, background: "var(--sq-check)" }} />
+        )}
+        {v?.mate && (
+          <div
+            style={{
+              ...layer,
+              background: "var(--sq-check)",
+              boxShadow: "inset 0 0 0 3px var(--color-error)",
+            }}
+          />
         )}
         {v?.ring && (
           <div
@@ -187,6 +210,29 @@ export const BoardSquare = forwardRef<HTMLDivElement, CustomSquareProps>(
               pointerEvents: "none",
             }}
           />
+        )}
+        {v?.mate && (
+          <span
+            aria-hidden
+            style={{
+              position: "absolute",
+              top: "-4%",
+              right: "-4%",
+              width: "40%",
+              height: "40%",
+              borderRadius: "50%",
+              display: "grid",
+              placeItems: "center",
+              background: "var(--color-error)",
+              color: "var(--color-paper)",
+              font: `700 ${Math.max(10, Math.round(squareSize * 0.28))}px/1 var(--font-body)`,
+              boxShadow: "0 0 0 2px var(--color-paper)",
+              zIndex: 7,
+              pointerEvents: "none",
+            }}
+          >
+            #
+          </span>
         )}
         {v?.capture && (
           <div

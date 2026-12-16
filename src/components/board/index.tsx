@@ -2,6 +2,7 @@ import { Box, useMediaQuery } from "@mui/material";
 import type { Chess, Move } from "chess.js";
 import { atom, useAtomValue, useStore, type PrimitiveAtom } from "jotai";
 import {
+  useEffect,
   useImperativeHandle,
   useRef,
   useState,
@@ -30,6 +31,7 @@ import {
   legalMovesFrom,
   liveStatus,
   checkedKingSquare,
+  premoveGame,
   validateMove,
   type MoveParams,
 } from "./rules";
@@ -100,6 +102,14 @@ export interface Props {
   /** Height reserved for `below`, in px (auto when 0). */
   belowHeight?: number;
   justify?: "center" | "start" | "end";
+  /**
+   * Lets the `canPlay` side queue one premove while it is the opponent's
+   * turn (`interactive` false). It runs as soon as it is legal and is
+   * dropped silently if it is not.
+   */
+  premove?: boolean;
+  /** Drawn over the board frame, e.g. the end-of-game card. */
+  frameOverlay?: ReactNode;
 }
 
 /** Pieces are drawn at this share of the square, so the board has air. */
@@ -120,6 +130,39 @@ export const PIECE_CODES = tuple(
   "bQ",
   "bK"
 );
+
+/**
+ * Piece renderers per piece set. They must keep their identity between
+ * renders: a new component type makes react-chessboard unmount and remount
+ * every piece, which shows as a flash while dragging and after each move.
+ */
+const pieceRenderers = new Map<string, CustomPieces>();
+const piecesOf = (pieceSet: string): CustomPieces => {
+  const cached = pieceRenderers.get(pieceSet);
+  if (cached) return cached;
+  const made: CustomPieces = {};
+  for (const code of PIECE_CODES) {
+    made[code] = ({ squareWidth }) => (
+      <div
+        style={{
+          width: squareWidth,
+          height: squareWidth,
+          backgroundImage: `url(${assetPath(`/piece/${pieceSet}/${code}.svg`)})`,
+          backgroundSize: `${PIECE_SCALE * 100}%`,
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "center",
+        }}
+      />
+    );
+  }
+  pieceRenderers.set(pieceSet, made);
+  return made;
+};
+
+const LIGHT_SQUARE = { backgroundColor: "var(--sq-light)" };
+const DARK_SQUARE = { backgroundColor: "var(--sq-dark)" };
+const DROP_SQUARE = { boxShadow: "var(--sq-key-ring)" };
+const NO_STYLE = {};
 
 const emptyPositionAtom = atom<CurrentPosition>({});
 const neverAtom = atom(false);
@@ -165,6 +208,8 @@ export default function Board({
   below,
   belowHeight = 0,
   justify = "center",
+  premove: premoveAllowed = false,
+  frameOverlay,
 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -226,8 +271,19 @@ export default function Board({
 
   // Rules.
   const gameOver = game.isGameOver();
+  const side = typeof canPlay === "string" ? canPlay : undefined;
+  // Premoves: the side waits for its turn on a board that is not live.
+  const premoving =
+    premoveAllowed &&
+    !interactive &&
+    !!side &&
+    !gameOver &&
+    game.turn() !== side;
   const playable = (piece: string) =>
-    isPlayablePiece(piece, { interactive, canPlay, gameOver });
+    isPlayablePiece(piece, { interactive, canPlay, gameOver }) ||
+    (premoving && piece[0] === side);
+  const movesGame = premoving && side ? premoveGame(game, side) : null;
+  const [premove, setPremove] = useState<MoveParams | null>(null);
 
   /** The one move rule: validate, ask the caller, write, report. */
   const attempt = (params: MoveParams): Move | null => {
@@ -243,11 +299,40 @@ export default function Board({
     return played;
   };
 
-  const selectedMoves = ui.selected ? legalMovesFrom(game, ui.selected) : [];
+  const selectedMoves = ui.selected
+    ? legalMovesFrom(premoving ? (movesGame ?? game) : game, ui.selected)
+    : [];
+
+  /** Queues a premove (a promotion becomes a queen). */
+  const queuePremove = (from: Square, to: Square) => {
+    const m = (movesGame ? legalMovesFrom(movesGame, from) : []).find(
+      (x) => x.to === to
+    );
+    if (!m) return false;
+    setPremove({ from, to, promotion: m.promotion ? "q" : undefined });
+    return true;
+  };
+
+  // It is our turn: play the queued premove if legal, else drop it.
+  const runPremove = useRef<() => void>(() => {});
+  useEffect(() => {
+    runPremove.current = () => {
+      if (!premove) return;
+      setPremove(null);
+      if (interactive && validateMove(game, premove)) attempt(premove);
+    };
+  });
+  useEffect(() => {
+    if (interactive && premove) runPremove.current();
+  }, [interactive, premove]);
 
   const handleDrop = (from: Square, to: Square, piece: Piece): boolean => {
     if (!playable(piece)) return false;
     if (from === to) return false;
+    if (premoving) {
+      queuePremove(from, to);
+      return false;
+    }
     if (isPromotionMove(game, from, to)) {
       update({ promotion: { from, to } });
       return false;
@@ -257,6 +342,22 @@ export default function Board({
 
   const handleSquareClick = (square: Square, piece: Piece | undefined) => {
     const hadMarks = ui.marks.length > 0;
+    if (premoving) {
+      const target = ui.selected
+        ? selectedMoves.find((m) => m.to === square)
+        : undefined;
+      if (ui.selected && target && queuePremove(ui.selected, square)) {
+        update({ marks: [], selected: null });
+        return;
+      }
+      if (piece && playable(piece) && square !== ui.selected) {
+        update({ marks: [], selected: square });
+        return;
+      }
+      setPremove(null);
+      update({ marks: [], selected: null });
+      return;
+    }
     if (!interactive) {
       if (hadMarks) update({ marks: [] });
       return;
@@ -281,6 +382,10 @@ export default function Board({
   };
 
   const handleRightClick = (square: Square) => {
+    if (premove) {
+      setPremove(null);
+      return;
+    }
     update({
       marks: ui.marks.includes(square)
         ? ui.marks.filter((s) => s !== square)
@@ -340,7 +445,7 @@ export default function Board({
     if (mark.ring) v.ring = mark.ring === true ? "key" : mark.ring;
     if (mark.ghost) v.ghost = mark.ghost;
   }
-  if (ui.selected && interactive) {
+  if (ui.selected && (interactive || premoving)) {
     at(ui.selected).selected = true;
     for (const m of selectedMoves) {
       const v = at(m.to);
@@ -350,7 +455,19 @@ export default function Board({
   }
   for (const square of ui.marks) at(square).marked = true;
   const kingInCheck = checkedKingSquare(game);
-  if (kingInCheck) at(kingInCheck).check = true;
+  if (kingInCheck) {
+    at(kingInCheck).check = true;
+    if (game.isCheckmate()) at(kingInCheck).mate = true;
+  }
+  if (premove && premoving) {
+    at(premove.from).premove = true;
+    at(premove.to).premove = true;
+    const moving = game.get(premove.from as never);
+    if (moving) {
+      at(premove.to).ghost =
+        `${moving.color}${(premove.promotion ?? moving.type).toUpperCase()}` as Piece;
+    }
+  }
 
   // Arrows and badges above the pieces.
   const bestMove = position.lastEval?.bestMove;
@@ -379,22 +496,7 @@ export default function Board({
     if (mark.badge) badges.push({ square: mark.square, quality: mark.badge });
   }
 
-  // Pieces from the current set, at PIECE_SCALE of the square.
-  const customPieces: CustomPieces = {};
-  for (const code of PIECE_CODES) {
-    customPieces[code] = ({ squareWidth }) => (
-      <div
-        style={{
-          width: squareWidth,
-          height: squareWidth,
-          backgroundImage: `url(${assetPath(`/piece/${pieceSet}/${code}.svg`)})`,
-          backgroundSize: `${PIECE_SCALE * 100}%`,
-          backgroundRepeat: "no-repeat",
-          backgroundPosition: "center",
-        }}
-      />
-    );
-  }
+  const customPieces = piecesOf(pieceSet);
 
   const squares: SquareContextValue = {
     orientation,
@@ -480,7 +582,7 @@ export default function Board({
                 height: edge,
                 borderRadius: "var(--board-radius)",
                 boxShadow: "var(--shadow-board)",
-                touchAction: interactive ? "none" : undefined,
+                touchAction: interactive || premoving ? "none" : undefined,
               }}
             >
               <Box
@@ -500,19 +602,15 @@ export default function Board({
                     onPieceDrop={handleDrop}
                     onPromotionCheck={() => false}
                     isDraggablePiece={({ piece }) => playable(piece)}
-                    customBoardStyle={{}}
-                    customLightSquareStyle={{
-                      backgroundColor: "var(--sq-light)",
-                    }}
-                    customDarkSquareStyle={{
-                      backgroundColor: "var(--sq-dark)",
-                    }}
-                    customDropSquareStyle={{ boxShadow: "var(--sq-key-ring)" }}
+                    customBoardStyle={NO_STYLE}
+                    customLightSquareStyle={LIGHT_SQUARE}
+                    customDarkSquareStyle={DARK_SQUARE}
+                    customDropSquareStyle={DROP_SQUARE}
                     customArrowColor="var(--arrow-idea)"
                     customSquare={BoardSquare}
                     customPieces={customPieces}
                     showBoardNotation={false}
-                    animationDuration={reducedMotion ? 0 : 180}
+                    animationDuration={reducedMotion ? 0 : 150}
                     onSquareClick={handleSquareClick}
                     onSquareRightClick={handleRightClick}
                     onPieceDragBegin={handleDragBegin}
@@ -529,6 +627,7 @@ export default function Board({
                   badges={badges}
                 />
               )}
+              {frameOverlay}
               {picking && (
                 <PromotionPicker
                   size={edge}

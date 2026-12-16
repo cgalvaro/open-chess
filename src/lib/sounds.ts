@@ -1,7 +1,7 @@
 import type { Move } from "chess.js";
 import { renderSound } from "./soundSynth";
 
-type Sound = "move" | "capture" | "illegalMove";
+type Sound = "move" | "capture" | "illegalMove" | "gameEnd";
 
 const VOLUME = 0.3;
 const DEBOUNCE_MS = 1;
@@ -48,6 +48,8 @@ export const play = (name: Sound): Promise<void> => {
 export const playMoveSound = (): Promise<void> => play("move");
 export const playCaptureSound = (): Promise<void> => play("capture");
 export const playIllegalMoveSound = (): Promise<void> => play("illegalMove");
+
+export const playGameEndSound = (): Promise<void> => play("gameEnd");
 
 export const playSoundFromMove = (move: Move | null): Promise<void> => {
   if (!move) return playIllegalMoveSound();

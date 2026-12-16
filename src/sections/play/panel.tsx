@@ -22,17 +22,11 @@ import {
   UiIcon,
   useKeyboardShortcut,
 } from "@/components/ui";
-import {
-  getLadderBot,
-  LADDER,
-  ladderIndex,
-  MAIA_DOWNLOAD_MB,
-  useLadderState,
-} from "@/lib/bots";
+import { getLadderBot, MAIA_DOWNLOAD_MB, useLadderState } from "@/lib/bots";
 import { BotMark } from "@/sections/ladder/BotMark";
-import { ladderGameHref } from "@/sections/ladder/hooks";
 import { colorWord, matchLine, signed } from "@/sections/ladder/labels";
 import { MatchStrip } from "@/sections/ladder/MatchStrip";
+import { recapActions } from "./endActions";
 import PlayMoves from "./moves";
 import { ENGINE_NAMES, substituteEngines } from "./newSession";
 import { endSentence, PlaySession, turnColor } from "./session";
@@ -418,44 +412,7 @@ function Recap({
     !!reviewHref
   );
 
-  const index = session.botId ? ladderIndex(session.botId) : -1;
-  const nextBot = index >= 0 ? LADDER[index + 1] : undefined;
-
-  let matchText: string | undefined;
-  let next: { label: string; href: string } | undefined;
-  if (session.mode === "ladder" && session.botId) {
-    if (outcome?.matchOutcome === "won") {
-      matchText = nextBot
-        ? `Match won: ${nextBot.name} is unlocked`
-        : "Match won: you beat the whole ladder";
-      next = nextBot
-        ? { label: `Play ${nextBot.name}`, href: ladderGameHref(nextBot.id) }
-        : undefined;
-    } else if (outcome?.matchOutcome === "lost") {
-      matchText = `Match lost. A new match against ${session.opponentName} starts`;
-      next = {
-        label: "Start a new match",
-        href: ladderGameHref(session.botId),
-      };
-    } else if (outcome?.matchResults) {
-      matchText = matchLine(
-        {
-          results: outcome.matchResults,
-          playerScore: outcome.playerScore ?? 0,
-          botScore: outcome.botScore ?? 0,
-          phase: outcome.matchResults.length >= 3 ? "decider" : "regular",
-        },
-        session.opponentName
-      );
-      next = { label: "Next game", href: ladderGameHref(session.botId) };
-    } else {
-      next = { label: "Next game", href: ladderGameHref(session.botId) };
-    }
-  } else if (session.mode === "friendly" && session.botId) {
-    next = { label: "Play again", href: ladderGameHref(session.botId) };
-  } else {
-    next = { label: "New custom game", href: "/play?custom=open" };
-  }
+  const { matchText, next, nextBot } = recapActions(session);
 
   const ratingDelta =
     outcome?.ratingAfter !== undefined && outcome.ratingBefore !== undefined

@@ -93,7 +93,7 @@ const installCounterUuids = (): (() => void) => {
 // ---- actions ----------------------------------------------------------------
 
 /** The file each sound was played from before A16, by sound name. */
-const SOUND_FILES: Record<SoundName, string> = {
+const SOUND_FILES: Record<Exclude<SoundName, "gameEnd">, string> = {
   move: "/sounds/move.mp3",
   capture: "/sounds/capture.mp3",
   illegalMove: "/sounds/error.mp3",
@@ -109,7 +109,7 @@ const installAudio = (heard: string[]) => {
   const saved = { AudioContext: g.AudioContext, fetch: g.fetch };
   const rate = 44100;
   const byFrames = new Map<number, string>();
-  for (const name of Object.keys(SOUND_FILES) as SoundName[]) {
+  for (const name of Object.keys(SOUND_FILES) as (keyof typeof SOUND_FILES)[]) {
     byFrames.set(renderSound(name, rate).length, SOUND_FILES[name]);
   }
   class FakeContext {

@@ -82,3 +82,20 @@ export const sanToParams = (game: Chess, san: string): MoveParams | null => {
     return null;
   }
 };
+
+/**
+ * The position with `color` to move, for premoves: the opponent's turn is
+ * handed over so the moves of the waiting side can be listed. En passant is
+ * dropped (it belongs to the real turn). Null when the position is unusable.
+ */
+export const premoveGame = (game: Chess, color: "w" | "b"): Chess | null => {
+  const parts = game.fen().split(" ");
+  if (parts.length < 6) return null;
+  parts[1] = color;
+  parts[3] = "-";
+  try {
+    return new Chess(parts.join(" "));
+  } catch {
+    return null;
+  }
+};

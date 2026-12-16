@@ -23,7 +23,7 @@ export interface PlayerInfo {
   rating?: number;
 }
 
-/** The bot a request names cannot be played (unknown or still locked): an expected state, not a fault. */
+/** The bot a request names cannot be played (unknown): an expected state, not a fault. */
 export class BotUnavailableError extends Error {
   constructor(message: string) {
     super(message);
@@ -31,7 +31,7 @@ export class BotUnavailableError extends Error {
   }
 }
 
-/** The playable ladder state of a bot, or a BotUnavailableError. Pure; runs before any offer to resign a game. */
+/** The ladder state of a bot, or a BotUnavailableError for an unknown one. Locked bots are playable as friendly games. Pure; runs before any offer to resign a game. */
 export const requirePlayableBot = (
   bots: BotLadderState[],
   botId: string
@@ -39,11 +39,6 @@ export const requirePlayableBot = (
   const state = bots.find((b) => b.bot.id === botId);
   if (!state) {
     throw new BotUnavailableError("There is no opponent with that name.");
-  }
-  if (!state.playable) {
-    throw new BotUnavailableError(
-      `${state.bot.name} is still locked. Win the match before to unlock.`
-    );
   }
   return state;
 };

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderSound, type SoundName } from "./soundSynth";
 
-const NAMES: SoundName[] = ["move", "capture", "illegalMove"];
+const NAMES: SoundName[] = ["move", "capture", "illegalMove", "gameEnd"];
 
 describe("renderSound", () => {
   it("is deterministic, finite, audible and within range", () => {

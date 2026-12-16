@@ -1,9 +1,11 @@
-import type { Ref } from "react";
+import { useEffect, useRef, useState, type Ref } from "react";
 import Board, { type BoardHandle } from "@/components/board";
 import { Color } from "@/types/enums";
 import { ENGINE_NAMES } from "./newSession";
 import { PlaySession, turnColor } from "./session";
 import { useAtomValue } from "jotai";
+import { playGameEndSound } from "@/lib/sounds";
+import EndCard from "./endCard";
 import { gameAtom } from "./states";
 interface Props {
   session: PlaySession;
@@ -38,6 +40,14 @@ export default function PlayBoard({
     name: session.botId ? session.opponentName : "Stockfish",
     rating: session.opponentElo,
   };
+  // The end card shows once per game; a game that was already over when the
+  // page opened (a reload) gets no sound.
+  const [dismissed, setDismissed] = useState<string | null>(null);
+  const endedAtMount = useRef(!!session.end);
+  const ended = !!session.end;
+  useEffect(() => {
+    if (ended && !endedAtMount.current) void playGameEndSound();
+  }, [ended]);
   const botSide = session.playerColor === "white" ? "black" : "white";
   const playerColor =
     session.playerColor === "white" ? Color.White : Color.Black;
@@ -63,6 +73,15 @@ export default function PlayBoard({
               : `${ENGINE_NAMES[session.engine]} engine`,
         },
       }}
+      premove
+      frameOverlay={
+        session.end && dismissed !== session.uid ? (
+          <EndCard
+            session={session}
+            onDismiss={() => setDismissed(session.uid)}
+          />
+        ) : undefined
+      }
       ariaLabel={`Game against ${session.opponentName}`}
     />
   );

@@ -107,7 +107,7 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
                 <RowItem
                   key={state.bot.id}
                   current={current}
-                  href={current ? ladderGameHref(state.bot.id) : undefined}
+                  href={ladderGameHref(state.bot.id)}
                   leading={
                     <BotMark botId={state.bot.id} size={40} locked={!current} />
                   }
@@ -152,13 +152,14 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
                         >
                           Locked
                         </Box>
+                        <StatusChip label="Play friendly" variant="neutral" />
                       </Box>
                     )
                   }
                   aria-label={
                     current
                       ? `${state.bot.name}, ${state.bot.elo}, up next. Play`
-                      : undefined
+                      : `${state.bot.name}, ${state.bot.elo}, not yet unlocked for the ladder. Play friendly`
                   }
                 />
               );
