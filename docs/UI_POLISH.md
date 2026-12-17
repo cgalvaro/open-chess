@@ -28,6 +28,10 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 
 ## Log
 
+### 2026-12-17 07:40 UTC: game rating softened (owner decision)
+- Play rating is now a deterministic replay of all stored results: start deviation 200 (150 when seeded from chess.com rapid), at most ±40 per game, "?" while deviation > 110. First loss of a new 800 player to Pip: −40 (was −252). Old games are re-scored under the new rules on read; stored records untouched; devices converge exactly. Resign preview follows automatically. Details in docs/PLAY.md and docs/STORAGE.md.
+- Gates: lint clean, 1,585 tests, webpack build.
+
 ### 2026-12-17 07:10 UTC: audit round 3 (fresh-eyes whole-app audit)
 - Audit by a separate agent acting as a user through every journey (phone and desktop, light and dark). Grades (looks/usability): Home 8/7, Lesson 8/6, Puzzles 8/6, Ladder 7/7, Game 7/6, End card 8/8, Analysis phone 6/5, Games 8/8, Explorer 6/6, Settings 7/7, Dark 8/8.
 - Fixed (`834a6b5`, `18e28af` and this commit): positive rating deltas readable (success colour); one source of truth for a played move's quality (verdict, buttons, W key and Why banner agree; "Why it's a …" only on real errors; "Engine's choice ★" when the move was fine); phone analysis board full width with players and a flat eval bar in one row; tooltips off on touch screens (theme); desktop analysis panel scrolls clear of the controls, header no longer repeats players; previews end on tab switch and don't shift layout; game screen: moves strip and Resign right under the board, "How to beat" collapsed; resign confirm states the rating cost; Play and Home no longer repeat the hero; "Game rating" vs "Puzzle rating" with a "?" explanation; lesson instruction and puzzle result always above the dock; course status follows lesson progress; Explorer moves in one card; muted Games stat labels; header icons no longer look stuck; desktop Puzzles board capped at 720 px.
@@ -132,5 +136,7 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 - `d956cf7` ladder single games with a record per bot; calmer puzzle rating seeded from chess.com tactics.
 
 ## Bugs found
+
+- Parity suites a02, a03, a05, a10, a11, a12 now report differences in API "surface" snapshots (new props and exports added by the UI rounds: board `playersRow`, `endCardDismissedAtom`, button sizes, sound names) and the played-like estimate in synthetic walks. These are intended UI changes, not regressions; the goldens were not re-recorded. Re-record or add documented rules when the parity harness is next used.
 
 (none yet)

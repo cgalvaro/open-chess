@@ -1,10 +1,10 @@
-import { BOT_RATING_DEVIATION } from "@/lib/bots";
-import { createRatingEvent, type CurrentRating } from "@/lib/rating";
+import { BOT_RATING_DEVIATION, playRatingEvent } from "@/lib/bots";
+import type { CurrentRating } from "@/lib/rating";
 import type { PlayMode } from "./session";
 
 /**
  * What a resignation would do to the play rating, using the same maths as a
- * recorded loss. Custom games are not rated: no number.
+ * recorded loss (play rating rules, at most PLAY_MAX_CHANGE points). Custom games are not rated: no number.
  */
 export const resignRatingChange = (
   mode: PlayMode,
@@ -13,8 +13,7 @@ export const resignRatingChange = (
   at?: string
 ): number | undefined => {
   if (mode === "custom") return undefined;
-  const { event } = createRatingEvent(current, {
-    kind: "play",
+  const { event } = playRatingEvent(current, {
     opponent: { rating: opponentElo, deviation: BOT_RATING_DEVIATION },
     score: 0,
     at,

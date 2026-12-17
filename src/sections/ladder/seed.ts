@@ -1,20 +1,22 @@
 // The first estimate of the play rating. With no rating event yet, the
 // rating would start at Glicko's 1500, far above an improving beginner. One
-// "seed" event moves it to a sensible start with a high deviation, so the
-// first games move it quickly:
+// "seed" event moves it to a sensible start (deviation 200, or 150 from
+// chess.com; the replay in src/lib/bots/playRating.ts applies these to older
+// seeds too):
 // - the chess.com rapid rating (or the best class chess.com has) when the
 //   owner chose to use it,
 // - otherwise 800.
 // The seed is one record with a fixed id, so two devices never stack seeds.
 
+import { PLAY_SEED_DEVIATION, PLAY_SEED_SOURCE } from "@/lib/bots/playRating";
 import { DEFAULT_RATING, RatingEvent, ratingEvents } from "@/lib/rating";
 import { nowIso } from "@/lib/storage/ids";
 
 export const SEED_EVENT_ID = "play-seed";
-export const SEED_SOURCE = "seed";
+export const SEED_SOURCE = PLAY_SEED_SOURCE;
 export const DEFAULT_START_RATING = 800;
-/** Deviations of the seed: wide, so the first results count a lot. */
-export const SEED_DEVIATION = { default: 300, chesscom: 250 } as const;
+/** Deviations of the seed: 200 for a fresh player, 150 from chess.com rapid. */
+export const SEED_DEVIATION = PLAY_SEED_DEVIATION;
 
 export type SeedOrigin = "default" | "chesscom";
 

@@ -2,15 +2,10 @@
 // games or rating events, including sync, import and other tabs.
 
 import { useMemo } from "react";
-import {
-  CurrentRating,
-  foldRatings,
-  RatingPoint,
-  ratingEvents,
-  ratingSeries,
-} from "@/lib/rating";
+import { CurrentRating, RatingPoint, ratingEvents } from "@/lib/rating";
 import { useRecords } from "@/lib/storage/hooks";
 import { deriveLadderState, LadderState } from "./match";
+import { replayPlayRating } from "./playRating";
 import { ladderGames } from "./record";
 
 export interface LadderView {
@@ -28,7 +23,7 @@ export const useLadderState = (): LadderView => {
 };
 
 export interface PlayRatingView {
-  /** Current play rating (1500 provisional when there is no game yet). */
+  /** Current play rating (see playRating.ts; 1500 when there is no event). */
   rating: CurrentRating;
   /** Rating after each rated game, oldest first, for charts. */
   history: RatingPoint[];
@@ -39,7 +34,6 @@ export interface PlayRatingView {
 /** The player's play rating (games against bots) and its history. */
 export const usePlayRating = (): PlayRatingView => {
   const { records, loading, error } = useRecords(ratingEvents);
-  const rating = useMemo(() => foldRatings(records, "play"), [records]);
-  const history = useMemo(() => ratingSeries(records, "play"), [records]);
-  return { rating, history, loading, error };
+  const replay = useMemo(() => replayPlayRating(records), [records]);
+  return { rating: replay.rating, history: replay.series, loading, error };
 };

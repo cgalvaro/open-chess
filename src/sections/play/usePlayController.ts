@@ -15,8 +15,9 @@ import {
   isMaiaCached,
   ladderGames,
   LoadProgress,
+  playRating,
 } from "@/lib/bots";
-import { foldRatings, ratingEvents } from "@/lib/rating";
+import { ratingEvents } from "@/lib/rating";
 import { newId, nowIso } from "@/lib/storage";
 import { getAccountUsername } from "@/sections/settings/accountsStore";
 import { ensureDefaultSeed } from "@/sections/ladder/seed";
@@ -88,7 +89,7 @@ export const readStartRequest = (
 
 const playerInfo = async (rated: boolean): Promise<PlayerInfo> => {
   if (rated) await ensureDefaultSeed();
-  const rating = foldRatings(await ratingEvents.list(), "play");
+  const rating = playRating(await ratingEvents.list());
   const name =
     getAccountUsername("chesscom") || getAccountUsername("lichess") || "You";
   return { name, rating: rating.games > 0 ? rating.rating : undefined };

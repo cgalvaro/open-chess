@@ -59,6 +59,22 @@ export {
   recordLadderGame,
 } from "./record";
 export type { FinishedLadderGame, RecordedLadderGame } from "./record";
+export {
+  isPlaySeedEvent,
+  PLAY_INITIAL_RATING,
+  PLAY_MAX_CHANGE,
+  PLAY_PROVISIONAL_DEVIATION,
+  PLAY_RATING_OPTIONS,
+  PLAY_SEED_DEVIATION,
+  PLAY_SEED_SOURCE,
+  PLAY_START_DEVIATION,
+  playRating,
+  playRatingEvent,
+  playRatingSeries,
+  replayPlayRating,
+  seedStart,
+} from "./playRating";
+export type { PlayRatingReplay, PlayRatingStep } from "./playRating";
 export { useLadderState, usePlayRating } from "./hooks";
 export type { LadderView, PlayRatingView } from "./hooks";
 export { isMaiaCached } from "./maia/status";

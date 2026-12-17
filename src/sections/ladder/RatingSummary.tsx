@@ -3,7 +3,8 @@ import { useMemo, useState } from "react";
 import { Card, Meta, Sparkline, TextLink, Tile } from "@/components/ui";
 import type { LadderState } from "@/lib/bots";
 import { getChessComAccountSummary } from "@/lib/chesscom";
-import { foldRatings, ratingEvents, ratingSeries } from "@/lib/rating";
+import { replayPlayRating } from "@/lib/bots/playRating";
+import { ratingEvents } from "@/lib/rating";
 import { useRecords } from "@/lib/storage";
 import { getAccountUsername } from "@/sections/settings/accountsStore";
 import {
@@ -98,8 +99,7 @@ export function RatingSummary({
   const { records, loading, error } = useRecords(ratingEvents);
   const username = useMemo(() => getAccountUsername("chesscom"), []);
   const view = useMemo(() => {
-    const rating = foldRatings(records, "play");
-    const series = ratingSeries(records, "play");
+    const { rating, series } = replayPlayRating(records);
     const cutoff = Date.now() - 30 * DAY;
     const before = [...series].reverse().find((p) => Date.parse(p.at) < cutoff);
     const games = ratedGameCount(records);

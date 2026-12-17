@@ -247,12 +247,12 @@ Pure functions in `match.ts`. Every ladder game stands alone:
 
 ## Recording results
 
-`recordLadderGame({ botId, playerColor, result, at?, reason?, plies?, gameUid?, id? })` writes one immutable record to `ladderGames` and one immutable `ratingEvents` record (kind `"play"`, source `"ladder"`, ref the game record id, opponent the bot's Elo with deviation 60). It returns the rating before and after, whether the bot was newly beaten and the new ladder state. Pass a stable `id` (for example the saved game uid) to make it idempotent.
+`recordLadderGame({ botId, playerColor, result, at?, reason?, plies?, gameUid?, id? })` writes one immutable record to `ladderGames` and one immutable `ratingEvents` record (kind `"play"`, source `"ladder"`, ref the game record id, opponent the bot's Elo with deviation 60). The event is built with `playRatingEvent` from the replayed play rating (`src/lib/bots/playRating.ts`: start deviation 200, 150 from chess.com, at most 40 points per game, provisional above 110; see docs/PLAY.md). It returns the rating before and after (for a repeat call, from the replay), whether the bot was newly beaten and the new ladder state. Pass a stable `id` (for example the saved game uid) to make it idempotent.
 
 Hooks for the UI, re-rendering on sync, import and other tabs:
 
 - `useLadderState()` returns `{ ladder, loading, error }`.
-- `usePlayRating()` returns `{ rating, history, loading, error }` for the play rating.
+- `usePlayRating()` returns `{ rating, history, loading, error }` for the play rating (`replayPlayRating`, not `foldRatings`).
 
 ## Tests and scripts
 

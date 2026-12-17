@@ -2,14 +2,7 @@
 // one immutable "ratingEvents" record (the play rating change), through the
 // storage layer so export, import and sync carry them. See docs/STORAGE.md.
 
-import {
-  createRatingEvent,
-  foldRatings,
-  Glicko2Rating,
-  RatingEvent,
-  ratingEvents,
-  Score,
-} from "@/lib/rating";
+import { Glicko2Rating, RatingEvent, ratingEvents, Score } from "@/lib/rating";
 import { COLLECTIONS, defineCollection } from "@/lib/storage/collections";
 import { newId, nowIso } from "@/lib/storage/ids";
 import { getLadderBot, LadderBot } from "./ladder";
@@ -21,6 +14,7 @@ import {
   PlayerColor,
   resultPoints,
 } from "./match";
+import { playRatingEvent, replayPlayRating } from "./playRating";
 
 /** Typed handle on the "ladderGames" collection. */
 export const ladderGames = defineCollection<LadderGame>(
@@ -112,17 +106,19 @@ export const recordLadderGame = async (
 
   if (previous) {
     // Already recorded: report it without writing anything.
-    const event = events.find(
-      (e) => e.data.source === RATING_SOURCE_LADDER && e.data.ref === id
-    )?.data;
-    const ratingBefore = event?.before ?? foldRatings(events, "play");
-    const ratingAfter = event
-      ? {
-          rating: event.before.rating + event.delta.rating,
-          deviation: event.before.deviation + event.delta.deviation,
-          volatility: event.before.volatility + event.delta.volatility,
-        }
-      : ratingBefore;
+    // The before and after come from the replayed history (docs/PLAY.md,
+    // "Play rating"), so they match the rating shown everywhere else.
+    const replay = replayPlayRating(events);
+    const step = replay.steps.find(
+      (s) => s.event.source === RATING_SOURCE_LADDER && s.event.ref === id
+    );
+    const event = step?.event;
+    const ratingBefore: Glicko2Rating = step?.before ?? {
+      rating: replay.rating.rating,
+      deviation: replay.rating.deviation,
+      volatility: replay.rating.volatility,
+    };
+    const ratingAfter = step?.after ?? ratingBefore;
     // Replay the ladder up to this game, so a result screen rebuilt after a
     // reload still shows the record and whether this game beat the bot.
     const upTo = existingGames.filter((r) => r.data.at <= previous.data.at);
@@ -144,9 +140,8 @@ export const recordLadderGame = async (
   }
 
   const game = buildLadderGame(bot, finished);
-  const current = foldRatings(events, "play");
-  const { event, after } = createRatingEvent(current, {
-    kind: "play",
+  const current = replayPlayRating(events).rating;
+  const { event, after } = playRatingEvent(current, {
     opponent: { rating: bot.elo, deviation: BOT_RATING_DEVIATION },
     score: scoreOf(finished.result),
     at: game.at,

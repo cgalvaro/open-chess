@@ -118,7 +118,7 @@ These names are reserved in `COLLECTIONS` for the feature agents:
 `@/lib/rating` is pure and tested. It implements Glicko-2 (Glickman's paper, tau 0.5, defaults 1500 / 350 / 0.06, deviation kept between 30 and 350).
 
 - `rateGame(player, opponent, score)` and `updateRating(player, results)` do one Glicko-2 update. Scores are 1, 0.5 or 0. A puzzle counts as a game against the puzzle's rating.
-- `foldRatings(events, kind)` gives the current rating for `"play"` or `"puzzle"`: the defaults plus the sum of every event's delta, with games count, last time and a provisional flag.
+- `foldRatings(events, kind)` gives a rating as the defaults plus the sum of every event's delta, with games count, last time and a provisional flag. The puzzle rating reads this way (with its options); the play rating is a replay (see "Play rating").
 - `ratingSeries(events, kind)` gives `{ at, rating, deviation }` points for charts.
 - `createRatingEvent(current, { kind, opponent, score, at?, source?, ref? })` returns the immutable `event` to store and the `after` rating to show. The deviation grows with the time since the last result (rating period of 7 days by default).
 - `ratingEvents` is a ready typed collection.
@@ -137,7 +137,11 @@ const { event, after } = createRatingEvent(current, {
 await ratingEvents.add(event);
 ```
 
-Because each event stores a delta, events recorded offline on two devices merge as a union and sum. The result is close to, though not exactly, what a single device would have computed; that is the accepted trade-off.
+Because each event stores a delta, events recorded offline on two devices merge as a union and sum. For the puzzle rating the result is close to, though not exactly, what a single device would have computed; that is the accepted trade-off. The play rating replays the results instead, so it is exact.
+
+### Play rating
+
+The play rating does not sum deltas: `replayPlayRating` (`src/lib/bots/playRating.ts`) takes the start from the `play-seed` record and scores every stored play result (opponent, score, time) again, oldest first, ties by record id: start deviation 200 (150 from chess.com rapid, or the seed's own if lower), at most 40 points per game, provisional above 110. Stored events are never rewritten; their `before` and `delta` stay as the recording device saw them. The rating is a pure function of the set of records, so two devices converge exactly, and earlier games were re-scored when these rules came in (2026-12-17). Read the play rating only through `playRating`, `replayPlayRating` or `usePlayRating`, never `foldRatings(events, "play")`.
 
 ### Puzzle rating
 

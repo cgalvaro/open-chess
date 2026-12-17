@@ -62,9 +62,9 @@ export interface RatingHistoryOptions extends Partial<Glicko2Options> {
 
 const DAY_MS = 86_400_000;
 
-type WithEvent = RatingEvent | { id?: string; data: RatingEvent };
+export type RatingEventLike = RatingEvent | { id?: string; data: RatingEvent };
 
-const unwrap = (x: WithEvent): { id: string; event: RatingEvent } =>
+const unwrap = (x: RatingEventLike): { id: string; event: RatingEvent } =>
   "data" in x && x.data && typeof x.data === "object" && "delta" in x.data
     ? { id: x.id ?? "", event: x.data }
     : { id: "", event: x as RatingEvent };
@@ -75,8 +75,11 @@ const timeOf = (iso: unknown) => {
   return Number.isNaN(t) ? 0 : t;
 };
 
-/** Events of one kind sorted by time, then by id for a stable order. */
-const sortedEvents = (events: WithEvent[], kind: RatingKind) =>
+/**
+ * Events of one kind sorted by time, then by id for a stable order. Records
+ * and plain events are both accepted; plain events get the id "".
+ */
+export const sortRatingEvents = (events: RatingEventLike[], kind: RatingKind) =>
   events
     .map(unwrap)
     .filter(({ event }) => event && event.kind === kind && event.delta)
@@ -106,12 +109,12 @@ const clampRating = (
  * devices synced.
  */
 export const foldRatings = (
-  events: WithEvent[],
+  events: RatingEventLike[],
   kind: RatingKind,
   options: RatingHistoryOptions = {}
 ): CurrentRating => {
   const initial = options.initial ?? DEFAULT_RATING;
-  const list = sortedEvents(events, kind);
+  const list = sortRatingEvents(events, kind);
   const sum = { ...initial };
   for (const { event } of list) {
     sum.rating += event.delta.rating;
@@ -135,13 +138,13 @@ export interface RatingPoint {
 
 /** Cumulative rating after each event, for charts. */
 export const ratingSeries = (
-  events: WithEvent[],
+  events: RatingEventLike[],
   kind: RatingKind,
   options: RatingHistoryOptions = {}
 ): RatingPoint[] => {
   const initial = options.initial ?? DEFAULT_RATING;
   const sum = { ...initial };
-  return sortedEvents(events, kind).map(({ event }) => {
+  return sortRatingEvents(events, kind).map(({ event }) => {
     sum.rating += event.delta.rating;
     sum.deviation += event.delta.deviation;
     sum.volatility += event.delta.volatility;

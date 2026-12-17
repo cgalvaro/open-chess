@@ -4,7 +4,8 @@ import type { UiIconName } from "@/components/ui";
 import { chooseNext, NextKind, pickGameToReview } from "@/lib/home/nextAction";
 import { HomeGame, SourceFields, toHomeGame } from "@/lib/home/recentGames";
 import { localDay, Streak, trainingStreak } from "@/lib/home/streak";
-import { foldRatings, ratingEvents, ratingSeries } from "@/lib/rating";
+import { replayPlayRating } from "@/lib/bots/playRating";
+import { ratingEvents } from "@/lib/rating";
 import { COLLECTIONS, useRecords } from "@/lib/storage";
 import {
   getChessComStatus,
@@ -211,8 +212,7 @@ export const useHomeData = (): HomeData => {
     if (puzzleRating.status === "error") return failed(puzzleRating.error);
     const out: RatingsSummary = {};
     if (!needsSeed(events.records)) {
-      const rating = foldRatings(events.records, "play");
-      const series = ratingSeries(events.records, "play");
+      const { rating, series } = replayPlayRating(events.records);
       const cutoff = Date.now() - 30 * DAY;
       const before = [...series]
         .reverse()
