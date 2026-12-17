@@ -28,6 +28,10 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 
 ## Log
 
+### 2026-12-17 08:30 UTC: puzzle rating bug fixed
+- Owner report: puzzles moved the rating only ~2 points. Cause: the puzzle rating summed stored deltas recorded on the old 350 start; on the new 200/150 start the deviation fell below the floor and clamped at 30. Fix: puzzle rating is now a deterministic replay of stored results (shared helper `src/lib/rating/replay.ts`, also used by the play rating), with its own floor (deviation 56) and start volatility 0.045 so a settled even puzzle moves about ±8-9 (owner's target), early puzzles more (cap ±32). Unrated attempts ignored. Stored records untouched; devices converge.
+- Gates: lint clean, 1,597 tests, webpack build.
+
 ### 2026-12-17 07:40 UTC: game rating softened (owner decision)
 - Play rating is now a deterministic replay of all stored results: start deviation 200 (150 when seeded from chess.com rapid), at most ±40 per game, "?" while deviation > 110. First loss of a new 800 player to Pip: −40 (was −252). Old games are re-scored under the new rules on read; stored records untouched; devices converge exactly. Resign preview follows automatically. Details in docs/PLAY.md and docs/STORAGE.md.
 - Gates: lint clean, 1,585 tests, webpack build.

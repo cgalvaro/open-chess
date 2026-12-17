@@ -27,7 +27,7 @@ The tactics trainer at `/puzzles`. Pure logic lives in `src/lib/puzzles` (tested
 
 - Glicko-2 from `src/lib/rating`, starting at 1000 with deviation 350, so early results move it a lot (often 100 to 200 points) and then settle.
 - Only the first attempt at a Lichess puzzle is rated, against the puzzle's rating with deviation 80. Reviews and puzzles from the owner's games are not rated.
-- Always read and write the puzzle rating with `PUZZLE_RATING_OPTIONS` (`puzzleRating()`, `puzzleRatingEvent()`), or the numbers disagree.
+- Always read the puzzle rating through the replay (`puzzleRating()`, `replayPuzzleRating()`, `usePuzzleProgress()`) and write events with `puzzleRatingEvent()`, never `foldRatings(events, "puzzle")`; see docs/STORAGE.md, Puzzle rating.
 
 ## Storage
 

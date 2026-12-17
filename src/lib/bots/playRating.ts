@@ -23,7 +23,9 @@ import {
   type RatingEventLike,
   type RatingHistoryOptions,
   type RatingPoint,
-  sortRatingEvents,
+  replayRatings,
+  type ReplayRules,
+  type ReplayStep,
 } from "@/lib/rating";
 
 /** Source of the one seed event (fixed id "play-seed"). */
@@ -87,13 +89,7 @@ export const seedStart = (seed: RatingEvent): Glicko2Rating => {
   };
 };
 
-export interface PlayRatingStep {
-  /** Record id ("" for a plain event). */
-  id: string;
-  event: RatingEvent;
-  before: Glicko2Rating;
-  after: Glicko2Rating;
-}
+export type PlayRatingStep = ReplayStep;
 
 export interface PlayRatingReplay {
   rating: CurrentRating;
@@ -103,72 +99,27 @@ export interface PlayRatingReplay {
   steps: PlayRatingStep[];
 }
 
-const validResult = (e: RatingEvent) =>
-  !!e.opponent &&
-  Number.isFinite(e.opponent.rating) &&
-  Number.isFinite(e.opponent.deviation) &&
-  (e.score === 0 || e.score === 0.5 || e.score === 1);
-
-const ratingOf = (r: Glicko2Rating): Glicko2Rating => ({
-  rating: r.rating,
-  deviation: r.deviation,
-  volatility: r.volatility,
-});
+const PLAY_REPLAY_RULES: ReplayRules = {
+  kind: "play",
+  isSeed: isPlaySeedEvent,
+  start: (seed) => (seed ? seedStart(seed) : { ...PLAY_INITIAL_RATING }),
+  options: PLAY_RATING_OPTIONS,
+};
 
 /** Replays the whole play history under the current rules (pure). */
 export const replayPlayRating = (
   events: RatingEventLike[]
 ): PlayRatingReplay => {
-  const list = sortRatingEvents(events, "play");
-  const seed = list.find(({ event }) => isPlaySeedEvent(event));
-  let state: Glicko2Rating = seed
-    ? seedStart(seed.event)
-    : { ...PLAY_INITIAL_RATING };
-  let lastAt = seed?.event.at;
-  const series: RatingPoint[] = seed
-    ? [{ at: seed.event.at, rating: state.rating, deviation: state.deviation }]
-    : [];
-  const steps: PlayRatingStep[] = [];
-  for (const { id, event } of list) {
-    if (isPlaySeedEvent(event)) continue;
-    const before = state;
-    if (validResult(event)) {
-      const current: CurrentRating = {
-        ...before,
-        games: 0,
-        lastAt,
-        provisional: false,
-      };
-      state = ratingOf(
-        createRatingEvent(
-          current,
-          {
-            kind: "play",
-            opponent: event.opponent,
-            score: event.score,
-            at: event.at,
-          },
-          PLAY_RATING_OPTIONS
-        ).after
-      );
-    }
-    lastAt = event.at;
-    steps.push({ id, event, before, after: state });
-    series.push({
-      at: event.at,
-      rating: state.rating,
-      deviation: state.deviation,
-    });
-  }
+  const r = replayRatings(events, PLAY_REPLAY_RULES);
   return {
     rating: {
-      ...state,
-      games: list.length,
-      lastAt: list.length ? lastAt : undefined,
-      provisional: state.deviation > PLAY_PROVISIONAL_DEVIATION,
+      ...r.state,
+      games: r.total,
+      lastAt: r.lastAt,
+      provisional: r.state.deviation > PLAY_PROVISIONAL_DEVIATION,
     },
-    series,
-    steps,
+    series: r.series,
+    steps: r.steps,
   };
 };
 

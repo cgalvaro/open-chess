@@ -8,8 +8,10 @@ import {
   dueCards,
   nextDueAt,
   puzzleCardsOf,
-  puzzleRating,
+  puzzleRatingChangeSince,
   puzzleRatingHistory,
+  replayPuzzleRating,
+  type PuzzleRatingReplay,
   recommendPuzzleSession,
   type DaySummary,
   type MistakePuzzle,
@@ -41,8 +43,10 @@ export interface PuzzleProgress {
   loading: boolean;
   error: Error | null;
   rating: CurrentRating;
-  /** Rating after each rated puzzle, oldest first, from 1000. */
+  /** Rating after each rated puzzle, oldest first, from the start rating. */
   history: number[];
+  /** The replay behind `rating` and `history`. */
+  replay: PuzzleRatingReplay;
   attempts: PuzzleAttempt[];
   attempted: Set<string>;
   cards: PuzzleCard[];
@@ -61,11 +65,13 @@ export const usePuzzleProgress = (): PuzzleProgress => {
   return useMemo(() => {
     const cardList = puzzleCardsOf(cards.records.map((r) => r.data));
     const attemptList = attempts.records.map((r) => r.data);
+    const replay = replayPuzzleRating(events.records);
     return {
       loading: events.loading || attempts.loading || cards.loading,
       error: events.error ?? attempts.error ?? cards.error,
-      rating: puzzleRating(events.records),
-      history: puzzleRatingHistory(events.records),
+      rating: replay.rating,
+      history: puzzleRatingHistory(replay),
+      replay,
       attempts: attemptList,
       attempted: attemptedIds(attemptList),
       cards: cardList,
@@ -187,15 +193,13 @@ export const usePuzzleRatingSummary = (): HomeState<PuzzleRatingSummary> => {
   return wrap(p.loading, p.error, () => {
     const rating = Math.round(p.rating.rating);
     const since = Date.now() - 30 * 86_400_000;
-    const rated = p.attempts
-      .filter((a) => a.ratingDelta !== undefined && Date.parse(a.at) >= since)
-      .reduce((sum, a) => sum + (a.ratingDelta ?? 0), 0);
+    const change = puzzleRatingChangeSince(p.replay, since) ?? 0;
     return {
       rating,
       provisional: p.rating.provisional,
       games: p.rating.games,
       history: p.history.map((r) => Math.round(r)),
-      delta30d: p.rating.games > 0 ? Math.round(rated) : undefined,
+      delta30d: p.rating.games > 0 ? Math.round(change) : undefined,
     };
   });
 };

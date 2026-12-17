@@ -4,6 +4,7 @@ import type { RatingEvent } from "./history";
 
 export * from "./glicko2";
 export * from "./history";
+export * from "./replay";
 
 /** Typed handle on the "ratingEvents" collection. */
 export const ratingEvents = defineCollection<RatingEvent>(

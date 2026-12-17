@@ -118,26 +118,21 @@ These names are reserved in `COLLECTIONS` for the feature agents:
 `@/lib/rating` is pure and tested. It implements Glicko-2 (Glickman's paper, tau 0.5, defaults 1500 / 350 / 0.06, deviation kept between 30 and 350).
 
 - `rateGame(player, opponent, score)` and `updateRating(player, results)` do one Glicko-2 update. Scores are 1, 0.5 or 0. A puzzle counts as a game against the puzzle's rating.
-- `foldRatings(events, kind)` gives a rating as the defaults plus the sum of every event's delta, with games count, last time and a provisional flag. The puzzle rating reads this way (with its options); the play rating is a replay (see "Play rating").
+- `foldRatings(events, kind)` gives a rating as the defaults plus the sum of every event's delta, with games count, last time and a provisional flag. Neither app rating reads this way any more: both are replays (`replayRatings` in `src/lib/rating/replay.ts`, see "Play rating" and "Puzzle rating").
 - `ratingSeries(events, kind)` gives `{ at, rating, deviation }` points for charts.
 - `createRatingEvent(current, { kind, opponent, score, at?, source?, ref? })` returns the immutable `event` to store and the `after` rating to show. The deviation grows with the time since the last result (rating period of 7 days by default).
 - `ratingEvents` is a ready typed collection.
 
 ```ts
-import { createRatingEvent, foldRatings, ratingEvents } from "@/lib/rating";
+import { ratingEvents } from "@/lib/rating";
+import { puzzleRating, puzzleRatingEvent } from "@/lib/puzzles";
 
-const current = foldRatings(await ratingEvents.list(), "puzzle");
-const { event, after } = createRatingEvent(current, {
-  kind: "puzzle",
-  opponent: { rating: puzzle.rating, deviation: 80 },
-  score: solved ? 1 : 0,
-  ref: puzzle.id,
-  source: "puzzles",
-});
+const current = puzzleRating(await ratingEvents.list()); // the replay
+const { event, after } = puzzleRatingEvent(current, puzzle, solved, at);
 await ratingEvents.add(event);
 ```
 
-Because each event stores a delta, events recorded offline on two devices merge as a union and sum. For the puzzle rating the result is close to, though not exactly, what a single device would have computed; that is the accepted trade-off. The play rating replays the results instead, so it is exact.
+Events recorded offline on two devices merge as a union of records. Both app ratings replay the stored results rather than summing deltas, so the merged rating is exactly what a single device would have computed playing those results in time order.
 
 ### Play rating
 
@@ -145,7 +140,11 @@ The play rating does not sum deltas: `replayPlayRating` (`src/lib/bots/playRatin
 
 ### Puzzle rating
 
-`src/lib/puzzles/rating.ts`: starts at 1000 with deviation 200, one puzzle moves it at most 32 points (`maxRatingChange` option of `createRatingEvent`), and it is shown as provisional ("1150?") while the deviation is above 110. When the linked chess.com account has a tactics rating (`summary.tactics`) and the owner has fewer than 10 rated puzzles, `seedPuzzleRating` (`src/sections/puzzles/seed.ts`, called by the chess.com sync) writes one `ratingEvents` record with id `puzzle-seed`, source `seed`: rating 75% of the way from the lowest to the highest tactics rating (highest minus 100 if only that is known), deviation 150. The seed is not counted as a rated puzzle. Puzzle attempts and retry cards never store rating 0: the owner's own mistakes have no rating, so the field is absent; old records with 0 are read as unrated.
+`src/lib/puzzles/rating.ts`: starts at 1000 with deviation 200 and volatility 0.045, one puzzle moves it at most 32 points (`maxRatingChange` option of `createRatingEvent`), the deviation never drops below 56 (`PUZZLE_MIN_DEVIATION`; the play rating keeps Glicko's 30), and it is shown as provisional ("1150?") while the deviation is above 110. Puzzles count as opponents at their Lichess rating with deviation 80. Early puzzles move the rating by up to 32 points; once settled (deviation at the floor of 56, reached after roughly 60 to 70 puzzles; after about 25 it is near 70 and a puzzle moves 10 to 20 points), a puzzle at the owner's own level moves it about 8.7 points either way. At Glicko's usual volatility 0.06 the deviation would settle near 61 by itself (about 10.5 points a puzzle), and with a floor of 30 under summed deltas it once stuck at 30 (about 2 points), which is why both values are the puzzle rating's own.
+
+When the linked chess.com account has a tactics rating (`summary.tactics`) and the owner has fewer than 10 rated puzzles, `seedPuzzleRating` (`src/sections/puzzles/seed.ts`, called by the chess.com sync) writes one `ratingEvents` record with id `puzzle-seed`, source `seed`: rating 75% of the way from the lowest to the highest tactics rating (highest minus 100 if only that is known), deviation 150. The seed is not counted as a rated puzzle. Puzzle attempts and retry cards never store rating 0: the owner's own mistakes have no rating, so the field is absent; old records with 0 are read as unrated.
+
+The puzzle rating is a replay, not a sum of stored deltas (since 2026-12-17). `replayPuzzleRating` starts from the `puzzle-seed` record (its rating, deviation 150) or, without one, from 1000 / 200, then scores every stored puzzle result (puzzle rating, deviation 80, score, time) again with Glicko-2 under the rules above, oldest first, ties by record id. Results that cannot be rated (no puzzle rating, an old rating of 0, no valid score) are left out entirely. Stored records are never rewritten; their `before` and `delta` stay as the recording device saw them and are never read. The rating is a pure function of the set of records, so two devices converge exactly, and results recorded under earlier rules (start deviation 350) are re-scored. Summing those old deltas on the 200 base had pushed the deviation under the floor, so it clamped to 30 and each puzzle moved the rating about 2 points. Every reader goes through the replay: `puzzleRating` and `usePuzzleProgress` (rating panel, chip, the "?" flag, the training target "near N"), `puzzleRatingHistory` (sparkline), `puzzleRatingChangeSince` (the 30-day change on Home), and `recordPuzzleResult`, which builds each new event from the replayed rating with `puzzleRatingEvent`. Never read the puzzle rating with `foldRatings(events, "puzzle")`.
 
 ## Saved games
 
