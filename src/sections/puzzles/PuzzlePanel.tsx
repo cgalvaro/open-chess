@@ -819,7 +819,7 @@ export function PuzzleActions({
         onClick={player.hint}
         startIcon={<UiIcon name="bulb" size={20} />}
       >
-        <Label caption={missed ? undefined : "counts as a miss"}>
+        <Label caption={docked && !missed ? "counts as a miss" : undefined}>
           {player.hintLevel === 0 ? "Hint" : "Show the move"}
           {showKeys && <KeyHint keys={["H"]} tone="subtle" />}
         </Label>
@@ -830,7 +830,15 @@ export function PuzzleActions({
         onClick={player.showSolution}
         startIcon={<UiIcon name="eye" size={20} />}
       >
-        <Label caption={missed ? "already a miss" : "counts as a miss"}>
+        <Label
+          caption={
+            docked
+              ? missed
+                ? "already a miss"
+                : "counts as a miss"
+              : undefined
+          }
+        >
           Show solution
           {showKeys && <KeyHint keys={["S"]} tone="subtle" />}
         </Label>
@@ -866,6 +874,21 @@ export function PuzzleActions({
       }}
     >
       {actions}
+      {!waiting && !done && (
+        <Box
+          component="small"
+          sx={{
+            flexBasis: "100%",
+            fontSize: "var(--text-xs)",
+            color: "var(--color-muted)",
+            textAlign: "center",
+          }}
+        >
+          {missed
+            ? "Already counted as a miss."
+            : "A hint or the solution counts as a miss."}
+        </Box>
+      )}
     </Box>
   );
 }

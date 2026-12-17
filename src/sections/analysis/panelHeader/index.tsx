@@ -223,7 +223,7 @@ export default function PanelHeader() {
       sx={{ display: "grid", gap: "var(--space-sm)", minWidth: 0 }}
     >
       <Card
-        padding={empty ? "lg" : "md"}
+        padding={empty ? "lg" : reviewed ? "sm" : "md"}
         style={{ display: "grid", gap: "var(--space-sm)" }}
       >
         <Box
@@ -241,7 +241,13 @@ export default function PanelHeader() {
                 alignItems: "center",
                 "& .header-players": { display: "none" },
                 "& .header-who": { gridColumn: 2, gridRow: 1 },
-                "& .header-actions": { gridColumn: 1, gridRow: 1 },
+                "& .header-actions": {
+                  gridColumn: 1,
+                  gridRow: 1,
+                  // One row: the two actions never stack.
+                  flexWrap: "nowrap",
+                  "& .MuiButton-root": { whiteSpace: "nowrap", flex: "none" },
+                },
               },
             },
           }}
@@ -322,9 +328,14 @@ export default function PanelHeader() {
                   )}
                 </Box>
                 {outcome ? (
-                  <ResultBadge outcome={outcome} size={44} />
+                  <ResultBadge outcome={outcome} size={reviewed ? 36 : 44} />
                 ) : result ? (
-                  <ResultChip title="Result">{result}</ResultChip>
+                  <ResultChip
+                    title="Result"
+                    style={reviewed ? { height: 36 } : undefined}
+                  >
+                    {result}
+                  </ResultChip>
                 ) : null}
               </Box>
             </>

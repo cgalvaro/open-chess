@@ -14,7 +14,7 @@ import GraphTab from "./panelBody/graphTab";
 import ClassificationTab from "./panelBody/classificationTab";
 import { cursorAtom, gameEvalAtom, treeAtom } from "./states";
 import ReviewDoneCard from "./review/doneCard";
-import { countMoves, getMainLineMoves, ROOT_ID } from "@/lib/tree";
+import { countMoves, ROOT_ID } from "@/lib/tree";
 import ExplorerSection, { AnalysisExplorer } from "./explorerSection";
 import { useLinkedPosition } from "./hooks/useLinkedPosition";
 
@@ -34,17 +34,16 @@ export const WIDE_QUERY = `(min-width: ${shell.mobileMax + 1}px)`;
 
 type TabId = "review" | "engine" | "moves" | "explorer";
 
-/** Below this viewport height the moves list keeps seven rows. */
-const SHORT_SCREEN = 940;
-/** Below this one, rows and gaps tighten so eight moves and an engine line fit. */
+/** Below this one, rows and gaps tighten so the panel keeps more in view. */
 const COMPACT_SCREEN = 820;
 /**
- * The moves list keeps room for its heading and a number of full moves: six
- * on tall screens (the engine lines below stay whole), seven under 940 px of
- * height and eight under 820.
+ * The moves card keeps a fixed height (never under 260 px) so it neither
+ * starves on laptop screens nor changes size as the review arrives; the
+ * moves scroll inside it.
  */
-const MOVES_MIN_HEIGHT =
-  "calc(80px + var(--moves-min-rows) * var(--move-row-h))";
+const MOVES_HEIGHT = "clamp(260px, 26vh, 380px)";
+/** Tablets (portrait) keep the board in view while the panel scrolls. */
+const TABLET_QUERY = "(min-width: 600px)";
 
 function TabPanel({
   id,
@@ -82,12 +81,11 @@ function TabPanel({
  */
 export default function AnalysisWorkspace() {
   const wide = useMediaQuery(WIDE_QUERY, { noSsr: true });
+  const tablet = useMediaQuery(TABLET_QUERY, { noSsr: true });
   const gameEval = useAtomValue(gameEvalAtom);
   const cursor = useAtomValue(cursorAtom);
   const tree = useAtomValue(treeAtom);
   const hasMoves = countMoves(tree) > 0;
-  // Full-move rows of the main line, for the moves list's minimum height.
-  const moveRows = Math.ceil(getMainLineMoves(tree).length / 2);
   const [tab, setTab] = useState<TabId>("review");
   const [preview, setPreview] = useAtom(bestLinePreviewAtom);
   // The explorer mounts on first use and then stays, keeping its tab.
@@ -132,85 +130,57 @@ export default function AnalysisWorkspace() {
             minHeight: 0,
             display: "flex",
             flexDirection: "column",
+            gap: "var(--space-sm)",
+            // The whole column is the scroll region; its toolbar stays put.
+            overflowY: "auto",
+            // Focus returning to an edge control must never scroll sideways.
+            overflowX: "hidden",
+            scrollbarWidth: "thin",
+            // Room for focus rings at the edges of the scroll area.
+            padding: "2px 2px 0",
+            margin: "-2px -2px 0",
             containerType: "inline-size",
             containerName: "review-panel",
             "--move-row-h": "32px",
-            "--moves-min-rows": 8,
-            // Short screens (1440 by 900): seven rows.
-            [`@media (max-height: ${SHORT_SCREEN}px)`]: {
-              "--moves-min-rows": 8,
-              "--move-row-h": "30px",
-            },
             [`@media (max-height: ${COMPACT_SCREEN}px)`]: {
               "--move-row-h": "30px",
-              "--moves-min-rows": 8,
-              "& > header": { paddingBottom: "var(--space-md)" },
             },
           }}
         >
           <PanelHeader />
+          <Box sx={{ flex: "none", "&:empty": { display: "none" } }}>
+            <ReviewVerdict />
+          </Box>
           <Box
-            sx={{
-              flex: 1,
-              minHeight: 0,
-              display: "flex",
-              flexDirection: "column",
-              gap: "var(--space-sm)",
-              overflowY: "auto",
-              // Focus returning to an edge control must never scroll sideways.
-              overflowX: "hidden",
-              scrollbarWidth: "thin",
-              // Room for focus rings at the edges of the scroll area, and
-              // below the last engine line so it never ends under the
-              // controls' edge.
-              padding: "2px 2px var(--space-md)",
-              margin: "-2px -2px 0",
-              // The summary follows the verdict at every height, so the
-              // accuracy of both players is in view without scrolling; the
-              // engine lines below are the part that scrolls.
-              [`@media (max-height: ${COMPACT_SCREEN}px)`]: {
-                gap: "var(--space-md)",
-              },
-            }}
+            data-order="summary"
+            sx={{ flex: "none", "&:empty": { display: "none" } }}
           >
-            <Box sx={{ order: 0, "&:empty": { display: "none" } }}>
-              <ReviewVerdict />
-            </Box>
-            <Box
-              data-order="summary"
-              sx={{ order: 1, "&:empty": { display: "none" } }}
-            >
-              <ReviewSummary />
-            </Box>
-            {/* The moves take their own height and give it up first when
-                the panel is short (down to the minimum rows), so the engine
-                block always follows the last move instead of sitting at the
-                bottom under empty space. */}
-            <Box
-              sx={{
-                flex: hasMoves ? "0 1 auto" : "none",
-                minHeight: hasMoves
-                  ? `min(${MOVES_MIN_HEIGHT}, calc(80px + ${moveRows} * var(--move-row-h)))`
-                  : 0,
-                display: "flex",
-                order: 2,
-              }}
-            >
-              <ClassificationTab />
-            </Box>
-            <Box sx={{ order: 3, flex: "none" }}>
-              <EngineLines />
-            </Box>
-            <Box sx={{ order: 5, flex: "none" }}>
-              <ExplorerSection />
-            </Box>
+            <ReviewSummary />
           </Box>
           <Box
             sx={{
-              paddingTop: "var(--space-sm)",
-              [`@media (max-height: ${COMPACT_SCREEN}px)`]: {
-                paddingTop: "var(--space-sm)",
-              },
+              flex: "none",
+              display: "flex",
+              height: hasMoves ? MOVES_HEIGHT : "auto",
+            }}
+          >
+            <ClassificationTab />
+          </Box>
+          <Box sx={{ flex: "none" }}>
+            <EngineLines />
+          </Box>
+          <Box sx={{ flex: "none" }}>
+            <ExplorerSection />
+          </Box>
+          <Box
+            sx={{
+              position: "sticky",
+              bottom: 0,
+              zIndex: "var(--z-sticky)",
+              marginTop: "auto",
+              padding: "var(--space-xs) 0 var(--space-2xs)",
+              background: "var(--color-paper)",
+              boxShadow: "0 -1px 0 0 var(--color-rule-2)",
             }}
           >
             <PanelToolBar />
@@ -226,7 +196,29 @@ export default function AnalysisWorkspace() {
     >
       {/* Full width inside the page gutters, like the game board: the
           players and a horizontal evaluation bar share one row above it. */}
-      <Board compact fit="width" />
+      <Box
+        sx={
+          tablet
+            ? {
+                // A board as tall as the screen is not a board you can use:
+                // cap it, centre it, and keep it in view under the top bar
+                // while the panel below scrolls.
+                width: "100%",
+                maxWidth: "min(60dvh, 560px)",
+                marginInline: "auto",
+                "@media (min-height: 800px)": {
+                  position: "sticky",
+                  top: shell.mobileTopBarHeight,
+                  zIndex: "var(--z-sticky)",
+                  background: "var(--color-paper)",
+                  paddingBottom: "var(--space-2xs)",
+                },
+              }
+            : undefined
+        }
+      >
+        <Board compact fit="width" />
+      </Box>
 
       <Box ref={tabsRef} sx={{ position: "relative" }}>
         <Tabs
@@ -242,8 +234,11 @@ export default function AnalysisWorkspace() {
           aria-label="Analysis panels"
           variant="fullWidth"
           sx={{
-            minHeight: 40,
-            "& .MuiTab-root": { minHeight: 40, padding: "6px 4px" },
+            minHeight: tablet ? 44 : 40,
+            "& .MuiTab-root": {
+              minHeight: tablet ? 44 : 40,
+              padding: "6px 4px",
+            },
           }}
         >
           <Tab
@@ -318,9 +313,13 @@ export default function AnalysisWorkspace() {
                   <GraphTab height={56} />
                 </Panel>
               </Box>
-              <Box sx={{ order: 2 }}>
-                <ReviewSummary />
-              </Box>
+              {/* The done card above already is the summary at a tablet's
+                  starting position; it is not drawn twice. */}
+              {!(tablet && tab === "review" && cursor === ROOT_ID) && (
+                <Box sx={{ order: 2 }}>
+                  <ReviewSummary />
+                </Box>
+              )}
             </>
           )}
         </Box>

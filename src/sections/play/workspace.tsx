@@ -130,7 +130,8 @@ export default function PlayWorkspace() {
         <Box
           sx={{
             width: "100%",
-            maxWidth: "max(300px, calc(74dvh - 40px))",
+            // Capped so status, moves and Resign fit on a tablet in portrait.
+            maxWidth: "max(300px, min(calc(74dvh - 40px), 560px))",
             marginX: "auto",
           }}
         >

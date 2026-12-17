@@ -10,6 +10,7 @@ import {
   ToggleButtonGroup,
 } from "@mui/material";
 import type { Chess } from "chess.js";
+import NextLink from "next/link";
 import { useSetAtom } from "jotai";
 import { useState } from "react";
 import { Meta, UiIcon } from "@/components/ui";
@@ -19,6 +20,7 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { getGameFromPgn } from "@/lib/chess";
 import { importChessComGames } from "@/lib/chesscom";
 import type { ChessComSavedGame } from "@/lib/chesscom";
+import { getGameByUid } from "@/lib/storage/games";
 import { boardOrientationAtom } from "@/sections/analysis/states";
 import { GameOrigin } from "@/types/enums";
 import ChessComInput from "./chessComInput";
@@ -59,6 +61,8 @@ export default function NewGameDialog({
   const [pgn, setPgn] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  // The id of a game just saved: the dialog then offers to review it.
+  const [addedId, setAddedId] = useState<number | null>(null);
   const { addGame } = useGameDatabase();
   const setBoardOrientation = useSetAtom(boardOrientationAtom);
 
@@ -66,6 +70,7 @@ export default function NewGameDialog({
     setPgn("");
     setError("");
     setBusy(false);
+    setAddedId(null);
     onClose();
   };
 
@@ -81,10 +86,19 @@ export default function NewGameDialog({
     setBusy(true);
     try {
       const game = getGameFromPgn(text);
+      let newId: number | null = null;
       if (setGame) {
         await setGame(game, text);
       } else if (saved) {
-        await importChessComGames([saved]);
+        const res = await importChessComGames([saved]);
+        const uid = res?.addedUids?.[0];
+        if (uid) {
+          try {
+            newId = (await getGameByUid(uid))?.id ?? null;
+          } catch {
+            // No id: the dialog just closes.
+          }
+        }
       } else {
         const match = await findStoredGame(text);
         if (match?.kind === "live") {
@@ -92,10 +106,15 @@ export default function NewGameDialog({
           setBusy(false);
           return;
         }
-        await addGame(game, text);
+        newId = await addGame(game, text);
       }
       setBoardOrientation(boardOrientation ?? true);
-      close();
+      if (newId !== null && newId !== undefined) {
+        setBusy(false);
+        setAddedId(newId);
+      } else {
+        close();
+      }
     } catch (e) {
       console.error(e);
       setError(
@@ -124,6 +143,49 @@ export default function NewGameDialog({
     setPgn(text);
     setError("");
   };
+
+  if (addedId !== null) {
+    return (
+      <Dialog
+        open={open}
+        onClose={close}
+        maxWidth="xs"
+        fullWidth
+        aria-labelledby="game-added-title"
+      >
+        <DialogTitle id="game-added-title">Game added</DialogTitle>
+        <DialogContent>
+          <Meta>
+            It is saved on this device. A review finds the moves that decided
+            it.
+          </Meta>
+        </DialogContent>
+        <DialogActions
+          sx={{
+            "@media (max-width: 599px)": {
+              flexDirection: "column-reverse",
+              alignItems: "stretch",
+              "& .MuiButton-root": { width: "100%", marginLeft: 0 },
+            },
+          }}
+        >
+          <Button variant="text" onClick={close} sx={{ minHeight: 44 }}>
+            Stay here
+          </Button>
+          <Button
+            component={NextLink}
+            href={`/analysis?gameId=${addedId}`}
+            variant="contained"
+            size="hero"
+            onClick={close}
+            autoFocus
+          >
+            Review now
+          </Button>
+        </DialogActions>
+      </Dialog>
+    );
+  }
 
   return (
     <Dialog

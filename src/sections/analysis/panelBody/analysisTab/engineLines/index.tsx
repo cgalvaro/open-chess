@@ -94,10 +94,9 @@ export default function EngineLines() {
             aria-label="Engine settings"
             onClick={() => setSettingsOpen(true)}
             sx={{
-              width: 40,
-              height: 40,
-              marginRight: "calc(-1 * var(--space-2xs))",
-              "&::after": { content: '""', position: "absolute", inset: -2 },
+              width: 44,
+              height: 44,
+              marginRight: "calc(-1 * var(--space-xs))",
             }}
           >
             <UiIcon name="settings" size={18} />
@@ -119,6 +118,21 @@ export default function EngineLines() {
             padding: 0,
             display: "grid",
             gap: "2px",
+            // Every clickable move is a 44 px target; the box is taller than
+            // the text and the negative margins keep the layout as it was.
+            "& li button": {
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              minWidth: 44,
+              minHeight: 44,
+              margin: "-12px -9px",
+              verticalAlign: "middle",
+            },
+            "& li > span:last-of-type": {
+              paddingBlock: "12px",
+              marginBlock: "-12px",
+            },
           }}
         >
           {lines.map((line, i) => (

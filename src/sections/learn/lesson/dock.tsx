@@ -65,8 +65,11 @@ export function HeroCard({
   scene,
   label,
   neutral = false,
+  compact = false,
   children,
 }: {
+  /** A smaller picture, for phones where the card must fit above the dock. */
+  compact?: boolean;
   title: ReactNode;
   scene: IllustrationName;
   label?: string;
@@ -86,7 +89,7 @@ export function HeroCard({
           <h2>{title}</h2>
         </div>
         <div className="art" aria-hidden>
-          <Illustration name={scene} size={80} />
+          <Illustration name={scene} size={compact ? 48 : 80} />
         </div>
         <div className="body">{children}</div>
       </HeroGrid>

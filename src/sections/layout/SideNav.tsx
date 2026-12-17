@@ -16,7 +16,7 @@ import { StatusLine } from "./StatusLine";
 const collapsed = '&[data-collapsed="true"]';
 
 const railInner = {
-  padding: "var(--space-md) 10px",
+  padding: "var(--space-md) 6px",
   alignItems: "center",
   overflow: "visible",
 };

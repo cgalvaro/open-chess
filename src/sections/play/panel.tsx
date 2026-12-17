@@ -7,7 +7,7 @@ import {
   DialogContentText,
   DialogTitle,
 } from "@mui/material";
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import { useRouter } from "next/router";
 import { ReactNode, useState } from "react";
 import {
@@ -37,7 +37,7 @@ import PlayMoves, { PlayMovesStrip } from "./moves";
 import { ENGINE_NAMES, substituteEngines } from "./newSession";
 import { resignRatingChange, resignRatingLine } from "./resignPreview";
 import { endSentence, PlaySession, turnColor } from "./session";
-import { endCardDismissedAtom, gameAtom } from "./states";
+import { endCardDismissedAtom, flippedAtom, gameAtom } from "./states";
 import type { PlayController } from "./usePlayController";
 
 /** Decimal megabytes, as the download size is quoted. */
@@ -192,8 +192,9 @@ function InGame({
   const game = useAtomValue(gameAtom);
   const { ladder } = useLadderState();
   const { rating } = usePlayRating();
+  const setFlipped = useSetAtom(flippedAtom);
   const [confirm, setConfirm] = useState(false);
-  const [habitOpen, setHabitOpen] = useState(!compact);
+  const [habitOpen, setHabitOpen] = useState(false);
   const resignLine = resignRatingLine(
     resignRatingChange(session.mode, rating, session.opponentElo),
     session.mode
@@ -259,103 +260,6 @@ function InGame({
 
       {compact && <PlayMovesStrip />}
 
-      {!compact && (bot || (session.mode !== "custom" && botState)) && (
-        <Box component="section" aria-label="About this opponent">
-          {compact && (
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: "var(--space-sm)",
-              }}
-            >
-              <Box
-                component="span"
-                sx={{
-                  fontSize: "var(--text-sm)",
-                  fontWeight: 600,
-                  color: "var(--color-ink)",
-                }}
-              >
-                How to beat {session.opponentName}
-              </Box>
-              <Button
-                variant="text"
-                size="small"
-                aria-expanded={habitOpen}
-                aria-controls="habit-card"
-                onClick={() => setHabitOpen((o) => !o)}
-              >
-                {habitOpen ? "Hide" : "Show"}
-              </Button>
-            </Box>
-          )}
-          {habitOpen && (
-            <Box
-              id="habit-card"
-              sx={{ marginTop: compact ? "var(--space-2xs)" : 0 }}
-            >
-              <Card padding="md">
-                <Box sx={{ display: "grid", gap: "var(--space-md)" }}>
-                  {session.mode !== "custom" && botState && (
-                    <Box
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "var(--space-sm)",
-                        flexWrap: "wrap",
-                      }}
-                    >
-                      <RecordMarks record={botState.record} size={26} />
-                      <Box
-                        component="span"
-                        sx={{
-                          fontSize: "var(--text-sm)",
-                          color: "var(--color-ink-2)",
-                          fontWeight: 500,
-                        }}
-                      >
-                        {recordLine(botState.record)}
-                      </Box>
-                    </Box>
-                  )}
-
-                  {bot && (
-                    <Box
-                      sx={{
-                        display: "flex",
-                        gap: "var(--space-xs)",
-                        alignItems: "flex-start",
-                        fontSize: "var(--text-sm)",
-                        lineHeight: 1.5,
-                        color: "var(--color-ink-2)",
-                      }}
-                    >
-                      <Box
-                        component="span"
-                        sx={{ color: "var(--color-accent)", paddingTop: "1px" }}
-                      >
-                        <UiIcon name="bulb" size={18} />
-                      </Box>
-                      <span>
-                        <Box
-                          component="span"
-                          sx={{ fontWeight: 600, color: "var(--color-ink)" }}
-                        >
-                          How to beat {bot.name}:
-                        </Box>{" "}
-                        {bot.habit}
-                      </span>
-                    </Box>
-                  )}
-                </Box>
-              </Card>
-            </Box>
-          )}
-        </Box>
-      )}
-
       <Box sx={{ display: "flex", gap: "var(--space-sm)", flexWrap: "wrap" }}>
         {session.mode === "custom" && (
           <Button
@@ -369,6 +273,13 @@ function InGame({
         )}
         <Button
           variant="outlined"
+          onClick={() => setFlipped((f) => !f)}
+          startIcon={<UiIcon name="flip" size={16} />}
+        >
+          Flip board
+        </Button>
+        <Button
+          variant="outlined"
           color="error"
           onClick={() => setConfirm(true)}
           startIcon={<UiIcon name="flag" size={16} />}
@@ -377,9 +288,9 @@ function InGame({
         </Button>
       </Box>
 
-      {compact && (bot || (session.mode !== "custom" && botState)) && (
+      {(bot || (session.mode !== "custom" && botState)) && (
         <Box component="section" aria-label="About this opponent">
-          {compact && (
+          {
             <Box
               sx={{
                 display: "flex",
@@ -408,7 +319,7 @@ function InGame({
                 {habitOpen ? "Hide" : "Show"}
               </Button>
             </Box>
-          )}
+          }
           {habitOpen && (
             <Box
               id="habit-card"

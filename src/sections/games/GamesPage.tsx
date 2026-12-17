@@ -21,6 +21,7 @@ import {
   UiIcon,
 } from "@/components/ui";
 import LoadGameButton from "@/sections/loadGame/loadGameButton";
+import NewGameDialog from "@/sections/loadGame/loadGameDialog";
 import { shell } from "@/theme/tokens";
 import { ChipRow, MenuChip, SearchField } from "./FilterBar";
 import {
@@ -49,6 +50,7 @@ const Layout = styled("div")({
   [WIDE]: {
     gridTemplateColumns: "minmax(0, 1fr) minmax(0, 380px)",
     columnGap: "var(--space-3xl)",
+    "&[data-solo='true']": { gridTemplateColumns: "minmax(0, 1fr)" },
     "& > .aside": { order: 2, position: "sticky", top: "var(--space-lg)" },
   },
   [PHONE]: { "& > .aside": { order: 0 } },
@@ -123,6 +125,9 @@ export default function GamesPage() {
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [pendingDelete, setPendingDelete] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  // One dialog for every add button: it must outlive the empty state.
+  const [adding, setAdding] = useState(false);
+  const openAdd = () => setAdding(true);
 
   const all = useMemo(() => {
     const byId = new Map(rows.map((g) => [g.id, g]));
@@ -132,6 +137,9 @@ export default function GamesPage() {
   const visible = useMemo(() => applyFilters(all, filters), [all, filters]);
   const record = useMemo(() => summarize(all), [all]);
   const filtered = isFiltered(filters);
+  // Nothing to summarise until a game has a result for the owner or a score.
+  const hasStats =
+    record.win + record.draw + record.loss > 0 || record.accuracyCount > 0;
 
   // Only the choices that exist, with how many games each holds.
   const options = useMemo(() => {
@@ -210,7 +218,11 @@ export default function GamesPage() {
           actions={
             loaded && !empty ? (
               <DesktopOnly>
-                <LoadGameButton size="large" label="Add a game" />
+                <LoadGameButton
+                  size="large"
+                  label="Add a game"
+                  onOpen={openAdd}
+                />
               </DesktopOnly>
             ) : undefined
           }
@@ -228,7 +240,12 @@ export default function GamesPage() {
               Games you import or play here stay on this device. A review finds
               the moves that decided each one.
             </Meta>
-            <LoadGameButton size="hero" label="Add a game" fullWidth={false} />
+            <LoadGameButton
+              size="hero"
+              label="Add a game"
+              fullWidth={false}
+              onOpen={openAdd}
+            />
             <Button
               component={NextLink}
               href="/play"
@@ -248,10 +265,12 @@ export default function GamesPage() {
         </Skeleton>
       ) : (
         <>
-          <Layout>
-            <Aside className="aside">
-              <Summary r={record} />
-            </Aside>
+          <Layout data-solo={hasStats ? "false" : "true"}>
+            {hasStats && (
+              <Aside className="aside">
+                <Summary r={record} />
+              </Aside>
+            )}
             <Stack>
               <SearchField
                 value={filters.query}
@@ -331,11 +350,18 @@ export default function GamesPage() {
           </Layout>
           <PhoneOnly>
             <StickyActionBar label="Add a game">
-              <LoadGameButton size="hero" label="Add a game" fullWidth />
+              <LoadGameButton
+                size="hero"
+                label="Add a game"
+                fullWidth
+                onOpen={openAdd}
+              />
             </StickyActionBar>
           </PhoneOnly>
         </>
       )}
+
+      <NewGameDialog open={adding} onClose={() => setAdding(false)} />
 
       <Dialog
         open={pendingDelete !== null}

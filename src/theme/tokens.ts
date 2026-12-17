@@ -391,7 +391,7 @@ export const zIndex = {
 /** Layout constants of the app shell. */
 export const shell = {
   sidebarWidth: 224,
-  railWidth: 64,
+  railWidth: 76,
   mobileBarHeight: 68,
   mobileTopBarHeight: 52,
   /** Below this width the shell switches to the top bar and the bottom tab bar (60rem). */

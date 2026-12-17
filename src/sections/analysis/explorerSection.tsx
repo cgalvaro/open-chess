@@ -101,7 +101,11 @@ export default function ExplorerSection() {
               <UiIcon name="chevronDown" size={15} />
             </Box>
           }
-          sx={{ marginLeft: "auto" }}
+          sx={{
+            marginLeft: "auto",
+            minHeight: 44,
+            marginRight: "calc(-1 * var(--space-xs))",
+          }}
         >
           {open ? "Hide" : "Show"}
         </Button>

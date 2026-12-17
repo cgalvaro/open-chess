@@ -26,6 +26,7 @@ const Frame = styled("div")({
 
 const GRID_WIDE = "64px 60px minmax(130px, 1fr) 76px 52px";
 const GRID_MID = "72px 60px minmax(110px, 1fr)";
+const GRID_WIDE_NO_YEAR = "64px 60px minmax(130px, 1fr) 76px";
 const GRID_USER_WIDE = "64px 60px minmax(130px, 1fr) 120px";
 
 const Head = styled("div")({
@@ -45,7 +46,9 @@ const Head = styled("div")({
     columnGap: "var(--space-sm)",
     gridTemplateColumns: GRID_WIDE,
     "&[data-user='true']": { gridTemplateColumns: GRID_USER_WIDE },
+    "&[data-years='false']": { gridTemplateColumns: GRID_WIDE_NO_YEAR },
     "& .wide": { display: "block" },
+    "&[data-years='false'] .year": { display: "none" },
   },
 });
 
@@ -137,7 +140,9 @@ const Row = styled("button")({
     minHeight: 50,
     gridTemplateColumns: GRID_WIDE,
     "&[data-user='true']": { gridTemplateColumns: GRID_USER_WIDE },
+    "&[data-years='false']": { gridTemplateColumns: GRID_WIDE_NO_YEAR },
     "& .wide": { display: "block" },
+    "&[data-years='false'] .year": { display: "none" },
     "& .stack.wide": { display: "flex" },
     "& .narrow-only, & .move small.narrow-only": { display: "none" },
   },
@@ -202,14 +207,24 @@ export function MastersMoves({
   onPlay,
   onHover,
 }: MovesListProps & { position: ExplorerPosition }) {
+  // The column is each move's latest game year: it only helps when it
+  // differs between rows (at the start nearly every move says 2026).
+  // A column that is the same on nearly every row is noise: it shows only
+  // when no single year covers 80% of the rows.
+  const counts = new Map<number, number>();
+  for (const m of position.moves)
+    counts.set(m.lastYear, (counts.get(m.lastYear) ?? 0) + 1);
+  const years =
+    position.moves.length > 0 &&
+    Math.max(...counts.values()) < position.moves.length * 0.8;
   return (
     <Frame>
-      <Head>
+      <Head data-years={years}>
         <span>Move</span>
         <span className="num">Games</span>
         <span>Results</span>
         <span className="num wide">Avg rating</span>
-        <span className="num wide">Year</span>
+        <span className="num wide year">Latest</span>
       </Head>
       <Card padding="none" style={{ padding: "var(--space-2xs) 0" }}>
         <List aria-label="Moves played by masters">
@@ -218,6 +233,7 @@ export function MastersMoves({
               <Row
                 type="button"
                 className="row"
+                data-years={years}
                 onClick={() => onPlay(move.san, move.uci)}
                 aria-label={`Play ${move.san}, ${formatCount(move.games)} games`}
                 {...hoverProps(onHover, move.uci)}
@@ -229,7 +245,7 @@ export function MastersMoves({
                 </span>
                 <MastersBar result={move.resultPct} />
                 <span className="fig num wide">{move.avgRating}</span>
-                <span className="fig num wide">{move.lastYear}</span>
+                <span className="fig num wide year">{move.lastYear}</span>
                 <GoMark />
               </Row>
             </li>

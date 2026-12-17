@@ -348,6 +348,8 @@ export function ReviewVerdict({
         )
       : undefined;
   const hasNextError = findNext(ERRORS) > 0;
+  // Wide panel, no move chosen (or a variation): everything on one row.
+  const oneRow = !compact && !onMainLine;
   const side = lastMove?.color === "b" ? "b" : "w";
 
   const evalChips =
@@ -413,19 +415,20 @@ export function ReviewVerdict({
   return (
     <Panel
       as="section"
-      padding={compact ? "none" : "md"}
+      padding={compact || oneRow ? "none" : "md"}
       aria-labelledby="review-headline"
       style={{
         display: "grid",
         gap: compact ? "6px" : "var(--space-sm)",
         ...(compact && { padding: "10px 12px" }),
+        ...(oneRow && { padding: "10px 12px" }),
       }}
     >
       <Box
         sx={{
           display: "flex",
           gap: "var(--space-sm)",
-          alignItems: "flex-start",
+          alignItems: oneRow ? "center" : "flex-start",
         }}
       >
         {parts && classification ? (
@@ -460,7 +463,7 @@ export function ReviewVerdict({
               minWidth: 0,
               margin: 0,
               fontFamily: "var(--font-display)",
-              fontSize: compact ? "var(--text-md)" : "var(--text-lg)",
+              fontSize: compact || oneRow ? "var(--text-md)" : "var(--text-lg)",
               lineHeight: 1.3,
               fontWeight: "var(--display-weight)",
               letterSpacing: "var(--tracking-head)",
@@ -488,7 +491,7 @@ export function ReviewVerdict({
             ) : ply === undefined ? (
               "A variation. The review covers the main line; N goes to its next error."
             ) : (
-              "Step through the game to read the verdict on each move."
+              "Step through the game to read each verdict."
             )}
           </Box>
           {onMainLine && (
@@ -506,6 +509,9 @@ export function ReviewVerdict({
           )}
           {!onMainLine && evalChips}
         </Box>
+        {/* Before a move is chosen the verdict is one row: glyph, a short
+            line and the way into the first error. */}
+        {oneRow && nextButtonFor("head")}
       </Box>
 
       {swing && (
@@ -679,7 +685,7 @@ export function ReviewVerdict({
         </Box>
       )}
 
-      {!onMainLine && (
+      {!onMainLine && !oneRow && (
         <Box sx={{ display: "flex" }}>{nextButtonFor("solo")}</Box>
       )}
     </Panel>

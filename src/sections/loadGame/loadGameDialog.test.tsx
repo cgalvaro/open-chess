@@ -146,6 +146,12 @@ describe("add and load (rules of 5.3)", () => {
     expect(mocks.addGame).toHaveBeenCalledTimes(1);
     expect(mocks.addGame.mock.calls[0][1]).toBe(PGN);
     expect(store.get(boardOrientationAtom)).toBe(true);
+    // The confirmation offers the review before the dialog closes.
+    expect(onClose).not.toHaveBeenCalled();
+    expect(byText(document.body, "a", "Review now")?.getAttribute("href")).toBe(
+      "/analysis?gameId=1"
+    );
+    await click(primary("Stay here"));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
@@ -165,7 +171,8 @@ describe("add and load (rules of 5.3)", () => {
     await setValue(textarea(), PGN);
     await click(primary("Add game"));
     expect(mocks.addGame).toHaveBeenCalledTimes(1);
-    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(byText(document.body, "a", "Review now")).toBeTruthy();
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it("setGame gets the game and the raw text, no duplicate check", async () => {

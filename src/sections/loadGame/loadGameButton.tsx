@@ -11,6 +11,8 @@ interface LoadGameButtonProps {
   size?: ButtonProps["size"];
   variant?: ButtonProps["variant"];
   fullWidth?: boolean;
+  /** When given, the parent owns the dialog (so it outlives this button). */
+  onOpen?: () => void;
 }
 
 export default function LoadGameButton({
@@ -19,6 +21,7 @@ export default function LoadGameButton({
   size,
   variant = "contained",
   fullWidth,
+  onOpen,
 }: LoadGameButtonProps) {
   const [open, setOpen] = useState(false);
 
@@ -28,17 +31,19 @@ export default function LoadGameButton({
         variant={variant}
         size={size}
         fullWidth={fullWidth}
-        onClick={() => setOpen(true)}
+        onClick={() => (onOpen ? onOpen() : setOpen(true))}
         startIcon={<UiIcon name="upload" size={size === "hero" ? 20 : 15} />}
         sx={{ minHeight: 44 }}
       >
         {label}
       </Button>
-      <NewGameDialog
-        open={open}
-        onClose={() => setOpen(false)}
-        setGame={setGame}
-      />
+      {onOpen ? null : (
+        <NewGameDialog
+          open={open}
+          onClose={() => setOpen(false)}
+          setGame={setGame}
+        />
+      )}
     </>
   );
 }

@@ -77,9 +77,11 @@ const Name = styled("span")({
   lineHeight: 1.3,
   color: "var(--color-ink)",
   "& .n": {
+    display: "-webkit-box",
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: "vertical",
     overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
+    overflowWrap: "anywhere",
   },
   "& .r": {
     flex: "none",
@@ -104,17 +106,15 @@ const Meta = styled("span")({
 });
 
 const Opening = styled("span")({
-  display: "block",
   marginTop: 2,
   fontSize: "var(--text-sm)",
   lineHeight: 1.35,
   color: "var(--color-ink-2)",
   overflowWrap: "anywhere",
-  "@media (max-width: 959px)": {
-    whiteSpace: "nowrap",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-  },
+  display: "-webkit-box",
+  WebkitLineClamp: 2,
+  WebkitBoxOrient: "vertical",
+  overflow: "hidden",
   "& .eco": {
     fontFamily: "var(--font-mono)",
     fontSize: "var(--text-xs)",

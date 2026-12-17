@@ -13,6 +13,7 @@ import {
 import { IconLink } from "./navItem";
 import { BrandMark } from "./BrandMark";
 import { StatusLine } from "./StatusLine";
+import { useShellStatus } from "./useShellStatus";
 import { THEME_MODE_LABELS, useThemeMode } from "@/theme";
 import { ThemeToggleIcon } from "./ThemeToggle";
 
@@ -50,6 +51,21 @@ const Wordmark = styled(NextLink)({
   position: "relative",
   // A 44px hit target around the 25px wordmark.
   "&::after": { content: '""', position: "absolute", inset: "-10px -4px" },
+});
+
+const OfflinePill = styled("span")({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 4,
+  height: 26,
+  padding: "0 10px",
+  marginRight: "var(--space-2xs)",
+  borderRadius: "var(--radius-pill)",
+  background: "var(--color-paper-3)",
+  color: "var(--color-warning)",
+  fontSize: "var(--text-xs)",
+  fontWeight: 700,
+  whiteSpace: "nowrap",
 });
 
 const SectionName = styled("span")({
@@ -275,6 +291,7 @@ export function MobileTopBar({
   pathname: string;
   section: string;
 }) {
+  const { online } = useShellStatus();
   return (
     <TopBar>
       <Wordmark href="/" aria-label="Open Chess, home">
@@ -282,7 +299,13 @@ export function MobileTopBar({
         Open Chess
         {section && pathname !== "/" && <SectionName>{section}</SectionName>}
       </Wordmark>
-      <div style={{ display: "flex" }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        {!online && (
+          <OfflinePill role="status">
+            <UiIcon name="offline" size={14} />
+            Offline
+          </OfflinePill>
+        )}
         <ThemeToggleIcon />
         <IconLink
           href={SETTINGS_ITEM.href}

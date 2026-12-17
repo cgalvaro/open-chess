@@ -17,7 +17,7 @@ import {
 import { assetPath } from "@/lib/assetPath";
 import { board } from "@/theme/tokens";
 import type { CatalogueCourse, CatalogueLessonEntry } from "@/lib/lessons";
-import { learnerMoves, stepOrdinal } from "@/lib/lessons/learnPlan";
+import { learnerMoves } from "@/lib/lessons/learnPlan";
 import { MoveProse } from "../MoveProse";
 import { courseHref } from "../links";
 import type { Feedback, LessonPlayer } from "./useLessonPlayer";
@@ -387,21 +387,24 @@ function StepProgress({
   done,
   total,
   barOnly = false,
+  finishedText,
 }: {
+  /** What to say once every move is played. */
+  finishedText?: string;
   /** On phones: only the bar, the count sits in the prompt row. */
   barOnly?: boolean;
   name: string;
   lineIndex: number;
   lines: number;
-  /** Moves already played. */
+  /** The learner's own moves already played. */
   done: number;
   total: number;
 }) {
   const phone = usePhone();
   const finished = done >= total;
   const text = finished
-    ? `All ${total} moves played`
-    : `Move ${done + 1} of ${total}`;
+    ? (finishedText ?? `All ${total} moves played`)
+    : `Your move ${done + 1} of ${total}`;
   if (phone && barOnly)
     return (
       <ProgressBar
@@ -790,11 +793,14 @@ function GuidedView({
   const startPly = line.steps[0] ? plyOfFen(line.steps[0].fen) : 0;
   const viewing = view !== null && shownStep;
   const learnerTurn = player.status === "learner" && !viewing;
-  const { total } = stepOrdinal(lesson, 0, 0);
-  const before = lesson.lines
-    .slice(0, player.lineIndex)
-    .reduce((n, l) => n + l.steps.length, 0);
-  const doneSteps = before + (lineDone ? line.steps.length : player.stepIndex);
+  // The learner's own moves in this line, so the count matches the quiz.
+  const total = learnerMoves(lesson, line);
+  const doneSteps = lineDone
+    ? total
+    : learnerMoves(lesson, {
+        ...line,
+        steps: line.steps.slice(0, player.stepIndex),
+      });
 
   const progress = (
     <StepProgress
@@ -804,9 +810,10 @@ function GuidedView({
       done={doneSteps}
       total={total}
       barOnly={!lineDone}
+      finishedText={`Line ${player.lineIndex + 1} done`}
     />
   );
-  const count = `Move ${Math.min(doneSteps + 1, total)} of ${total}`;
+  const count = `Your move ${Math.min(doneSteps + 1, total)} of ${total}`;
 
   let body: ReactNode;
   if (viewing) {
@@ -924,16 +931,18 @@ function GuidedView({
     <>
       {lineDone ? (
         <>
-          <Card padding="md">{progress}</Card>
+          {!phone && <Card padding="md">{progress}</Card>}
           <HeroCard
+            compact={phone}
             scene="learn"
-            title={lastLine ? "Last line played" : "Line played"}
+            neutral={errors > 0}
+            title={`Line ${player.lineIndex + 1} done${errors > 0 ? ", with misses" : ""}`}
           >
             <Stack>
               <Note style={{ color: "inherit" }}>
                 {errors === 0
                   ? "No errors on the way. "
-                  : `${plural(errors, "error")} on the way. `}
+                  : `${plural(errors, "miss", "misses")} on the way. `}
                 {lastLine
                   ? "Next, the takeaways and a short quiz from memory."
                   : `Next line: ${lesson.lines[player.lineIndex + 1].title}.`}
@@ -1125,6 +1134,7 @@ function SummaryView({ p, ctx }: { p: LessonPlayer; ctx: LessonContext }) {
   const phone = usePhone();
   const { lesson, player } = p;
   const errors = player.results.reduce((n, r) => n + r.errors, 0);
+  const missedLines = player.results.filter((r) => r.errors > 0).length;
   const recallCount = (
     lesson.recall.length ? lesson.recall : lesson.lines.map((l) => l.id)
   ).length;
@@ -1164,10 +1174,12 @@ function SummaryView({ p, ctx }: { p: LessonPlayer; ctx: LessonContext }) {
       >
         <H2>Lines played</H2>
         <StatusChip
-          variant="ok"
-          icon="check"
+          variant={errors === 0 ? "ok" : "warn"}
+          icon={errors === 0 ? "check" : "undo"}
           label={
-            errors === 0 ? "No errors" : `${plural(errors, "error")} on the way`
+            errors === 0
+              ? "No errors"
+              : `${plural(errors, "miss", "misses")}, ${plural(missedLines, "line")} to revisit`
           }
         />
       </div>
@@ -1242,54 +1254,66 @@ function RecallView({
   );
   return (
     <>
-      <Card padding="md">
-        <Stack>
-          <StepProgress
-            name={quizLine.title}
-            lineIndex={recall.lineIndex}
-            lines={recall.lineIds.length}
-            done={recall.stepIndex}
-            total={quizLine.steps.length}
-          />
-          {!lineDone && (
-            <>
-              <Prompt>
-                <span className="who">
-                  <SideTile side={side} />
-                  {recall.status === "learner"
-                    ? `Your move as ${sideWord(side)}`
-                    : `${sideWord(side === "w" ? "b" : "w")} is replying`}
-                </span>
-                <span
-                  style={{
-                    fontWeight: 400,
-                    color: "var(--color-muted)",
-                    fontVariantNumeric: "tabular-nums",
-                  }}
-                >
-                  {recall.errors === 0
-                    ? "No errors"
-                    : plural(recall.errors, "error")}
-                </span>
-              </Prompt>
-              <Idea>
-                Play the {plural(moves, "move")} of this line from memory. No
-                text, no arrows. Two misses on one move and it is shown.
-              </Idea>
-            </>
-          )}
-        </Stack>
-      </Card>
+      {!(lineDone && phone) && (
+        <Card padding="md">
+          <Stack>
+            <StepProgress
+              name={quizLine.title}
+              finishedText={`Line ${recall.lineIndex + 1} done`}
+              lineIndex={recall.lineIndex}
+              lines={recall.lineIds.length}
+              done={learnerMoves(lesson, {
+                ...quizLine,
+                steps: quizLine.steps.slice(0, recall.stepIndex),
+              })}
+              total={moves}
+            />
+            {!lineDone && (
+              <>
+                <Prompt>
+                  <span className="who">
+                    <SideTile side={side} />
+                    {recall.status === "learner"
+                      ? `Your move as ${sideWord(side)}`
+                      : `${sideWord(side === "w" ? "b" : "w")} is replying`}
+                  </span>
+                  <span
+                    style={{
+                      fontWeight: 400,
+                      color: "var(--color-muted)",
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
+                    {recall.errors === 0
+                      ? "No misses"
+                      : plural(recall.errors, "miss", "misses")}
+                  </span>
+                </Prompt>
+                <Idea>
+                  Play the {plural(moves, "move")} of this line from memory. No
+                  text, no arrows. Two misses on one move and it is shown.
+                </Idea>
+              </>
+            )}
+          </Stack>
+        </Card>
+      )}
       {lineDone && (
         <HeroCard
+          compact={phone}
+          neutral={recall.errors > 0}
           scene={recall.errors === 0 ? "allDone" : "learn"}
-          title={recall.errors === 0 ? "Line remembered" : "Line finished"}
+          title={
+            recall.errors === 0
+              ? "Line remembered"
+              : "Line finished, with misses"
+          }
         >
           <Stack>
             <Note style={{ color: "inherit" }}>
               {recall.errors === 0
                 ? "Every move from memory."
-                : `${plural(recall.errors, "error")}. It comes back for review.`}
+                : `${plural(recall.errors, "miss", "misses")}. It comes back for review.`}
             </Note>
             {!phone && <Actions>{next}</Actions>}
           </Stack>

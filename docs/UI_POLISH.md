@@ -28,6 +28,12 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 
 ## Log
 
+### 2026-12-17 18:00 UTC: audit round 5 (third audit: desktop, tablet, edge flows)
+- Audit grades: most screens 8/8; Analysis reviewed 7/6 on desktop and 5 at 1280x800; Puzzles 7.5/7; Games 7/6.5. Fixed: analysis right column scrolls on its own with a sticky one-row toolbar, Moves card 260-380 px, one-row header and verdict after review, board size locked across states, tablet portrait board capped and kept in view, no duplicate summary, 44 px engine-line buttons; lesson chips and line-done cards honest after misses (amber, "2 misses, 1 line to revisit"), counters count your own moves ("Your move 3 of 10", "Line 1 done"), tablet lesson fits; game screen on tablet fits, Flip board in the game panel, "You (800?)" while provisional, "How to beat" a one-line disclosure; puzzles say "counts as a miss" once and show the controls at 1280x800, tablet board capped; Explorer "Year" renamed "Latest" and hidden when one year dominates; import ends in "Game added" with "Review now"; long names wrap to 2 lines; no stats card before the first scored game; board-workspace rail has labels under icons; phone "Offline" pill.
+- Smoke test on the final build (phone and desktop): play 3 moves, flip, resign (−40 shown and applied), review; puzzles wrong/solution/solved; explorer rows/back/analyse; lesson wrong and right; PGN import → Review now; desktop N/B/S/W/Esc. All pass, no page or console errors.
+- Not changed: review results vary slightly between runs (engine timing); logged, not a UI issue.
+- Gates: lint clean, 1,602 tests, webpack build.
+
 ### 2026-12-17 13:00 UTC: audit round 4 (second fresh-eyes audit)
 - Audit grades rose (Home 8/8, Lesson 8/7, Puzzles 8/7, Game 8/8, Review phone 7/6, Explorer 7/6; desktop Analysis 9/8). Top problems fixed: one board size on phones (352 px: lesson, puzzles in every state, explorer); lesson mistake card shrunk to a title + one sentence with "Watch again", takeaways first, "Lesson done" only after the quiz, trophy only when every line is solid, honest quiz copy; puzzle result compact above the dock, the rating chip shows the cost of a miss right away, Show solution as a text button; Explorer hint "Tap a move to play it", labelled dock (Start, Back, Main line, Flip, Analyse) and row chevrons; review finishes on a summary card (accuracy, played like, error counts, "Go to first mistake"); analysis dock of 4 keys with First/Last/Save/Copy in a "…" menu; no scroll jump on tab switch; eval bar outlined in dark; end card shows the ladder outcome and "Bots beaten n of 10"; each bot's own mark in game headers and the Home plan; one status per chess.com account in Settings; rarely used Settings sections folded on phones; "Reviewed" filter chip, one accuracy format, no empty "reviewed" bar; Home empty-state actions as buttons; key hints hidden from screen readers.
 - Not seen on screen: the "Pip beaten. Mara unlocked." line after a real win.
@@ -145,6 +151,8 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 - `d956cf7` ladder single games with a record per bot; calmer puzzle rating seeded from chess.com tactics.
 
 ## Bugs found
+
+- "Played like N" is shown for very short games (a 4-move mate gave "Played like 6" and "Played like 2082"). The estimate was fitted on games of at least 10 plies; hide it (show "Too short to estimate") when a player made fewer than about 10 moves. Next run.
 
 - Parity suites a02, a03, a05, a10, a11, a12 now report differences in API "surface" snapshots (new props and exports added by the UI rounds: board `playersRow`, `endCardDismissedAtom`, button sizes, sound names) and the played-like estimate in synthetic walks. These are intended UI changes, not regressions; the goldens were not re-recorded. Re-record or add documented rules when the parity harness is next used.
 

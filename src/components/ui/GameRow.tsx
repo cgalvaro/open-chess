@@ -51,9 +51,11 @@ const Name = styled("span")({
   lineHeight: 1.3,
   color: "var(--color-ink)",
   "& .n": {
+    display: "-webkit-box",
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: "vertical",
     overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
+    overflowWrap: "anywhere",
   },
   "& .r": {
     flex: "none",

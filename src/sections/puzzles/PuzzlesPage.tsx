@@ -315,6 +315,9 @@ export default function PuzzlesWorkspace() {
               // Full width and the same size in every state: the result
               // card is made smaller instead (see PuzzlePanel).
               width: "100%",
+              // A tablet in portrait: the board stops at 560 px so the
+              // result card and the dock fit under it.
+              maxWidth: 560,
               marginX: "auto",
             }}
           >
@@ -384,8 +387,11 @@ export default function PuzzlesWorkspace() {
           {status}
           {player.status === "ready" && <PuzzleActions player={player} />}
         </Box>
+        {/* Filters first while choosing, so the key controls fit a
+            laptop screen; the queue lists stay under the rating. */}
+        {query.mode === "mixed" && training}
         <RatingPanel progress={progress} lastDelta={lastDelta} />
-        {training}
+        {query.mode !== "mixed" && training}
       </Box>
     </Box>
   );

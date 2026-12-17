@@ -52,33 +52,24 @@ export const navItemStyles = {
   },
 };
 
-/* Rail shape: a 40px square, the label in a tooltip (hover waits, focus shows at once). */
+/* Rail shape: the icon with its label underneath, so a name is never hidden. */
 const railItem = {
-  width: 44,
-  height: 44,
-  padding: 0,
+  width: "100%",
+  height: "auto",
+  minHeight: 52,
+  padding: "6px 2px",
+  flexDirection: "column" as const,
   justifyContent: "center",
-  "& > .nav-label": { display: "none" },
-  "&::after": {
-    content: "attr(data-label)",
-    position: "absolute",
-    left: "calc(100% + 10px)",
-    top: "50%",
-    transform: "translateY(-50%)",
-    padding: "5px 8px",
-    borderRadius: "var(--radius-sm)",
-    background: "var(--color-ink)",
-    color: "var(--color-paper)",
-    fontSize: "var(--text-xs)",
-    fontWeight: 600,
-    whiteSpace: "nowrap",
-    opacity: 0,
-    pointerEvents: "none",
-    transition: "opacity var(--dur-micro) var(--ease-out)",
-    zIndex: "var(--z-tooltip)",
+  gap: 4,
+  "& > .nav-label": {
+    maxWidth: "100%",
+    fontSize: "0.6875rem",
+    lineHeight: 1.15,
+    fontWeight: "inherit",
+    textAlign: "center" as const,
+    overflow: "hidden",
+    textOverflow: "ellipsis",
   },
-  "&:hover::after": { opacity: 1, transitionDelay: "800ms" },
-  "&:focus-visible::after": { opacity: 1, transitionDelay: "0ms" },
 };
 
 export const NavItemLink = styled(NextLink)({

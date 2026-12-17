@@ -9,7 +9,7 @@ import {
   previewPositionAtom,
 } from "../review/previewState";
 import PreviewBar from "../review/previewBar";
-import { Panel } from "@/components/ui";
+import { Meta, Panel } from "@/components/ui";
 import GraphTab from "../panelBody/graphTab";
 import {
   boardAtom,
@@ -144,9 +144,27 @@ export default function BoardContainer({
           <Panel padding="none" style={{ padding: "8px 12px 10px" }}>
             <GraphTab height={GRAPH_HEIGHT} />
           </Panel>
+        ) : withGraph ? (
+          // The graph's place is kept before the review exists, so the board
+          // keeps one size from an empty analysis to a finished review.
+          <Panel
+            padding="none"
+            style={{
+              padding: "8px 12px 10px",
+              height: GRAPH_HEIGHT + GRAPH_LABEL_ROW + GRAPH_CARD,
+              display: "flex",
+              flexDirection: "column",
+              gap: 4,
+            }}
+          >
+            <Meta>Evaluation</Meta>
+            <Meta style={{ color: "var(--color-muted)" }}>
+              The graph of the game appears here once it has been reviewed.
+            </Meta>
+          </Panel>
         ) : undefined
       }
-      belowHeight={showGraph ? GRAPH_HEIGHT + GRAPH_LABEL_ROW + GRAPH_CARD : 0}
+      belowHeight={withGraph ? GRAPH_HEIGHT + GRAPH_LABEL_ROW + GRAPH_CARD : 0}
     />
   );
 }

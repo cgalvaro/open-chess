@@ -93,20 +93,29 @@ export default function PanelToolBar({ compact = false }: Props) {
         alignItems: "center",
         gap: "var(--space-xs)",
         // On phones every key shares the width; wider, they sit in a row.
-        flexWrap: compact ? "nowrap" : "wrap",
-        rowGap: "var(--space-xs)",
+        flexWrap: "nowrap",
         minWidth: 0,
         ...(compact && { gap: "6px" }),
       }}
     >
       {!compact && (
-        <NavButton
-          label="First position"
-          icon="first"
-          onClick={nav.first}
-          disabled={!nav.canPrev}
-          shortcut="Home"
-        />
+        <Box
+          component="span"
+          sx={{
+            display: "inline-flex",
+            // The narrowest panel keeps the row on one line; Home and End
+            // still work.
+            "@container review-panel (max-width: 379px)": { display: "none" },
+          }}
+        >
+          <NavButton
+            label="First position"
+            icon="first"
+            onClick={nav.first}
+            disabled={!nav.canPrev}
+            shortcut="Home"
+          />
+        </Box>
       )}
       <NavButton
         label="Previous move"
@@ -125,13 +134,23 @@ export default function PanelToolBar({ compact = false }: Props) {
         fill={fill}
       />
       {!compact && (
-        <NavButton
-          label="Last position"
-          icon="last"
-          onClick={nav.last}
-          disabled={!nav.canLast}
-          shortcut="End"
-        />
+        <Box
+          component="span"
+          sx={{
+            display: "inline-flex",
+            // The narrowest panel keeps the row on one line; Home and End
+            // still work.
+            "@container review-panel (max-width: 379px)": { display: "none" },
+          }}
+        >
+          <NavButton
+            label="Last position"
+            icon="last"
+            onClick={nav.last}
+            disabled={!nav.canLast}
+            shortcut="End"
+          />
+        </Box>
       )}
       {!compact && (
         <Box
@@ -172,7 +191,7 @@ export default function PanelToolBar({ compact = false }: Props) {
             // Flat keys sit centred in their 48px slot; centre this one's face too.
             marginTop: "2px",
             marginBottom: "2px",
-            "@container review-panel (max-width: 399px)": {
+            "@container review-panel (max-width: 479px)": {
               minWidth: 44,
               "& .MuiButton-startIcon": { margin: 0 },
             },
@@ -181,7 +200,7 @@ export default function PanelToolBar({ compact = false }: Props) {
           <Box
             component="span"
             sx={{
-              "@container review-panel (max-width: 399px)": { display: "none" },
+              "@container review-panel (max-width: 479px)": { display: "none" },
             }}
           >
             Flip
@@ -190,7 +209,7 @@ export default function PanelToolBar({ compact = false }: Props) {
             component="span"
             sx={{
               display: "inline-flex",
-              "@container review-panel (max-width: 399px)": { display: "none" },
+              "@container review-panel (max-width: 479px)": { display: "none" },
             }}
           >
             <KeyHint keys={["F"]} tone="subtle" />

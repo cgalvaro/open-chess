@@ -179,7 +179,15 @@ function LessonStage({
         <Header p={p} ctx={ctx} compact />
         {/* The takeaways and the result are read, not played: the board steps aside. */}
         {p.phase !== "summary" && p.phase !== "result" && (
-          <Box sx={{ width: "100%", marginX: "auto" }}>{board}</Box>
+          <Box
+            sx={{
+              // Tablets in portrait: the board leaves room for the card and the dock.
+              width: "min(100%, 60dvh, 560px)",
+              marginX: "auto",
+            }}
+          >
+            {board}
+          </Box>
         )}
         <LessonFeedback p={p} />
         <Box component="section" aria-label="Lesson">
