@@ -124,7 +124,7 @@ export default function PlayWorkspace() {
         sx={{
           display: "flex",
           flexDirection: "column",
-          gap: "var(--space-lg)",
+          gap: "var(--space-sm)",
         }}
       >
         <Box
@@ -145,7 +145,7 @@ export default function PlayWorkspace() {
         {/* Board first, then the panel, before and after the end: the
             result opens the panel, right under the final position. */}
         <Box sx={{ paddingX: "var(--space-xs)" }}>
-          <PlayPanel session={session} controller={controller} />
+          <PlayPanel session={session} controller={controller} compact />
         </Box>
       </Box>
     );

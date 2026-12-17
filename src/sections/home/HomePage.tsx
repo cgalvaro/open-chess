@@ -8,6 +8,7 @@ import { useHomeData } from "./hooks";
 import { KeyMoment } from "./KeyMoment";
 import { NextUp } from "./NextUp";
 import { LadderCard, StreakCard } from "./Progress";
+import { withoutHeroDuplicate } from "./planDedupe";
 import { PuzzlesCard } from "./PuzzlesCard";
 import { Ratings } from "./Ratings";
 import { RecentGames } from "./RecentGames";
@@ -96,6 +97,13 @@ const dateLine = (d: Date | null) =>
 
 export default function HomePage() {
   const data = useHomeData();
+  const plan =
+    data.plan.status === "ready" && data.next.status === "ready"
+      ? {
+          ...data.plan,
+          data: withoutHeroDuplicate(data.plan.data, data.next.data.href),
+        }
+      : data.plan;
   return (
     <>
       <PageTitle title="Home" />
@@ -118,7 +126,7 @@ export default function HomePage() {
         </Column>
         <Aside>
           <Block phone={1}>
-            <TodayPlan state={data.plan} />
+            <TodayPlan state={plan} />
           </Block>
           <Block phone={5}>
             <LadderCard data={data} />

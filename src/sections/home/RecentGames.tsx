@@ -71,6 +71,7 @@ export function RecentGames({
             <Card>
               <EmptyState
                 size="inline"
+                visualAbove
                 illustration={<Illustration name="emptyGames" size={120} />}
                 title="No games yet"
                 description="Play a bot, or link your chess.com account in Settings and your latest games arrive here by themselves. Each one can be reviewed to find the move that decided it."

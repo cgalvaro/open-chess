@@ -55,7 +55,7 @@ export function Ratings({ data }: { data: HomeData }) {
             <Tile
               key="play"
               icon="swords"
-              label="Play rating"
+              label="Game rating"
               href="/play"
               value={figure(r.play)}
               corner={
@@ -104,6 +104,12 @@ export function Ratings({ data }: { data: HomeData }) {
                 </div>
               ))}
             </Grid>
+            {(r.play?.provisional || r.puzzle?.provisional) && (
+              <Hint>
+                A ? after a rating means it is still settling: it moves faster
+                while you have played few games or puzzles.
+              </Hint>
+            )}
             {!chessCom.linked && (
               <Hint>
                 <TextLink href="/settings#accounts">Link chess.com</TextLink> to

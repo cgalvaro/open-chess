@@ -119,9 +119,9 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
                 meta={
                   current ? (
                     state.record.games > 0 ? (
-                      (recordWords(state.record) ?? state.bot.description)
+                      (recordWords(state.record) ?? "Your next opponent")
                     ) : (
-                      state.bot.description
+                      "Your next opponent"
                     )
                   ) : beaten ? (
                     `Beaten ${shortDate(state.beatenAt)}`.trim()

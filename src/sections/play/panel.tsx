@@ -22,14 +22,20 @@ import {
   useKeyboardShortcut,
   VisuallyHidden,
 } from "@/components/ui";
-import { getLadderBot, MAIA_DOWNLOAD_MB, useLadderState } from "@/lib/bots";
+import {
+  getLadderBot,
+  MAIA_DOWNLOAD_MB,
+  useLadderState,
+  usePlayRating,
+} from "@/lib/bots";
 import { BotMark } from "@/sections/ladder/BotMark";
 import { colorWord, recordLine, signed } from "@/sections/ladder/labels";
 import { RecordMarks } from "@/sections/ladder/RecordMarks";
 import { recapActions } from "./endActions";
 import { EndButtons } from "./endButtons";
-import PlayMoves from "./moves";
+import PlayMoves, { PlayMovesStrip } from "./moves";
 import { ENGINE_NAMES, substituteEngines } from "./newSession";
+import { resignRatingChange, resignRatingLine } from "./resignPreview";
 import { endSentence, PlaySession, turnColor } from "./session";
 import { endCardDismissedAtom, gameAtom } from "./states";
 import type { PlayController } from "./usePlayController";
@@ -177,13 +183,21 @@ function EngineBlock({
 function InGame({
   session,
   controller,
+  compact = false,
 }: {
   session: PlaySession;
   controller: PlayController;
+  compact?: boolean;
 }) {
   const game = useAtomValue(gameAtom);
   const { ladder } = useLadderState();
+  const { rating } = usePlayRating();
   const [confirm, setConfirm] = useState(false);
+  const [habitOpen, setHabitOpen] = useState(!compact);
+  const resignLine = resignRatingLine(
+    resignRatingChange(session.mode, rating, session.opponentElo),
+    session.mode
+  );
   const myTurn = turnColor(game) === session.playerColor;
   const ready = controller.engine.kind === "ready";
   const bot = session.botId ? getLadderBot(session.botId) : undefined;
@@ -216,7 +230,12 @@ function InGame({
   }
 
   return (
-    <Box sx={{ display: "grid", gap: "var(--space-lg)" }}>
+    <Box
+      sx={{
+        display: "grid",
+        gap: compact ? "var(--space-xs)" : "var(--space-lg)",
+      }}
+    >
       <EngineBlock session={session} controller={controller} />
 
       {status && (
@@ -238,61 +257,104 @@ function InGame({
         </Box>
       )}
 
-      <Card padding="md" as="section" aria-label="About this opponent">
-        <Box sx={{ display: "grid", gap: "var(--space-md)" }}>
-          {session.mode !== "custom" && botState && (
+      {compact && <PlayMovesStrip />}
+
+      {!compact && (bot || (session.mode !== "custom" && botState)) && (
+        <Box component="section" aria-label="About this opponent">
+          {compact && (
             <Box
               sx={{
                 display: "flex",
                 alignItems: "center",
+                justifyContent: "space-between",
                 gap: "var(--space-sm)",
-                flexWrap: "wrap",
               }}
             >
-              <RecordMarks record={botState.record} size={26} />
               <Box
                 component="span"
                 sx={{
                   fontSize: "var(--text-sm)",
-                  color: "var(--color-ink-2)",
-                  fontWeight: 500,
+                  fontWeight: 600,
+                  color: "var(--color-ink)",
                 }}
               >
-                {recordLine(botState.record)}
+                How to beat {session.opponentName}
               </Box>
+              <Button
+                variant="text"
+                size="small"
+                aria-expanded={habitOpen}
+                aria-controls="habit-card"
+                onClick={() => setHabitOpen((o) => !o)}
+              >
+                {habitOpen ? "Hide" : "Show"}
+              </Button>
             </Box>
           )}
-
-          {bot && (
+          {habitOpen && (
             <Box
-              sx={{
-                display: "flex",
-                gap: "var(--space-xs)",
-                alignItems: "flex-start",
-                fontSize: "var(--text-sm)",
-                lineHeight: 1.5,
-                color: "var(--color-ink-2)",
-              }}
+              id="habit-card"
+              sx={{ marginTop: compact ? "var(--space-2xs)" : 0 }}
             >
-              <Box
-                component="span"
-                sx={{ color: "var(--color-accent)", paddingTop: "1px" }}
-              >
-                <UiIcon name="bulb" size={18} />
-              </Box>
-              <span>
-                <Box
-                  component="span"
-                  sx={{ fontWeight: 600, color: "var(--color-ink)" }}
-                >
-                  How to beat {bot.name}:
-                </Box>{" "}
-                {bot.habit}
-              </span>
+              <Card padding="md">
+                <Box sx={{ display: "grid", gap: "var(--space-md)" }}>
+                  {session.mode !== "custom" && botState && (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "var(--space-sm)",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <RecordMarks record={botState.record} size={26} />
+                      <Box
+                        component="span"
+                        sx={{
+                          fontSize: "var(--text-sm)",
+                          color: "var(--color-ink-2)",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {recordLine(botState.record)}
+                      </Box>
+                    </Box>
+                  )}
+
+                  {bot && (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        gap: "var(--space-xs)",
+                        alignItems: "flex-start",
+                        fontSize: "var(--text-sm)",
+                        lineHeight: 1.5,
+                        color: "var(--color-ink-2)",
+                      }}
+                    >
+                      <Box
+                        component="span"
+                        sx={{ color: "var(--color-accent)", paddingTop: "1px" }}
+                      >
+                        <UiIcon name="bulb" size={18} />
+                      </Box>
+                      <span>
+                        <Box
+                          component="span"
+                          sx={{ fontWeight: 600, color: "var(--color-ink)" }}
+                        >
+                          How to beat {bot.name}:
+                        </Box>{" "}
+                        {bot.habit}
+                      </span>
+                    </Box>
+                  )}
+                </Box>
+              </Card>
             </Box>
           )}
         </Box>
-      </Card>
+      )}
 
       <Box sx={{ display: "flex", gap: "var(--space-sm)", flexWrap: "wrap" }}>
         {session.mode === "custom" && (
@@ -315,6 +377,103 @@ function InGame({
         </Button>
       </Box>
 
+      {compact && (bot || (session.mode !== "custom" && botState)) && (
+        <Box component="section" aria-label="About this opponent">
+          {compact && (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "var(--space-sm)",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{
+                  fontSize: "var(--text-sm)",
+                  fontWeight: 600,
+                  color: "var(--color-ink)",
+                }}
+              >
+                How to beat {session.opponentName}
+              </Box>
+              <Button
+                variant="text"
+                size="small"
+                aria-expanded={habitOpen}
+                aria-controls="habit-card"
+                onClick={() => setHabitOpen((o) => !o)}
+              >
+                {habitOpen ? "Hide" : "Show"}
+              </Button>
+            </Box>
+          )}
+          {habitOpen && (
+            <Box
+              id="habit-card"
+              sx={{ marginTop: compact ? "var(--space-2xs)" : 0 }}
+            >
+              <Card padding="md">
+                <Box sx={{ display: "grid", gap: "var(--space-md)" }}>
+                  {session.mode !== "custom" && botState && (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "var(--space-sm)",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <RecordMarks record={botState.record} size={26} />
+                      <Box
+                        component="span"
+                        sx={{
+                          fontSize: "var(--text-sm)",
+                          color: "var(--color-ink-2)",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {recordLine(botState.record)}
+                      </Box>
+                    </Box>
+                  )}
+
+                  {bot && (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        gap: "var(--space-xs)",
+                        alignItems: "flex-start",
+                        fontSize: "var(--text-sm)",
+                        lineHeight: 1.5,
+                        color: "var(--color-ink-2)",
+                      }}
+                    >
+                      <Box
+                        component="span"
+                        sx={{ color: "var(--color-accent)", paddingTop: "1px" }}
+                      >
+                        <UiIcon name="bulb" size={18} />
+                      </Box>
+                      <span>
+                        <Box
+                          component="span"
+                          sx={{ fontWeight: 600, color: "var(--color-ink)" }}
+                        >
+                          How to beat {bot.name}:
+                        </Box>{" "}
+                        {bot.habit}
+                      </span>
+                    </Box>
+                  )}
+                </Box>
+              </Card>
+            </Box>
+          )}
+        </Box>
+      )}
+
       <Dialog
         open={confirm}
         onClose={() => setConfirm(false)}
@@ -325,6 +484,9 @@ function InGame({
         <DialogTitle id="resign-title">Resign this game?</DialogTitle>
         <DialogContent>
           <DialogContentText>
+            <Box component="strong" sx={{ color: "var(--color-ink)" }}>
+              {resignLine}
+            </Box>{" "}
             {session.mode === "ladder"
               ? `It counts as a loss against ${session.opponentName} in your record and for your rating.`
               : session.mode === "friendly"
@@ -428,7 +590,7 @@ function Recap({
                   color: "var(--color-muted)",
                 }}
               >
-                Play rating
+                Game rating
               </Box>
               {outcome?.ratingAfter !== undefined ? (
                 <Box
@@ -562,14 +724,20 @@ function Recap({
 export default function PlayPanel({
   session,
   controller,
+  compact = false,
 }: {
   session: PlaySession;
   controller: PlayController;
+  compact?: boolean;
 }) {
   const dismissed = useAtomValue(endCardDismissedAtom);
   return (
     <Box
-      sx={{ display: "grid", gap: "var(--space-lg)", alignContent: "start" }}
+      sx={{
+        display: "grid",
+        gap: compact ? "var(--space-sm)" : "var(--space-lg)",
+        alignContent: "start",
+      }}
     >
       <GameHeader session={session} />
       {session.end ? (
@@ -577,9 +745,9 @@ export default function PlayPanel({
           <Recap session={session} controller={controller} />
         ) : null
       ) : (
-        <InGame session={session} controller={controller} />
+        <InGame session={session} controller={controller} compact={compact} />
       )}
-      <PlayMoves />
+      {compact ? session.end ? <PlayMovesStrip /> : null : <PlayMoves />}
     </Box>
   );
 }

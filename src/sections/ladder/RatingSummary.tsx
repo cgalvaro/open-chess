@@ -1,6 +1,6 @@
 import { Box, Button } from "@mui/material";
 import { useMemo, useState } from "react";
-import { Meta, Sparkline, TextLink, Tile } from "@/components/ui";
+import { Card, Meta, Sparkline, TextLink, Tile } from "@/components/ui";
 import type { LadderState } from "@/lib/bots";
 import { getChessComAccountSummary } from "@/lib/chesscom";
 import { foldRatings, ratingEvents, ratingSeries } from "@/lib/rating";
@@ -131,13 +131,13 @@ export function RatingSummary({
   let ratingTile: React.ReactNode;
   if (loading) {
     ratingTile = (
-      <Tile icon="trophy" label="Play rating" emptyValue="Loading" />
+      <Tile icon="trophy" label="Game rating" emptyValue="Loading" />
     );
   } else if (error) {
     ratingTile = (
       <Tile
         icon="trophy"
-        label="Play rating"
+        label="Game rating"
         emptyValue="Not available"
         sub="Could not be read on this device"
       />
@@ -146,7 +146,7 @@ export function RatingSummary({
     ratingTile = (
       <Tile
         icon="trophy"
-        label="Play rating"
+        label="Game rating"
         emptyValue="Not rated yet"
         sub={`Starts at ${DEFAULT_START_RATING} with your first game`}
       />
@@ -156,15 +156,15 @@ export function RatingSummary({
     ratingTile = (
       <Tile
         icon="trophy"
-        label="Play rating"
-        value={r}
+        label="Game rating"
+        value={`${r}${view.rating.provisional ? "?" : ""}`}
         corner={
           view.series.length > 1 ? (
             <Sparkline
               data={view.series}
               width={72}
               height={32}
-              label={`Play rating after each game, now ${r}`}
+              label={`Game rating after each game, now ${r}`}
             />
           ) : undefined
         }
@@ -187,6 +187,33 @@ export function RatingSummary({
     );
   }
 
+  const fresh =
+    !loading && !error && !ladderLoading && played === 0 && view.games === 0;
+  const stat = (label: string, value: string) => (
+    <Box component="div" role="listitem" sx={{ minWidth: 0 }}>
+      <Box
+        sx={{
+          fontSize: "var(--text-xs)",
+          fontWeight: 600,
+          color: "var(--color-muted)",
+        }}
+      >
+        {label}
+      </Box>
+      <Box
+        sx={{
+          marginTop: "2px",
+          fontFamily: "var(--font-display)",
+          fontSize: "var(--text-md)",
+          fontWeight: 700,
+          color: "var(--color-ink)",
+        }}
+      >
+        {value}
+      </Box>
+    </Box>
+  );
+
   const cell = { minWidth: 0 };
   return (
     <Box
@@ -194,54 +221,80 @@ export function RatingSummary({
       aria-label="Your rating and ladder progress"
       sx={{ display: "grid", gap: "var(--space-md)", alignContent: "start" }}
     >
-      <Box
-        role="list"
-        sx={{
-          display: "grid",
-          gap: "var(--space-sm)",
-          gridTemplateColumns: {
-            xs: "repeat(2, minmax(0, 1fr))",
-            sm: "repeat(3, minmax(0, 1fr))",
-            lg: "minmax(0, 1fr)",
-          },
-          "& > [role=listitem]": cell,
-          "@media (max-width: 599px)": {
-            "& > [role=listitem]:last-of-type": { gridColumn: "1 / -1" },
-          },
-        }}
-      >
-        <Box role="listitem">{ratingTile}</Box>
-        <Box role="listitem">
-          {ladderLoading ? (
-            <Tile icon="flag" label="Ladder" emptyValue="Loading" />
-          ) : (
-            <Tile
-              icon="flag"
-              value={`${ladder.beaten} of ${total}`}
-              label="Opponents beaten"
-              progress={(ladder.beaten / total) * 100}
-              progressLabel={`${ladder.beaten} of ${total} opponents beaten`}
-            />
-          )}
+      {fresh ? (
+        <Card padding="md">
+          <Box
+            role="list"
+            sx={{
+              display: "grid",
+              gap: "var(--space-sm) var(--space-md)",
+              gridTemplateColumns: {
+                xs: "repeat(3, minmax(0, 1fr))",
+                lg: "minmax(0, 1fr)",
+              },
+            }}
+          >
+            {stat("Game rating", "Not rated")}
+            {stat("Opponents beaten", `0 of ${total}`)}
+            {stat("Ladder games", "None yet")}
+          </Box>
+        </Card>
+      ) : (
+        <Box
+          role="list"
+          sx={{
+            display: "grid",
+            gap: "var(--space-sm)",
+            gridTemplateColumns: {
+              xs: "repeat(2, minmax(0, 1fr))",
+              sm: "repeat(3, minmax(0, 1fr))",
+              lg: "minmax(0, 1fr)",
+            },
+            "& > [role=listitem]": cell,
+            "@media (max-width: 599px)": {
+              "& > [role=listitem]:last-of-type": { gridColumn: "1 / -1" },
+            },
+          }}
+        >
+          <Box role="listitem">{ratingTile}</Box>
+          <Box role="listitem">
+            {ladderLoading ? (
+              <Tile icon="flag" label="Ladder" emptyValue="Loading" />
+            ) : (
+              <Tile
+                icon="flag"
+                value={`${ladder.beaten} of ${total}`}
+                label="Opponents beaten"
+                progress={(ladder.beaten / total) * 100}
+                progressLabel={`${ladder.beaten} of ${total} opponents beaten`}
+              />
+            )}
+          </Box>
+          <Box role="listitem">
+            {ladderLoading ? (
+              <Tile icon="swords" label="Ladder games" emptyValue="Loading" />
+            ) : (
+              <Tile
+                icon="swords"
+                value={played === 0 ? undefined : played}
+                emptyValue="None yet"
+                label="Ladder games"
+                sub={
+                  played === 0
+                    ? "Your first one is waiting"
+                    : `${totals.wins} won, ${totals.draws} drawn, ${totals.losses} lost`
+                }
+              />
+            )}
+          </Box>
         </Box>
-        <Box role="listitem">
-          {ladderLoading ? (
-            <Tile icon="swords" label="Ladder games" emptyValue="Loading" />
-          ) : (
-            <Tile
-              icon="swords"
-              value={played === 0 ? undefined : played}
-              emptyValue="None yet"
-              label="Ladder games"
-              sub={
-                played === 0
-                  ? "Your first one is waiting"
-                  : `${totals.wins} won, ${totals.draws} drawn, ${totals.losses} lost`
-              }
-            />
-          )}
-        </Box>
-      </Box>
+      )}
+      {!loading && !error && view.rating.provisional && !fresh && (
+        <Meta style={{ margin: 0 }}>
+          A ? after a rating means it is still settling: it moves faster while
+          you have played few games.
+        </Meta>
+      )}
       {!loading && !error && view.unseeded && (
         <Box>
           {username ? (

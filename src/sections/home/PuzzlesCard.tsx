@@ -114,7 +114,7 @@ export function PuzzlesCard({ data }: { data: HomeData }) {
                       </span>
                       <span className="l">
                         Puzzle rating
-                        {r.puzzle.provisional ? ", provisional" : ""}
+                        {r.puzzle.provisional ? ", still settling (?)" : ""}
                       </span>
                     </>
                   ) : (
