@@ -1,4 +1,5 @@
-import { Box } from "@mui/material";
+import { Box, Button } from "@mui/material";
+import { useState } from "react";
 import { Card, Meta, RowItem, RowList, Section, UiIcon } from "@/components/ui";
 import type { UiIconName } from "@/components/ui";
 import type { BotLadderState, BotStatus, LadderState } from "@/lib/bots";
@@ -74,7 +75,18 @@ function Rung({ state }: { state: BotLadderState }) {
  * locked), and every locked rung still offers a friendly game.
  */
 export function LadderList({ ladder }: { ladder: LadderState }) {
-  const rungs = ladder.bots;
+  const [expanded, setExpanded] = useState(false);
+  // A new player sees the opponent up next and the two after it; the other
+  // locked rungs stay behind "Show all" so the list is not a wall of locks.
+  const LOCKED_SHOWN = 2;
+  const lockedTotal = ladder.bots.filter((b) => b.status === "locked").length;
+  const collapsible = lockedTotal > LOCKED_SHOWN + 1;
+  let lockedSeen = 0;
+  const rungs = ladder.bots.filter((b) => {
+    if (b.status !== "locked" || !collapsible || expanded) return true;
+    lockedSeen += 1;
+    return lockedSeen <= LOCKED_SHOWN;
+  });
   const previousOf = (state: BotLadderState) => {
     const index = ladder.bots.indexOf(state);
     return index > 0 ? ladder.bots[index - 1].bot : undefined;
@@ -115,7 +127,10 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
                     `Beaten ${shortDate(state.beatenAt)}`.trim()
                   ) : (
                     <>
-                      {`Locked. ${unlockHint(previousOf(state))}`}
+                      <Box component="span" sx={hideOnPhone}>
+                        Locked.{" "}
+                      </Box>
+                      {unlockHint(previousOf(state))}
                       <Box component="span" sx={hideOnPhone}>
                         {`. ${state.bot.description}`}
                       </Box>
@@ -184,6 +199,19 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
             );
           })}
         </RowList>
+        {collapsible && (
+          <Button
+            variant="text"
+            fullWidth
+            aria-expanded={expanded}
+            onClick={() => setExpanded((e) => !e)}
+            sx={{ minHeight: 48, marginTop: "var(--space-2xs)" }}
+          >
+            {expanded
+              ? "Show fewer opponents"
+              : `Show all ${ladder.bots.length} opponents`}
+          </Button>
+        )}
       </Card>
       {locked0(ladder) && (
         <Meta style={{ margin: "var(--space-sm) 0 0" }}>

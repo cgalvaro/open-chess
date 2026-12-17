@@ -66,22 +66,30 @@ const Index = styled("nav")({
   "@media (max-width: 1099px)": { display: "none" },
 });
 
-/** Phones and tablets: one scrolling row of jump links instead of the index. */
+/**
+ * Phones and tablets: one scrolling row of jump links instead of the index.
+ * The nav owns the opaque background; only the inner row is masked, so the
+ * fade at the edge never lets the page content show through.
+ */
 const Chips = styled("nav")({
   display: "none",
   position: "sticky",
   top: 0,
   zIndex: 5,
   "@media (max-width: 959px)": { top: 52 },
-  gap: "var(--space-xs)",
-  overflowX: "auto",
   background: "var(--color-paper)",
   margin: "0 calc(-1 * var(--space-md)) var(--space-sm)",
-  padding: "var(--space-xs) var(--space-md)",
-  // Fade at the right edge says the row scrolls.
-  maskImage: "linear-gradient(to right, black calc(100% - 36px), transparent)",
-  scrollbarWidth: "none",
-  "&::-webkit-scrollbar": { display: "none" },
+  "& .row": {
+    display: "flex",
+    gap: "var(--space-xs)",
+    overflowX: "auto",
+    padding: "var(--space-xs) var(--space-md)",
+    // Fade at the right edge says the row scrolls.
+    maskImage:
+      "linear-gradient(to right, black calc(100% - 36px), transparent)",
+    scrollbarWidth: "none",
+    "&::-webkit-scrollbar": { display: "none" },
+  },
   "& a": {
     flex: "none",
     display: "inline-flex",
@@ -107,7 +115,7 @@ const Chips = styled("nav")({
     outline: "2px solid var(--color-focus)",
     outlineOffset: 1,
   },
-  "@media (max-width: 1099px)": { display: "flex" },
+  "@media (max-width: 1099px)": { display: "block" },
 });
 
 const Stack = styled("div")({
@@ -119,7 +127,7 @@ const Stack = styled("div")({
 
 export default function SettingsPage() {
   const [active, setActive] = useState(SECTIONS[0].id);
-  const chipsRef = useRef<HTMLElement>(null);
+  const chipsRef = useRef<HTMLDivElement>(null);
 
   // Highlight the section under the top third of the screen.
   useEffect(() => {
@@ -157,16 +165,18 @@ export default function SettingsPage() {
         title="Settings"
         description="Everything stays in this browser unless you turn on GitHub sync."
       />
-      <Chips ref={chipsRef} aria-label="Settings sections">
-        {SECTIONS.map((s) => (
-          <a
-            key={s.id}
-            href={`#${s.id}`}
-            aria-current={active === s.id ? "true" : undefined}
-          >
-            {s.label}
-          </a>
-        ))}
+      <Chips aria-label="Settings sections">
+        <div className="row" ref={chipsRef}>
+          {SECTIONS.map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              aria-current={active === s.id ? "true" : undefined}
+            >
+              {s.label}
+            </a>
+          ))}
+        </div>
       </Chips>
       <Layout>
         <Index aria-label="Settings sections">

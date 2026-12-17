@@ -14,8 +14,16 @@ const Title = styled("h2")({
   color: "var(--color-ink)",
 });
 
+const Art = styled("div")({
+  position: "absolute",
+  top: 0,
+  right: 0,
+  pointerEvents: "none",
+});
+
 const Figure = styled("div")({
   marginTop: "var(--space-sm)",
+  paddingRight: 88,
   "& .n": {
     display: "block",
     fontFamily: "var(--font-display)",
@@ -40,7 +48,7 @@ const Figure = styled("div")({
 });
 
 const Progress = styled("div")({
-  marginTop: "var(--space-lg)",
+  marginTop: "var(--space-md)",
   "& .line": {
     display: "flex",
     justifyContent: "space-between",
@@ -61,7 +69,7 @@ const Progress = styled("div")({
 });
 
 const Foot = styled("div")({
-  marginTop: "var(--space-lg)",
+  marginTop: "var(--space-md)",
   "& > .MuiButton-root": { marginBottom: "var(--edge-button)" },
   "@media (max-width: 599px)": { "& > .MuiButton-root": { width: "100%" } },
 });
@@ -70,12 +78,13 @@ const Foot = styled("div")({
 export function PuzzlesCard({ data }: { data: HomeData }) {
   const { ratings, puzzlesDay, streak } = data;
   return (
-    <Card
-      as="section"
-      aria-label="Puzzles"
-      illustration={<Illustration name="puzzles" size={104} />}
-    >
-      <Title>Puzzles</Title>
+    <Card as="section" aria-label="Puzzles">
+      <div style={{ position: "relative" }}>
+        <Art aria-hidden>
+          <Illustration name="puzzles" size={84} />
+        </Art>
+        <Title>Puzzles</Title>
+      </div>
       <Block
         state={puzzlesDay}
         skeleton={<RowsSkeleton rows={1} />}

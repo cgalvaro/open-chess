@@ -261,9 +261,9 @@ export default function ExplorerPage() {
   const outOfBook = (
     <EmptyState
       size="inline"
-      align="center"
-      visualAbove
-      illustration={<Illustration name="explorer" size={56} />}
+      align={wide ? "center" : "start"}
+      visualAbove={wide}
+      illustration={<Illustration name="explorer" size={wide ? 56 : 48} />}
       title="Out of the book"
       description={
         lastKnown === undefined

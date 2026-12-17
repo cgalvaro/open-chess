@@ -35,6 +35,13 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 - Gates: lint clean, 1,566 tests, webpack build.
 - Still open: board narrower than the card gutters on phones (deliberate, to fit rows); average rating hidden on phones; out-of-book description scrolls partly under the dock.
 
+### 2026-12-17 usability pass on the "Still open" items
+- Figurines: black pieces in dark mode now keep a dark body with a crisp light rim (`MoveText`), readable inside the green Learn hero and Explorer trail pill; the pressed "Best" button (light green fill in dark) keeps true black pieces and a dark star.
+- Learn lesson (phone): "Move n of m" and its bar moved to the top of the card, wrong-move advice shortened to one line. Puzzles: "Not this one" copy shortened so the last line clears the dock.
+- Analysis: phone preview bar measured onto the 16 px gutters; desktop Moves heading and opening share a row, "All move types" toggle tighter (about 7 rows incl. the variation line at 1440x900, not 8).
+- Home: Puzzles card shorter (art no longer stretches the card), Streak card has a flame tile, Key moment is a raised card. Play: a new player sees Up next plus two locked rungs and "Show all 10 opponents"; locked meta says "Unlocks after X" on phones (no wrapping). Games: summary 30 px shorter, 3 rows plus the start of a 4th above the dock. Settings: chip row fade moved to an inner scroller so the opaque bar hides content. Explorer: out-of-book text sits beside no illustration on phones, description and action clear the dock.
+- Still open: desktop Moves list shows about 7 rows, not 8 (needs the duplicated player rows of header and summary merged); phone out-of-book has no illustration.
+
 ### 2026-12-17 04:40 UTC: shell and desktop pass
 - Sidebar: full page height (it stopped at the first viewport), `surface` colour with a right rule, 44 px items with labels, active item as the solid green pill like the mobile tab bar; workspace rail tooltips no longer clipped.
 - Mobile "More": a titled sheet with raised 56 px rows (icon tile, chevron, current page highlighted) including the dark-mode switch.

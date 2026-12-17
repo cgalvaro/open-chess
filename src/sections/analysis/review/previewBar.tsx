@@ -1,5 +1,6 @@
 import { Box, Button } from "@mui/material";
 import { useAtom } from "jotai";
+import { useLayoutEffect, useRef } from "react";
 import { KeyHint, MoveText } from "@/components/ui";
 import { bestLinePreviewAtom } from "./previewState";
 
@@ -9,9 +10,28 @@ import { bestLinePreviewAtom } from "./previewState";
  */
 export default function PreviewBar({ compact = false }: { compact?: boolean }) {
   const [preview, setPreview] = useAtom(bestLinePreviewAtom);
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = !!preview;
+  // On phones the bar spans the page gutters (16 px each side), wider than the
+  // board: measure where it sits and shift it, whatever the parent's layout.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!compact || !el) return;
+    const fit = () => {
+      el.style.transform = "none";
+      const width = document.documentElement.clientWidth - 32;
+      el.style.width = `${width}px`;
+      const left = el.getBoundingClientRect().left;
+      el.style.transform = `translateX(${16 - left}px)`;
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [compact, shown]);
   if (!preview) return null;
   return (
     <Box
+      ref={ref}
       sx={{
         display: "flex",
         alignItems: "center",
@@ -22,11 +42,7 @@ export default function PreviewBar({ compact = false }: { compact?: boolean }) {
         padding: "var(--space-xs) var(--space-sm)",
         borderRadius: "var(--radius-md)",
         background: "var(--color-paper-2)",
-        // On phones the bar spans the card gutters, wider than the board.
-        ...(compact && {
-          width: "calc(100vw - 32px)",
-          marginInline: "calc(50% - 50vw + 16px)",
-        }),
+        ...(compact && { boxSizing: "border-box", maxWidth: "none" }),
       }}
     >
       <Box sx={{ minWidth: 0 }}>

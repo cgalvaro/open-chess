@@ -41,7 +41,7 @@ const COMPACT_SCREEN = 820;
  * height and eight under 820.
  */
 const MOVES_MIN_HEIGHT =
-  "calc(60px + var(--moves-min-rows) * var(--move-row-h))";
+  "calc(80px + var(--moves-min-rows) * var(--move-row-h))";
 
 function TabPanel({
   id,
@@ -163,7 +163,7 @@ export default function AnalysisWorkspace() {
               sx={{
                 flex: hasMoves ? "0 1 auto" : "none",
                 minHeight: hasMoves
-                  ? `min(${MOVES_MIN_HEIGHT}, calc(60px + ${moveRows} * var(--move-row-h)))`
+                  ? `min(${MOVES_MIN_HEIGHT}, calc(80px + ${moveRows} * var(--move-row-h)))`
                   : 0,
                 display: "flex",
                 order: 2,

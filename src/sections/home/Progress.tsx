@@ -5,6 +5,7 @@ import {
   Card,
   Illustration,
   TextLink,
+  UiIcon,
   WeekStrip,
 } from "@/components/ui";
 import { BotMark } from "@/sections/ladder/BotMark";
@@ -43,6 +44,23 @@ const Big = styled("div")({
     color: "var(--color-muted)",
     marginLeft: 6,
   },
+});
+
+const Flame = styled("span")({
+  display: "inline-grid",
+  placeItems: "center",
+  flex: "none",
+  width: 48,
+  height: 48,
+  borderRadius: "var(--radius-control)",
+  background: "var(--color-accent-soft)",
+  color: "var(--color-accent-soft-ink)",
+});
+
+const StreakHead = styled("div")({
+  display: "flex",
+  alignItems: "center",
+  gap: "var(--space-md)",
 });
 
 const Note = styled("p")({
@@ -104,10 +122,15 @@ export function StreakCard({ data }: { data: HomeData }) {
         >
           {(s) => (
             <>
-              <Big>
-                {days(s.current)}
-                {s.best > s.current && <small>best {days(s.best)}</small>}
-              </Big>
+              <StreakHead>
+                <Flame aria-hidden>
+                  <UiIcon name="flame" size={26} />
+                </Flame>
+                <Big>
+                  {days(s.current)}
+                  {s.best > s.current && <small>best {days(s.best)}</small>}
+                </Big>
+              </StreakHead>
               <Week>
                 <WeekStrip days={week} label="This week" />
               </Week>

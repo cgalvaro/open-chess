@@ -96,11 +96,14 @@ const PLURAL: Record<(typeof ERROR_QUALITIES)[number], string> = {
 };
 
 /** A star before the best move: a shape and a word, not only a colour. */
-function BestStar() {
+function BestStar({ inherit = false }: { inherit?: boolean }) {
   return (
     <Box
       component="span"
-      sx={{ display: "inline-flex", color: "var(--color-accent)" }}
+      sx={{
+        display: "inline-flex",
+        color: inherit ? "inherit" : "var(--color-accent)",
+      }}
     >
       <UiIcon name="star" size={16} title="best move" fill="currentColor" />
     </Box>
@@ -579,15 +582,14 @@ export function ReviewVerdict() {
                     aria-label={`Best move ${bestSan}, show on the board`}
                     sx={{
                       ...actionSx,
-                      // The black figurine stays clear on dark surfaces.
-                      '[data-theme="dark"] & [data-side="b"] .fig': {
-                        filter:
-                          "invert(0.55) drop-shadow(0 0 0.5px var(--figurine-halo))",
-                      },
+                      // Pressed, the button is the light accent fill even in dark
+                      // mode: the black figurine keeps its true dark body there.
+                      '[data-theme="dark"] &[aria-pressed="true"] [data-side="b"] .fig':
+                        { filter: "none" },
                     }}
                   >
                     <span aria-hidden>Best</span>
-                    <BestStar />
+                    <BestStar inherit={preview?.mode === "best"} />
                     <MoveText
                       san={bestSan}
                       side={side}
@@ -924,10 +926,10 @@ export function ReviewSummary() {
         }
         sx={{
           ...HIT_44,
-          marginTop: "var(--space-2xs)",
-          height: 36,
+          marginTop: 0,
+          height: 32,
           color: "var(--color-ink-2)",
-          "&::after": { ...HIT_44["&::after"], inset: "-4px 0" },
+          "&::after": { ...HIT_44["&::after"], inset: "-6px 0" },
         }}
       >
         All move types

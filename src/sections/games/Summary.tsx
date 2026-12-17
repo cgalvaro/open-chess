@@ -52,6 +52,13 @@ const Facts = styled("div")({
     marginTop: 2,
   },
   "& .s": { fontSize: "var(--text-xs)", color: "var(--color-muted)" },
+  "@media (max-width: 599px)": {
+    gap: "var(--space-sm)",
+    marginTop: "var(--space-sm)",
+    paddingTop: "var(--space-xs)",
+    "& .v": { fontSize: "var(--text-lg)" },
+    "& .l": { marginTop: 0 },
+  },
 });
 
 const Track = styled("div")({

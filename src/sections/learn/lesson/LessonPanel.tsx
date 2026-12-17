@@ -933,6 +933,7 @@ function GuidedView({
       ) : (
         <Card padding="md">
           <Stack>
+            {phone && progress}
             {p.resumed && !viewing && (
               <Resumed>
                 <span>Picked up where you stopped.</span>
@@ -967,7 +968,7 @@ function GuidedView({
                 <MoveProse text={lesson.goal} fallback={side} />
               </IntroBlock>
             )}
-            {progress}
+            {!phone && progress}
           </Stack>
         </Card>
       )}

@@ -220,13 +220,13 @@ function SolvingStatus({ player }: { player: PuzzlePlayer }) {
         </Title>
         <Text>
           <NoWrapMove san={feedback.san} side={userColor} /> does not work here.
-          The piece went back, so try again or show the solution.
+          Try again or show the solution.
         </Text>
         {outcome?.failure === "wrong" && (
           <Muted sx={{ marginTop: "var(--space-xs)" }}>
             {player.card
               ? "This review counts as missed."
-              : "This puzzle counts as missed and comes back for review."}
+              : "Counts as missed, comes back for review."}
           </Muted>
         )}
       </Status>

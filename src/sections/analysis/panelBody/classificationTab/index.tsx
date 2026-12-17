@@ -52,19 +52,15 @@ export default function ClassificationTab() {
     >
       <BlockHeader>
         <BlockTitle>Moves</BlockTitle>
+        {opening && (
+          <BlockNote
+            title={opening}
+            sx={{ flex: 1, fontSize: "var(--text-sm)", textAlign: "right" }}
+          >
+            {opening}
+          </BlockNote>
+        )}
       </BlockHeader>
-      {opening && (
-        <BlockNote
-          title={opening}
-          sx={{
-            display: "block",
-            marginBottom: "var(--space-2xs)",
-            fontSize: "var(--text-sm)",
-          }}
-        >
-          {opening}
-        </BlockNote>
-      )}
       <Box
         role="status"
         aria-live="polite"

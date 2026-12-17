@@ -20,10 +20,12 @@ const Root = styled("span")({
   },
   // On dark paper a pure black body vanishes and only a rim would show, so the
   // piece read as hollow (the print sign of White). Lift the black body to a
-  // dark grey that still sits well below the white piece, then add a faint
-  // halo for the edge: White reads light and solid, Black dark and solid.
+  // dark grey that still sits well below the white piece, then draw a crisp
+  // light rim so the shape holds on dark and on green or tinted surfaces:
+  // White reads light and solid, Black dark with a clear edge.
   '[data-theme="dark"] &[data-side="b"] .fig': {
-    filter: "invert(0.3) drop-shadow(0 0 0.4px var(--figurine-halo))",
+    filter:
+      "invert(0.3) drop-shadow(0 0 0.4px var(--color-ink)) drop-shadow(0 0 0.4px var(--color-ink)) drop-shadow(0 0 0.9px var(--figurine-halo))",
   },
 });
 
