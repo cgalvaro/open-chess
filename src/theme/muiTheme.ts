@@ -305,10 +305,12 @@ export const createAppTheme = (): Theme =>
               color: c("accent-ink"),
               boxShadow: edge("accent-edge", "var(--edge-button)"),
               marginBottom: "var(--edge-button)",
-              "&:hover": {
-                backgroundColor: accentHover,
-                borderColor: accentHover,
-                boxShadow: edge("accent-edge", "var(--edge-button)"),
+              "@media (hover: hover)": {
+                "&:hover": {
+                  backgroundColor: accentHover,
+                  borderColor: accentHover,
+                  boxShadow: edge("accent-edge", "var(--edge-button)"),
+                },
               },
               "&:active": pressed("accent-edge"),
               "&.Mui-disabled": {
@@ -330,9 +332,11 @@ export const createAppTheme = (): Theme =>
               color: c("ink"),
               boxShadow: edge("edge", "var(--edge-button)"),
               marginBottom: "var(--edge-button)",
-              "&:hover": {
-                backgroundColor: c("paper-2"),
-                borderColor: c("rule"),
+              "@media (hover: hover)": {
+                "&:hover": {
+                  backgroundColor: c("paper-2"),
+                  borderColor: c("rule"),
+                },
               },
               "&:active": {
                 ...pressed("edge"),
@@ -352,7 +356,9 @@ export const createAppTheme = (): Theme =>
             props: { variant: "outlined", color: "error" },
             style: {
               color: c("error"),
-              "&:hover": { backgroundColor: c("error-soft") },
+              "@media (hover: hover)": {
+                "&:hover": { backgroundColor: c("error-soft") },
+              },
             },
           },
           {
@@ -362,10 +368,12 @@ export const createAppTheme = (): Theme =>
               borderColor: c("error"),
               color: c("on-solid"),
               boxShadow: edge("error-edge", "var(--edge-button)"),
-              "&:hover": {
-                backgroundColor: `color-mix(in oklch, ${c("error")} 88%, ${c("ink")})`,
-                borderColor: c("error"),
-                boxShadow: edge("error-edge", "var(--edge-button)"),
+              "@media (hover: hover)": {
+                "&:hover": {
+                  backgroundColor: `color-mix(in oklch, ${c("error")} 88%, ${c("ink")})`,
+                  borderColor: c("error"),
+                  boxShadow: edge("error-edge", "var(--edge-button)"),
+                },
               },
               "&:active": pressed("error-edge"),
             },
@@ -375,7 +383,9 @@ export const createAppTheme = (): Theme =>
             style: {
               color: c("ink"),
               padding: "0 12px",
-              "&:hover": { backgroundColor: c("paper-2") },
+              "@media (hover: hover)": {
+                "&:hover": { backgroundColor: c("paper-2") },
+              },
               "&:active": { backgroundColor: c("paper-3") },
             },
           },
@@ -392,7 +402,9 @@ export const createAppTheme = (): Theme =>
             borderRadius: radius.control,
             color: c("ink-2"),
             transition: transition("background-color, color"),
-            "&:hover": { backgroundColor: c("paper-2"), color: c("ink") },
+            "@media (hover: hover)": {
+              "&:hover": { backgroundColor: c("paper-2"), color: c("ink") },
+            },
             "&:active": { backgroundColor: c("paper-3") },
             "&.Mui-disabled": { ...disabled, color: c("muted") },
           },
@@ -425,13 +437,17 @@ export const createAppTheme = (): Theme =>
             color: c("muted"),
             fontWeight: 600,
             fontSize: rem("sm"),
-            "&:hover": { backgroundColor: c("paper-3"), color: c("ink") },
+            "@media (hover: hover)": {
+              "&:hover": { backgroundColor: c("paper-3"), color: c("ink") },
+            },
             "&.Mui-selected": {
               backgroundColor: c("surface"),
               color: c("ink"),
               fontWeight: 700,
               boxShadow: edge("edge", "2px", `0 0 0 1px ${c("rule-2")}`),
-              "&:hover": { backgroundColor: c("surface") },
+              "@media (hover: hover)": {
+                "&:hover": { backgroundColor: c("surface") },
+              },
             },
             "&.Mui-disabled": { ...disabled, border: 0 },
           },
@@ -505,10 +521,12 @@ export const createAppTheme = (): Theme =>
           deleteIcon: {
             color: c("muted"),
             fontSize: 16,
-            "&:hover": { color: c("ink") },
+            "@media (hover: hover)": { "&:hover": { color: c("ink") } },
           },
           clickable: {
-            "&:hover": { backgroundColor: c("rule") },
+            "@media (hover: hover)": {
+              "&:hover": { backgroundColor: c("rule") },
+            },
           },
         },
       },
@@ -543,7 +561,7 @@ export const createAppTheme = (): Theme =>
             textTransform: "none",
             color: c("muted"),
             transition: transition("color"),
-            "&:hover": { color: c("ink") },
+            "@media (hover: hover)": { "&:hover": { color: c("ink") } },
             "&.Mui-selected": { color: c("ink"), fontWeight: 700 },
             "&.Mui-focusVisible": { ...focusRing, outlineOffset: -2 },
             "&.Mui-disabled": disabled,
@@ -642,11 +660,15 @@ export const createAppTheme = (): Theme =>
             minHeight: 40,
             [TOUCH]: { minHeight: 48 },
             color: c("ink-2"),
-            "&:hover": { backgroundColor: c("paper-2") },
+            "@media (hover: hover)": {
+              "&:hover": { backgroundColor: c("paper-2") },
+            },
             "&.Mui-selected": {
               backgroundColor: c("accent-soft"),
               color: c("accent-soft-ink"),
-              "&:hover": { backgroundColor: c("accent-soft") },
+              "@media (hover: hover)": {
+                "&:hover": { backgroundColor: c("accent-soft") },
+              },
             },
             "&.Mui-focusVisible": {
               backgroundColor: c("paper-2"),
@@ -706,7 +728,9 @@ export const createAppTheme = (): Theme =>
             outline: "2px solid transparent",
             outlineOffset: 1,
             transition: transition("background-color, border-color"),
-            "&:hover": { backgroundColor: c("paper-2") },
+            "@media (hover: hover)": {
+              "&:hover": { backgroundColor: c("paper-2") },
+            },
             "&.Mui-focused": {
               borderColor: c("ink-2"),
               outlineColor: c("focus"),
@@ -790,7 +814,10 @@ export const createAppTheme = (): Theme =>
             boxShadow: "none",
             "&::before": { boxShadow: "none" },
             "&::after": { width: 44, height: 44 },
-            "&:hover, &.Mui-active": {
+            "@media (hover: hover)": {
+              "&:hover": { boxShadow: `0 0 0 4px ${c("paper-3")}` },
+            },
+            "&.Mui-active": {
               boxShadow: `0 0 0 4px ${c("paper-3")}`,
             },
             "&.Mui-focusVisible": {
@@ -832,7 +859,9 @@ export const createAppTheme = (): Theme =>
             textDecorationColor: c("rule"),
             textUnderlineOffset: "0.18em",
             transition: transition("text-decoration-color"),
-            "&:hover": { textDecorationColor: c("accent") },
+            "@media (hover: hover)": {
+              "&:hover": { textDecorationColor: c("accent") },
+            },
             "&:focus-visible": { ...focusRing, borderRadius: 2 },
           },
         },
@@ -897,11 +926,15 @@ export const createAppTheme = (): Theme =>
         styleOverrides: {
           root: {
             borderRadius: radius.control,
-            "&:hover": { backgroundColor: c("paper-2") },
+            "@media (hover: hover)": {
+              "&:hover": { backgroundColor: c("paper-2") },
+            },
             "&.Mui-selected": {
               backgroundColor: c("accent-soft"),
               color: c("accent-soft-ink"),
-              "&:hover": { backgroundColor: c("accent-soft") },
+              "@media (hover: hover)": {
+                "&:hover": { backgroundColor: c("accent-soft") },
+              },
             },
           },
         },
@@ -911,7 +944,9 @@ export const createAppTheme = (): Theme =>
         styleOverrides: {
           root: {
             transition: transition("background-color"),
-            "&.MuiTableRow-hover:hover": { backgroundColor: c("paper-2") },
+            "@media (hover: hover)": {
+              "&.MuiTableRow-hover:hover": { backgroundColor: c("paper-2") },
+            },
           },
         },
       },

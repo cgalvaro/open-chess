@@ -589,7 +589,11 @@ export default function Board({
                 minWidth: 0,
               }}
             >
-              <PlayerTag player={playerOf(top)} color={top} />
+              <PlayerTag
+                player={playerOf(top)}
+                color={top}
+                gameAtom={gameAtom}
+              />
               {showEvaluationBar ? (
                 <EvaluationBar
                   direction="horizontal"
@@ -600,7 +604,12 @@ export default function Board({
               ) : (
                 <Box sx={{ flex: 1 }} />
               )}
-              <PlayerTag player={playerOf(bottom)} color={bottom} align="end" />
+              <PlayerTag
+                player={playerOf(bottom)}
+                color={bottom}
+                align="end"
+                gameAtom={gameAtom}
+              />
             </Box>
           )}
 

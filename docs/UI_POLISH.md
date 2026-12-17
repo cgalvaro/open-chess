@@ -89,6 +89,13 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 ### 2026-12-17 01:40 UTC: Games reviewed, not shipped yet
 - Independent review: clearly better but not finished (stats too tall on phones, contradictory-looking counts, Chess.com/Lichess tabs in the dialog without a primary action, rows not obviously tappable, mixed "Add game" labels). Fixes in progress.
 
+### 2026-12-17 05:50 UTC: touch hover, graph tooltip, phone material (round 4)
+- Theme: every `&:hover` in `muiTheme.ts` (buttons, icon buttons, toggle buttons, tabs, chips, menu and list items, select, slider, table rows, links) now sits under `@media (hover: hover)`; focus-visible rings and `:active` pressed states unchanged. `GameRow` link hover likewise.
+- Evaluation graph: its Recharts tooltip is hidden under `@media (hover: none)` so a tap no longer leaves it on screen.
+- Phone analysis players row: `PlayerTag` takes an optional `gameAtom` and shows the material lead as "+N" after the name (no extra row height; pieces not shown, only the lead). Unchecked by eye (no loaded game in the sweep).
+- Sweep at 390x844 @2x, touch, light and dark, on /, /play, /puzzles, /learn, /analysis, /games, /explorer, /settings: tapped the first buttons on each; no tooltips and no coloured hover on the last-tapped control. Shots `r4-*.png` in the scratchpad.
+- Gates: lint clean, 1,574 tests, webpack build in the copy.
+
 ### 2026-12-17 01:15 UTC: Learn redesigned (phase 2)
 - /learn: "continue" hero card with illustration; courses as raised cards with their own badge (piece and colour per course), level in words, progress "n of m lessons", check when done; one scrolling row of category chips; descriptions wrap, no mid-word truncation. Course page: hero with badge, lesson cards, docked primary action on phones.
 - Lesson player: one-row header; board, instruction and feedback visible together above the dock at 390x844; feedback with glyph and words ("Right" ✓ / "Not quite" ×); 48 px nav buttons; played moves as pills; "About this lesson" collapsible at the start; "Lesson done" card with the allDone illustration, "lines need another look" only after mistakes; desktop "Start over" as a button and a "Lines in this lesson" list.

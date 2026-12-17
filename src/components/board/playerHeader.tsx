@@ -1,9 +1,10 @@
 import { Box } from "@mui/material";
 import { UiIcon, VisuallyHidden } from "@/components/ui";
-import { useAtomValue, type PrimitiveAtom } from "jotai";
+import { atom, useAtomValue, type Atom, type PrimitiveAtom } from "jotai";
 import type { Chess } from "chess.js";
 import { useMemo } from "react";
 import { assetPath } from "@/lib/assetPath";
+import { getMaterialDifference } from "@/lib/chess";
 import { getPaddedNumber } from "@/lib/helpers";
 import { Color } from "@/types/enums";
 import type { Player } from "@/types/game";
@@ -247,17 +248,37 @@ export const PLAYERS_ROW_HEIGHT = 24;
  * tile and the name, which gives way first. `align` puts the tile on the
  * outer edge of the row.
  */
+const NO_GAME: Atom<number> = atom(0);
+const leadCache = new WeakMap<PrimitiveAtom<Chess>, Atom<number>>();
+/** Derived material difference (white minus black) for a game atom. */
+function leadAtom(gameAtom?: PrimitiveAtom<Chess>): Atom<number> {
+  if (!gameAtom) return NO_GAME;
+  const a = leadCache.get(gameAtom);
+  if (!a) {
+    const derived: Atom<number> = atom((get) =>
+      getMaterialDifference(get(gameAtom).fen())
+    );
+    leadCache.set(gameAtom, derived);
+    return derived;
+  }
+  return a;
+}
+
 export function PlayerTag({
   player,
   color,
   align = "start",
+  gameAtom,
 }: {
   player: Player;
   color: Color;
   align?: "start" | "end";
+  /** When given, the material lead shows as "+2" after the name. */
+  gameAtom?: PrimitiveAtom<Chess>;
 }) {
   const pieceSet = useAtomValue(pieceSetAtom);
   const isWhite = color === Color.White;
+  const lead = useAtomValue(leadAtom(gameAtom)) * (isWhite ? 1 : -1);
   return (
     <Box
       sx={{
@@ -303,6 +324,21 @@ export function PlayerTag({
       >
         {player.name}
       </Box>
+      {lead > 0 && (
+        <Box
+          component="span"
+          aria-label={`up ${lead}`}
+          sx={{
+            flex: "none",
+            fontFamily: "var(--font-outlier)",
+            fontSize: "var(--text-xs)",
+            fontVariantNumeric: "tabular-nums",
+            color: "var(--color-muted)",
+          }}
+        >
+          +{lead}
+        </Box>
+      )}
       {/* Outside the clipped name: a hidden node at the end of a long name
           would sit past the screen's edge and widen the page. */}
       <VisuallyHidden>{`, ${isWhite ? "White" : "Black"}${

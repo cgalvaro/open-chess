@@ -102,6 +102,10 @@ export default function GraphTab({ height = 72, label = true }: Props) {
           overflow: "hidden",
           background: "var(--color-eval-black)",
           cursor: "pointer",
+          // A tap leaves the hover tooltip stuck on touch; hide it there.
+          "@media (hover: none)": {
+            "& .recharts-tooltip-wrapper": { display: "none" },
+          },
           "&::after": {
             content: '""',
             position: "absolute",

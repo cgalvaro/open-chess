@@ -115,7 +115,9 @@ const ReviewLink = styled(NextLink)({
   ...reviewLook,
   position: "relative",
   transition: "transform var(--dur-micro) var(--ease-out)",
-  "&:hover": { background: "var(--color-paper-2)" },
+  "@media (hover: hover)": {
+    "&:hover": { background: "var(--color-paper-2)" },
+  },
   "&:active": { transform: "translateY(2px)", boxShadow: "none" },
   // A 44px target around the 36px chip.
   "&::before": { content: '""', position: "absolute", inset: "-4px" },
