@@ -17,8 +17,8 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 | Design system (phase 1) | Done, `8bfb87b` |
 | Home | Done (phase 2, first pass), see log 00:30 |
 | Play / ladder, in-game panel, end card | Done (phase 2, first pass), see log 00:30 |
-| Puzzles | In progress: review fixes being applied |
-| Games | To do |
+| Puzzles | Done (phase 2, first pass), see log 01:45 |
+| Games | In progress: review fixes being applied |
 | Learn | Done (phase 2, first pass), see log 01:15 |
 | Analysis / review panels | To do |
 | Settings | To do |
@@ -26,6 +26,16 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 | Usability passes | To do |
 
 ## Log
+
+### 2026-12-17 01:45 UTC: Puzzles redesigned (phase 2)
+- Phone: rating chip above the board ("Rating 1032? −32", "n of 10 today"); result card with glyph tile (+ right, − missed or solution shown, ! solved after a miss or with a hint, with "Counts as a miss" and "This puzzle comes back tomorrow"), big signed rating change; Hint as outlined hero and Show solution as a text button, each captioned "counts as a miss"; during intro/replay a status line instead of unexplained disabled buttons; Next puzzle as the single primary after a puzzle. Desktop: rating hero card with illustration and sparkline. Empty states: illustration centred above the title, full-width action, learn illustration for an empty review queue (trophy kept for "all caught up").
+- Kit: `EmptyState` gained a backward-compatible `visualAbove` prop.
+- Independent review of the first version: clearly better but not finished (card sliced by the dock, unclear failed state, Show solution looked like a peer of Hint, confusing "solved after a miss −32"). Fixes applied; checked by eye on the phone "solved after a miss" shot.
+- Gates: lint clean, 1,563 tests, webpack build (checked without the in-progress Games files).
+- Still open: on 390 dark "Not this one" the card's last line can slip under the dock; no figure for "how many more puzzles until not provisional".
+
+### 2026-12-17 01:40 UTC: Games reviewed, not shipped yet
+- Independent review: clearly better but not finished (stats too tall on phones, contradictory-looking counts, Chess.com/Lichess tabs in the dialog without a primary action, rows not obviously tappable, mixed "Add game" labels). Fixes in progress.
 
 ### 2026-12-17 01:15 UTC: Learn redesigned (phase 2)
 - /learn: "continue" hero card with illustration; courses as raised cards with their own badge (piece and colour per course), level in words, progress "n of m lessons", check when done; one scrolling row of category chips; descriptions wrap, no mid-word truncation. Course page: hero with badge, lesson cards, docked primary action on phones.

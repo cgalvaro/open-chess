@@ -5,32 +5,50 @@ import { UiIcon, UiIconName } from "./UiIcon";
 type Size = "page" | "card" | "inline";
 
 const Root = styled("div", {
-  shouldForwardProp: (p) => p !== "size" && p !== "align" && p !== "withVisual",
-})<{ size: Size; align: "center" | "start"; withVisual: boolean }>(
-  ({ size, align, withVisual }) => ({
-    display: "grid",
-    gridTemplateColumns:
-      size === "page" && withVisual
-        ? "minmax(0, 1fr) minmax(0, 280px)"
-        : "minmax(0, 1fr)",
-    alignItems: "start",
-    justifyItems: align === "center" ? "center" : "start",
-    textAlign: align === "center" ? "center" : "left",
-    gap: size === "page" ? "var(--space-2xl)" : "var(--space-md)",
-    padding:
-      size === "page"
+  shouldForwardProp: (p) =>
+    p !== "size" && p !== "align" && p !== "withVisual" && p !== "above",
+})<{
+  size: Size;
+  align: "center" | "start";
+  withVisual: boolean;
+  above: boolean;
+}>(({ size, align, withVisual, above }) => ({
+  display: "grid",
+  gridTemplateColumns:
+    size === "page" && withVisual
+      ? "minmax(0, 1fr) minmax(0, 280px)"
+      : "minmax(0, 1fr)",
+  alignItems: "start",
+  justifyItems: align === "center" ? "center" : "start",
+  textAlign: align === "center" ? "center" : "left",
+  gap: size === "page" ? "var(--space-2xl)" : "var(--space-md)",
+  padding:
+    size === "page"
+      ? "var(--space-lg) 0"
+      : size === "card"
         ? "var(--space-lg) 0"
-        : size === "card"
-          ? "var(--space-lg) 0"
-          : "var(--space-md) 0",
-    "@media (max-width: 899px)": {
-      gridTemplateColumns: "minmax(0, 1fr)",
-      gap: "var(--space-lg)",
-      "& > .es-visual": { maxWidth: 280 },
+        : "var(--space-md) 0",
+  "@media (max-width: 899px)": {
+    gridTemplateColumns: "minmax(0, 1fr)",
+    gap: "var(--space-lg)",
+    "& > .es-visual": { maxWidth: 280 },
+  },
+  "& > .es-visual": { width: "100%", minWidth: 0 },
+  ...(above && {
+    justifyItems: "center",
+    textAlign: "center",
+    "& > .es-visual": {
+      order: -1,
+      width: "auto",
+      justifySelf: "center",
     },
-    "& > .es-visual": { width: "100%", minWidth: 0 },
-  })
-);
+    "& > div:first-of-type": { alignItems: "center", width: "100%" },
+    "@media (max-width: 599px)": {
+      "& .MuiButton-root": { width: "100%" },
+      "& > div:first-of-type > div:last-child": { width: "100%" },
+    },
+  }),
+}));
 
 const Copy = styled("div", {
   shouldForwardProp: (p) => p !== "align",
@@ -140,6 +158,8 @@ export interface EmptyStateProps {
   /** page: two columns with a visual; card: inside a Section; inline: compact. */
   size?: Size;
   align?: "center" | "start";
+  /** Put the illustration centred above the title (all sizes). */
+  visualAbove?: boolean;
 }
 
 /** An honest empty or not-built-yet state: what is empty, why it matters, the action that fills it. */
@@ -152,9 +172,15 @@ export function EmptyState({
   actions,
   size = "card",
   align = "start",
+  visualAbove = false,
 }: EmptyStateProps) {
   return (
-    <Root size={size} align={align} withVisual={!!illustration}>
+    <Root
+      size={size}
+      align={align}
+      withVisual={!!illustration}
+      above={visualAbove && !!illustration}
+    >
       <Copy align={align}>
         {!illustration && icon && (
           <Icon aria-hidden>

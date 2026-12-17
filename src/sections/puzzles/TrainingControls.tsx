@@ -209,7 +209,11 @@ export function Filters({ query, onChange, themeCounts }: FiltersProps) {
           sx={{ alignSelf: "flex-start" }}
         >
           {DIFFICULTIES.map((d) => (
-            <ToggleButton key={d} value={d} sx={{ paddingX: "14px" }}>
+            <ToggleButton
+              key={d}
+              value={d}
+              sx={{ paddingX: "16px", minHeight: 44 }}
+            >
               {DIFFICULTY_LABEL[d]}
             </ToggleButton>
           ))}

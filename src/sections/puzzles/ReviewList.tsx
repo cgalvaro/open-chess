@@ -1,5 +1,6 @@
 import { Box } from "@mui/material";
 import {
+  Card,
   MoveText,
   RowItem,
   RowList,
@@ -57,50 +58,55 @@ export function ReviewList({ cards, mistakes, currentId }: ReviewListProps) {
           margin: "0 0 var(--space-sm)",
           fontFamily: "var(--font-display)",
           fontSize: "var(--text-lg)",
-          fontWeight: 600,
+          fontWeight: "var(--title-weight)",
           letterSpacing: "var(--tracking-head)",
           color: "var(--color-ink)",
         }}
       >
         In the queue
       </Box>
-      <RowList>
-        {waiting.slice(0, SHOWN).map((card) => {
-          const mine = mistakes.find((m) => m.id === card.puzzleId);
-          const due = isDue(card, now);
-          return (
-            <RowItem
-              key={card.puzzleId}
-              current={card.puzzleId === currentId}
-              leading={<Leading mine={card.source === "mine"} />}
-              title={
-                mine ? (
-                  <>
-                    Your <MoveText san={mine.playedSan} side={mine.ownerSide} />{" "}
-                    against {mine.opponent}
-                  </>
-                ) : card.rating && card.rating > 0 ? (
-                  `Puzzle rated ${card.rating}`
-                ) : (
-                  "Puzzle"
-                )
-              }
-              meta={`Missed ${card.lapses} ${
-                card.lapses === 1 ? "time" : "times"
-              }, step ${card.box} of ${steps}`}
-              trailing={
-                <StatusChip
-                  label={
-                    due ? "Due now" : `Due ${dueLabel(new Date(card.due), now)}`
-                  }
-                  variant={due ? "accent" : "neutral"}
-                  size="sm"
-                />
-              }
-            />
-          );
-        })}
-      </RowList>
+      <Card padding="sm">
+        <RowList>
+          {waiting.slice(0, SHOWN).map((card) => {
+            const mine = mistakes.find((m) => m.id === card.puzzleId);
+            const due = isDue(card, now);
+            return (
+              <RowItem
+                key={card.puzzleId}
+                current={card.puzzleId === currentId}
+                leading={<Leading mine={card.source === "mine"} />}
+                title={
+                  mine ? (
+                    <>
+                      Your{" "}
+                      <MoveText san={mine.playedSan} side={mine.ownerSide} />{" "}
+                      against {mine.opponent}
+                    </>
+                  ) : card.rating && card.rating > 0 ? (
+                    `Puzzle rated ${card.rating}`
+                  ) : (
+                    "Puzzle"
+                  )
+                }
+                meta={`Missed ${card.lapses} ${
+                  card.lapses === 1 ? "time" : "times"
+                }, step ${card.box} of ${steps}`}
+                trailing={
+                  <StatusChip
+                    label={
+                      due
+                        ? "Due now"
+                        : `Due ${dueLabel(new Date(card.due), now)}`
+                    }
+                    variant={due ? "accent" : "neutral"}
+                    size="sm"
+                  />
+                }
+              />
+            );
+          })}
+        </RowList>
+      </Card>
       {waiting.length > SHOWN && (
         <Box
           component="p"

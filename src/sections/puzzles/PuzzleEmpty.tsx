@@ -1,6 +1,6 @@
 import { Button } from "@mui/material";
 import Link from "next/link";
-import { EmptyState, MiniBoard } from "@/components/ui";
+import { EmptyState, Illustration, MiniBoard } from "@/components/ui";
 import { dueLabel, type PuzzleQuery } from "@/lib/puzzles";
 import type { MistakeSource } from "./hooks";
 import { triedAllText, type ReviewQueue } from "./queue";
@@ -32,8 +32,16 @@ export function PuzzleEmpty({
   compact,
 }: PuzzleEmptyProps) {
   const size = compact ? "card" : "page";
-  const board = (fen: string, from: string, to: string, label: string) =>
-    compact ? undefined : (
+  const board = (
+    fen: string,
+    from: string,
+    to: string,
+    label: string,
+    art: "learn" | "allDone" = "learn"
+  ) =>
+    compact ? (
+      <Illustration name={art} size={120} />
+    ) : (
       <MiniBoard
         fen={fen}
         size={240}
@@ -48,6 +56,7 @@ export function PuzzleEmpty({
     return (
       <EmptyState
         size={size}
+        visualAbove={compact}
         illustration={board(BACK_RANK, "d1", "d8", "A back rank mate: Rd8")}
         title="Nothing to review right now"
         description={
@@ -71,6 +80,7 @@ export function PuzzleEmpty({
       return (
         <EmptyState
           size={size}
+          visualAbove={compact}
           illustration={board(FORK, "d5", "c7", "A knight fork on c7")}
           title="No reviewed games yet"
           description="Review a saved game in Analysis and every mistake or blunder you made there becomes a puzzle here, with the engine's better move as the answer."
@@ -107,7 +117,14 @@ export function PuzzleEmpty({
     return (
       <EmptyState
         size={size}
-        illustration={board(BACK_RANK, "d1", "d8", "A back rank mate: Rd8")}
+        visualAbove={compact}
+        illustration={board(
+          BACK_RANK,
+          "d1",
+          "d8",
+          "A back rank mate: Rd8",
+          "allDone"
+        )}
         title={total === 0 ? "No mistakes found" : "All caught up"}
         description={
           total === 0

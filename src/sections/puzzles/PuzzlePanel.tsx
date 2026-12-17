@@ -1,11 +1,15 @@
 import { Box, Button } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import { useState } from "react";
+import NextLink from "next/link";
+import { useState, type ElementType, type ReactNode } from "react";
 import {
+  Card,
   KeyHint,
   MoveSequence,
   MoveText,
-  TextLink,
+  type MoveTextProps,
+  ResultBadge,
+  StickyActionBar,
   UiIcon,
 } from "@/components/ui";
 import { assetPath } from "@/lib/assetPath";
@@ -22,6 +26,31 @@ import { formatGameDate, parsePgnDate } from "@/sections/games/gameSummary";
 import { puzzleAnalysisLink } from "./analysisLink";
 import type { PuzzlePlayer } from "./usePuzzlePlayer";
 
+const NoWrapMove = (props: MoveTextProps) => (
+  <span style={{ whiteSpace: "nowrap" }}>
+    <MoveText {...props} />
+  </span>
+);
+
+const WarnBadge = styled("span")({
+  display: "inline-grid",
+  placeItems: "center",
+  flex: "none",
+  width: 40,
+  height: 40,
+  boxSizing: "border-box",
+  borderRadius: "var(--radius-sm)",
+  background:
+    "color-mix(in oklch, var(--color-warning) 22%, var(--color-surface))",
+  boxShadow: "inset 0 0 0 2px var(--color-warning)",
+  color: "var(--color-ink)",
+  fontFamily: "var(--font-display)",
+  fontSize: "var(--text-xl)",
+  fontWeight: 800,
+  lineHeight: 1,
+  userSelect: "none",
+});
+
 const SIDE_NAME = { w: "White", b: "Black" } as const;
 
 const Title = styled("h2")({
@@ -31,7 +60,7 @@ const Title = styled("h2")({
   gap: "var(--space-sm)",
   fontFamily: "var(--font-display)",
   fontSize: "var(--text-xl)",
-  fontWeight: 600,
+  fontWeight: "var(--title-weight)",
   lineHeight: 1.2,
   letterSpacing: "var(--tracking-head)",
   color: "var(--color-ink)",
@@ -52,29 +81,16 @@ const Muted = styled("p")({
   color: "var(--color-muted)",
 });
 
-const Mark = styled("span", {
-  shouldForwardProp: (p) => p !== "tone",
-})<{ tone: "ok" | "bad" | "side" }>(({ tone }) => ({
+const Mark = styled("span")({
   display: "inline-grid",
   placeItems: "center",
-  width: 32,
-  height: 32,
+  width: 40,
+  height: 40,
   flex: "none",
-  borderRadius: "var(--radius-pill)",
-  background:
-    tone === "ok"
-      ? "var(--color-accent-soft)"
-      : tone === "bad"
-        ? "var(--color-error-soft)"
-        : "var(--color-paper-2)",
-  color:
-    tone === "ok"
-      ? "var(--color-accent-soft-ink)"
-      : tone === "bad"
-        ? "var(--color-error-soft-ink)"
-        : "var(--color-ink)",
-  "& img": { width: 26, height: 26 },
-}));
+  borderRadius: "var(--radius-control)",
+  background: "var(--color-paper-2)",
+  "& img": { width: 32, height: 32 },
+});
 
 /** Opacity-only entrance for a new status, none with reduced motion. */
 const Status = styled("div")({
@@ -90,8 +106,8 @@ const ThemeButton = styled("button")({
   display: "inline-flex",
   alignItems: "center",
   gap: 6,
-  height: 30,
-  padding: "0 12px",
+  minHeight: 44,
+  padding: "0 16px",
   border: "none",
   borderRadius: "var(--radius-pill)",
   background: "var(--color-paper-2)",
@@ -121,8 +137,8 @@ const ThemeButton = styled("button")({
 const StepButton = styled("button")({
   display: "inline-flex",
   alignItems: "center",
-  height: 32,
-  padding: "0 8px",
+  minHeight: 44,
+  padding: "0 12px",
   border: "none",
   borderRadius: "var(--radius-control)",
   background: "transparent",
@@ -144,7 +160,7 @@ const StepButton = styled("button")({
 });
 
 const SideMark = ({ side }: { side: "w" | "b" }) => (
-  <Mark tone="side" aria-hidden>
+  <Mark aria-hidden>
     {/* eslint-disable-next-line @next/next/no-img-element -- static export, a tiny local SVG */}
     <img
       src={assetPath(`/piece/${board.figurineSet}/${side}K.svg`)}
@@ -199,13 +215,11 @@ function SolvingStatus({ player }: { player: PuzzlePlayer }) {
     return (
       <Status key={`wrong-${feedback.san}-${player.pstate?.mistakes}`}>
         <Title>
-          <Mark tone="bad">
-            <UiIcon name="close" size={16} title="Wrong move" />
-          </Mark>
+          <ResultBadge outcome="loss" size={40} />
           Not this one
         </Title>
         <Text>
-          <MoveText san={feedback.san} side={userColor} /> does not work here.
+          <NoWrapMove san={feedback.san} side={userColor} /> does not work here.
           The piece went back, so try again or show the solution.
         </Text>
         {outcome?.failure === "wrong" && (
@@ -223,18 +237,16 @@ function SolvingStatus({ player }: { player: PuzzlePlayer }) {
     return (
       <Status key={`ok-${player.pstate?.step}`}>
         <Title>
-          <Mark tone="ok">
-            <UiIcon name="check" size={16} title="Right move" />
-          </Mark>
+          <ResultBadge outcome="win" size={40} />
           {phase === "replay" ? "Right" : "Right, keep going"}
         </Title>
         <Text>
-          <MoveText san={feedback.san} side={userColor} /> was the move.
+          <NoWrapMove san={feedback.san} side={userColor} /> was the move.
           {phase === "solving" && last && (
             <>
               {" "}
               {SIDE_NAME[opponent]} answered{" "}
-              <MoveText san={last.san} side={last.side} />. Find the next one.
+              <NoWrapMove san={last.san} side={last.side} />. Find the next one.
             </>
           )}
         </Text>
@@ -250,7 +262,7 @@ function SolvingStatus({ player }: { player: PuzzlePlayer }) {
       </Title>
       {mine ? (
         <Text>
-          You played <MoveText san={mine.playedSan} side={mine.ownerSide} />{" "}
+          You played <NoWrapMove san={mine.playedSan} side={mine.ownerSide} />{" "}
           here, a {mine.classification}. Find the better move for{" "}
           {SIDE_NAME[userColor]}.
         </Text>
@@ -259,7 +271,7 @@ function SolvingStatus({ player }: { player: PuzzlePlayer }) {
           {last && phase !== "replay" ? (
             <>
               {SIDE_NAME[opponent]} played{" "}
-              <MoveText san={last.san} side={last.side} />. Find the best move
+              <NoWrapMove san={last.san} side={last.side} />. Find the best move
               for {SIDE_NAME[userColor]}.
             </>
           ) : (
@@ -286,14 +298,21 @@ const FAILURE_TEXT = {
   solution: "Solution shown",
 } as const;
 
-function ResultStatus({ player }: { player: PuzzlePlayer }) {
+function ResultStatus({
+  player,
+  meta,
+}: {
+  player: PuzzlePlayer;
+  meta?: string | null;
+}) {
   const { outcome, puzzle, card } = player;
   if (!outcome || !puzzle) return null;
   const recorded = outcome.recorded;
   const mine = isMistakePuzzle(puzzle);
+  const shown = player.revealed || outcome.failure === "solution";
   const title = outcome.solved
     ? "Solved"
-    : player.revealed
+    : shown
       ? outcome.failure === "wrong"
         ? "Missed"
         : "Solution shown"
@@ -308,45 +327,99 @@ function ResultStatus({ player }: { player: PuzzlePlayer }) {
       ? { san: played, stored }
       : undefined;
 
-  let rating: string;
+  let change: number | undefined;
+  let rating = "";
   if (!recorded) rating = "Saving";
-  else if (recorded.rated && recorded.delta !== undefined) {
-    const d = Math.round(recorded.delta);
-    rating = `Rating ${d >= 0 ? "+" : "−"}${Math.abs(d)}, now ${Math.round(
-      recorded.after ?? 0
-    )}.`;
-  } else if (mine) rating = "Puzzles from your games are not rated.";
+  else if (recorded.rated && recorded.delta !== undefined)
+    change = Math.round(recorded.delta);
+  else if (mine) rating = "Puzzles from your games are not rated.";
   else if (card) rating = "Reviews are not rated; only the first try counts.";
   else rating = "Not rated: you had tried this puzzle before.";
 
+  const missed = !outcome.solved;
   let next = "";
   if (recorded?.queued && recorded.card) {
-    next = ` It comes back ${dueLabel(new Date(recorded.card.due), new Date())}.`;
+    next = `This puzzle comes back ${dueLabel(new Date(recorded.card.due), new Date())}.`;
   } else if (recorded && card && outcome.solved) {
-    next = " It has stuck: no more reviews.";
+    next = "It has stuck: no more reviews.";
   }
+  const why = missed
+    ? shown
+      ? "You saw the solution, so it counts as a miss. Step through it below, or go to the next puzzle."
+      : "Counts as a miss."
+    : "";
 
   return (
     <Status key="result">
-      <Title>
-        <Mark tone={outcome.solved ? "ok" : "bad"}>
-          <UiIcon
-            name={outcome.solved ? "check" : "close"}
-            size={16}
-            title={outcome.solved ? "Solved" : "Missed"}
-          />
-        </Mark>
-        {title}
-      </Title>
+      <Box
+        sx={{ display: "flex", alignItems: "center", gap: "var(--space-sm)" }}
+      >
+        {outcome.solved ? (
+          <ResultBadge outcome="win" size={40} />
+        ) : shown ? (
+          <ResultBadge outcome="loss" size={40} />
+        ) : (
+          <WarnBadge aria-label="Counts as a miss">!</WarnBadge>
+        )}
+        <Box sx={{ minWidth: 0 }}>
+          <Title as="div">{title}</Title>
+          {meta && (
+            <Muted as="span" sx={{ display: "block", marginTop: "2px" }}>
+              {meta}
+            </Muted>
+          )}
+        </Box>
+      </Box>
+      {change !== undefined && (
+        <Box
+          sx={{
+            marginTop: "var(--space-sm)",
+            display: "flex",
+            alignItems: "baseline",
+            gap: "var(--space-sm)",
+          }}
+        >
+          <Box
+            component="span"
+            sx={{
+              fontFamily: "var(--font-display)",
+              fontSize: "var(--text-2xl)",
+              fontWeight: "var(--figure-weight)",
+              lineHeight: 1,
+              fontVariantNumeric: "tabular-nums lining-nums",
+              color:
+                change > 0
+                  ? "var(--color-accent-ink)"
+                  : change < 0
+                    ? "var(--color-error)"
+                    : "var(--color-ink)",
+            }}
+          >
+            {change > 0
+              ? `+${change}`
+              : change < 0
+                ? `\u2212${Math.abs(change)}`
+                : "0"}
+          </Box>
+          <Box
+            component="span"
+            sx={{ fontSize: "var(--text-md)", color: "var(--color-ink-2)" }}
+          >
+            rating, now {Math.round(recorded?.after ?? 0)}
+          </Box>
+        </Box>
+      )}
       <Text>
-        {rating}
+        {rating || why}
+        {rating && why ? " " : ""}
+        {next && (rating || why ? " " : "")}
         {next}
       </Text>
       {altMate && (
         <Muted sx={{ marginTop: "var(--space-xs)" }}>
-          Your <MoveText san={altMate.san} side={player.userColor} /> mates too;
-          the stored line ends with{" "}
-          <MoveText san={altMate.stored} side={player.userColor} />.
+          Your <NoWrapMove san={altMate.san} side={player.userColor} /> mates
+          too; the stored line ends with{" "}
+          <NoWrapMove san={altMate.stored} side={player.userColor} />.
         </Muted>
       )}
     </Status>
@@ -435,6 +508,7 @@ function Solution({ player }: { player: PuzzlePlayer }) {
         aria-labelledby="puzzle-solution-label"
         sx={{
           fontSize: "var(--text-md)",
+          "& button": { minHeight: 44 },
           // The move on the board gets the green tint.
           [`& .step:nth-of-type(${shownIndex + 1}) button`]: {
             background: "var(--color-accent-soft)",
@@ -464,11 +538,9 @@ function Solution({ player }: { player: PuzzlePlayer }) {
 
 export interface PuzzlePanelProps {
   player: PuzzlePlayer;
-  /** Wide layout: shortcuts are shown next to the buttons. */
-  showKeys?: boolean;
 }
 
-export function PuzzlePanel({ player, showKeys = true }: PuzzlePanelProps) {
+export function PuzzlePanel({ player }: PuzzlePanelProps) {
   const { puzzle, phase } = player;
   const [copied, setCopied] = useState(false);
   if (!puzzle) return null;
@@ -489,81 +561,184 @@ export function PuzzlePanel({ player, showKeys = true }: PuzzlePanelProps) {
   };
 
   return (
-    <Box sx={{ display: "grid", gap: "var(--space-lg)" }}>
-      <Box
-        role="status"
-        aria-live="polite"
-        data-puzzle-id={puzzle.id}
-        data-phase={phase}
-        sx={{ minHeight: 112 }}
-      >
-        {done ? (
-          <ResultStatus player={player} />
-        ) : (
-          <SolvingStatus player={player} />
-        )}
-        <Muted sx={{ marginTop: "var(--space-sm)" }}>{meta}</Muted>
-      </Box>
-
-      {!done ? (
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: "var(--space-xs)" }}>
-          <Button
-            variant="outlined"
-            onClick={player.hint}
-            disabled={phase !== "solving"}
-            startIcon={<UiIcon name="bulb" size={16} />}
-          >
-            {player.hintLevel === 0 ? "Hint" : "Show the move"}
-            {showKeys && <KeyHint keys={["H"]} tone="subtle" />}
-          </Button>
-          <Button
-            variant="text"
-            onClick={player.showSolution}
-            disabled={phase !== "solving"}
-          >
-            Show solution
-            {showKeys && <KeyHint keys={["S"]} tone="subtle" />}
-          </Button>
+    <Box>
+      <Card as="section" padding="md" aria-label="Puzzle status">
+        <Box
+          role="status"
+          aria-live="polite"
+          data-puzzle-id={puzzle.id}
+          data-phase={phase}
+          sx={{ minHeight: 96 }}
+        >
+          {done ? (
+            <ResultStatus player={player} meta={meta} />
+          ) : (
+            <>
+              <SolvingStatus player={player} />
+              <Muted sx={{ marginTop: "var(--space-sm)" }}>{meta}</Muted>
+            </>
+          )}
         </Box>
-      ) : (
-        <>
+        {done && (
           <Box
             sx={{
+              marginTop: "var(--space-md)",
               display: "flex",
               flexWrap: "wrap",
-              alignItems: "center",
-              gap: "var(--space-sm) var(--space-lg)",
+              gap: "var(--space-xs)",
             }}
           >
             <Button
-              variant="contained"
-              size="large"
-              onClick={() => void player.next()}
-              data-next="true"
-              autoFocus
+              variant="outlined"
+              component={NextLink as ElementType}
+              {...({
+                href: mine
+                  ? `/analysis?gameId=${mine.gameId}`
+                  : puzzleAnalysisLink(puzzle),
+              } as { href: string })}
+              startIcon={<UiIcon name="analysis" size={18} />}
             >
-              Next puzzle
-              {showKeys && <KeyHint keys={["Enter"]} tone="onAccent" />}
+              {mine ? "Open the game in analysis" : "Open in analysis"}
             </Button>
-            {mine ? (
-              <TextLink href={`/analysis?gameId=${mine.gameId}`}>
-                Open the game in analysis
-              </TextLink>
-            ) : (
-              <>
-                <TextLink href={puzzleAnalysisLink(puzzle)}>
-                  Open in analysis
-                </TextLink>
-                <Button variant="text" onClick={copyFen}>
-                  {copied ? "Position copied" : "Copy position (FEN)"}
-                </Button>
-              </>
+            {!mine && (
+              <Button variant="text" onClick={copyFen}>
+                {copied ? "FEN copied" : "Copy FEN"}
+              </Button>
             )}
           </Box>
-          <Solution player={player} />
-          <Themes puzzle={puzzle} />
-        </>
-      )}
+        )}
+        {done && (
+          <Box
+            sx={{
+              marginTop: "var(--space-lg)",
+              display: "grid",
+              gap: "var(--space-md)",
+            }}
+          >
+            <Solution player={player} />
+            <Themes puzzle={puzzle} />
+          </Box>
+        )}
+      </Card>
+    </Box>
+  );
+}
+
+const Caption = ({ children }: { children: ReactNode }) => (
+  <Box
+    component="small"
+    sx={{
+      display: "block",
+      fontSize: "var(--text-xs)",
+      fontWeight: 600,
+      lineHeight: 1.2,
+      opacity: 0.8,
+    }}
+  >
+    {children}
+  </Box>
+);
+const Label = ({
+  children,
+  caption,
+}: {
+  children: ReactNode;
+  caption?: string;
+}) => (
+  <Box
+    component="span"
+    sx={{ display: "block", textAlign: "center", lineHeight: 1.15 }}
+  >
+    {children}
+    {caption && <Caption>{caption}</Caption>}
+  </Box>
+);
+
+export interface PuzzleActionsProps {
+  player: PuzzlePlayer;
+  showKeys?: boolean;
+  /** Phones: dock above the tab bar instead of sitting in the flow. */
+  docked?: boolean;
+}
+
+/** Hint and Show solution while solving; Next puzzle afterwards. */
+export function PuzzleActions({
+  player,
+  showKeys = true,
+  docked = false,
+}: PuzzleActionsProps) {
+  const { puzzle, phase } = player;
+  if (!puzzle) return null;
+  const done = phase === "done";
+  const missed = !!player.outcome?.failure;
+  const waiting = !done && phase !== "solving";
+  const actions: ReactNode = waiting ? (
+    <Box
+      role="status"
+      sx={{
+        minHeight: 60,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "var(--space-xs)",
+        fontSize: "var(--text-md)",
+        fontWeight: 600,
+        color: "var(--color-ink-2)",
+        marginBottom: "var(--edge-button)",
+      }}
+    >
+      {phase === "intro" ? "The opponent is moving…" : "Playing the solution…"}
+    </Box>
+  ) : !done ? (
+    <>
+      <Button
+        variant="outlined"
+        size="hero"
+        onClick={player.hint}
+        startIcon={<UiIcon name="bulb" size={20} />}
+      >
+        <Label caption={missed ? undefined : "counts as a miss"}>
+          {player.hintLevel === 0 ? "Hint" : "Show the move"}
+          {showKeys && <KeyHint keys={["H"]} tone="subtle" />}
+        </Label>
+      </Button>
+      <Button variant="text" size="hero" onClick={player.showSolution}>
+        <Label caption={missed ? "already a miss" : "counts as a miss"}>
+          Show solution
+          {showKeys && <KeyHint keys={["S"]} tone="subtle" />}
+        </Label>
+      </Button>
+    </>
+  ) : (
+    <Button
+      variant="contained"
+      size="hero"
+      onClick={() => void player.next()}
+      data-next="true"
+      autoFocus
+    >
+      Next puzzle
+      {showKeys && <KeyHint keys={["Enter"]} tone="onAccent" />}
+    </Button>
+  );
+  return docked ? (
+    <StickyActionBar label="Puzzle actions">{actions}</StickyActionBar>
+  ) : (
+    <Box
+      role="group"
+      aria-label="Puzzle actions"
+      sx={{
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "var(--space-sm)",
+        "& > .MuiButton-root": {
+          flex: "1 1 0",
+          minWidth: 150,
+          marginBottom: "var(--edge-button)",
+        },
+      }}
+    >
+      {actions}
     </Box>
   );
 }

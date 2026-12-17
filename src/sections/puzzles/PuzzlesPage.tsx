@@ -3,7 +3,7 @@ import { styled } from "@mui/material/styles";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Board from "@/components/board";
-import { EmptyState, VisuallyHidden } from "@/components/ui";
+import { Card, EmptyState, VisuallyHidden } from "@/components/ui";
 import { stageHeight, WIDE_QUERY } from "@/sections/analysis/workspace";
 import { Color } from "@/types/enums";
 import {
@@ -20,8 +20,8 @@ import { reviewQueue } from "./queue";
 import { MistakeList } from "./MistakeList";
 import { PuzzleEmpty } from "./PuzzleEmpty";
 import { ReviewList } from "./ReviewList";
-import { PuzzlePanel } from "./PuzzlePanel";
-import { RatingPanel } from "./RatingPanel";
+import { PuzzleActions, PuzzlePanel } from "./PuzzlePanel";
+import { RatingChip, RatingPanel } from "./RatingPanel";
 import { Filters, ModeTabs } from "./TrainingControls";
 import { puzzleGameAtom } from "./states";
 import { usePuzzlePlayer, type PuzzlePlayer } from "./usePuzzlePlayer";
@@ -31,7 +31,7 @@ const RegionTitle = styled("h2")({
   margin: "0 0 var(--space-md)",
   fontFamily: "var(--font-display)",
   fontSize: "var(--text-lg)",
-  fontWeight: 600,
+  fontWeight: "var(--title-weight)",
   letterSpacing: "var(--tracking-head)",
   color: "var(--color-ink)",
 });
@@ -216,7 +216,7 @@ export default function PuzzlesWorkspace() {
 
   const status =
     player.status === "ready" ? (
-      <PuzzlePanel player={player} showKeys={wide} />
+      <PuzzlePanel player={player} />
     ) : player.status === "loading" ? (
       <Loading
         label={
@@ -227,7 +227,7 @@ export default function PuzzlesWorkspace() {
 
   const training =
     query.mode === "mixed" ? (
-      <section aria-labelledby="puzzle-train-title">
+      <Card as="section" aria-labelledby="puzzle-train-title" padding="md">
         <Box
           sx={{
             display: "flex",
@@ -249,7 +249,7 @@ export default function PuzzlesWorkspace() {
             : "A mix of themes near your rating. Pick a theme or an opening to focus."}
         </Note>
         <Filters query={query} onChange={setQuery} themeCounts={themeCounts} />
-      </section>
+      </Card>
     ) : (
       <Box sx={{ display: "grid", gap: "var(--space-lg)" }}>
         <section aria-label="About this queue">
@@ -289,12 +289,15 @@ export default function PuzzlesWorkspace() {
       <Box
         sx={{
           display: "grid",
-          gap: "var(--space-lg)",
+          gap: "var(--space-md)",
           paddingBottom: "var(--space-xl)",
         }}
       >
         <VisuallyHidden as="h1">Puzzles</VisuallyHidden>
         {tabs}
+        {player.status !== "empty" && player.status !== "error" && (
+          <RatingChip progress={progress} lastDelta={lastDelta} />
+        )}
         {player.status === "empty" ? (
           empty
         ) : player.status === "error" ? (
@@ -303,7 +306,7 @@ export default function PuzzlesWorkspace() {
           <Box
             sx={{
               width: "100%",
-              maxWidth: "max(300px, calc(70dvh - 40px))",
+              maxWidth: "max(280px, min(100%, calc(100dvh - 524px)))",
               marginX: "auto",
             }}
           >
@@ -311,8 +314,11 @@ export default function PuzzlesWorkspace() {
           </Box>
         )}
         {status}
-        <RatingPanel progress={progress} lastDelta={lastDelta} />
+        <RatingPanel progress={progress} lastDelta={lastDelta} compact />
         {training}
+        {player.status === "ready" && (
+          <PuzzleActions player={player} showKeys={false} docked />
+        )}
       </Box>
     );
   }
@@ -364,7 +370,10 @@ export default function PuzzlesWorkspace() {
       >
         <VisuallyHidden as="h1">Puzzles</VisuallyHidden>
         {tabs}
-        {status}
+        <Box sx={{ display: "grid", gap: "var(--space-md)" }}>
+          {status}
+          {player.status === "ready" && <PuzzleActions player={player} />}
+        </Box>
         <RatingPanel progress={progress} lastDelta={lastDelta} />
         {training}
       </Box>
