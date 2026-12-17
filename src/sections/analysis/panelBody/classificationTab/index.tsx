@@ -9,7 +9,7 @@ import {
   undoTreeEditAtom,
 } from "../../states";
 import { BlockHeader, BlockNote, BlockTitle } from "../../ui";
-import { Meta } from "@/components/ui";
+import { Meta, Panel } from "@/components/ui";
 import { countMoves } from "@/lib/tree";
 
 /** How long a notice stays, in ms. One with an undo stays longer. */
@@ -39,10 +39,11 @@ export default function ClassificationTab() {
   }, [notice, setNotice]);
 
   return (
-    <Box
-      component="section"
+    <Panel
+      as="section"
+      padding="md"
       aria-label="Moves"
-      sx={{
+      style={{
         display: "flex",
         flexDirection: "column",
         minHeight: 0,
@@ -51,8 +52,19 @@ export default function ClassificationTab() {
     >
       <BlockHeader>
         <BlockTitle>Moves</BlockTitle>
-        {opening && <BlockNote title={opening}>{opening}</BlockNote>}
       </BlockHeader>
+      {opening && (
+        <BlockNote
+          title={opening}
+          sx={{
+            display: "block",
+            marginBottom: "var(--space-2xs)",
+            fontSize: "var(--text-sm)",
+          }}
+        >
+          {opening}
+        </BlockNote>
+      )}
       <Box
         role="status"
         aria-live="polite"
@@ -95,6 +107,6 @@ export default function ClassificationTab() {
           <MoveTree />
         </Box>
       )}
-    </Box>
+    </Panel>
   );
 }

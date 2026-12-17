@@ -70,43 +70,60 @@ export const BlockNote = styled("span")({
   textOverflow: "ellipsis",
 });
 
-const NavButtonRoot = styled("button")({
+const NavButtonRoot = styled("button", {
+  shouldForwardProp: (p) => p !== "fill" && p !== "tone",
+})<{ fill: boolean; tone: "plain" | "accent" }>(({ fill, tone }) => ({
   position: "relative",
-  width: 40,
-  height: 40,
+  width: fill ? "100%" : 44,
+  minWidth: 0,
+  height: 44,
   flex: "none",
   display: "grid",
   placeItems: "center",
   padding: 0,
   borderRadius: "var(--radius-control)",
-  border: "none",
-  background: "var(--color-paper-2)",
-  color: "var(--color-ink)",
+  border: "1px solid var(--color-rule)",
+  background:
+    tone === "accent" ? "var(--color-accent-soft)" : "var(--color-surface)",
+  color:
+    tone === "accent" ? "var(--color-accent-soft-ink)" : "var(--color-ink)",
+  // A raised key on its solid lower edge, like every kit button.
+  boxShadow:
+    tone === "accent"
+      ? "0 var(--edge-button) 0 0 var(--color-accent-soft-edge)"
+      : "0 var(--edge-button) 0 0 var(--color-edge)",
+  marginBottom: "var(--edge-button)",
   cursor: "pointer",
   transition:
-    "background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out)",
+    "background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out)",
   "@media (hover: hover)": {
-    "&:hover:not(:disabled)": { background: "var(--color-paper-3)" },
+    "&:hover:not(:disabled)": { background: "var(--color-paper-2)" },
   },
   "&:active:not(:disabled)": {
-    background: "var(--color-paper-3)",
-    transform: "translateY(1px)",
+    background: "var(--color-paper-2)",
+    transform: "translateY(var(--edge-press))",
+    boxShadow:
+      tone === "accent"
+        ? "0 calc(var(--edge-button) - var(--edge-press)) 0 0 var(--color-accent-soft-edge)"
+        : "0 calc(var(--edge-button) - var(--edge-press)) 0 0 var(--color-edge)",
   },
   "&:disabled": {
     cursor: "not-allowed",
-    color: "var(--color-muted)",
-    opacity: 0.6,
+    color: tone === "accent" ? undefined : "var(--color-muted)",
+    background: tone === "accent" ? undefined : "var(--color-paper-2)",
+    boxShadow: tone === "accent" ? undefined : "none",
+    transform: tone === "accent" ? undefined : "translateY(var(--edge-press))",
+    opacity: tone === "accent" ? 1 : 0.7,
   },
   "&:focus-visible": {
     outline: "2px solid var(--color-focus)",
     outlineOffset: 2,
   },
   "@media (prefers-reduced-motion: reduce)": {
+    transition: "none",
     "&:active:not(:disabled)": { transform: "none" },
   },
-  // 44px hit target without changing the look.
-  "&::before": { content: '""', position: "absolute", inset: -2 },
-});
+}));
 
 interface NavButtonProps {
   label: string;
@@ -115,6 +132,10 @@ interface NavButtonProps {
   disabled?: boolean;
   /** Shortcut shown in the tooltip, e.g. "ArrowLeft". */
   shortcut?: string;
+  /** Stretch to the width of the slot (the docked bar). */
+  fill?: boolean;
+  /** accent: the green "done" look, for a saved game. */
+  tone?: "plain" | "accent";
 }
 
 const SHORTCUT_NAMES: Record<string, string> = {
@@ -124,13 +145,25 @@ const SHORTCUT_NAMES: Record<string, string> = {
   ArrowDown: "Down arrow",
 };
 
-/** 40 px icon button for move navigation: a soft paper square. */
+/**
+ * Icon button for the board toolbar: a raised key, 44 px (48 on phones) on
+ * the kit's solid lower edge, which it drops onto when pressed.
+ */
 export const NavButton = forwardRef<HTMLButtonElement, NavButtonProps>(
-  function NavButton({ label, icon, onClick, disabled, shortcut }, ref) {
+  function NavButton(
+    { label, icon, onClick, disabled, shortcut, fill = false, tone = "plain" },
+    ref
+  ) {
     const keyName = shortcut ? (SHORTCUT_NAMES[shortcut] ?? shortcut) : "";
     return (
       <Tooltip title={shortcut ? `${label} (${keyName})` : label}>
-        <span style={{ display: "inline-flex" }}>
+        <span
+          style={{
+            display: "inline-flex",
+            flex: fill ? "1 1 0" : "none",
+            minWidth: 0,
+          }}
+        >
           <NavButtonRoot
             ref={ref}
             type="button"
@@ -138,8 +171,10 @@ export const NavButton = forwardRef<HTMLButtonElement, NavButtonProps>(
             aria-keyshortcuts={shortcut}
             onClick={onClick}
             disabled={disabled}
+            fill={fill}
+            tone={tone}
           >
-            <UiIcon name={icon} size={18} />
+            <UiIcon name={icon} size={20} />
           </NavButtonRoot>
         </span>
       </Tooltip>

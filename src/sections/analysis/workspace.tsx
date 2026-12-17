@@ -1,6 +1,7 @@
 import { Box, Tab, Tabs, useMediaQuery } from "@mui/material";
 import { useAtomValue } from "jotai";
 import { ReactNode, useState } from "react";
+import { Panel } from "@/components/ui";
 import { shell } from "@/theme/tokens";
 import Board from "./board";
 import PanelHeader from "./panelHeader";
@@ -40,7 +41,7 @@ const COMPACT_SCREEN = 820;
  * height and eight under 820.
  */
 const MOVES_MIN_HEIGHT =
-  "calc(36px + var(--moves-min-rows) * var(--move-row-h))";
+  "calc(60px + var(--moves-min-rows) * var(--move-row-h))";
 
 function TabPanel({
   id,
@@ -108,11 +109,12 @@ export default function AnalysisWorkspace() {
             flexDirection: "column",
             containerType: "inline-size",
             containerName: "review-panel",
-            "--move-row-h": "34px",
-            "--moves-min-rows": 6,
+            "--move-row-h": "32px",
+            "--moves-min-rows": 8,
             // Short screens (1440 by 900): seven rows.
             [`@media (max-height: ${SHORT_SCREEN}px)`]: {
-              "--moves-min-rows": 7,
+              "--moves-min-rows": 8,
+              "--move-row-h": "30px",
             },
             [`@media (max-height: ${COMPACT_SCREEN}px)`]: {
               "--move-row-h": "30px",
@@ -128,7 +130,7 @@ export default function AnalysisWorkspace() {
               minHeight: 0,
               display: "flex",
               flexDirection: "column",
-              gap: "var(--space-lg)",
+              gap: "var(--space-sm)",
               overflowY: "auto",
               // Focus returning to an edge control must never scroll sideways.
               overflowX: "hidden",
@@ -161,7 +163,7 @@ export default function AnalysisWorkspace() {
               sx={{
                 flex: hasMoves ? "0 1 auto" : "none",
                 minHeight: hasMoves
-                  ? `min(${MOVES_MIN_HEIGHT}, calc(36px + ${moveRows} * var(--move-row-h)))`
+                  ? `min(${MOVES_MIN_HEIGHT}, calc(60px + ${moveRows} * var(--move-row-h)))`
                   : 0,
                 display: "flex",
                 order: 2,
@@ -178,7 +180,7 @@ export default function AnalysisWorkspace() {
           </Box>
           <Box
             sx={{
-              paddingTop: "var(--space-md)",
+              paddingTop: "var(--space-sm)",
               [`@media (max-height: ${COMPACT_SCREEN}px)`]: {
                 paddingTop: "var(--space-sm)",
               },
@@ -198,7 +200,7 @@ export default function AnalysisWorkspace() {
       <Box
         sx={{
           width: "100%",
-          maxWidth: "max(300px, calc(74dvh - 40px))",
+          maxWidth: "max(280px, calc(100dvh - 548px))",
           marginX: "auto",
         }}
       >
@@ -215,10 +217,14 @@ export default function AnalysisWorkspace() {
         }}
         aria-label="Analysis panels"
         variant="fullWidth"
+        sx={{
+          minHeight: 40,
+          "& .MuiTab-root": { minHeight: 40, padding: "6px 4px" },
+        }}
       >
         <Tab
           value="review"
-          label={gameEval ? "Review" : "Game"}
+          label="Review"
           id="analysis-tab-review"
           aria-controls="analysis-tabpanel-review"
         />
@@ -242,6 +248,13 @@ export default function AnalysisWorkspace() {
         />
       </Tabs>
 
+      {/* Mounted for good: it owns the N, B, S and W keys. */}
+      {gameEval && (
+        <Box sx={{ display: tab === "review" ? "block" : "none" }}>
+          <ReviewVerdict />
+        </Box>
+      )}
+
       <TabPanel id="review" active={tab === "review"}>
         {/* The review leads once it exists; order keeps PanelHeader mounted. */}
         <Box
@@ -252,18 +265,17 @@ export default function AnalysisWorkspace() {
             paddingTop: "var(--space-sm)",
           }}
         >
-          <Box sx={{ order: gameEval ? 4 : 0 }}>
+          <Box sx={{ order: gameEval ? 3 : 0 }}>
             <PanelHeader />
           </Box>
           {gameEval && (
             <>
               <Box sx={{ order: 1 }}>
-                <ReviewVerdict />
+                <Panel padding="md">
+                  <GraphTab height={56} />
+                </Panel>
               </Box>
               <Box sx={{ order: 2 }}>
-                <GraphTab height={56} />
-              </Box>
-              <Box sx={{ order: 3 }}>
                 <ReviewSummary />
               </Box>
             </>
@@ -291,6 +303,8 @@ export default function AnalysisWorkspace() {
           {explorerSeen && <AnalysisExplorer />}
         </Box>
       </TabPanel>
+      {/* Keeps the last content clear of the docked navigation bar. */}
+      {hasMoves && <Box aria-hidden sx={{ height: 64 }} />}
     </Box>
   );
 }

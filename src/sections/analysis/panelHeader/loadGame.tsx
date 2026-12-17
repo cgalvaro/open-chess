@@ -13,6 +13,8 @@ import { loadIncoming, orientationFromHeaders } from "./loadSource";
 
 interface Props {
   variant?: "contained" | "outlined";
+  /** The big full-width call to action of the empty screen. */
+  hero?: boolean;
 }
 
 /**
@@ -20,7 +22,7 @@ interface Props {
  * a saved game opened from Games (?gameId=) and a Lichess game
  * (?lichessGameId=). Nothing is drawn while a review runs.
  */
-export default function LoadGame({ variant }: Props) {
+export default function LoadGame({ variant, hero = false }: Props) {
   const store = useStore();
   const router = useRouter();
   const tree = useAtomValue(treeAtom);
@@ -98,7 +100,7 @@ export default function LoadGame({ variant }: Props) {
     <LoadGameButton
       setGame={fromDialog}
       label={hasGame ? "Load another" : "Load a game"}
-      size="medium"
+      size={hero ? "large" : "medium"}
       variant={variant ?? (hasGame ? "outlined" : "contained")}
     />
   );

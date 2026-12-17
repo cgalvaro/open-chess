@@ -1,8 +1,6 @@
-import { IconButton, Tooltip } from "@mui/material";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useRouter } from "next/router";
 import { useMemo, useState } from "react";
-import { UiIcon } from "@/components/ui";
 import { useGameDatabase } from "@/hooks/useGameDatabase";
 import { setGameHeaders } from "@/lib/chess";
 import { setGamePgn } from "@/lib/storage/games";
@@ -21,6 +19,7 @@ import {
   setTreeAtom,
   treeAtom,
 } from "../states";
+import { NavButton } from "../ui";
 import { findStoredGame } from "@/sections/loadGame/duplicates";
 
 /** The saved PGN as the tree writer would write it, to spot changes. */
@@ -37,7 +36,7 @@ const normalized = (pgn: string): string | undefined => {
  * button in the toolbar: the games icon, a green check once saved, and the
  * games icon again when a saved game has unsaved variations or comments.
  */
-export default function SaveButton() {
+export default function SaveButton({ fill = false }: { fill?: boolean }) {
   const tree = useAtomValue(treeAtom);
   const gameLoaded = useAtomValue(gameLoadedAtom);
   const gameEval = useAtomValue(gameEvalAtom);
@@ -119,25 +118,13 @@ export default function SaveButton() {
   const done = saved && !dirty;
 
   return (
-    <Tooltip title={label}>
-      <span style={{ display: "inline-flex" }}>
-        <IconButton
-          onClick={save}
-          disabled={!enableSave}
-          aria-label={label}
-          sx={{
-            width: 40,
-            height: 40,
-            color: done ? "var(--color-accent)" : "var(--color-ink)",
-            "&.Mui-disabled": {
-              color: done ? "var(--color-accent)" : undefined,
-            },
-            "&::after": { content: '""', position: "absolute", inset: -2 },
-          }}
-        >
-          <UiIcon name={done ? "check" : "games"} size={18} />
-        </IconButton>
-      </span>
-    </Tooltip>
+    <NavButton
+      label={label}
+      icon={done ? "check" : "games"}
+      onClick={save}
+      disabled={!enableSave}
+      tone={done ? "accent" : "plain"}
+      fill={fill}
+    />
   );
 }

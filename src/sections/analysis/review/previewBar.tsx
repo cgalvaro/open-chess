@@ -22,6 +22,11 @@ export default function PreviewBar({ compact = false }: { compact?: boolean }) {
         padding: "var(--space-xs) var(--space-sm)",
         borderRadius: "var(--radius-md)",
         background: "var(--color-paper-2)",
+        // On phones the bar spans the card gutters, wider than the board.
+        ...(compact && {
+          width: "calc(100vw - 32px)",
+          marginInline: "calc(50% - 50vw + 16px)",
+        }),
       }}
     >
       <Box sx={{ minWidth: 0 }}>
@@ -30,9 +35,18 @@ export default function PreviewBar({ compact = false }: { compact?: boolean }) {
             "Preview: best move"
           ) : preview.mode === "why" && preview.played ? (
             <>
-              Your move{" "}
+              After{" "}
               <MoveText san={preview.played.san} side={preview.played.side} />
-              {preview.played.glyph || "?"}, then the engine&apos;s reply
+              {preview.played.glyph || "?"}
+              {preview.line.sans[1] ? (
+                <>
+                  , {preview.played.side === "w" ? "Black" : "White"} plays{" "}
+                  <MoveText
+                    san={preview.line.sans[1]}
+                    side={preview.played.side === "w" ? "b" : "w"}
+                  />
+                </>
+              ) : null}
             </>
           ) : (
             "Best line"

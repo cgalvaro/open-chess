@@ -22,6 +22,7 @@ vi.mock("@/hooks/usePlayersData", () => ({
 vi.mock("./loadGame", () => ({
   default: () => <button type="button">Load a game</button>,
 }));
+vi.mock("./recentShortcuts", () => ({ default: () => null }));
 vi.mock("./analyzeButton", () => ({
   default: () => <button type="button">Analyze</button>,
 }));

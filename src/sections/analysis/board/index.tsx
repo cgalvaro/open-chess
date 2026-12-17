@@ -9,6 +9,7 @@ import {
   previewPositionAtom,
 } from "../review/previewState";
 import PreviewBar from "../review/previewBar";
+import { Panel } from "@/components/ui";
 import GraphTab from "../panelBody/graphTab";
 import {
   boardAtom,
@@ -31,6 +32,8 @@ const NO_ARROW: MoveClassification[] = [
 /** Height of the evaluation graph under the board, and of its label row. */
 const GRAPH_HEIGHT = 64;
 const GRAPH_LABEL_ROW = 28;
+/** The card around the graph: its padding and its lower edge. */
+const GRAPH_CARD = 22;
 
 interface Props {
   compact?: boolean;
@@ -79,6 +82,19 @@ export default function BoardContainer({
         ]
       : [];
 
+  // In the "why" preview the engine's reply is drawn as an arrow.
+  const reply = preview?.mode === "why" ? preview.line.ucis[1] : undefined;
+  const replyArrow: BoardArrow[] =
+    reply && preview
+      ? [
+          {
+            from: reply.slice(0, 2) as Square,
+            to: reply.slice(2, 4) as Square,
+            kind: "bad",
+          },
+        ]
+      : [];
+
   if (preview) {
     // The preview is a separate, frozen board: the game is left alone.
     return (
@@ -91,12 +107,13 @@ export default function BoardContainer({
         blackPlayer={players.black}
         boardOrientation={whiteAtBottom ? Color.White : Color.Black}
         ariaLabel="Best line preview board"
+        arrows={replyArrow}
         interactive={false}
         fit={fit}
         compact={compact}
         justify={justify}
         below={<PreviewBar compact={compact} />}
-        belowHeight={compact ? 0 : GRAPH_HEIGHT + GRAPH_LABEL_ROW}
+        belowHeight={compact ? 0 : GRAPH_HEIGHT + GRAPH_LABEL_ROW + GRAPH_CARD}
       />
     );
   }
@@ -118,8 +135,14 @@ export default function BoardContainer({
       fit={fit}
       compact={compact}
       justify={justify}
-      below={showGraph ? <GraphTab height={GRAPH_HEIGHT} /> : undefined}
-      belowHeight={showGraph ? GRAPH_HEIGHT + GRAPH_LABEL_ROW : 0}
+      below={
+        showGraph ? (
+          <Panel padding="none" style={{ padding: "8px 12px 10px" }}>
+            <GraphTab height={GRAPH_HEIGHT} />
+          </Panel>
+        ) : undefined
+      }
+      belowHeight={showGraph ? GRAPH_HEIGHT + GRAPH_LABEL_ROW + GRAPH_CARD : 0}
     />
   );
 }

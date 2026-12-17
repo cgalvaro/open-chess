@@ -2,7 +2,7 @@ import { Box, Button, IconButton, useMediaQuery } from "@mui/material";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  AccuracyBar,
+  Card,
   EvalChip,
   KeyHint,
   MoveSequence,
@@ -10,7 +10,6 @@ import {
   Panel,
   QualityBadge,
   qualityFromClassification,
-  rowSeparator,
   UiIcon,
   VisuallyHidden,
 } from "@/components/ui";
@@ -94,15 +93,6 @@ const PLURAL: Record<(typeof ERROR_QUALITIES)[number], string> = {
   inaccuracy: "inaccuracies",
   mistake: "mistakes",
   blunder: "blunders",
-};
-
-/** Grid shared by the labels and the rows of the summary. */
-const COLUMNS = "minmax(0, 1fr) 6.5rem repeat(3, 2.25rem)";
-/** In a narrow column the bar and the counts give the names more room. */
-const NARROW_COLUMNS = {
-  "@container review-summary (max-width: 419px)": {
-    gridTemplateColumns: "minmax(0, 1fr) 4.5rem repeat(3, 1.9rem)",
-  },
 };
 
 /** A star before the best move: a shape and a word, not only a colour. */
@@ -355,6 +345,92 @@ export function ReviewVerdict() {
   const hasNextError = findNext(ERRORS) > 0;
   const side = lastMove?.color === "b" ? "b" : "w";
 
+  const whyWord =
+    classification === MoveClassification.Blunder
+      ? "a blunder"
+      : classification === MoveClassification.Mistake
+        ? "a mistake"
+        : classification === MoveClassification.Inaccuracy
+          ? "an inaccuracy"
+          : undefined;
+  const whyLabel = whyWord ? `Why it's ${whyWord}` : "Why?";
+
+  const evalChips =
+    parts && (before || after) ? (
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: "var(--space-xs)",
+          marginTop: "var(--space-2xs)",
+        }}
+      >
+        <VisuallyHidden>Evaluation before</VisuallyHidden>
+        {before ? (
+          <EvalChip {...before} size="sm" />
+        ) : (
+          <span aria-label="unknown">?</span>
+        )}
+        <Box
+          component="span"
+          aria-hidden
+          sx={{ display: "inline-flex", color: "var(--color-muted)" }}
+        >
+          <UiIcon name="arrowRight" size={14} />
+        </Box>
+        <VisuallyHidden>after</VisuallyHidden>
+        {after ? (
+          <EvalChip {...after} size="sm" />
+        ) : (
+          <span aria-label="unknown">?</span>
+        )}
+      </Box>
+    ) : null;
+
+  const nextButtonFor = (where: "row" | "head" | "solo") => (
+    <Button
+      variant="contained"
+      onClick={() => jump(ERRORS)}
+      disabled={!hasNextError}
+      aria-keyshortcuts="N"
+      sx={{
+        ...HIT_44,
+        flex: "1 1 auto",
+        padding: "0 14px",
+        // In the panel the button sits beside the evaluations; on phones
+        // it ends the row of actions.
+        ...(where === "head"
+          ? {
+              display: "none",
+              "@container review-panel (min-width: 1px)": {
+                display: "inline-flex",
+                flex: "none",
+              },
+            }
+          : where === "row"
+            ? {
+                "@container review-panel (min-width: 1px)": {
+                  display: "none",
+                },
+              }
+            : {}),
+      }}
+    >
+      Next error
+      <KeyHint keys={["N"]} tone="onAccent" />
+    </Button>
+  );
+  const nextButton = nextButtonFor("row");
+
+  const actionSx = {
+    ...HIT_44,
+    minHeight: 44,
+    padding: "0 14px",
+    gap: "var(--space-xs)",
+    flex: "1 1 auto",
+    justifyContent: "center",
+  } as const;
+
   return (
     <Panel
       as="section"
@@ -370,10 +446,10 @@ export function ReviewVerdict() {
         }}
       >
         {parts && classification ? (
-          <Box sx={{ paddingTop: "1px", flex: "none" }}>
+          <Box sx={{ flex: "none" }}>
             <QualityBadge
               quality={qualityFromClassification(classification)}
-              size={24}
+              size={40}
             />
           </Box>
         ) : (
@@ -383,52 +459,69 @@ export function ReviewVerdict() {
               flex: "none",
               display: "grid",
               placeItems: "center",
-              width: 24,
-              height: 24,
+              width: 40,
+              height: 40,
+              borderRadius: "50%",
+              background: "var(--color-paper-3)",
               color: "var(--color-muted)",
             }}
           >
-            <UiIcon name="analysis" size={18} />
+            <UiIcon name="analysis" size={20} />
           </Box>
         )}
-        <Box
-          id="review-headline"
-          aria-live="polite"
-          sx={{
-            minWidth: 0,
-            flex: 1,
-            margin: 0,
-            fontFamily: "var(--font-display)",
-            fontSize: "var(--text-lg)",
-            lineHeight: 1.35,
-            fontWeight: "var(--display-weight)",
-            letterSpacing: "var(--tracking-head)",
-            textWrap: "pretty",
-            color: "var(--color-ink)",
-          }}
-        >
-          {parts && input ? (
-            <>
-              <VisuallyHidden>{buildReviewHeadline(input)}</VisuallyHidden>
-              <span aria-hidden>
-                <span>{parts.number}</span>
-                <MoveText san={parts.san} side={side} /> {parts.verdict}
-                {parts.bestSan ? (
-                  <>
-                    : the engine preferred{" "}
-                    <MoveText san={parts.bestSan} side={side} />
-                  </>
-                ) : parts.opening ? (
-                  `, ${parts.opening}`
-                ) : null}
-                .
-              </span>
-            </>
-          ) : ply === undefined ? (
-            "A variation. The review covers the main line; N goes to its next error."
-          ) : (
-            "Step through the game to read the verdict on each move."
+        <Box sx={{ minWidth: 0, flex: 1, alignSelf: "center" }}>
+          <Box
+            id="review-headline"
+            aria-live="polite"
+            sx={{
+              minWidth: 0,
+              margin: 0,
+              fontFamily: "var(--font-display)",
+              fontSize: "var(--text-lg)",
+              lineHeight: 1.3,
+              fontWeight: "var(--display-weight)",
+              letterSpacing: "var(--tracking-head)",
+              textWrap: "pretty",
+              color: "var(--color-ink)",
+            }}
+          >
+            {parts && input ? (
+              <>
+                <VisuallyHidden>{buildReviewHeadline(input)}</VisuallyHidden>
+                <span aria-hidden>
+                  <span>{parts.number}</span>
+                  <MoveText san={parts.san} side={side} /> {parts.verdict}
+                  {parts.bestSan ? (
+                    <>
+                      : the engine preferred{" "}
+                      <MoveText san={parts.bestSan} side={side} />
+                    </>
+                  ) : parts.opening ? (
+                    `, ${parts.opening}`
+                  ) : null}
+                  .
+                </span>
+              </>
+            ) : ply === undefined ? (
+              "A variation. The review covers the main line; N goes to its next error."
+            ) : (
+              "Step through the game to read the verdict on each move."
+            )}
+          </Box>
+          {onMainLine && (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "var(--space-sm)",
+              }}
+            >
+              {evalChips ?? <span />}
+              {nextButtonFor("head")}
+            </Box>
           )}
+          {!onMainLine && evalChips}
         </Box>
       </Box>
 
@@ -437,7 +530,6 @@ export function ReviewVerdict() {
           component="p"
           sx={{
             margin: 0,
-            paddingLeft: "calc(24px + var(--space-sm))",
             fontSize: "var(--text-sm)",
             lineHeight: 1.45,
             color: "var(--color-ink-2)",
@@ -448,20 +540,13 @@ export function ReviewVerdict() {
       )}
 
       {onMainLine && (
-        <Box
-          sx={{
-            display: "grid",
-            gap: "var(--space-xs)",
-            paddingLeft: "calc(24px + var(--space-sm))",
-            "@container review-panel (max-width: 399px)": { paddingLeft: 0 },
-          }}
-        >
+        <Box sx={{ display: "grid", gap: "var(--space-xs)" }}>
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
               flexWrap: "wrap",
-              columnGap: "var(--space-sm)",
+              columnGap: "var(--space-xs)",
               rowGap: "var(--space-xs)",
               minHeight: 44,
             }}
@@ -476,6 +561,7 @@ export function ReviewVerdict() {
                       gap: "var(--space-xs)",
                       fontSize: "var(--text-sm)",
                       color: "var(--color-ink-2)",
+                      marginRight: "var(--space-xs)",
                     }}
                   >
                     <BestStar />
@@ -491,19 +577,21 @@ export function ReviewVerdict() {
                     aria-pressed={preview?.mode === "best"}
                     aria-keyshortcuts="B"
                     aria-label={`Best move ${bestSan}, show on the board`}
-                    sx={{ ...HIT_44, minHeight: 44, gap: "var(--space-xs)" }}
+                    sx={{
+                      ...actionSx,
+                      // The black figurine stays clear on dark surfaces.
+                      '[data-theme="dark"] & [data-side="b"] .fig': {
+                        filter:
+                          "invert(0.55) drop-shadow(0 0 0.5px var(--figurine-halo))",
+                      },
+                    }}
                   >
-                    <BestStar />
                     <span aria-hidden>Best</span>
+                    <BestStar />
                     <MoveText
                       san={bestSan}
                       side={side}
                       style={{ fontWeight: 600 }}
-                    />
-                    {before && <EvalChip {...before} size="sm" />}
-                    <KeyHint
-                      keys={["B"]}
-                      tone={preview?.mode === "best" ? "onAccent" : "subtle"}
                     />
                   </Button>
                 )}
@@ -515,13 +603,9 @@ export function ReviewVerdict() {
                   aria-label={
                     playedBest ? "Show the continuation" : "Show the best line"
                   }
-                  sx={{ ...HIT_44, minHeight: 44 }}
+                  sx={actionSx}
                 >
-                  {playedBest ? "Show line" : "Show best"}
-                  <KeyHint
-                    keys={["S"]}
-                    tone={preview?.mode === "line" ? "onAccent" : "subtle"}
-                  />
+                  {playedBest ? "Continuation" : "Best line"}
                 </Button>
                 {!playedBest && (
                   <Button
@@ -531,20 +615,11 @@ export function ReviewVerdict() {
                     aria-pressed={preview?.mode === "why"}
                     aria-keyshortcuts="W"
                     aria-label={`Show why: your move ${lastMove.san}${playedInfo?.glyph ?? ""}, then the engine's reply`}
-                    sx={{ ...HIT_44, minHeight: 44, gap: "var(--space-xs)" }}
+                    sx={actionSx}
                   >
                     <span aria-hidden>
-                      {position.eval ? "Why" : "Finding the reply…"}
-                      {position.eval && playedInfo?.glyph
-                        ? ` ${playedInfo.glyph}`
-                        : position.eval
-                          ? " ?"
-                          : ""}
+                      {position.eval ? whyLabel : "Finding the reply…"}
                     </span>
-                    <KeyHint
-                      keys={["W"]}
-                      tone={preview?.mode === "why" ? "onAccent" : "subtle"}
-                    />
                   </Button>
                 )}
               </>
@@ -559,13 +634,16 @@ export function ReviewVerdict() {
                 Finding the best move…
               </Box>
             ) : null}
+            {nextButton}
           </Box>
           {(preview?.mode === "line" || preview?.mode === "why") && (
             <Box
               sx={{
                 display: "grid",
                 gap: "var(--space-xs)",
-                paddingTop: "var(--space-xs)",
+                padding: "var(--space-xs) var(--space-sm) var(--space-2xs)",
+                borderRadius: "var(--radius-control)",
+                background: "var(--color-paper-2)",
               }}
             >
               <MoveSequence
@@ -620,63 +698,9 @@ export function ReviewVerdict() {
         </Box>
       )}
 
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          columnGap: "var(--space-sm)",
-          rowGap: "var(--space-xs)",
-          flexWrap: "wrap",
-          paddingLeft: "calc(24px + var(--space-sm))",
-          "@container review-panel (max-width: 399px)": { paddingLeft: 0 },
-        }}
-      >
-        {parts && (before || after) ? (
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: "var(--space-xs)",
-              fontSize: "var(--text-xs)",
-              color: "var(--color-muted)",
-            }}
-          >
-            <VisuallyHidden>Evaluation before</VisuallyHidden>
-            {before ? (
-              <EvalChip {...before} size="sm" />
-            ) : (
-              <span aria-label="unknown">?</span>
-            )}
-            <Box
-              component="span"
-              aria-hidden
-              sx={{ display: "inline-flex", color: "var(--color-muted)" }}
-            >
-              <UiIcon name="arrowRight" size={14} />
-            </Box>
-            <VisuallyHidden>after</VisuallyHidden>
-            {after ? (
-              <EvalChip {...after} size="sm" />
-            ) : (
-              <span aria-label="unknown">?</span>
-            )}
-          </Box>
-        ) : (
-          <span />
-        )}
-        <Button
-          variant="outlined"
-          size="medium"
-          onClick={() => jump(ERRORS)}
-          disabled={!hasNextError}
-          aria-keyshortcuts="N"
-          sx={HIT_44}
-        >
-          Next error
-          <KeyHint keys={["N"]} tone="subtle" />
-        </Button>
-      </Box>
+      {!onMainLine && (
+        <Box sx={{ display: "flex" }}>{nextButtonFor("solo")}</Box>
+      )}
     </Panel>
   );
 }
@@ -723,75 +747,27 @@ export function ReviewSummary() {
   ];
 
   return (
-    <Box
-      component="section"
-      aria-label="Review summary"
-      sx={{
-        minWidth: 0,
-        containerType: "inline-size",
-        containerName: "review-summary",
-      }}
-    >
-      <Box
-        role="table"
-        aria-label="Accuracy and errors per player"
-        sx={{
-          margin: "0 calc(-1 * var(--row-pad-x))",
-          fontSize: "var(--text-sm)",
-        }}
-      >
+    <Box component="section" aria-label="Review summary" sx={{ minWidth: 0 }}>
+      <Card padding="none" style={{ padding: "4px var(--space-md)" }}>
         <Box
-          role="row"
-          sx={{
-            display: "grid",
-            gridTemplateColumns: COLUMNS,
-            ...NARROW_COLUMNS,
-            alignItems: "end",
-            columnGap: "var(--space-xs)",
-            padding: "0 var(--row-pad-x) var(--space-2xs)",
-            color: "var(--color-muted)",
-            fontSize: "var(--text-xs)",
-            fontWeight: 500,
-          }}
+          component="ul"
+          aria-label="Accuracy and errors per player"
+          sx={{ listStyle: "none", margin: 0, padding: 0 }}
         >
-          <Box role="columnheader">Player</Box>
-          <Box role="columnheader">Accuracy</Box>
-          {ERROR_QUALITIES.map((q) => (
+          {rows.map(({ color, name, accuracy, elo }, i) => (
             <Box
-              key={q}
-              role="columnheader"
-              aria-label={PLURAL[q]}
-              sx={{ display: "flex", justifyContent: "flex-end" }}
-            >
-              <QualityBadge quality={q} size={17} />
-            </Box>
-          ))}
-        </Box>
-
-        {rows.map(({ color, name, accuracy, elo }, i) => (
-          <Box
-            role="row"
-            key={color}
-            sx={{
-              position: "relative",
-              display: "grid",
-              gridTemplateColumns: COLUMNS,
-              ...NARROW_COLUMNS,
-              alignItems: "center",
-              columnGap: "var(--space-xs)",
-              minHeight: 52,
-              padding: "var(--space-2xs) var(--row-pad-x)",
-              // sx reads a bare 1 as 100%, so the hairline height is spelled out.
-              ...(i > 0 && { "&::before": { ...rowSeparator, height: "1px" } }),
-            }}
-          >
-            <Box
-              role="rowheader"
+              component="li"
+              key={color}
               sx={{
-                display: "flex",
+                position: "relative",
+                display: "grid",
+                gridTemplateColumns: "28px minmax(0, 1fr) auto auto",
                 alignItems: "center",
-                gap: "var(--space-sm)",
-                minWidth: 0,
+                columnGap: "var(--space-sm)",
+                minHeight: 48,
+                ...(i > 0 && {
+                  borderTop: "1px solid var(--color-rule-2)",
+                }),
               }}
             >
               <Box
@@ -799,7 +775,6 @@ export function ReviewSummary() {
                 sx={{
                   width: 28,
                   height: 28,
-                  flex: "none",
                   borderRadius: "var(--radius-sm)",
                   backgroundColor: "var(--sq-light)",
                   backgroundImage: `url(${assetPath(
@@ -812,14 +787,15 @@ export function ReviewSummary() {
               />
               <Box sx={{ minWidth: 0, lineHeight: 1.3 }}>
                 <Box
+                  title={name}
                   sx={{
                     overflow: "hidden",
                     textOverflow: "ellipsis",
                     whiteSpace: "nowrap",
-                    fontWeight: 500,
+                    fontSize: "var(--text-sm)",
+                    fontWeight: 600,
                     color: "var(--color-ink)",
                   }}
-                  title={name}
                 >
                   {name}
                 </Box>
@@ -838,73 +814,96 @@ export function ReviewSummary() {
                     : "Rating not estimated"}
                 </Box>
               </Box>
-            </Box>
-            <Box role="cell" sx={{ minWidth: 0 }}>
-              <AccuracyBar value={accuracy} label={`${name} accuracy`} />
-            </Box>
-            {ERROR_QUALITIES.map((q) => {
-              const n = counts[color][q];
-              return (
+              <Box
+                role="img"
+                aria-label={`${name} accuracy ${Math.round(accuracy)} out of 100`}
+                sx={{ textAlign: "end", lineHeight: 1.1 }}
+              >
                 <Box
-                  key={q}
-                  role="cell"
-                  sx={{ display: "flex", justifyContent: "flex-end" }}
+                  aria-hidden
+                  sx={{
+                    fontFamily: "var(--font-display)",
+                    fontWeight: "var(--figure-weight)",
+                    fontSize: "var(--text-xl)",
+                    letterSpacing: "var(--tracking-display)",
+                    fontVariantNumeric: "tabular-nums lining-nums",
+                    color: "var(--color-ink)",
+                  }}
                 >
-                  <Box
-                    component="button"
-                    type="button"
-                    disabled={!n}
-                    onClick={() => jump([ERROR_BY_QUALITY[q]], color)}
-                    aria-label={`${n} ${n === 1 ? q : PLURAL[q]} by ${
-                      color === Color.White ? "White" : "Black"
-                    }${n ? ", go to the next one" : ""}`}
-                    sx={{
-                      position: "relative",
-                      minWidth: 30,
-                      height: 30,
-                      padding: "0 var(--space-xs)",
-                      border: 0,
-                      borderRadius: "var(--radius-sm)",
-                      background: n
-                        ? `color-mix(in oklab, var(--q-${q}) 26%, transparent)`
-                        : "transparent",
-                      font: "inherit",
-                      fontVariantNumeric: "tabular-nums",
-                      textAlign: "center",
-                      fontWeight: n ? 600 : 400,
-                      color: n ? `var(--q-text-${q})` : "var(--color-muted)",
-                      cursor: n ? "pointer" : "default",
-                      transition:
-                        "background-color var(--dur-micro) var(--ease-out)",
-                      "@media (hover: hover)": {
-                        "&:hover:not(:disabled)": {
-                          background: `color-mix(in oklab, var(--q-${q}) 42%, transparent)`,
-                        },
-                      },
-                      "&:active:not(:disabled)": {
-                        background: `color-mix(in oklab, var(--q-${q}) 52%, transparent)`,
-                      },
-                      "&:disabled": { cursor: "default" },
-                      "&:focus-visible": {
-                        outline: "2px solid var(--color-focus)",
-                        outlineOffset: 1,
-                      },
-                      // A 44 px hit target around the 30 px chip.
-                      "&::after": {
-                        content: '""',
-                        position: "absolute",
-                        inset: -7,
-                      },
-                    }}
-                  >
-                    {n}
-                  </Box>
+                  {Math.round(accuracy)}
                 </Box>
-              );
-            })}
-          </Box>
-        ))}
-      </Box>
+                <Box
+                  aria-hidden
+                  sx={{
+                    fontSize: "var(--text-xs)",
+                    color: "var(--color-muted)",
+                  }}
+                >
+                  accuracy
+                </Box>
+              </Box>
+              <Box sx={{ display: "flex", gap: "2px", marginRight: "-6px" }}>
+                {ERROR_QUALITIES.map((q) => {
+                  const n = counts[color][q];
+                  return (
+                    <Box
+                      key={q}
+                      component="button"
+                      type="button"
+                      disabled={!n}
+                      onClick={() => jump([ERROR_BY_QUALITY[q]], color)}
+                      aria-label={`${n} ${n === 1 ? q : PLURAL[q]} by ${
+                        color === Color.White ? "White" : "Black"
+                      }${n ? ", go to the next one" : ""}`}
+                      sx={{
+                        minWidth: 44,
+                        height: 44,
+                        display: "inline-flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "1px",
+                        padding: 0,
+                        border: 0,
+                        borderRadius: "var(--radius-control)",
+                        background: "transparent",
+                        font: "inherit",
+                        fontSize: "var(--text-sm)",
+                        fontVariantNumeric: "tabular-nums",
+                        fontWeight: n ? 700 : 500,
+                        lineHeight: 1,
+                        color: n ? `var(--q-text-${q})` : "var(--color-muted)",
+                        cursor: n ? "pointer" : "default",
+                        "& .badge": { opacity: n ? 1 : 0.45 },
+                        "@media (hover: hover)": {
+                          "&:hover:not(:disabled)": {
+                            background: "var(--color-paper-2)",
+                          },
+                        },
+                        "&:active:not(:disabled)": {
+                          background: "var(--color-paper-3)",
+                        },
+                        "&:focus-visible": {
+                          outline: "2px solid var(--color-focus)",
+                          outlineOffset: -2,
+                        },
+                      }}
+                    >
+                      <span
+                        className="badge"
+                        style={{ display: "inline-flex" }}
+                      >
+                        <QualityBadge quality={q} size={20} />
+                      </span>
+                      <span aria-hidden>{n}</span>
+                    </Box>
+                  );
+                })}
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Card>
 
       <Button
         variant="text"
@@ -926,8 +925,9 @@ export function ReviewSummary() {
         sx={{
           ...HIT_44,
           marginTop: "var(--space-2xs)",
+          height: 36,
           color: "var(--color-ink-2)",
-          "&::after": { ...HIT_44["&::after"], inset: "-6px 0" },
+          "&::after": { ...HIT_44["&::after"], inset: "-4px 0" },
         }}
       >
         All move types

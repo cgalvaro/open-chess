@@ -20,12 +20,22 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 | Puzzles | Done (phase 2, first pass), see log 01:45 |
 | Games | Done (phase 2, first pass), see log 02:30 |
 | Learn | Done (phase 2, first pass), see log 01:15 |
-| Analysis / review panels | In progress |
-| Settings | To do |
+| Analysis / review panels | Done (phase 2, first pass), see log 03:40 |
+| Settings | In progress: review fixes being applied |
 | Desktop sidebar and toolbars check | To do |
 | Usability passes | To do |
 
 ## Log
+
+### 2026-12-17 03:40 UTC: Analysis redesigned (phase 2)
+- Phone: board capped so board, tabs (Review/Engine/Moves/Explorer as a row under the board), verdict, eval chips, "Best ★ <move>", "Best line", "Why it's a blunder/mistake/an inaccuracy" and "Next error" fit above a slim docked nav bar (44 px keys: first/prev/next/last, flip, save, copy). Why preview banner names the engine reply ("After h5??, White plays hxg4") and the reply is drawn as an arrow. Empty state: small illustration beside the text, full-width "Load a game", recent saved games as shortcuts.
+- Desktop: header in two short rows, compact verdict with the three actions on one row and Next error beside the eval chips, one summary card with two player rows (accuracy, "Played like", ?!/?/?? as 44 px jump badges), Moves list visible without scrolling the panel (about 6 rows at 1440x900).
+- Independent review of the first version: mixed (better on phone, worse on desktop: Moves list hidden, docked bars ate ~215 px, tabs pushed below the verdict, confusing "Why ??" label). Not shipped; fixes applied; checked by eye on the 390 and 1440 error shots.
+- Gates: lint clean, 1,566 tests, webpack build (without the in-progress Settings files).
+- Still open: about 6 rows of moves at 1440x900 instead of 8; the phone Why banner sits slightly off the card gutters.
+
+### 2026-12-17 03:40 UTC: Settings reviewed, not shipped yet
+- Independent review: mixed (better structure and sync status, but longer and wordier on phones, Appearance buried below Accounts and Sync, Disconnect right under Sync now, non-sticky chip nav). Fixes in progress. Not adopted: the reviewer's suggestion to drop card shadows and button edges, because it contradicts the owner-approved solid direction in design.md.
 
 ### 2026-12-17 02:30 UTC: Games redesigned (phase 2)
 - One compact summary card (Won/Drawn/Lost badges and bar, average accuracy "N games with a score", "n of N reviewed here"); search plus one scrolling chip row of filters (Source, Result, Time, Review) with counts, fade at the edge, "Clear filters" next to "n of N games"; rows open the game (chevron), fixed right slot for accuracy or Review, opening on one line on phones, 44 px "…" menu (Copy PGN, Delete with confirm); "Add a game" docked on phones and in the header on desktop; illustrated empty state with "Add a game" and "Or play a bot".

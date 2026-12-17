@@ -1,10 +1,25 @@
 import { Box } from "@mui/material";
+import { styled } from "@mui/material/styles";
 import { useAtomValue } from "jotai";
 import LinearProgressBar from "@/components/LinearProgressBar";
-import { Meta } from "@/components/ui";
+import {
+  Card,
+  GameOutcome,
+  Illustration,
+  Meta,
+  ResultBadge,
+  UiIcon,
+  VisuallyHidden,
+} from "@/components/ui";
+import { pieceSetAtom } from "@/components/board/states";
+import { assetPath } from "@/lib/assetPath";
+import { isMyName } from "@/sections/settings/accountsStore";
+import { ownerSide } from "../orientation";
+import RecentShortcuts from "./recentShortcuts";
 import { useGameDatabase } from "@/hooks/useGameDatabase";
 import { usePlayersData } from "@/hooks/usePlayersData";
 import {
+  currentPositionAtom,
   evaluationProgressAtom,
   gameAtom,
   gameLoadedAtom,
@@ -51,6 +66,106 @@ const formatSite = (site?: string) => {
   return site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 };
 
+const headingSx = (size: string) => ({
+  margin: 0,
+  fontFamily: "var(--font-display)",
+  fontWeight: "var(--display-weight)",
+  fontSize: size,
+  lineHeight: 1.2,
+  letterSpacing: "var(--tracking-display)",
+  color: "var(--color-ink)",
+  minWidth: 0,
+  overflowWrap: "break-word" as const,
+});
+
+const ResultChip = styled("span")({
+  flex: "none",
+  display: "inline-grid",
+  placeItems: "center",
+  minWidth: 44,
+  height: 44,
+  padding: "0 10px",
+  borderRadius: "var(--radius-sm)",
+  background: "var(--color-paper-3)",
+  fontFamily: "var(--font-mono)",
+  fontSize: "var(--text-sm)",
+  fontWeight: 600,
+  color: "var(--color-ink)",
+});
+
+/** The result from the owner's point of view, when the owner is in the game. */
+const ownerOutcome = (
+  result: string | undefined,
+  side: "white" | "black" | undefined
+): GameOutcome | undefined => {
+  if (!result || !side) return undefined;
+  if (result === "½-½") return "draw";
+  if (result === "1-0") return side === "white" ? "win" : "loss";
+  if (result === "0-1") return side === "black" ? "win" : "loss";
+  return undefined;
+};
+
+/** One player: the side's king on a tile, the name, the rating. */
+function PlayerLine({
+  side,
+  player,
+}: {
+  side: "w" | "b";
+  player: { name: string; rating?: number };
+}) {
+  const pieceSet = useAtomValue(pieceSetAtom);
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: "var(--space-xs)",
+        minWidth: 0,
+      }}
+    >
+      <Box
+        aria-hidden
+        sx={{
+          width: 28,
+          height: 28,
+          flex: "none",
+          borderRadius: "var(--radius-sm)",
+          backgroundColor: "var(--sq-light)",
+          backgroundImage: `url(${assetPath(`/piece/${pieceSet}/${side}K.svg`)})`,
+          backgroundSize: "78%",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+      <Box
+        title={player.name}
+        sx={{
+          minWidth: 0,
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          whiteSpace: "nowrap",
+          fontWeight: 600,
+          color: "var(--color-ink)",
+        }}
+      >
+        {player.name}
+      </Box>
+      {player.rating ? (
+        <Box
+          sx={{
+            flex: "none",
+            fontSize: "var(--text-sm)",
+            color: "var(--color-muted)",
+            fontVariantNumeric: "tabular-nums",
+          }}
+        >
+          {player.rating}
+        </Box>
+      ) : null}
+    </Box>
+  );
+}
+
 /**
  * Panel header: what is on the board (players, result, where and when), and
  * the load and analyse actions. Before a game it says what the screen is for
@@ -62,6 +177,7 @@ export default function PanelHeader() {
   const game = useAtomValue(gameAtom);
   const tree = useAtomValue(treeAtom);
   const gameLoaded = useAtomValue(gameLoadedAtom);
+  const position = useAtomValue(currentPositionAtom);
   const { gameFromUrl } = useGameDatabase();
   const { white, black } = usePlayersData(gameAtom);
   const headers = game.getHeaders();
@@ -89,72 +205,151 @@ export default function PanelHeader() {
         ? "Your analysis"
         : "Analysis";
 
+  const outcome = ownerOutcome(
+    result,
+    ownerSide(white.name, black.name, isMyName)
+  );
+  const opening = position?.eval?.opening || position?.opening;
+
+  const empty = !hasGame && !freePlay;
+
+  // One stable tree: LoadGame and AnalyzeButton own effects (loading from the
+  // address, the engine) and must not remount when a game arrives.
   return (
     <Box
       component="header"
-      sx={{
-        display: "grid",
-        gap: "var(--space-sm)",
-        paddingBottom: "var(--space-lg)",
-        minWidth: 0,
-      }}
+      sx={{ display: "grid", gap: "var(--space-sm)", minWidth: 0 }}
     >
-      <Box sx={{ minWidth: 0 }}>
+      <Card
+        padding={empty ? "lg" : "md"}
+        style={{ display: "grid", gap: "var(--space-sm)" }}
+      >
+        {empty && (
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: "var(--space-md)",
+              minWidth: 0,
+            }}
+          >
+            <Box
+              aria-hidden
+              sx={{
+                flex: "none",
+                lineHeight: 0,
+                "& svg": { display: "block" },
+              }}
+            >
+              <Illustration name="review" size={92} />
+            </Box>
+            <Box sx={{ minWidth: 0 }}>
+              <Box component="h1" sx={headingSx("var(--text-xl)")}>
+                {title}
+              </Box>
+              <Meta style={{ marginTop: 4 }}>
+                Load a game and the engine marks every move, then says in plain
+                words where it turned. It runs on this device; nothing is
+                uploaded.
+              </Meta>
+            </Box>
+          </Box>
+        )}
+        {hasPlayers && (
+          <>
+            <VisuallyHidden as="h1">{title}</VisuallyHidden>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "var(--space-sm)",
+                minWidth: 0,
+              }}
+            >
+              <Box sx={{ flex: 1, minWidth: 0, display: "grid", gap: "4px" }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    columnGap: "var(--space-md)",
+                    rowGap: "6px",
+                    minWidth: 0,
+                    "& > *": { flex: "0 1 auto" },
+                  }}
+                >
+                  <PlayerLine side="w" player={white} />
+                  <PlayerLine side="b" player={black} />
+                </Box>
+                {facts.length > 0 && (
+                  <Meta
+                    title={facts.join(", ")}
+                    sx={{
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      // The wide panel keeps the header to the players.
+                      "@container review-panel (min-width: 1px)": {
+                        display: "none",
+                      },
+                    }}
+                  >
+                    {facts.join(", ")}
+                  </Meta>
+                )}
+              </Box>
+              {outcome ? (
+                <ResultBadge outcome={outcome} size={44} />
+              ) : result ? (
+                <ResultChip title="Result">{result}</ResultChip>
+              ) : null}
+            </Box>
+          </>
+        )}
+        {!hasPlayers && !empty && (
+          <Box component="h1" sx={headingSx("var(--text-lg)")} title={title}>
+            {title}
+          </Box>
+        )}
+        {!hasPlayers && facts.length > 0 && <Meta>{facts.join(", ")}</Meta>}
+        {opening && hasPlayers && (
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: "var(--space-xs)",
+              minWidth: 0,
+              fontSize: "var(--text-sm)",
+              color: "var(--color-ink-2)",
+              // Wide panels already show the opening above the moves.
+              "@container review-panel (min-width: 1px)": { display: "none" },
+            }}
+            title={opening}
+          >
+            <UiIcon name="book" size={16} />
+            <span>{opening}</span>
+          </Box>
+        )}
         <Box
-          component="h1"
-          title={title}
           sx={{
-            margin: 0,
-            fontFamily: "var(--font-display)",
-            fontWeight: "var(--display-weight)",
-            fontSize: "var(--text-xl)",
-            lineHeight: 1.2,
-            letterSpacing: "var(--tracking-display)",
-            color: "var(--color-ink)",
-            minWidth: 0,
-            overflowWrap: "break-word",
-            // Long names keep to two lines; the strips show them in full.
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-            "@container review-panel (max-width: 399px)": {
-              fontSize: "var(--text-lg)",
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--space-xs)",
+            flexWrap: "wrap",
+            "&:empty": { display: "none" },
+            "@container review-panel (min-width: 1px)": {
+              "& .MuiButton-root": { height: 40 },
             },
+            ...(empty && {
+              "& > *": { flex: "1 1 100%" },
+              "& .MuiButton-root": { width: "100%" },
+            }),
           }}
         >
-          {title}
+          <LoadGame hero={empty} />
+          <AnalyzeButton />
         </Box>
-        {facts.length > 0 ? (
-          <Meta style={{ marginTop: 4 }}>{facts.join(", ")}</Meta>
-        ) : !hasGame && !freePlay ? (
-          <Meta style={{ marginTop: 6, maxWidth: "48ch" }}>
-            Load a game and the engine marks every move, then says in plain
-            words where it turned. It runs on this device; nothing is uploaded.
-          </Meta>
-        ) : null}
-      </Box>
-
-      {/* Always mounted: AnalyzeButton owns the engine. Both hide while a review runs. */}
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: "var(--space-2xs)",
-          flexWrap: "wrap",
-          marginLeft: "calc(-1 * var(--space-2xs))",
-          "&:empty": { display: "none" },
-          // 40 px buttons with a 44 px hit area.
-          "& .MuiButton-root::after": {
-            content: '""',
-            position: "absolute",
-            inset: "-2px 0",
-          },
-        }}
-      >
-        <LoadGame />
-        <AnalyzeButton />
-      </Box>
+      </Card>
+      {empty && <RecentShortcuts />}
       <LinearProgressBar
         value={evaluationProgress}
         label="Reviewing the game"

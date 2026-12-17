@@ -1,7 +1,8 @@
-import { Box, Button, IconButton, Tooltip } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
-import { KeyHint, UiIcon, VisuallyHidden } from "@/components/ui";
+import { KeyHint, UiIcon } from "@/components/ui";
+import { shell } from "@/theme/tokens";
 import { countMoves, ROOT_ID, writePgn } from "@/lib/tree";
 import { commentEditorAtom, cursorAtom, treeAtom } from "../states";
 import { NavButton } from "../ui";
@@ -71,7 +72,10 @@ export default function PanelToolBar({ compact = false }: Props) {
     }
   };
 
-  return (
+  const docked = compact && hasMoves;
+  const fill = compact;
+
+  const toolbar = (
     <Box
       role="toolbar"
       aria-label="Move navigation"
@@ -79,9 +83,11 @@ export default function PanelToolBar({ compact = false }: Props) {
         display: "flex",
         alignItems: "center",
         gap: "var(--space-xs)",
-        flexWrap: "wrap",
+        // On phones every key shares the width; wider, they sit in a row.
+        flexWrap: compact ? "nowrap" : "wrap",
         rowGap: "var(--space-xs)",
         minWidth: 0,
+        ...(compact && { gap: "6px" }),
       }}
     >
       <NavButton
@@ -90,6 +96,7 @@ export default function PanelToolBar({ compact = false }: Props) {
         onClick={nav.first}
         disabled={!nav.canPrev}
         shortcut="Home"
+        fill={fill}
       />
       <NavButton
         label="Previous move"
@@ -97,6 +104,7 @@ export default function PanelToolBar({ compact = false }: Props) {
         onClick={nav.prev}
         disabled={!nav.canPrev}
         shortcut="ArrowLeft"
+        fill={fill}
       />
       <NavButton
         label="Next move"
@@ -104,6 +112,7 @@ export default function PanelToolBar({ compact = false }: Props) {
         onClick={nav.next}
         disabled={!nav.canNext}
         shortcut="ArrowRight"
+        fill={fill}
       />
       <NavButton
         label="Last position"
@@ -111,6 +120,7 @@ export default function PanelToolBar({ compact = false }: Props) {
         onClick={nav.last}
         disabled={!nav.canLast}
         shortcut="End"
+        fill={fill}
       />
       {!compact && (
         <Box
@@ -127,32 +137,46 @@ export default function PanelToolBar({ compact = false }: Props) {
         </Box>
       )}
 
-      <Box sx={{ flex: 1 }} />
+      {compact ? (
+        <Box
+          aria-hidden
+          sx={{
+            flex: "none",
+            width: "1px",
+            height: 28,
+            background: "var(--color-rule)",
+            marginBottom: "var(--edge-button)",
+          }}
+        />
+      ) : (
+        <Box sx={{ flex: 1 }} />
+      )}
 
-      <Button
-        variant="text"
-        size="small"
-        onClick={nav.flip}
-        startIcon={<UiIcon name="flip" size={15} />}
-        aria-keyshortcuts="F"
-        aria-label="Flip board"
-        sx={{
-          minWidth: 0,
-          ...(compact && {
-            minWidth: 40,
-            height: 40,
-            "& .MuiButton-startIcon": { margin: 0 },
-          }),
-          "@container review-panel (max-width: 399px)": {
-            minWidth: 40,
-            height: 40,
-            "& .MuiButton-startIcon": { margin: 0 },
-          },
-        }}
-      >
-        {compact ? (
-          <VisuallyHidden>Flip</VisuallyHidden>
-        ) : (
+      {compact ? (
+        <NavButton
+          label="Flip board"
+          icon="flip"
+          onClick={nav.flip}
+          shortcut="F"
+          fill
+        />
+      ) : (
+        <Button
+          variant="outlined"
+          size="small"
+          onClick={nav.flip}
+          startIcon={<UiIcon name="flip" size={16} />}
+          aria-keyshortcuts="F"
+          aria-label="Flip board"
+          sx={{
+            minWidth: 0,
+            height: 44,
+            "@container review-panel (max-width: 399px)": {
+              minWidth: 44,
+              "& .MuiButton-startIcon": { margin: 0 },
+            },
+          }}
+        >
           <Box
             component="span"
             sx={{
@@ -161,8 +185,6 @@ export default function PanelToolBar({ compact = false }: Props) {
           >
             Flip
           </Box>
-        )}
-        {!compact && (
           <Box
             component="span"
             sx={{
@@ -172,27 +194,40 @@ export default function PanelToolBar({ compact = false }: Props) {
           >
             <KeyHint keys={["F"]} tone="subtle" />
           </Box>
-        )}
-      </Button>
-      <SaveButton />
-
-      <Tooltip title={copied ? "PGN copied" : "Copy PGN"}>
-        <span style={{ display: "inline-flex" }}>
-          <IconButton
-            onClick={copyPgn}
-            disabled={!hasMoves}
-            aria-label={copied ? "PGN copied" : "Copy PGN"}
-            sx={{
-              width: 40,
-              height: 40,
-              // A 44px hit target around the 40px button.
-              "&::after": { content: '""', position: "absolute", inset: -2 },
-            }}
-          >
-            <UiIcon name={copied ? "check" : "copy"} size={18} />
-          </IconButton>
-        </span>
-      </Tooltip>
+        </Button>
+      )}
+      <SaveButton fill={fill} />
+      <NavButton
+        label={copied ? "PGN copied" : "Copy PGN"}
+        icon={copied ? "check" : "copy"}
+        onClick={copyPgn}
+        disabled={!hasMoves}
+        fill={fill}
+      />
     </Box>
+  );
+
+  // Nothing to step through yet: no bar on phones.
+  if (compact && !hasMoves) return null;
+  if (!docked) return toolbar;
+
+  return (
+    <>
+      <Box
+        sx={{
+          position: "fixed",
+          left: 0,
+          right: 0,
+          bottom: `calc(${shell.mobileBarHeight}px + env(safe-area-inset-bottom))`,
+          zIndex: "var(--z-sticky)",
+          padding:
+            "6px max(var(--space-md), env(safe-area-inset-right)) 2px max(var(--space-md), env(safe-area-inset-left))",
+          background: "var(--color-paper)",
+          boxShadow: "0 -1px 0 0 var(--color-rule-2)",
+        }}
+      >
+        {toolbar}
+      </Box>
+    </>
   );
 }
