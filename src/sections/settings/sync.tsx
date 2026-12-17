@@ -1,7 +1,10 @@
 import {
   Box,
   Button,
-  FormControlLabel,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   IconButton,
   InputAdornment,
   Link,
@@ -10,8 +13,8 @@ import {
   Typography,
 } from "@mui/material";
 import { useAtomValue } from "jotai";
-import { useEffect, useId, useState } from "react";
-import { Section, StatusChip, UiIcon } from "@/components/ui";
+import { ReactNode, useEffect, useId, useState } from "react";
+import { Card, Illustration, UiIcon, UiIconName } from "@/components/ui";
 import {
   DEFAULT_SYNC_CONFIG,
   isSyncConfigured,
@@ -28,67 +31,110 @@ import {
   testSyncConnection,
 } from "@/lib/sync/service";
 import { appStatusAtom, formatAgo } from "@/sections/appServices/states";
-import { Feedback, HelpText } from "./parts";
-
-const phaseChip: Record<
-  SyncPhase,
-  { label: string; variant: "ok" | "warn" | "danger" | "neutral" | "accent" }
-> = {
-  off: { label: "Off", variant: "neutral" },
-  idle: { label: "Waiting", variant: "neutral" },
-  syncing: { label: "Syncing", variant: "accent" },
-  ok: { label: "Up to date", variant: "ok" },
-  error: { label: "Problem", variant: "danger" },
-  offline: { label: "Offline", variant: "warn" },
-};
+import {
+  Chip,
+  CardNote,
+  Feedback,
+  OnOff,
+  SettingRow,
+  SettingsCard,
+  SETTINGS_PAD,
+} from "./parts";
 
 function Steps() {
   return (
     <Box
-      component="ol"
+      component="details"
       sx={{
-        m: 0,
-        mb: 2,
-        pl: 2.5,
-        maxWidth: 680,
-        fontSize: "var(--text-sm)",
-        lineHeight: 1.6,
-        color: "var(--color-ink-2)",
-        "& li": { mb: 0.75 },
-        "& strong": { color: "var(--color-ink)", fontWeight: 600 },
+        px: SETTINGS_PAD,
+        py: "var(--space-xs)",
+        "& summary": {
+          display: "flex",
+          alignItems: "center",
+          minHeight: 44,
+          cursor: "pointer",
+          fontWeight: 600,
+          fontSize: "var(--text-md)",
+          color: "var(--color-accent)",
+          borderRadius: "var(--radius-control)",
+          "&:focus-visible": {
+            outline: "2px solid var(--color-focus)",
+            outlineOffset: 2,
+          },
+        },
       }}
     >
-      <li>
-        Create a <strong>new private repository</strong> on GitHub just for this
-        data, for example <code>chess-progress</code>. Keeping it separate from
-        code keeps the token’s reach small.
-      </li>
-      <li>
-        Open{" "}
-        <Link
-          href="https://github.com/settings/personal-access-tokens/new"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub, Settings, Developer settings, Fine-grained tokens
-        </Link>{" "}
-        and generate a new token.
-      </li>
-      <li>
-        Under <strong>Repository access</strong> choose{" "}
-        <strong>Only select repositories</strong> and pick that repository.
-      </li>
-      <li>
-        Under <strong>Permissions</strong>, set <strong>Contents</strong> to{" "}
-        <strong>Read and write</strong>. Leave everything else as is.
-      </li>
-      <li>
-        Pick an expiry date, generate the token and paste it below with the
-        owner and repository name. Test the connection, then connect.
-      </li>
+      <summary>How to get a token (5 steps)</summary>
+      <Box
+        component="ol"
+        sx={{
+          m: 0,
+          mt: 1,
+          mb: 1,
+          pl: 2.5,
+          maxWidth: 680,
+          fontSize: "var(--text-sm)",
+          lineHeight: 1.6,
+          color: "var(--color-ink-2)",
+          "& li": { mb: 0.75 },
+          "& strong": { color: "var(--color-ink)", fontWeight: 600 },
+        }}
+      >
+        <li>
+          Create a <strong>new private repository</strong> on GitHub just for
+          this data, for example <code>chess-progress</code>. Keeping it
+          separate from code keeps the token’s reach small.
+        </li>
+        <li>
+          Open{" "}
+          <Link
+            href="https://github.com/settings/personal-access-tokens/new"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub, Settings, Developer settings, Fine-grained tokens
+          </Link>{" "}
+          and generate a new token.
+        </li>
+        <li>
+          Under <strong>Repository access</strong> choose{" "}
+          <strong>Only select repositories</strong> and pick that repository.
+        </li>
+        <li>
+          Under <strong>Permissions</strong>, set <strong>Contents</strong> to{" "}
+          <strong>Read and write</strong>. Leave everything else as is.
+        </li>
+        <li>
+          Pick an expiry date, generate the token and paste it below with the
+          owner and repository name. Test the connection, then connect.
+        </li>
+      </Box>
     </Box>
   );
 }
+
+const Value = ({ children }: { children: ReactNode }) => (
+  <Typography
+    sx={{
+      fontSize: "var(--text-sm)",
+      fontWeight: 600,
+      color: "var(--color-ink-2)",
+      overflowWrap: "anywhere",
+      textAlign: "right",
+    }}
+  >
+    {children}
+  </Typography>
+);
+
+const STATUS_GLYPH: Record<SyncPhase, UiIconName> = {
+  off: "lock",
+  idle: "sync",
+  syncing: "sync",
+  ok: "check",
+  error: "close",
+  offline: "offline",
+};
 
 export default function SyncSettings() {
   const ids = useId();
@@ -96,6 +142,7 @@ export default function SyncSettings() {
   const [config, setConfig] = useState<SyncConfig>(DEFAULT_SYNC_CONFIG);
   const [loaded, setLoaded] = useState(false);
   const [showToken, setShowToken] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [busy, setBusy] = useState<"test" | "connect" | "sync" | null>(null);
   const [feedback, setFeedback] = useState<{
     tone: "ok" | "error" | "neutral";
@@ -183,6 +230,7 @@ export default function SyncSettings() {
   };
 
   const onDisconnect = async () => {
+    setConfirmOpen(false);
     await disconnectSync();
     setConfig(loadSyncConfig());
     setShowToken(false);
@@ -192,199 +240,347 @@ export default function SyncSettings() {
     });
   };
 
-  const chip = phaseChip[status.phase];
-  const statusLine =
-    status.phase === "off"
-      ? "Not set up."
-      : [
-          status.message,
-          status.lastSyncAt
-            ? `Last sync ${formatAgo(status.lastSyncAt)}.`
-            : "Not synced yet.",
-        ]
-          .filter(Boolean)
-          .join(" ");
+  const phase: SyncPhase = connected ? status.phase : "off";
+  const syncing = busy === "sync" || status.phase === "syncing";
+  const ago = status.lastSyncAt ? formatAgo(status.lastSyncAt) : null;
+  const statusLine = !connected
+    ? "Not connected"
+    : phase === "error"
+      ? `Problem: ${status.message ?? "sync failed."}`
+      : phase === "offline"
+        ? "Offline, will sync when you are back online"
+        : phase === "syncing"
+          ? "Syncing now"
+          : ago
+            ? `Connected, last synced ${ago}`
+            : "Connected, not synced yet";
+  const tone = connected && phase === "ok" ? "tint" : "raised";
+  const art =
+    !connected || phase === "offline" ? (
+      <Illustration name="offline" size={96} />
+    ) : phase === "ok" ? (
+      <Illustration name="allDone" size={96} />
+    ) : undefined;
 
   return (
-    <Section
-      title="Sync across devices with GitHub"
-      id="sync"
-      note={<StatusChip label={chip.label} variant={chip.variant} size="sm" />}
-    >
-      <HelpText>
-        Optional and off by default. Your progress and saved games are copied as
-        small JSON files to a GitHub repository you own, and merged on every
-        device you connect. Nothing is ever overwritten: changes from both sides
-        are merged, newest first.
-      </HelpText>
-
-      {!connected && <Steps />}
-
-      <Box
-        component="form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!connected && complete) void onConnect();
-        }}
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-          gap: 2,
-          maxWidth: 680,
-        }}
+    <>
+      <Card
+        as="section"
+        id="sync"
+        tone={tone}
+        padding="lg"
+        style={{ scrollMarginTop: 120 }}
       >
-        <TextField
-          id={`${ids}-owner`}
-          label="Owner"
-          size="small"
-          value={config.owner}
-          onChange={(e) => update({ owner: e.target.value })}
-          disabled={connected}
-          autoComplete="off"
-          spellCheck={false}
-          helperText="Your GitHub username"
-        />
-        <TextField
-          id={`${ids}-repo`}
-          label="Repository"
-          size="small"
-          value={config.repo}
-          onChange={(e) => update({ repo: e.target.value })}
-          disabled={connected}
-          autoComplete="off"
-          spellCheck={false}
-          helperText="A private repository is recommended"
-        />
-        <TextField
-          id={`${ids}-branch`}
-          label="Branch"
-          size="small"
-          value={config.branch}
-          onChange={(e) => update({ branch: e.target.value })}
-          disabled={connected}
-          autoComplete="off"
-          spellCheck={false}
-          helperText="Created if missing"
-        />
-        <TextField
-          id={`${ids}-folder`}
-          label="Folder"
-          size="small"
-          value={config.folder}
-          onChange={(e) => update({ folder: e.target.value })}
-          disabled={connected}
-          autoComplete="off"
-          spellCheck={false}
-          helperText="Default open-chess. Created on the first sync"
-        />
-        <TextField
-          id={`${ids}-token`}
-          label="Fine-grained access token"
-          size="small"
-          type={showToken ? "text" : "password"}
-          value={connected && !showToken ? "••••••••••••" : config.token}
-          onChange={(e) => update({ token: e.target.value })}
-          disabled={connected}
-          autoComplete="off"
-          spellCheck={false}
-          helperText="Stored only in this browser. Never exported or synced."
-          sx={{ gridColumn: { sm: "1 / -1" } }}
-          slotProps={{
-            input: {
-              endAdornment: !connected ? (
-                <InputAdornment position="end">
-                  <IconButton
-                    size="small"
-                    aria-label={showToken ? "Hide token" : "Show token"}
-                    onClick={() => setShowToken((v) => !v)}
-                    edge="end"
-                  >
-                    <UiIcon name="eye" size={16} />
-                  </IconButton>
-                </InputAdornment>
-              ) : undefined,
-            },
-          }}
-        />
-        <FormControlLabel
-          sx={{ gridColumn: { sm: "1 / -1" }, ml: 0, gap: 1 }}
-          control={
-            <Switch
-              checked={config.includeEvals}
-              onChange={(e) => onEvalsChange(e.target.checked)}
-            />
-          }
-          label={
-            <Box>
-              <Typography sx={{ fontSize: "var(--text-sm)", fontWeight: 600 }}>
-                Also sync engine evaluations
-              </Typography>
-              <Typography
-                sx={{ fontSize: "var(--text-sm)", color: "var(--color-muted)" }}
-              >
-                Evaluations are large and can be recomputed, so they stay on
-                this device unless you turn this on.
-              </Typography>
-            </Box>
-          }
-        />
         <Box
           sx={{
-            gridColumn: { sm: "1 / -1" },
             display: "flex",
-            gap: 1,
-            flexWrap: "wrap",
+            flexDirection: { xs: "column", sm: "row" },
+            alignItems: { xs: "stretch", sm: "center" },
+            gap: "var(--space-md)",
+          }}
+        >
+          {art && (
+            <Box
+              aria-hidden
+              sx={{
+                display: { xs: "flex", sm: "none" },
+                justifyContent: "center",
+              }}
+            >
+              {art}
+            </Box>
+          )}
+          <Box sx={{ minWidth: 0, flex: 1 }}>
+            <Typography
+              sx={{
+                fontSize: "var(--text-sm)",
+                fontWeight: 600,
+                color: "var(--color-muted)",
+              }}
+            >
+              Sync with GitHub
+            </Typography>
+            <Box
+              role={phase === "error" ? "alert" : "status"}
+              sx={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: "var(--space-xs)",
+                mt: "var(--space-3xs)",
+                fontFamily: "var(--font-display)",
+                fontSize: "var(--text-lg)",
+                fontWeight: 700,
+                lineHeight: 1.3,
+                color:
+                  phase === "error" ? "var(--color-error)" : "var(--color-ink)",
+              }}
+            >
+              <Box sx={{ pt: "4px" }}>
+                <UiIcon
+                  name={STATUS_GLYPH[phase]}
+                  size={20}
+                  strokeWidth={2.2}
+                />
+              </Box>
+              <span>{statusLine}</span>
+            </Box>
+            <Typography
+              sx={{
+                mt: "var(--space-xs)",
+                fontSize: "var(--text-sm)",
+                lineHeight: 1.55,
+                color: "var(--color-ink-2)",
+                overflowWrap: "anywhere",
+                textWrap: "pretty",
+              }}
+            >
+              {connected
+                ? `${config.owner}/${config.repo}, branch ${config.branch || "main"}.`
+                : "Optional and off by default. Your progress and saved games are copied to a private GitHub repository you own and merged on every device."}
+            </Typography>
+            {connected && (
+              <Button
+                variant="contained"
+                size="large"
+                onClick={onSyncNow}
+                disabled={busy !== null || status.phase === "syncing"}
+                sx={{
+                  mt: "var(--space-md)",
+                  width: { xs: "100%", sm: "auto" },
+                }}
+              >
+                {syncing ? "Syncing…" : "Sync now"}
+              </Button>
+            )}
+            {connected && feedback && (
+              <Feedback tone={feedback.tone}>{feedback.text}</Feedback>
+            )}
+          </Box>
+          {art && (
+            <Box
+              aria-hidden
+              sx={{ display: { xs: "none", sm: "block" }, flex: "none" }}
+            >
+              {art}
+            </Box>
+          )}
+        </Box>
+      </Card>
+
+      <SettingsCard
+        id="sync-setup"
+        icon="lock"
+        title={connected ? "Connection" : "Connect a repository"}
+        description={
+          connected
+            ? "Where your data goes. Disconnect to change it."
+            : "Use a private repository made for this data and a fine-grained token that can only reach it."
+        }
+      >
+        {!connected && <Steps />}
+        <Box
+          component="form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!connected && complete) void onConnect();
           }}
         >
           {connected ? (
             <>
-              <Button
-                variant="contained"
-                onClick={onSyncNow}
-                disabled={busy !== null || status.phase === "syncing"}
-              >
-                {busy === "sync" || status.phase === "syncing"
-                  ? "Syncing…"
-                  : "Sync now"}
-              </Button>
-              <Button
-                variant="outlined"
-                onClick={onTest}
-                disabled={busy !== null}
-              >
-                {busy === "test" ? "Testing…" : "Test connection"}
-              </Button>
-              <Button variant="text" color="error" onClick={onDisconnect}>
-                Disconnect and forget token
-              </Button>
+              <SettingRow
+                label="Branch and folder"
+                control={
+                  <Value>
+                    {config.branch || "main"} / {config.folder || "open-chess"}
+                  </Value>
+                }
+              />
+              <SettingRow
+                label="Access token"
+                description="Stored only in this browser. Never exported or synced."
+                control={<Chip label="Saved" variant="ok" icon="check" />}
+              />
             </>
           ) : (
-            <>
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+                gap: "var(--space-md)",
+                px: SETTINGS_PAD,
+                py: "var(--space-sm)",
+              }}
+            >
+              <TextField
+                id={`${ids}-owner`}
+                label="GitHub username"
+                value={config.owner}
+                onChange={(e) => update({ owner: e.target.value })}
+                disabled={connected}
+                autoComplete="off"
+                spellCheck={false}
+                helperText="Owner of the repository"
+              />
+              <TextField
+                id={`${ids}-repo`}
+                label="Repository name"
+                value={config.repo}
+                onChange={(e) => update({ repo: e.target.value })}
+                disabled={connected}
+                autoComplete="off"
+                spellCheck={false}
+                helperText="A private repository is recommended"
+              />
+              <TextField
+                id={`${ids}-branch`}
+                label="Branch"
+                value={config.branch}
+                onChange={(e) => update({ branch: e.target.value })}
+                disabled={connected}
+                autoComplete="off"
+                spellCheck={false}
+                helperText="Created if missing"
+              />
+              <TextField
+                id={`${ids}-folder`}
+                label="Folder"
+                value={config.folder}
+                onChange={(e) => update({ folder: e.target.value })}
+                disabled={connected}
+                autoComplete="off"
+                spellCheck={false}
+                helperText="Default open-chess. Created on the first sync"
+              />
+              <TextField
+                id={`${ids}-token`}
+                label="Fine-grained access token"
+                type={showToken ? "text" : "password"}
+                value={connected && !showToken ? "••••••••••••" : config.token}
+                onChange={(e) => update({ token: e.target.value })}
+                disabled={connected}
+                autoComplete="off"
+                spellCheck={false}
+                helperText="Stored only in this browser. Never exported or synced."
+                sx={{ gridColumn: { sm: "1 / -1" } }}
+                slotProps={{
+                  input: {
+                    endAdornment: !connected ? (
+                      <InputAdornment position="end">
+                        <IconButton
+                          aria-label={showToken ? "Hide token" : "Show token"}
+                          aria-pressed={showToken}
+                          onClick={() => setShowToken((v) => !v)}
+                          edge="end"
+                          sx={{ width: 44, height: 44 }}
+                        >
+                          <UiIcon name="eye" size={18} />
+                        </IconButton>
+                      </InputAdornment>
+                    ) : undefined,
+                  },
+                }}
+              />
+            </Box>
+          )}
+          <SettingRow
+            asLabel
+            label="Also sync engine evaluations"
+            description="Evaluations are large and can be recomputed, so they stay on this device unless you turn this on."
+            control={
+              <>
+                <OnOff on={config.includeEvals} />
+                <Switch
+                  checked={config.includeEvals}
+                  onChange={(e) => onEvalsChange(e.target.checked)}
+                  slotProps={{
+                    input: { "aria-label": "Also sync engine evaluations" },
+                  }}
+                />
+              </>
+            }
+          />
+          <Box
+            sx={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "var(--space-xs)",
+              px: SETTINGS_PAD,
+              py: "var(--space-sm)",
+            }}
+          >
+            {!connected && (
               <Button
                 type="submit"
                 variant="contained"
+                size="large"
                 disabled={!complete || busy !== null}
+                sx={{ flex: { xs: "1 1 100%", sm: "0 0 auto" } }}
               >
                 {busy === "connect" ? "Connecting…" : "Connect and sync"}
               </Button>
+            )}
+            <Button
+              variant="outlined"
+              size="large"
+              onClick={onTest}
+              disabled={(!connected && !complete) || busy !== null}
+              sx={{ flex: { xs: "1 1 100%", sm: "0 0 auto" } }}
+            >
+              {busy === "test" ? "Testing…" : "Test connection"}
+            </Button>
+          </Box>
+        </Box>
+        {!connected && feedback && (
+          <CardNote tone={feedback.tone}>{feedback.text}</CardNote>
+        )}
+        {connected && (
+          <SettingRow
+            danger
+            label="Disconnect"
+            description="Removes the token from this browser and stops syncing. Your local data and the repository stay as they are."
+            control={
               <Button
                 variant="outlined"
-                onClick={onTest}
-                disabled={!complete || busy !== null}
+                color="error"
+                onClick={() => setConfirmOpen(true)}
+                disabled={busy !== null}
+                sx={{ borderColor: "var(--color-error)" }}
               >
-                {busy === "test" ? "Testing…" : "Test connection"}
+                Disconnect
               </Button>
-            </>
-          )}
-        </Box>
-      </Box>
+            }
+          />
+        )}
+      </SettingsCard>
 
-      {connected && (
-        <Feedback tone={status.phase === "error" ? "error" : "neutral"}>
-          {statusLine}
-        </Feedback>
-      )}
-      {feedback && <Feedback tone={feedback.tone}>{feedback.text}</Feedback>}
-    </Section>
+      <Dialog
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        aria-labelledby={`${ids}-disc-title`}
+        maxWidth="xs"
+        fullWidth
+      >
+        <DialogTitle id={`${ids}-disc-title`}>
+          Disconnect GitHub sync?
+        </DialogTitle>
+        <DialogContent>
+          <Typography
+            sx={{ fontSize: "var(--text-sm)", color: "var(--color-ink-2)" }}
+          >
+            The token is removed from this browser and syncing stops. Your local
+            data and the repository stay as they are. You can connect again
+            later with a token.
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button variant="text" onClick={() => setConfirmOpen(false)}>
+            Cancel
+          </Button>
+          <Button variant="contained" color="error" onClick={onDisconnect}>
+            Disconnect
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
   );
 }

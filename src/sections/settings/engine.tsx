@@ -7,7 +7,6 @@ import {
 } from "@mui/material";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
-import { Section } from "@/components/ui";
 import {
   DEFAULT_ENGINE,
   ENGINE_LABELS,
@@ -32,7 +31,7 @@ import {
   SEARCH_DEPTH,
   workersHelp,
 } from "../engineSettings/texts";
-import { SettingRow } from "./parts";
+import { OnOff, SettingRow, SettingsCard } from "./parts";
 
 interface NumberSettingProps {
   label: string;
@@ -113,7 +112,12 @@ export default function EngineSettings() {
   const engine = ENGINE_LABELS[DEFAULT_ENGINE];
 
   return (
-    <Section title="Engine" id="engine">
+    <SettingsCard
+      id="engine"
+      icon="cpu"
+      title="Engine"
+      description="The engine that checks your games and plays the Stockfish bot. It runs on this device."
+    >
       <SettingRow
         label="Analysis engine"
         description={`${engine.small} is the engine for reviews, analysis and the Stockfish bot. It is stored on this device (about ${engine.sizeMb} MB) and works offline.`}
@@ -177,27 +181,35 @@ export default function EngineSettings() {
         }
       />
       <SettingRow
+        asLabel
         label={LICHESS_CLOUD.label}
         description={LICHESS_CLOUD.help}
         control={
-          <Switch
-            checked={cloudEval}
-            onChange={(_, checked) => setCloudEval(checked)}
-            slotProps={{ input: { "aria-label": LICHESS_CLOUD.label } }}
-          />
+          <>
+            <OnOff on={cloudEval} />
+            <Switch
+              checked={cloudEval}
+              onChange={(_, checked) => setCloudEval(checked)}
+              slotProps={{ input: { "aria-label": LICHESS_CLOUD.label } }}
+            />
+          </>
         }
       />
       <SettingRow
+        asLabel
         label={CHESSCOM_AVATARS.label}
         description={CHESSCOM_AVATARS.help}
         control={
-          <Switch
-            checked={avatars}
-            onChange={(_, checked) => setAvatars(checked)}
-            slotProps={{ input: { "aria-label": CHESSCOM_AVATARS.label } }}
-          />
+          <>
+            <OnOff on={avatars} />
+            <Switch
+              checked={avatars}
+              onChange={(_, checked) => setAvatars(checked)}
+              slotProps={{ input: { "aria-label": CHESSCOM_AVATARS.label } }}
+            />
+          </>
         }
       />
-    </Section>
+    </SettingsCard>
   );
 }

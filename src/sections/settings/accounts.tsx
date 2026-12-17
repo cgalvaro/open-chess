@@ -1,7 +1,17 @@
-import { Button, Switch, TextField } from "@mui/material";
+import {
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Switch,
+  TextField,
+  Typography,
+} from "@mui/material";
 import { useAtomValue } from "jotai";
 import { useEffect, useId, useState } from "react";
-import { Section, StatusChip } from "@/components/ui";
+import { UiIcon } from "@/components/ui";
 import {
   addedWords,
   ChessComPhase,
@@ -22,22 +32,32 @@ import {
   setAccountUsername,
 } from "./accountsStore";
 import { reconcileSettings } from "./syncedSettings";
-import { Feedback, HelpText, SettingRow } from "./parts";
+import {
+  Chip,
+  Feedback,
+  OnOff,
+  SETTINGS_PAD,
+  SettingRow,
+  SettingsCard,
+} from "./parts";
 
 function UsernameRow({
   site,
   label,
   description,
+  example,
   onSaved,
 }: {
   site: AccountSite;
   label: string;
   description: string;
+  example: string;
   onSaved?: (username: string | undefined) => void;
 }) {
   const id = useId();
   const [value, setValue] = useState("");
   const [saved, setSaved] = useState("");
+  const [justSaved, setJustSaved] = useState(false);
 
   useEffect(() => {
     const current = getAccountUsername(site) ?? "";
@@ -52,34 +72,76 @@ function UsernameRow({
     const current = getAccountUsername(site) ?? "";
     setSaved(current);
     setValue(current);
+    setJustSaved(true);
     onSaved?.(current || undefined);
   };
 
   return (
     <SettingRow
-      htmlFor={id}
-      label={label}
+      label={
+        <span
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "var(--space-xs)",
+            flexWrap: "wrap",
+          }}
+        >
+          <label htmlFor={id}>{label}</label>
+          {saved && !dirty && <Chip label="Linked" variant="ok" icon="check" />}
+        </span>
+      }
       description={description}
       control={
-        <>
+        <Box
+          data-wide=""
+          sx={{
+            display: "flex",
+            gap: "var(--space-xs)",
+            width: "100%",
+            alignItems: "flex-start",
+          }}
+        >
           <TextField
             id={id}
-            size="small"
             value={value}
-            placeholder="Username or profile link"
-            helperText="Username or profile link"
+            placeholder={example}
+            helperText={
+              dirty
+                ? "Press Save to keep it. A profile link works too."
+                : justSaved && saved
+                  ? `Saved as ${saved}.`
+                  : justSaved
+                    ? "Removed."
+                    : undefined
+            }
             autoComplete="off"
             spellCheck={false}
-            onChange={(e) => setValue(e.target.value)}
+            onChange={(e) => {
+              setValue(e.target.value);
+              setJustSaved(false);
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter" && dirty) save();
             }}
-            sx={{ width: { xs: "100%", sm: 200 } }}
+            sx={{ flex: 1, minWidth: 0 }}
           />
-          <Button variant="outlined" onClick={save} disabled={!dirty}>
+          <Button
+            variant="contained"
+            onClick={save}
+            disabled={!dirty}
+            sx={{
+              flex: "none",
+              minWidth: 84,
+              "&.Mui-disabled": {
+                boxShadow: "inset 0 0 0 1px var(--color-rule)",
+                color: "var(--color-ink-2)",
+              },
+            }}
+          >
             Save
           </Button>
-        </>
+        </Box>
       }
     />
   );
@@ -104,6 +166,7 @@ function ChessComImport({ username }: { username: string }) {
   const { chessCom } = useAtomValue(appStatusAtom);
   const [auto, setAuto] = useState(true);
   useEffect(() => setAuto(isAutoImportEnabled()), []);
+  const [confirmFull, setConfirmFull] = useState(false);
   const busy = chessCom.phase === "syncing";
   const ratings = CLASS_ORDER.filter((c) => chessCom.ratings?.[c]);
   const result =
@@ -121,11 +184,12 @@ function ChessComImport({ username }: { username: string }) {
   return (
     <>
       <SettingRow
+        asLabel
         label="Import automatically"
-        description={`Pulls ${username}'s recent games from api.chess.com when the app starts and when you come back to the tab. Turn it off to import only with Sync now.`}
+        description={`Pulls ${username}'s recent games when the app starts and when you return to the tab.`}
         control={
           <>
-            <StatusChip label={chip.label} variant={chip.variant} size="sm" />
+            <OnOff on={auto} />
             <Switch
               checked={auto}
               onChange={(e) => {
@@ -135,6 +199,26 @@ function ChessComImport({ username }: { username: string }) {
               slotProps={{
                 input: { "aria-label": "Import chess.com games automatically" },
               }}
+            />
+          </>
+        }
+      />
+      <SettingRow
+        label="Import status"
+        control={
+          <>
+            <Chip
+              label={chip.label}
+              variant={chip.variant}
+              icon={
+                chessCom.phase === "error"
+                  ? "close"
+                  : chessCom.phase === "ok" && auto
+                    ? "check"
+                    : chessCom.phase === "offline"
+                      ? "offline"
+                      : null
+              }
             />
             <Button
               variant="outlined"
@@ -146,15 +230,37 @@ function ChessComImport({ username }: { username: string }) {
           </>
         }
       >
-        <Feedback tone={chessCom.phase === "error" ? "error" : "neutral"}>
-          {chessCom.phase === "ok" && chessCom.message
-            ? chessCom.message
-            : result}
-          {ratings.length > 0 &&
-            ` On chess.com you are ${ratings
-              .map((c) => `${chessCom.ratings?.[c]} ${c}`)
-              .join(", ")}.`}
-        </Feedback>
+        <Box
+          role={chessCom.phase === "error" ? "alert" : "status"}
+          sx={{
+            display: "flex",
+            alignItems: "flex-start",
+            gap: "var(--space-xs)",
+            mt: "var(--space-3xs)",
+            fontSize: "var(--text-sm)",
+            lineHeight: 1.5,
+            fontWeight: chessCom.phase === "error" ? 600 : 400,
+            color:
+              chessCom.phase === "error"
+                ? "var(--color-error)"
+                : "var(--color-ink-2)",
+          }}
+        >
+          {chessCom.phase === "error" && (
+            <Box sx={{ pt: "2px" }}>
+              <UiIcon name="close" size={14} strokeWidth={2.4} />
+            </Box>
+          )}
+          <span>
+            {chessCom.phase === "ok" && chessCom.message
+              ? chessCom.message
+              : result}
+            {ratings.length > 0 &&
+              ` On chess.com you are ${ratings
+                .map((c) => `${chessCom.ratings?.[c]} ${c}`)
+                .join(", ")}.`}
+          </span>
+        </Box>
       </SettingRow>
       <SettingRow
         label="Import full history"
@@ -167,7 +273,7 @@ function ChessComImport({ username }: { username: string }) {
           ) : (
             <Button
               variant="outlined"
-              onClick={() => void importFullChessComHistory()}
+              onClick={() => setConfirmFull(true)}
               disabled={offline || busy}
             >
               Import full history
@@ -179,6 +285,37 @@ function ChessComImport({ username }: { username: string }) {
           <Feedback>Offline. Try again when you are back online.</Feedback>
         )}
       </SettingRow>
+      <Dialog
+        open={confirmFull}
+        onClose={() => setConfirmFull(false)}
+        maxWidth="xs"
+        fullWidth
+      >
+        <DialogTitle>Import your full history?</DialogTitle>
+        <DialogContent>
+          <Typography
+            sx={{ fontSize: "var(--text-sm)", color: "var(--color-ink-2)" }}
+          >
+            This reads every month of {username}&apos;s games from
+            api.chess.com, up to 1000 games. It can take a minute. Games already
+            saved or deleted are skipped.
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button variant="text" onClick={() => setConfirmFull(false)}>
+            Cancel
+          </Button>
+          <Button
+            variant="contained"
+            onClick={() => {
+              setConfirmFull(false);
+              void importFullChessComHistory();
+            }}
+          >
+            Import games
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 }
@@ -192,18 +329,17 @@ export default function AccountsSettings() {
   useEffect(() => setChessComName(getAccountUsername("chesscom")), []);
 
   return (
-    <Section title="Accounts" id="accounts">
-      <HelpText>
-        Your usernames tell the app which side is you in imported games. Saving
-        a chess.com username also turns on automatic import: the app asks
-        api.chess.com, a public service that needs no key, for that player's
-        recent games and ratings. That is the only request it makes, and only
-        because you entered the name.
-      </HelpText>
+    <SettingsCard
+      id="accounts"
+      icon="user"
+      title="Accounts"
+      description="Tells the app which side is you in imported games. Stays in this browser."
+    >
       <UsernameRow
         site="chesscom"
         label="Chess.com username"
-        description="Games, time class and ratings come from api.chess.com. Clear the field and save to stop."
+        description="Saving a name turns on automatic import from api.chess.com, a public service that needs no key. Clear the field and save to stop."
+        example="Username or profile link"
         onSaved={(name) => {
           setChessComName(name);
           refreshChessComStatus();
@@ -215,23 +351,52 @@ export default function AccountsSettings() {
         site="lichess"
         label="Lichess username"
         description="Your games are fetched from lichess.org when you import."
+        example="Username or profile link"
       />
-      <HelpText>
-        The repository can also archive new chess.com games by itself on a
-        schedule, using the GitHub workflow that ships with it. Those games
-        reach the app through the GitHub sync below and merge with the ones
-        imported here, so none appears twice. Setup is in{" "}
-        <a
-          href="https://github.com/cgalvaro/open-chess/blob/main/docs/CHESSCOM.md"
-          target="_blank"
-          rel="noreferrer"
-          style={{ color: "var(--color-accent)", fontWeight: 600 }}
+      <Box
+        component="details"
+        sx={{
+          px: SETTINGS_PAD,
+          pb: "var(--space-xs)",
+          "& summary": {
+            display: "flex",
+            alignItems: "center",
+            minHeight: 44,
+            cursor: "pointer",
+            fontWeight: 600,
+            color: "var(--color-accent)",
+            borderRadius: "var(--radius-control)",
+            "&:focus-visible": {
+              outline: "2px solid var(--color-focus)",
+              outlineOffset: 2,
+            },
+          },
+        }}
+      >
+        <summary>Learn more about chess.com archiving</summary>
+        <Typography
+          sx={{
+            fontSize: "var(--text-sm)",
+            lineHeight: 1.55,
+            color: "var(--color-muted)",
+            maxWidth: 680,
+          }}
         >
-          docs/CHESSCOM.md
-        </a>
-        .
-      </HelpText>
-      <Feedback>Usernames stay in this browser and are not synced.</Feedback>
-    </Section>
+          The repository can also archive new chess.com games by itself on a
+          schedule, using the GitHub workflow that ships with it. Those games
+          reach the app through GitHub sync and merge with the ones imported
+          here, so none appears twice. Setup is in{" "}
+          <a
+            href="https://github.com/cgalvaro/open-chess/blob/main/docs/CHESSCOM.md"
+            target="_blank"
+            rel="noreferrer"
+            style={{ color: "var(--color-accent)", fontWeight: 600 }}
+          >
+            docs/CHESSCOM.md
+          </a>
+          .
+        </Typography>
+      </Box>
+    </SettingsCard>
   );
 }

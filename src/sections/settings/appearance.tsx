@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 import { boardHueAtom, pieceSetAtom } from "@/components/board/states";
-import { MiniBoard, MoveSequence, Section, UiIcon } from "@/components/ui";
+import { MiniBoard, MoveSequence, UiIcon } from "@/components/ui";
 import { PIECE_SETS } from "@/constants";
 import { assetPath } from "@/lib/assetPath";
 import {
@@ -25,6 +25,7 @@ import {
   ThemePreference,
   useThemeMode,
 } from "@/theme";
+import { SettingsCard } from "./parts";
 import { scheduleSettingsPush } from "./syncedSettings";
 
 type PieceSet = (typeof PIECE_SETS)[number];
@@ -51,6 +52,7 @@ const Option = styled("button")({
   flexDirection: "column",
   alignItems: "stretch",
   gap: "var(--space-xs)",
+  minHeight: 44,
   padding: "var(--space-xs)",
   border: "none",
   borderRadius: "var(--radius-card)",
@@ -66,6 +68,10 @@ const Option = styled("button")({
     "&:hover": { background: "var(--color-paper-3)" },
   },
   "&:active": { background: "var(--color-rule)" },
+  "&:focus-visible": {
+    outline: "2px solid var(--color-focus)",
+    outlineOffset: 2,
+  },
   // Chosen: the green ring, the soft tint, and a check beside the name.
   "& .check": { display: "none", color: "var(--color-accent)" },
   "&[aria-checked='true']": {
@@ -82,7 +88,7 @@ const OptionLabel = styled("span")({
   alignItems: "center",
   justifyContent: "space-between",
   gap: 6,
-  minHeight: 20,
+  minHeight: 24,
   padding: "0 4px 2px",
 });
 
@@ -206,7 +212,24 @@ const PreviewWrap = styled("div")({
   gridTemplateColumns: "minmax(0, 1fr) 232px",
   gap: "var(--space-xl)",
   alignItems: "start",
-  "@media (max-width: 799px)": { gridTemplateColumns: "minmax(0, 1fr)" },
+  "& > figure": { position: "sticky", top: 24 },
+  "@media (max-width: 799px)": {
+    gridTemplateColumns: "minmax(0, 1fr)",
+    gap: "var(--space-md)",
+    "& > figure": {
+      order: -1,
+      position: "static",
+      maxWidth: 200,
+      width: "100%",
+    },
+  },
+});
+
+const Pad = styled("div")({
+  padding: "var(--space-xs) var(--space-md) var(--space-md)",
+  "@media (min-width: 600px)": {
+    padding: "var(--space-xs) var(--space-lg) var(--space-lg)",
+  },
 });
 
 const Caption = styled("figcaption")({
@@ -272,13 +295,14 @@ export default function AppearanceSettings() {
   };
 
   return (
-    <Section
-      title="Appearance"
-      id="appearance"
-      note="Included in backups and sync"
-    >
-      <PreviewWrap>
-        <div>
+    <>
+      <SettingsCard
+        id="appearance"
+        icon="palette"
+        title="Appearance"
+        description="How the app looks. Included in backups and sync."
+      >
+        <Pad>
           <Block>
             <GroupTitle id="theme-label">
               Mode
@@ -346,125 +370,129 @@ export default function AppearanceSettings() {
               ))}
             </Options>
           </Block>
+        </Pad>
+      </SettingsCard>
 
-          <Block>
-            <GroupTitle id="board-colours-label">
-              Board colours
-              <span>
-                Green is the house board. The choice applies to every board in
-                the app.
-              </span>
-            </GroupTitle>
-            <Options
-              role="radiogroup"
-              aria-labelledby="board-colours-label"
-              onKeyDown={onRadioKeys}
-              style={{
-                // Six across at most, three on a phone: never one tile alone on a row.
-                gridTemplateColumns:
-                  "repeat(auto-fill, minmax(max(76px, (100% - 5 * var(--space-sm)) / 6), 1fr))",
-              }}
-            >
-              {BOARD_COLOR_PRESETS.map((p) => (
-                <Option
-                  key={p.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={currentColors === p.id}
-                  tabIndex={currentColors === p.id ? 0 : -1}
-                  onClick={() => chooseColors(p.id)}
-                  title={p.note}
-                >
-                  <span
-                    className="sq-scope"
-                    style={
-                      {
-                        "--sq-light-base": p.light,
-                        "--sq-dark-base": p.dark,
-                        display: "block",
-                      } as CSSProperties
-                    }
-                  >
-                    <MiniBoard
-                      fen="8/8/8/8/8/8/8/8 w - - 0 1"
-                      size="100%"
-                      shadow={false}
-                    />
+      <SettingsCard
+        id="board"
+        icon="puzzle"
+        title="Board and pieces"
+        description="Pick a board and a piece set. The preview shows both, and the choice applies to every board in the app."
+      >
+        <Pad>
+          <PreviewWrap>
+            <div>
+              <Block>
+                <GroupTitle id="board-colours-label">
+                  Board colours
+                  <span>
+                    Green is the house board. The choice applies to every board
+                    in the app.
                   </span>
-                  <TileLabel>{p.label}</TileLabel>
-                </Option>
-              ))}
-            </Options>
-          </Block>
-
-          <Block>
-            <GroupTitle id="piece-set-label">
-              Pieces
-              <span>
-                Chessnut is the house set: flat, and clear at small sizes on the
-                green board.
-              </span>
-            </GroupTitle>
-            <Options
-              role="radiogroup"
-              aria-labelledby="piece-set-label"
-              onKeyDown={onRadioKeys}
-              style={{
-                // Four across at most, so the eight featured sets fill two rows.
-                gridTemplateColumns:
-                  "repeat(auto-fill, minmax(max(86px, (100% - 3 * var(--space-sm)) / 4), 1fr))",
-              }}
-            >
-              {sets.map((s) => (
-                <Option
-                  key={s}
-                  type="button"
-                  role="radio"
-                  aria-checked={pieceSet === s}
-                  tabIndex={pieceSet === s ? 0 : -1}
-                  onClick={() => setPieceSet(s)}
+                </GroupTitle>
+                <Options
+                  role="radiogroup"
+                  aria-labelledby="board-colours-label"
+                  onKeyDown={onRadioKeys}
+                  style={{
+                    // Six across at most, three on a phone: never one tile alone on a row.
+                    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                  }}
                 >
-                  <PiecePreview set={s} />
-                  <TileLabel>
-                    <span style={{ textTransform: "capitalize" }}>
-                      {s.replace("-", " ")}
-                    </span>
-                  </TileLabel>
-                </Option>
-              ))}
-            </Options>
-            <Button
-              variant="text"
-              size="small"
-              onClick={() => setShowAllSets((v) => !v)}
-              sx={{ mt: 1.5, ml: -1.25 }}
-              aria-expanded={showAllSets}
-            >
-              {showAllSets
-                ? "Show fewer sets"
-                : `Show all ${PIECE_SETS.length} sets`}
-            </Button>
-          </Block>
-        </div>
+                  {BOARD_COLOR_PRESETS.map((p) => (
+                    <Option
+                      key={p.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={currentColors === p.id}
+                      tabIndex={currentColors === p.id ? 0 : -1}
+                      onClick={() => chooseColors(p.id)}
+                      title={p.note}
+                    >
+                      <span
+                        className="sq-scope"
+                        style={
+                          {
+                            "--sq-light-base": p.light,
+                            "--sq-dark-base": p.dark,
+                            display: "block",
+                          } as CSSProperties
+                        }
+                      >
+                        <MiniBoard
+                          fen="8/8/8/8/8/8/8/8 w - - 0 1"
+                          size="100%"
+                          shadow={false}
+                        />
+                      </span>
+                      <TileLabel>{p.label}</TileLabel>
+                    </Option>
+                  ))}
+                </Options>
+              </Block>
 
-        <figure
-          style={{
-            margin: 0,
-            paddingTop: "var(--space-xs)",
-            position: "sticky",
-            top: 24,
-          }}
-        >
-          <MiniBoard
-            fen={PREVIEW_FEN}
-            size="100%"
-            pieceSet={pieceSet}
-            coordinates
-            label="Preview of the board with the chosen colours and pieces"
-          />
-          <Caption>Preview with your board and pieces</Caption>
-        </figure>
-      </PreviewWrap>
-    </Section>
+              <Block>
+                <GroupTitle id="piece-set-label">
+                  Pieces
+                  <span>
+                    Chessnut is the house set: flat, and clear at small sizes on
+                    the green board.
+                  </span>
+                </GroupTitle>
+                <Options
+                  role="radiogroup"
+                  aria-labelledby="piece-set-label"
+                  onKeyDown={onRadioKeys}
+                  style={{
+                    // Four across at most, so the eight featured sets fill two rows.
+                    gridTemplateColumns:
+                      "repeat(auto-fill, minmax(max(86px, (100% - 3 * var(--space-sm)) / 4), 1fr))",
+                  }}
+                >
+                  {sets.map((s) => (
+                    <Option
+                      key={s}
+                      type="button"
+                      role="radio"
+                      aria-checked={pieceSet === s}
+                      tabIndex={pieceSet === s ? 0 : -1}
+                      onClick={() => setPieceSet(s)}
+                    >
+                      <PiecePreview set={s} />
+                      <TileLabel>
+                        <span style={{ textTransform: "capitalize" }}>
+                          {s.replace("-", " ")}
+                        </span>
+                      </TileLabel>
+                    </Option>
+                  ))}
+                </Options>
+                <Button
+                  variant="text"
+                  size="small"
+                  onClick={() => setShowAllSets((v) => !v)}
+                  sx={{ mt: 1, ml: -1.25, minHeight: 44 }}
+                  aria-expanded={showAllSets}
+                >
+                  {showAllSets
+                    ? "Show fewer sets"
+                    : `Show all ${PIECE_SETS.length} sets`}
+                </Button>
+              </Block>
+            </div>
+            <figure style={{ margin: 0, paddingTop: "var(--space-xs)" }}>
+              <MiniBoard
+                fen={PREVIEW_FEN}
+                size="100%"
+                pieceSet={pieceSet}
+                coordinates
+                label="Preview of the board with the chosen colours and pieces"
+              />
+              <Caption>Preview with your board and pieces</Caption>
+            </figure>
+          </PreviewWrap>
+        </Pad>
+      </SettingsCard>
+    </>
   );
 }

@@ -21,11 +21,18 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 | Games | Done (phase 2, first pass), see log 02:30 |
 | Learn | Done (phase 2, first pass), see log 01:15 |
 | Analysis / review panels | Done (phase 2, first pass), see log 03:40 |
-| Settings | In progress: review fixes being applied |
+| Settings | Done (phase 2, first pass), see log 04:10 |
 | Desktop sidebar and toolbars check | To do |
 | Usability passes | To do |
 
 ## Log
+
+### 2026-12-17 04:10 UTC: Settings redesigned (phase 2)
+- Order: Appearance, Board and pieces, Accounts, Sync, Engine, Data, About; sticky chip nav on phones with the active section highlighted and an edge fade; section index with active state on desktop.
+- Cards with icon tiles; 64 px rows; switches with an "On"/"Off" word, whole row tappable. Accounts: one-line intro, Save with "Linked" chip, archive explanation behind "Learn more", "Import full history" with a confirm. Sync: one status line with glyph ("Connected, last synced 2 min ago", "Problem: …", "Offline, …", "Not connected"), Sync now as primary, Disconnect as a separate red row at the bottom of the Connection card with its confirm; the token stays a password field and shows only "Saved". Data: Erase in its own red card with the type-"erase" confirm. About: credits behind a disclosure.
+- Independent review of the first version: mixed (Appearance buried, Disconnect next to Sync now, wordy, non-sticky nav, status triple). Fixes applied; not adopted: dropping card shadows and button edges (owner-approved direction). Checked by eye on the phone sync shot.
+- Gates: lint clean, 1,566 tests, webpack build.
+- Still open: phone page about 6,900 px long; content shows faintly under the chip row's edge fade.
 
 ### 2026-12-17 03:40 UTC: Analysis redesigned (phase 2)
 - Phone: board capped so board, tabs (Review/Engine/Moves/Explorer as a row under the board), verdict, eval chips, "Best ★ <move>", "Best line", "Why it's a blunder/mistake/an inaccuracy" and "Next error" fit above a slim docked nav bar (44 px keys: first/prev/next/last, flip, save, copy). Why preview banner names the engine reply ("After h5??, White plays hxg4") and the reply is drawn as an arrow. Empty state: small illustration beside the text, full-width "Load a game", recent saved games as shortcuts.

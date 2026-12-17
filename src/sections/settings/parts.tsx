@@ -1,44 +1,162 @@
 import { Box, Typography } from "@mui/material";
 import { ReactNode } from "react";
+import {
+  Card,
+  CardTitle,
+  StatusChip,
+  StatusChipVariant,
+  UiIcon,
+  UiIconName,
+} from "@/components/ui";
+
+/** Inline padding shared by a card's header and rows, so everything lines up. */
+const PAD = { xs: "var(--space-md)", sm: "var(--space-lg)" };
+
+interface SettingsCardProps {
+  id?: string;
+  icon: UiIconName;
+  title: ReactNode;
+  description?: ReactNode;
+  /** A chip or short fact at the top right of the header. */
+  status?: ReactNode;
+  /** Red icon tile, for the destructive group. */
+  danger?: boolean;
+  children: ReactNode;
+}
+
+/** One group of settings: a raised card with an icon, a heading, a short description and its rows. */
+export function SettingsCard({
+  id,
+  icon,
+  title,
+  description,
+  status,
+  danger,
+  children,
+}: SettingsCardProps) {
+  return (
+    <Card as="section" id={id} padding="none" style={{ scrollMarginTop: 120 }}>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "flex-start",
+          gap: "var(--space-sm)",
+          px: PAD,
+          pt: { xs: "var(--space-md)", sm: "var(--space-lg)" },
+          pb: "var(--space-xs)",
+        }}
+      >
+        <Box
+          aria-hidden
+          sx={{
+            display: "grid",
+            placeItems: "center",
+            width: 40,
+            height: 40,
+            flex: "none",
+            borderRadius: "var(--radius-control)",
+            background: danger
+              ? "var(--color-error-soft)"
+              : "var(--color-accent-soft)",
+            color: danger
+              ? "var(--color-error-soft-ink)"
+              : "var(--color-accent-soft-ink)",
+          }}
+        >
+          <UiIcon name={icon} size={22} strokeWidth={1.8} />
+        </Box>
+        <Box sx={{ minWidth: 0, flex: 1 }}>
+          <CardTitle>{title}</CardTitle>
+          {description && (
+            <Typography
+              sx={{
+                mt: "var(--space-3xs)",
+                fontSize: "var(--text-sm)",
+                lineHeight: 1.5,
+                color: "var(--color-muted)",
+                textWrap: "pretty",
+              }}
+            >
+              {description}
+            </Typography>
+          )}
+        </Box>
+        {status && <Box sx={{ flex: "none", pt: "6px" }}>{status}</Box>}
+      </Box>
+      <Box sx={{ pb: "var(--space-xs)" }}>{children}</Box>
+    </Card>
+  );
+}
 
 interface SettingRowProps {
   label: ReactNode;
   description?: ReactNode;
-  /** Control shown on the right on wide screens, below on phones. */
+  /** Control shown on the right on wide screens, below on phones when it is wide. */
   control?: ReactNode;
   children?: ReactNode;
   htmlFor?: string;
+  /** Render the whole row as a label, so tapping anywhere toggles its switch. */
+  asLabel?: boolean;
+  /** Red heading and a warning tone, for the destructive row. */
+  danger?: boolean;
 }
 
-/** One setting: label and help text on the left, the control on the right. */
+/** One setting: label and help text on the left, the control on the right. At least 64 px tall. */
 export function SettingRow({
   label,
   description,
   control,
   children,
   htmlFor,
+  asLabel,
+  danger,
 }: SettingRowProps) {
   return (
     <Box
+      component={asLabel ? "label" : "div"}
+      data-row=""
       sx={{
+        position: "relative",
         display: "flex",
-        flexWrap: { xs: "wrap", sm: "nowrap" },
-        alignItems: { xs: "flex-start", sm: "center" },
+        flexWrap: "wrap",
+        alignItems: "center",
         justifyContent: "space-between",
-        gap: { xs: 1, sm: 3 },
-        py: 2,
-        borderTop: "1px solid var(--color-rule-2)",
-        "&:first-of-type": { borderTop: "none", pt: 0.5 },
+        gap: {
+          xs: "var(--space-xs) var(--space-sm)",
+          sm: "var(--space-xs) var(--space-lg)",
+        },
+        minHeight: "var(--row-h)",
+        px: PAD,
+        py: "var(--space-sm)",
+        cursor: asLabel ? "pointer" : undefined,
+        "[data-row] + &::before": {
+          content: '""',
+          position: "absolute",
+          top: 0,
+          insetInline: PAD,
+          height: "1px",
+          background: "var(--color-rule)",
+        },
+        ...(asLabel && {
+          "@media (hover: hover)": {
+            "&:hover": { background: "var(--color-paper-2)" },
+          },
+          "&:has(:focus-visible)": {
+            outline: "2px solid var(--color-focus)",
+            outlineOffset: -2,
+          },
+        }),
       }}
     >
-      <Box sx={{ minWidth: 0, flex: "1 1 260px" }}>
+      <Box sx={{ minWidth: 0, flex: "1 1 220px" }}>
         <Typography
           component={htmlFor ? "label" : "div"}
           htmlFor={htmlFor}
           sx={{
-            fontWeight: 500,
+            fontWeight: 600,
             fontSize: "var(--text-md)",
-            color: "var(--color-ink)",
+            lineHeight: 1.35,
+            color: danger ? "var(--color-error)" : "var(--color-ink)",
           }}
         >
           {label}
@@ -46,10 +164,11 @@ export function SettingRow({
         {description && (
           <Typography
             sx={{
-              mt: 0.25,
+              mt: "var(--space-3xs)",
               fontSize: "var(--text-sm)",
               lineHeight: 1.45,
               color: "var(--color-muted)",
+              textWrap: "pretty",
             }}
           >
             {description}
@@ -60,12 +179,17 @@ export function SettingRow({
       {control && (
         <Box
           sx={{
-            flex: { xs: "1 1 100%", sm: "0 0 auto" },
+            flex: "0 1 auto",
+            minWidth: 0,
             display: "flex",
-            justifyContent: { xs: "flex-start", sm: "flex-end" },
+            justifyContent: "flex-end",
             alignItems: "center",
             gap: 1,
             flexWrap: "wrap",
+            "@media (max-width: 599px)": {
+              "&:has(.MuiTextField-root, .MuiSelect-root, .MuiSlider-root, [data-wide])":
+                { flex: "1 1 100%", justifyContent: "flex-start" },
+            },
           }}
         >
           {control}
@@ -75,16 +199,18 @@ export function SettingRow({
   );
 }
 
-/** Small help paragraph inside a section. */
+/** Small help paragraph inside a card, aligned with its rows. */
 export function HelpText({ children }: { children: ReactNode }) {
   return (
     <Typography
       sx={{
         fontSize: "var(--text-sm)",
         lineHeight: 1.55,
-        color: "var(--color-ink-2)",
-        mb: 1.5,
+        color: "var(--color-muted)",
+        px: PAD,
+        py: "var(--space-xs)",
         maxWidth: 680,
+        textWrap: "pretty",
       }}
     >
       {children}
@@ -107,15 +233,80 @@ export function Feedback({
         mt: 1,
         fontSize: "var(--text-sm)",
         lineHeight: 1.5,
+        fontWeight: tone === "neutral" ? 400 : 600,
         color:
           tone === "error"
             ? "var(--color-error)"
             : tone === "ok"
-              ? "var(--color-success)"
+              ? "var(--color-accent)"
               : "var(--color-ink-2)",
       }}
     >
       {children}
+    </Typography>
+  );
+}
+
+/** A feedback line that sits in a card's rail, padded like a row. */
+export function CardNote({
+  tone = "neutral",
+  children,
+}: {
+  tone?: "neutral" | "ok" | "error";
+  children: ReactNode;
+}) {
+  return (
+    <Box sx={{ px: PAD, pb: "var(--space-xs)" }}>
+      <Feedback tone={tone}>{children}</Feedback>
+    </Box>
+  );
+}
+
+export const SETTINGS_PAD = PAD;
+
+/** A state chip a step stronger than the kit default, with a ring so it reads in dark. */
+export function Chip({
+  label,
+  variant,
+  icon,
+}: {
+  label: ReactNode;
+  variant: StatusChipVariant;
+  icon?: UiIconName | null;
+}) {
+  return (
+    <Box
+      component="span"
+      sx={{
+        display: "inline-flex",
+        "& > span": {
+          height: 26,
+          fontSize: "var(--text-sm)",
+          fontWeight: 700,
+          boxShadow:
+            "inset 0 0 0 1px color-mix(in oklch, currentColor 40%, transparent)",
+        },
+      }}
+    >
+      <StatusChip label={label} variant={variant} icon={icon} size="md" />
+    </Box>
+  );
+}
+
+/** The word beside a switch, so off reads as a choice, not as disabled. */
+export function OnOff({ on }: { on: boolean }) {
+  return (
+    <Typography
+      component="span"
+      sx={{
+        minWidth: "3ch",
+        textAlign: "right",
+        fontSize: "var(--text-sm)",
+        fontWeight: 700,
+        color: on ? "var(--color-accent)" : "var(--color-ink-2)",
+      }}
+    >
+      {on ? "On" : "Off"}
     </Typography>
   );
 }

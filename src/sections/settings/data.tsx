@@ -9,7 +9,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Section, StatusChip } from "@/components/ui";
+import { StatusChip } from "@/components/ui";
 import {
   buildExport,
   describeImport,
@@ -32,7 +32,9 @@ import {
 import { clearAllRecords, listAllRecords } from "@/lib/storage/records";
 import { subscribeRecords } from "@/lib/storage/events";
 import { isSyncConfigured, loadSyncConfig } from "@/lib/sync/config";
-import { Feedback, HelpText, SettingRow } from "./parts";
+import { CardNote, SettingRow, SettingsCard, SETTINGS_PAD } from "./parts";
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const ERASE_WORD = "erase";
 
@@ -171,111 +173,114 @@ export default function DataSettings() {
   const syncOn = isSyncConfigured(loadSyncConfig());
 
   return (
-    <Section
-      title="Data"
-      id="data"
-      note={
-        counts
-          ? `${counts.records} records, ${counts.games} saved games`
-          : undefined
-      }
-    >
-      <HelpText>
-        Your progress and saved games are stored in this browser. Export a
-        backup file now and then, or set up GitHub sync below.
-      </HelpText>
-
-      <SettingRow
-        label="Export a backup"
-        description="One JSON file with every record and saved game, including engine evaluations. It never contains your GitHub token."
-        control={
-          <Button
-            variant="outlined"
-            onClick={onExport}
-            disabled={busy !== null}
-          >
-            {busy === "export" ? "Exporting…" : "Export"}
-          </Button>
+    <>
+      <SettingsCard
+        id="data"
+        icon="database"
+        title="Data"
+        description={
+          counts
+            ? `Stored in this browser: ${plural(counts.records, "record")} and ${plural(counts.games, "saved game")}. Export a backup now and then, or set up GitHub sync.`
+            : "Your progress and saved games are stored in this browser. Export a backup now and then, or set up GitHub sync."
         }
-      />
-      <SettingRow
-        htmlFor={`${ids}-import`}
-        label="Import a backup"
-        description="Merges the file into your data: newer changes win and nothing is deleted."
-        control={
-          <>
-            <input
-              id={`${ids}-import`}
-              ref={fileInput}
-              type="file"
-              accept="application/json,.json"
-              hidden
-              onChange={(e) => onImportFile(e.target.files?.[0])}
-            />
+      >
+        <SettingRow
+          label="Export a backup"
+          description="One JSON file with every record and saved game, including engine evaluations. It never contains your GitHub token."
+          control={
             <Button
               variant="outlined"
-              onClick={() => fileInput.current?.click()}
+              onClick={onExport}
               disabled={busy !== null}
             >
-              {busy === "import" ? "Importing…" : "Import"}
+              {busy === "export" ? "Exporting…" : "Export"}
             </Button>
-          </>
-        }
-      />
-      {message && <Feedback tone={message.tone}>{message.text}</Feedback>}
-
-      <SettingRow
-        label="Storage used"
-        description={
-          usage
-            ? `${formatBytes(usage.usageBytes)} of about ${formatBytes(usage.quotaBytes)} available to this site, including the offline copy of the app and engines.`
-            : "Your browser does not report storage use."
-        }
-      />
-      <SettingRow
-        label="Keep data when space runs low"
-        description="Asks the browser not to clear this site's data automatically. Some browsers decide on their own."
-        control={
-          <>
-            {persistence && (
-              <StatusChip
-                label={persistenceLabel[persistence]}
-                variant={persistence === "persisted" ? "ok" : "neutral"}
-                icon={persistence === "persisted" ? "check" : null}
+          }
+        />
+        <SettingRow
+          htmlFor={`${ids}-import`}
+          label="Import a backup"
+          description="Merges the file into your data: newer changes win and nothing is deleted."
+          control={
+            <>
+              <input
+                id={`${ids}-import`}
+                ref={fileInput}
+                type="file"
+                accept="application/json,.json"
+                hidden
+                onChange={(e) => onImportFile(e.target.files?.[0])}
               />
-            )}
-            {persistence === "best-effort" && (
               <Button
-                variant="text"
-                onClick={async () =>
-                  setPersistence(await requestPersistentStorage(true))
-                }
+                variant="outlined"
+                onClick={() => fileInput.current?.click()}
+                disabled={busy !== null}
               >
-                Ask again
+                {busy === "import" ? "Importing…" : "Import"}
               </Button>
-            )}
-          </>
-        }
-      />
+            </>
+          }
+        />
+        {message && <CardNote tone={message.tone}>{message.text}</CardNote>}
+        <SettingRow
+          label="Storage used"
+          description={
+            usage
+              ? `${formatBytes(usage.usageBytes)} of about ${formatBytes(usage.quotaBytes)} available to this site, including the offline copy of the app and engines.`
+              : "Your browser does not report storage use."
+          }
+        />
+        <SettingRow
+          label="Keep data when space runs low"
+          description="Asks the browser not to clear this site's data automatically. Some browsers decide on their own."
+          control={
+            <>
+              {persistence && (
+                <StatusChip
+                  label={persistenceLabel[persistence]}
+                  variant={persistence === "persisted" ? "ok" : "neutral"}
+                  icon={persistence === "persisted" ? "check" : null}
+                />
+              )}
+              {persistence === "best-effort" && (
+                <Button
+                  variant="text"
+                  onClick={async () =>
+                    setPersistence(await requestPersistentStorage(true))
+                  }
+                >
+                  Ask again
+                </Button>
+              )}
+            </>
+          }
+        />
+      </SettingsCard>
 
-      <SettingRow
-        label="Erase local data"
+      <SettingsCard
+        id="erase"
+        icon="trash"
+        danger
+        title="Erase local data"
         description={
           syncOn
             ? "Deletes all progress and saved games from this browser. GitHub sync is on, so the next sync downloads your data again; disconnect sync first to start fresh."
-            : "Deletes all progress and saved games from this browser. Export a backup first if you may want them back."
+            : "Deletes all progress and saved games from this browser. It cannot be undone, so export a backup first if you may want them back."
         }
-        control={
+      >
+        <Box sx={{ px: SETTINGS_PAD, py: "var(--space-xs)" }}>
           <Button
             variant="outlined"
             color="error"
+            size="large"
             onClick={() => setEraseOpen(true)}
             disabled={busy !== null}
+            sx={{ width: { xs: "100%", sm: "auto" } }}
           >
-            Erase…
+            Erase local data…
           </Button>
-        }
-      />
+        </Box>
+      </SettingsCard>
 
       <Dialog
         open={eraseOpen}
@@ -331,6 +336,6 @@ export default function DataSettings() {
           </Button>
         </DialogActions>
       </Dialog>
-    </Section>
+    </>
   );
 }
