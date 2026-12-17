@@ -5,6 +5,7 @@ import { Card, QualityBadge } from "@/components/ui";
 import { usePlayersData } from "@/hooks/usePlayersData";
 import { Color, MoveClassification } from "@/types/enums";
 import { gameAtom, gameEvalAtom } from "../states";
+import { moveCounts, playedLikeText } from "./playedLike";
 import { isErrorClassification } from "../reviewText";
 import { useJumpToClassification } from "./useJumpToClassification";
 
@@ -46,18 +47,21 @@ export default function ReviewDoneCard() {
   if (!gameEval) return null;
   const hasError = findNext(ERRORS) > 0;
 
+  const mc = moveCounts(gameEval.positions.length);
   const rows = [
     {
       color: Color.White,
       name: white.name,
       acc: gameEval.accuracy.white,
       elo: gameEval.estimatedElo?.white,
+      moves: mc.white,
     },
     {
       color: Color.Black,
       name: black.name,
       acc: gameEval.accuracy.black,
       elo: gameEval.estimatedElo?.black,
+      moves: mc.black,
     },
   ];
 
@@ -65,7 +69,7 @@ export default function ReviewDoneCard() {
     <Box component="section" aria-label="Review done" sx={{ minWidth: 0 }}>
       <Card padding="none" style={{ padding: "2px var(--space-md)" }}>
         <Box component="ul" sx={{ listStyle: "none", margin: 0, padding: 0 }}>
-          {rows.map(({ color, name, acc, elo }, i) => (
+          {rows.map(({ color, name, acc, elo, moves }, i) => (
             <Box
               component="li"
               key={color}
@@ -98,9 +102,7 @@ export default function ReviewDoneCard() {
                     fontVariantNumeric: "tabular-nums",
                   }}
                 >
-                  {elo
-                    ? `Played like ${Math.round(elo)}`
-                    : "Rating not estimated"}
+                  {playedLikeText(moves, elo)}
                 </Box>
                 <Box
                   sx={{

@@ -234,9 +234,9 @@ export default function AnalysisWorkspace() {
           aria-label="Analysis panels"
           variant="fullWidth"
           sx={{
-            minHeight: tablet ? 44 : 40,
+            minHeight: 44,
             "& .MuiTab-root": {
-              minHeight: tablet ? 44 : 40,
+              minHeight: 44,
               padding: "6px 4px",
             },
           }}

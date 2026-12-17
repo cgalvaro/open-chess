@@ -36,6 +36,7 @@ import {
 } from "../reviewText";
 import MovesClassificationsRecap from "../panelBody/classificationTab/movesClassificationsRecap";
 import { useJumpToClassification } from "./useJumpToClassification";
+import { moveCounts, playedLikeText } from "./playedLike";
 import {
   buildPreviewLine,
   buildWhyLine,
@@ -718,18 +719,21 @@ export function ReviewSummary() {
 
   if (!gameEval) return null;
 
+  const mc = moveCounts(gameEval.positions.length);
   const rows = [
     {
       color: Color.White,
       name: white.name,
       accuracy: gameEval.accuracy.white,
       elo: gameEval.estimatedElo?.white,
+      moves: mc.white,
     },
     {
       color: Color.Black,
       name: black.name,
       accuracy: gameEval.accuracy.black,
       elo: gameEval.estimatedElo?.black,
+      moves: mc.black,
     },
   ];
 
@@ -741,7 +745,7 @@ export function ReviewSummary() {
           aria-label="Accuracy and errors per player"
           sx={{ listStyle: "none", margin: 0, padding: 0 }}
         >
-          {rows.map(({ color, name, accuracy, elo }, i) => (
+          {rows.map(({ color, name, accuracy, elo, moves }, i) => (
             <Box
               component="li"
               key={color}
@@ -796,9 +800,7 @@ export function ReviewSummary() {
                     fontVariantNumeric: "tabular-nums",
                   }}
                 >
-                  {elo
-                    ? `Played like ${Math.round(elo)}`
-                    : "Rating not estimated"}
+                  {playedLikeText(moves, elo)}
                 </Box>
               </Box>
               <Box

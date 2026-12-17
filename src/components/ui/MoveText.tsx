@@ -25,7 +25,7 @@ const Root = styled("span")({
   // White reads light and solid, Black dark with a clear edge.
   '[data-theme="dark"] &[data-side="b"] .fig': {
     filter:
-      "invert(0.3) drop-shadow(0 0 0.4px var(--color-ink)) drop-shadow(0 0 0.4px var(--color-ink)) drop-shadow(0 0 0.9px var(--figurine-halo))",
+      "invert(0.4) drop-shadow(0 0 0.4px var(--color-ink)) drop-shadow(0 0 0.4px var(--color-ink)) drop-shadow(0 0 1px var(--figurine-halo)) drop-shadow(0 0 1px var(--figurine-halo))",
   },
 });
 

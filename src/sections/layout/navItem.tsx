@@ -70,6 +70,8 @@ const railItem = {
     overflow: "hidden",
     textOverflow: "ellipsis",
   },
+  // "Light mode" is too wide for the rail: it reads "Light" there.
+  "& .mode-word": { display: "none" },
 };
 
 export const NavItemLink = styled(NextLink)({

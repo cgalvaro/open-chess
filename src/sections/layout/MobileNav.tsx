@@ -48,9 +48,10 @@ const Wordmark = styled(NextLink)({
   textDecoration: "none",
   borderRadius: "var(--radius-sm)",
   whiteSpace: "nowrap",
-  position: "relative",
-  // A 44px hit target around the 25px wordmark.
-  "&::after": { content: '""', position: "absolute", inset: "-10px -4px" },
+  // A 44px hit area; the wordmark itself stays centred and the same size.
+  minHeight: 44,
+  paddingInline: 4,
+  marginInline: -4,
 });
 
 const OfflinePill = styled("span")({

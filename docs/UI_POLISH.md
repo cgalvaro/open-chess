@@ -152,8 +152,6 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 
 ## Bugs found
 
-- "Played like N" is shown for very short games (a 4-move mate gave "Played like 6" and "Played like 2082"). The estimate was fitted on games of at least 10 plies; hide it (show "Too short to estimate") when a player made fewer than about 10 moves. Next run.
-
 - Parity suites a02, a03, a05, a10, a11, a12 now report differences in API "surface" snapshots (new props and exports added by the UI rounds: board `playersRow`, `endCardDismissedAtom`, button sizes, sound names) and the played-like estimate in synthetic walks. These are intended UI changes, not regressions; the goldens were not re-recorded. Re-record or add documented rules when the parity harness is next used.
 
 (none yet)
@@ -169,3 +167,10 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 - Rating chip shows the cost of a recorded miss while solving ("−19 for this miss"), then the plain "−19" when done. Show solution gets an eye icon next to its caption (Hint outlined, Show solution text button).
 - Explorer: full-width board (352 px), "Tap a move to play it" above the rows, chevron on every move row, own dock `ExplorerDock` with visible labels (Start, Back, Main line, Flip, Analyse), 52 px keys.
 - Known: done card on 390x844 ends about at the dock edge (697 vs 696 px). Shots `a2-pz-*`, `a2-ex-*` in the scratchpad.
+
+### 2026-12-17 20:45 UTC: round 6 small fixes
+- "Played like": `review/playedLike.ts` (+ test) shows "Too short to estimate" under 10 moves by that player; used by the done card and the review summary (the only places it is rendered). A 4-move mate now shows it for both; the long game still shows "Played like 1841 / 674".
+- Phone analysis tabs 44 px (was 40); the layout still fits above the dock at 390x844, no trim needed.
+- Shell logo link (phone bar and sidebar) now 44 px tall as an element, same look.
+- Dark 1280x800 audit of /play/game and /puzzles: the rail's "Light mode" label was cut to "Light mo…" (now "Light" in the rail); black figurines in move rows on the green highlight were faint (lighter body, stronger rim). Nothing else found.
+- Shots `r6-*.png` in the scratchpad.

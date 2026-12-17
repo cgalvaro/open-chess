@@ -23,10 +23,12 @@ export function ThemeToggle() {
         <UiIcon name="moon" size={18} />
       </span>
       <span className="only-dark nav-label">
-        {THEME_MODE_LABELS.light} mode
+        {THEME_MODE_LABELS.light}
+        <span className="mode-word"> mode</span>
       </span>
       <span className="only-light nav-label">
-        {THEME_MODE_LABELS.dark} mode
+        {THEME_MODE_LABELS.dark}
+        <span className="mode-word"> mode</span>
       </span>
     </NavItemButton>
   );

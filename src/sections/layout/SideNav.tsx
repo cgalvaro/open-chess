@@ -63,7 +63,7 @@ const Brand = styled(NextLink)({
   display: "flex",
   alignItems: "center",
   gap: 10,
-  height: 40,
+  height: 44,
   padding: "0 10px",
   marginBottom: "var(--space-xl)",
   fontFamily: "var(--font-display)",
