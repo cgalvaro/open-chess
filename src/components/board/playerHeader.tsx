@@ -106,7 +106,7 @@ export default function PlayerHeader({
             // A light square of the board: both kings read on it, in both modes.
             backgroundColor: "var(--sq-light)",
             backgroundImage: `url(${assetPath(
-              `/piece/${pieceSet}/${isWhite ? "w" : "b"}K.svg`
+              `/piece/${pieceSet}/${extras?.markPiece ?? (isWhite ? "wK" : "bK")}.svg`
             )})`,
             backgroundSize: "78%",
             backgroundPosition: "center",

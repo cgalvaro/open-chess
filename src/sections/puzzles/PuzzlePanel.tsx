@@ -189,7 +189,13 @@ const gameLine = (puzzle: Puzzle) => {
 
 /* ---------- the status while solving ---------- */
 
-function SolvingStatus({ player }: { player: PuzzlePlayer }) {
+function SolvingStatus({
+  player,
+  compact = false,
+}: {
+  player: PuzzlePlayer;
+  compact?: boolean;
+}) {
   const { puzzle, phase, feedback, userColor, outcome } = player;
   if (!puzzle) return null;
   const opponent = userColor === "w" ? "b" : "w";
@@ -212,17 +218,20 @@ function SolvingStatus({ player }: { player: PuzzlePlayer }) {
   }
 
   if (feedback?.kind === "wrong") {
+    const counts = outcome?.failure === "wrong";
     return (
       <Status key={`wrong-${feedback.san}-${player.pstate?.mistakes}`}>
         <Title>
-          <ResultBadge outcome="loss" size={40} />
+          <ResultBadge outcome="loss" size={compact ? 32 : 40} />
           Not this one
         </Title>
         <Text>
           <NoWrapMove san={feedback.san} side={userColor} /> does not work here.
-          Try again or show the solution.
+          {compact && counts
+            ? " Counts as a miss."
+            : " Try again or show the solution."}
         </Text>
-        {outcome?.failure === "wrong" && (
+        {!compact && counts && (
           <Muted sx={{ marginTop: "var(--space-xs)" }}>
             {player.card
               ? "This review counts as missed."
@@ -281,9 +290,11 @@ function SolvingStatus({ player }: { player: PuzzlePlayer }) {
       )}
       {player.hintLevel > 0 && (
         <Muted sx={{ marginTop: "var(--space-xs)" }}>
-          {player.hintLevel === 1
-            ? "The ringed piece moves. Choose Show the move to see where. A hint counts the puzzle as missed, so it comes back for review."
-            : "The arrow shows the move."}
+          {player.hintLevel === 1 && compact
+            ? "The ringed piece moves. A hint counts as a miss."
+            : player.hintLevel === 1
+              ? "The ringed piece moves. Choose Show the move to see where. A hint counts the puzzle as missed, so it comes back for review."
+              : "The arrow shows the move."}
         </Muted>
       )}
     </Status>
@@ -389,11 +400,6 @@ function ResultStatus({
             <Title as="div" sx={{ fontSize: "var(--text-lg)" }}>
               {title}
             </Title>
-            {meta && (
-              <Muted as="span" sx={{ display: "block", marginTop: "2px" }}>
-                {meta}
-              </Muted>
-            )}
           </Box>
           {change !== undefined && (
             <Box sx={{ textAlign: "right", flex: "none" }}>
@@ -411,9 +417,6 @@ function ResultStatus({
               >
                 {changeText}
               </Box>
-              <Muted as="span" sx={{ display: "block", marginTop: 2 }}>
-                now {Math.round(recorded?.after ?? 0)}
-              </Muted>
             </Box>
           )}
         </Box>
@@ -643,6 +646,9 @@ export function PuzzlePanel({ player, compact = false }: PuzzlePanelProps) {
 
   const extras = done ? (
     <>
+      {compact && meta && (
+        <Muted sx={{ marginTop: "var(--space-xs)" }}>{meta}</Muted>
+      )}
       <Box
         sx={{
           marginTop: "var(--space-md)",
@@ -706,7 +712,11 @@ export function PuzzlePanel({ player, compact = false }: PuzzlePanelProps) {
 
   return (
     <Box>
-      <Card as="section" padding="md" aria-label="Puzzle status">
+      <Card
+        as="section"
+        padding={compact ? "sm" : "md"}
+        aria-label="Puzzle status"
+      >
         <Box
           role="status"
           aria-live="polite"
@@ -723,8 +733,10 @@ export function PuzzlePanel({ player, compact = false }: PuzzlePanelProps) {
             />
           ) : (
             <>
-              <SolvingStatus player={player} />
-              <Muted sx={{ marginTop: "var(--space-sm)" }}>{meta}</Muted>
+              <SolvingStatus player={player} compact={compact} />
+              {!compact && (
+                <Muted sx={{ marginTop: "var(--space-sm)" }}>{meta}</Muted>
+              )}
             </>
           )}
         </Box>
@@ -812,7 +824,12 @@ export function PuzzleActions({
           {showKeys && <KeyHint keys={["H"]} tone="subtle" />}
         </Label>
       </Button>
-      <Button variant="text" size="hero" onClick={player.showSolution}>
+      <Button
+        variant="text"
+        size="hero"
+        onClick={player.showSolution}
+        startIcon={<UiIcon name="eye" size={20} />}
+      >
         <Label caption={missed ? "already a miss" : "counts as a miss"}>
           Show solution
           {showKeys && <KeyHint keys={["S"]} tone="subtle" />}

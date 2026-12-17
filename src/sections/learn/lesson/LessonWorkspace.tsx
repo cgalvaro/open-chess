@@ -172,20 +172,15 @@ function LessonStage({
       <Box
         sx={{
           display: "grid",
-          gap: "var(--space-sm)",
+          gap: "6px",
           paddingBottom: "var(--space-xl)",
         }}
       >
         <Header p={p} ctx={ctx} compact />
-        <Box
-          sx={{
-            width: "100%",
-            maxWidth: "max(260px, calc(100dvh - 560px))",
-            marginX: "auto",
-          }}
-        >
-          {board}
-        </Box>
+        {/* The takeaways and the result are read, not played: the board steps aside. */}
+        {p.phase !== "summary" && p.phase !== "result" && (
+          <Box sx={{ width: "100%", marginX: "auto" }}>{board}</Box>
+        )}
         <LessonFeedback p={p} />
         <Box component="section" aria-label="Lesson">
           {panel}

@@ -36,7 +36,7 @@ const normalized = (pgn: string): string | undefined => {
  * button in the toolbar: the games icon, a green check once saved, and the
  * games icon again when a saved game has unsaved variations or comments.
  */
-export default function SaveButton({ fill = false }: { fill?: boolean }) {
+export function useSaveGame() {
   const tree = useAtomValue(treeAtom);
   const gameLoaded = useAtomValue(gameLoadedAtom);
   const gameEval = useAtomValue(gameEvalAtom);
@@ -108,21 +108,25 @@ export default function SaveButton({ fill = false }: { fill?: boolean }) {
     }
   };
 
-  if (evaluationProgress || (!hasMoves && !saved)) return null;
-
+  const visible = !(evaluationProgress || (!hasMoves && !saved));
   const label = dirty
     ? "Save changes to Games"
     : saved
       ? "Saved in Games"
       : "Save to Games";
   const done = saved && !dirty;
+  return { visible, label, done, save, enabled: enableSave };
+}
 
+export default function SaveButton({ fill = false }: { fill?: boolean }) {
+  const { visible, label, done, save, enabled } = useSaveGame();
+  if (!visible) return null;
   return (
     <NavButton
       label={label}
       icon={done ? "check" : "games"}
       onClick={save}
-      disabled={!enableSave}
+      disabled={!enabled}
       tone={done ? "accent" : "plain"}
       fill={fill}
     />

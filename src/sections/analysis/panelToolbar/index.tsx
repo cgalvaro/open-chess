@@ -1,4 +1,11 @@
-import { Box, Button } from "@mui/material";
+import {
+  Box,
+  Button,
+  ListItemIcon,
+  ListItemText,
+  Menu,
+  MenuItem,
+} from "@mui/material";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 import { KeyHint, UiIcon } from "@/components/ui";
@@ -8,7 +15,7 @@ import { commentEditorAtom, cursorAtom, treeAtom } from "../states";
 import { NavButton } from "../ui";
 import { useBoardKeys } from "../hooks/useBoardKeys";
 import { useBoardNavigation } from "./useBoardNavigation";
-import SaveButton from "./saveButton";
+import SaveButton, { useSaveGame } from "./saveButton";
 
 interface Props {
   /** Narrow layouts drop the key hints and button labels. */
@@ -27,6 +34,8 @@ export default function PanelToolBar({ compact = false }: Props) {
   const setEditing = useSetAtom(commentEditorAtom);
   const nav = useBoardNavigation();
   const [copied, setCopied] = useState(false);
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+  const saveGame = useSaveGame();
 
   const keys = useMemo(
     () => ({
@@ -90,14 +99,15 @@ export default function PanelToolBar({ compact = false }: Props) {
         ...(compact && { gap: "6px" }),
       }}
     >
-      <NavButton
-        label="First position"
-        icon="first"
-        onClick={nav.first}
-        disabled={!nav.canPrev}
-        shortcut="Home"
-        fill={fill}
-      />
+      {!compact && (
+        <NavButton
+          label="First position"
+          icon="first"
+          onClick={nav.first}
+          disabled={!nav.canPrev}
+          shortcut="Home"
+        />
+      )}
       <NavButton
         label="Previous move"
         icon="chevronLeft"
@@ -114,14 +124,15 @@ export default function PanelToolBar({ compact = false }: Props) {
         shortcut="ArrowRight"
         fill={fill}
       />
-      <NavButton
-        label="Last position"
-        icon="last"
-        onClick={nav.last}
-        disabled={!nav.canLast}
-        shortcut="End"
-        fill={fill}
-      />
+      {!compact && (
+        <NavButton
+          label="Last position"
+          icon="last"
+          onClick={nav.last}
+          disabled={!nav.canLast}
+          shortcut="End"
+        />
+      )}
       {!compact && (
         <Box
           component="span"
@@ -137,20 +148,7 @@ export default function PanelToolBar({ compact = false }: Props) {
         </Box>
       )}
 
-      {compact ? (
-        <Box
-          aria-hidden
-          sx={{
-            flex: "none",
-            width: "1px",
-            height: 28,
-            background: "var(--color-rule)",
-            marginBottom: "var(--edge-button)",
-          }}
-        />
-      ) : (
-        <Box sx={{ flex: 1 }} />
-      )}
+      {!compact && <Box sx={{ flex: 1 }} />}
 
       {compact ? (
         <NavButton
@@ -199,14 +197,86 @@ export default function PanelToolBar({ compact = false }: Props) {
           </Box>
         </Button>
       )}
-      <SaveButton fill={fill} />
-      <NavButton
-        label={copied ? "PGN copied" : "Copy PGN"}
-        icon={copied ? "check" : "copy"}
-        onClick={copyPgn}
-        disabled={!hasMoves}
-        fill={fill}
-      />
+      {compact ? (
+        <>
+          <NavButton
+            label={copied ? "PGN copied" : "More actions"}
+            icon={copied ? "check" : "more"}
+            onClick={(e) => setMenuAnchor(e?.currentTarget ?? null)}
+            fill
+          />
+          <Menu
+            open={!!menuAnchor}
+            anchorEl={menuAnchor}
+            onClose={() => setMenuAnchor(null)}
+            anchorOrigin={{ vertical: "top", horizontal: "right" }}
+            transformOrigin={{ vertical: "bottom", horizontal: "right" }}
+            slotProps={{ paper: { sx: { minWidth: 220 } } }}
+          >
+            {[
+              {
+                key: "first",
+                label: "First position",
+                icon: "first" as const,
+                disabled: !nav.canPrev,
+                run: nav.first,
+              },
+              {
+                key: "last",
+                label: "Last position",
+                icon: "last" as const,
+                disabled: !nav.canLast,
+                run: nav.last,
+              },
+              ...(saveGame.visible
+                ? [
+                    {
+                      key: "save",
+                      label: saveGame.label,
+                      icon: saveGame.done
+                        ? ("check" as const)
+                        : ("games" as const),
+                      disabled: !saveGame.enabled,
+                      run: saveGame.save,
+                    },
+                  ]
+                : []),
+              {
+                key: "copy",
+                label: "Copy PGN",
+                icon: "copy" as const,
+                disabled: !hasMoves,
+                run: copyPgn,
+              },
+            ].map((item) => (
+              <MenuItem
+                key={item.key}
+                disabled={item.disabled}
+                onClick={() => {
+                  setMenuAnchor(null);
+                  void item.run();
+                }}
+                sx={{ minHeight: 48 }}
+              >
+                <ListItemIcon>
+                  <UiIcon name={item.icon} size={20} />
+                </ListItemIcon>
+                <ListItemText>{item.label}</ListItemText>
+              </MenuItem>
+            ))}
+          </Menu>
+        </>
+      ) : (
+        <>
+          <SaveButton fill={fill} />
+          <NavButton
+            label={copied ? "PGN copied" : "Copy PGN"}
+            icon={copied ? "check" : "copy"}
+            onClick={copyPgn}
+            disabled={!hasMoves}
+          />
+        </>
+      )}
     </Box>
   );
 

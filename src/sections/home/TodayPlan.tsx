@@ -1,5 +1,6 @@
 import { styled } from "@mui/material/styles";
 import { Card, RowItem, RowList, Section, UiIcon } from "@/components/ui";
+import { BotMark } from "@/sections/ladder/BotMark";
 import { Block, IconStep, RowsSkeleton } from "./parts";
 import { BlockState, PlanRow } from "./hooks";
 
@@ -48,13 +49,17 @@ export function TodayPlan({ state }: { state: BlockState<PlanRow[]> }) {
                   <RowItem
                     href={r.href}
                     leading={
-                      <IconStep>
-                        <UiIcon
-                          name={r.state === "done" ? "check" : r.icon}
-                          size={20}
-                          strokeWidth={r.state === "done" ? 2.6 : undefined}
-                        />
-                      </IconStep>
+                      r.botId && r.state !== "done" ? (
+                        <BotMark botId={r.botId} size={40} />
+                      ) : (
+                        <IconStep>
+                          <UiIcon
+                            name={r.state === "done" ? "check" : r.icon}
+                            size={20}
+                            strokeWidth={r.state === "done" ? 2.6 : undefined}
+                          />
+                        </IconStep>
+                      )
                     }
                     title={r.title}
                     meta={r.meta}

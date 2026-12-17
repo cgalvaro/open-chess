@@ -64,15 +64,23 @@ export function HeroCard({
   title,
   scene,
   label,
+  neutral = false,
   children,
 }: {
   title: ReactNode;
   scene: IllustrationName;
   label?: string;
+  /** A raised neutral card instead of the green one, for results that are not a win. */
+  neutral?: boolean;
   children: ReactNode;
 }) {
   return (
-    <Card as="section" tone="tint" padding="md" aria-label={label}>
+    <Card
+      as="section"
+      tone={neutral ? "raised" : "tint"}
+      padding="md"
+      aria-label={label}
+    >
       <HeroGrid>
         <div className="title">
           <h2>{title}</h2>

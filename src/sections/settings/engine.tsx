@@ -114,6 +114,7 @@ export default function EngineSettings() {
   return (
     <SettingsCard
       id="engine"
+      collapsible
       icon="cpu"
       title="Engine"
       description="The engine that checks your games and plays the Stockfish bot. It runs on this device."

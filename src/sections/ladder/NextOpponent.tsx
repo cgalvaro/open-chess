@@ -311,6 +311,7 @@ export function NextOpponent({ state, inProgress, onCustom }: Props) {
               href={href}
               variant="contained"
               size="hero"
+              aria-keyshortcuts="P"
             >
               {nextActionLabel(state, inProgress)}
               <KeyHint keys={["P"]} tone="onAccent" />

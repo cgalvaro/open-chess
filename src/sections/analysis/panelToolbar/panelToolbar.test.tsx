@@ -14,7 +14,16 @@ import {
 import PanelToolBar from ".";
 
 vi.mock("@/lib/sounds", () => ({ play: vi.fn(async () => undefined) }));
-vi.mock("./saveButton", () => ({ default: () => null }));
+vi.mock("./saveButton", () => ({
+  default: () => null,
+  useSaveGame: () => ({
+    visible: false,
+    label: "",
+    done: false,
+    save: vi.fn(),
+    enabled: false,
+  }),
+}));
 
 let view: Mounted | undefined;
 afterEach(async () => {
@@ -109,6 +118,19 @@ describe("PanelToolBar", () => {
     await setup(ROOT_ID, <PanelToolBar compact />);
     expect(view!.container.querySelector("kbd")).toBeNull();
     byRole(view!.container, "button", "Flip board");
+  });
+
+  it("keeps the phone dock to four keys: previous, next, flip, more", async () => {
+    await setup(ids()[0], <PanelToolBar compact />);
+    const names = Array.from(
+      view!.container.querySelectorAll("[role=toolbar] button")
+    ).map((b) => b.getAttribute("aria-label"));
+    expect(names).toEqual([
+      "Previous move",
+      "Next move",
+      "Flip board",
+      "More actions",
+    ]);
   });
 
   describe("Copy PGN", () => {

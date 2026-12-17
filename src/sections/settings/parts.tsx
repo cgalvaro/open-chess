@@ -1,5 +1,5 @@
-import { Box, Typography } from "@mui/material";
-import { ReactNode } from "react";
+import { Box, ButtonBase, Typography } from "@mui/material";
+import { ReactNode, useEffect, useId, useState } from "react";
 import {
   Card,
   CardTitle,
@@ -21,6 +21,8 @@ interface SettingsCardProps {
   status?: ReactNode;
   /** Red icon tile, for the destructive group. */
   danger?: boolean;
+  /** Rarely used: folded away on phones until the header is tapped. */
+  collapsible?: boolean;
   children: ReactNode;
 }
 
@@ -32,8 +34,23 @@ export function SettingsCard({
   description,
   status,
   danger,
+  collapsible = false,
   children,
 }: SettingsCardProps) {
+  // Folded on phones only, by CSS, so the server and client markup agree.
+  const [open, setOpen] = useState(false);
+  const bodyId = useId();
+  const foldable = collapsible;
+  // A jump link (#engine) opens the group it points to.
+  useEffect(() => {
+    if (!collapsible || !id) return;
+    const check = () => {
+      if (window.location.hash === `#${id}`) setOpen(true);
+    };
+    check();
+    window.addEventListener("hashchange", check);
+    return () => window.removeEventListener("hashchange", check);
+  }, [collapsible, id]);
   return (
     <Card as="section" id={id} padding="none" style={{ scrollMarginTop: 120 }}>
       <Box
@@ -82,8 +99,51 @@ export function SettingsCard({
           )}
         </Box>
         {status && <Box sx={{ flex: "none", pt: "6px" }}>{status}</Box>}
+        {foldable && (
+          <ButtonBase
+            aria-expanded={open}
+            aria-controls={bodyId}
+            aria-label={`${typeof title === "string" ? title : "Section"}, ${open ? "hide" : "show"} settings`}
+            onClick={() => setOpen(!open)}
+            sx={{
+              flex: "none",
+              display: "none",
+              "@media (max-width: 599.95px)": { display: "inline-flex" },
+              width: 44,
+              height: 44,
+              margin: "-2px -8px -2px 0",
+              borderRadius: "var(--radius-control)",
+              color: "var(--color-ink-2)",
+              "&:focus-visible": {
+                outline: "2px solid var(--color-focus)",
+                outlineOffset: 1,
+              },
+              "&:active": { background: "var(--color-paper-3)" },
+              "& svg": {
+                transition: "transform var(--dur-micro) var(--ease-out)",
+                transform: open ? "rotate(180deg)" : "none",
+              },
+              "@media (prefers-reduced-motion: reduce)": {
+                "& svg": { transition: "none" },
+              },
+            }}
+          >
+            <UiIcon name="chevronDown" size={20} />
+          </ButtonBase>
+        )}
       </Box>
-      <Box sx={{ pb: "var(--space-xs)" }}>{children}</Box>
+      <Box
+        id={bodyId}
+        data-open={foldable ? String(open) : undefined}
+        sx={{
+          pb: "var(--space-xs)",
+          "@media (max-width: 599.95px)": {
+            "&[data-open='false']": { display: "none" },
+          },
+        }}
+      >
+        {children}
+      </Box>
     </Card>
   );
 }

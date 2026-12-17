@@ -11,11 +11,7 @@ import {
 } from "@mui/material";
 import { useAtomValue } from "jotai";
 import { useEffect, useId, useState } from "react";
-import { UiIcon } from "@/components/ui";
-import {
-  addedWords,
-  ChessComPhase,
-} from "@/sections/appServices/chessComPolicy";
+import { addedWords } from "@/sections/appServices/chessComPolicy";
 import {
   cancelChessComImport,
   importFullChessComHistory,
@@ -31,6 +27,7 @@ import {
   getAccountUsername,
   setAccountUsername,
 } from "./accountsStore";
+import { accountStatus } from "./accountStatus";
 import { reconcileSettings } from "./syncedSettings";
 import {
   Chip,
@@ -47,12 +44,15 @@ function UsernameRow({
   description,
   example,
   onSaved,
+  statusInRow = false,
 }: {
   site: AccountSite;
   label: string;
   description: string;
   example: string;
   onSaved?: (username: string | undefined) => void;
+  /** The account has its own status row below: no chip or "Saved as" here. */
+  statusInRow?: boolean;
 }) {
   const id = useId();
   const [value, setValue] = useState("");
@@ -88,7 +88,9 @@ function UsernameRow({
           }}
         >
           <label htmlFor={id}>{label}</label>
-          {saved && !dirty && <Chip label="Linked" variant="ok" icon="check" />}
+          {saved && !dirty && !statusInRow && (
+            <Chip label="Saved" variant="neutral" icon="check" />
+          )}
         </span>
       }
       description={description}
@@ -110,7 +112,9 @@ function UsernameRow({
               dirty
                 ? "Press Save to keep it. A profile link works too."
                 : justSaved && saved
-                  ? `Saved as ${saved}.`
+                  ? statusInRow
+                    ? undefined
+                    : `Saved as ${saved}.`
                   : justSaved
                     ? "Removed."
                     : undefined
@@ -147,18 +151,6 @@ function UsernameRow({
   );
 }
 
-const CHIP: Record<
-  ChessComPhase,
-  { label: string; variant: "ok" | "warn" | "danger" | "neutral" | "accent" }
-> = {
-  off: { label: "Off", variant: "neutral" },
-  idle: { label: "Waiting", variant: "neutral" },
-  syncing: { label: "Importing", variant: "accent" },
-  ok: { label: "Up to date", variant: "ok" },
-  error: { label: "Problem", variant: "danger" },
-  offline: { label: "Offline", variant: "warn" },
-};
-
 const CLASS_ORDER = ["rapid", "blitz", "bullet", "daily"] as const;
 
 /** The automatic chess.com import: its state, the account's ratings and Sync now. */
@@ -169,17 +161,7 @@ function ChessComImport({ username }: { username: string }) {
   const [confirmFull, setConfirmFull] = useState(false);
   const busy = chessCom.phase === "syncing";
   const ratings = CLASS_ORDER.filter((c) => chessCom.ratings?.[c]);
-  const result =
-    chessCom.phase === "error"
-      ? chessCom.message
-      : chessCom.phase === "offline"
-        ? "Offline. The import runs when you are back online."
-        : chessCom.lastSyncAt
-          ? `${addedWords(chessCom.lastAdded)}. Last import ${formatAgo(chessCom.lastSyncAt)}.`
-          : busy
-            ? "Importing your recent games."
-            : "Not imported yet.";
-  const chip = CIP_OF(auto, chessCom.phase);
+  const status = accountStatus(chessCom, auto, (iso) => formatAgo(iso));
   const offline = chessCom.phase === "offline";
   return (
     <>
@@ -208,12 +190,12 @@ function ChessComImport({ username }: { username: string }) {
         control={
           <>
             <Chip
-              label={chip.label}
-              variant={chip.variant}
+              label={status.chip}
+              variant={status.tone}
               icon={
-                chessCom.phase === "error"
+                status.alert
                   ? "close"
-                  : chessCom.phase === "ok" && auto
+                  : status.tone === "ok"
                     ? "check"
                     : chessCom.phase === "offline"
                       ? "offline"
@@ -231,30 +213,22 @@ function ChessComImport({ username }: { username: string }) {
         }
       >
         <Box
-          role={chessCom.phase === "error" ? "alert" : "status"}
+          role={status.alert ? "alert" : "status"}
           sx={{
-            display: "flex",
-            alignItems: "flex-start",
-            gap: "var(--space-xs)",
             mt: "var(--space-3xs)",
             fontSize: "var(--text-sm)",
             lineHeight: 1.5,
-            fontWeight: chessCom.phase === "error" ? 600 : 400,
-            color:
-              chessCom.phase === "error"
-                ? "var(--color-error)"
-                : "var(--color-ink-2)",
+            fontWeight: status.alert ? 600 : 400,
+            color: status.alert ? "var(--color-error)" : "var(--color-ink-2)",
           }}
         >
-          {chessCom.phase === "error" && (
-            <Box sx={{ pt: "2px" }}>
-              <UiIcon name="close" size={14} strokeWidth={2.4} />
-            </Box>
-          )}
           <span>
+            {status.line}.
             {chessCom.phase === "ok" && chessCom.message
-              ? chessCom.message
-              : result}
+              ? ` ${chessCom.message}`
+              : chessCom.phase === "ok"
+                ? ` ${addedWords(chessCom.lastAdded)}.`
+                : ""}
             {ratings.length > 0 &&
               ` On chess.com you are ${ratings
                 .map((c) => `${chessCom.ratings?.[c]} ${c}`)
@@ -320,9 +294,6 @@ function ChessComImport({ username }: { username: string }) {
   );
 }
 
-const CIP_OF = (auto: boolean, phase: ChessComPhase) =>
-  CHIP[auto ? phase : "off"];
-
 /** chess.com and Lichess usernames, used for game import and to know which side is "me". */
 export default function AccountsSettings() {
   const [chessComName, setChessComName] = useState<string | undefined>();
@@ -340,6 +311,7 @@ export default function AccountsSettings() {
         label="Chess.com username"
         description="Saving a name turns on automatic import from api.chess.com, a public service that needs no key. Clear the field and save to stop."
         example="Username or profile link"
+        statusInRow
         onSaved={(name) => {
           setChessComName(name);
           refreshChessComStatus();

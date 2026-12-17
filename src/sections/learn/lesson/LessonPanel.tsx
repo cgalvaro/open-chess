@@ -130,7 +130,10 @@ const Idea = styled("p")({
   color: "var(--color-ink)",
   textWrap: "pretty",
   maxWidth: "40ch",
-  "@media (max-width: 599px)": { fontSize: "var(--text-md)" },
+  "@media (max-width: 599px)": {
+    fontSize: "var(--text-md)",
+    lineHeight: 1.4,
+  },
 });
 
 const Note = styled("p")({
@@ -198,6 +201,12 @@ const FeedbackLine = styled("div", {
     },
     "& b": { fontWeight: 700 },
     "& .more": { display: "block", color: "inherit" },
+    "@media (max-width: 599px)": {
+      padding: "6px var(--space-sm)",
+      "& .icon": { width: 24, height: 24 },
+      "& .head": { fontSize: "var(--text-md)", lineHeight: "24px" },
+      "& .more": { lineHeight: 1.3 },
+    },
   };
 });
 
@@ -377,7 +386,10 @@ function StepProgress({
   lines,
   done,
   total,
+  barOnly = false,
 }: {
+  /** On phones: only the bar, the count sits in the prompt row. */
+  barOnly?: boolean;
   name: string;
   lineIndex: number;
   lines: number;
@@ -390,6 +402,14 @@ function StepProgress({
   const text = finished
     ? `All ${total} moves played`
     : `Move ${done + 1} of ${total}`;
+  if (phone && barOnly)
+    return (
+      <ProgressBar
+        value={total ? (done / total) * 100 : 0}
+        height={4}
+        label={text}
+      />
+    );
   return (
     <Progress>
       <div className="row">
@@ -416,7 +436,7 @@ const CompactHead = styled("header")({
   display: "flex",
   alignItems: "center",
   gap: "var(--space-xs)",
-  minHeight: 44,
+  minHeight: 40,
   minWidth: 0,
   "& .back": {
     flex: "none",
@@ -610,7 +630,7 @@ function FeedbackView({ f, p }: { f: Feedback; p: LessonPlayer }) {
             </span>
             <span className="more">
               {f.triesLeft > 0
-                ? `${plural(f.triesLeft, "try", "tries")} left on this move.`
+                ? "A miss here means this line comes back tomorrow."
                 : "Take another look."}
             </span>
           </span>
@@ -660,6 +680,12 @@ function FeedbackView({ f, p }: { f: Feedback; p: LessonPlayer }) {
   }
 }
 
+/** The first sentence of the explanation; the full text only lives in the lesson file. */
+const firstSentence = (t: string) => {
+  const m = t.match(/^.*?[.!?](?=\s|$)/);
+  return m ? m[0] : t;
+};
+
 function MistakeView({
   f,
   p,
@@ -668,8 +694,14 @@ function MistakeView({
   p: LessonPlayer;
 }) {
   const moves = f.mistake.refutation.map((r) => r.san);
+  const playing = f.stage === "playing";
   return (
-    <Panel padding="md" role="alert" aria-live="assertive">
+    <Panel
+      padding="md"
+      role="alert"
+      aria-live="assertive"
+      style={{ padding: "var(--space-xs) var(--space-md)" }}
+    >
       <Stack>
         <div
           style={{
@@ -681,47 +713,36 @@ function MistakeView({
           }}
         >
           <QualityBadge quality="mistake" size={20} />
-          <span>
+          <span style={{ flex: 1 }}>
             <Num f={f} /> is a mistake
           </span>
-        </div>
-        <Note style={{ color: "var(--color-ink)", fontSize: "var(--text-md)" }}>
-          <MoveProse text={f.mistake.why} fallback={f.side} />
-        </Note>
-        <Moves>
-          <span className="lbl">
-            {f.stage === "playing"
-              ? `How it is punished, move ${Math.max(f.shown, 1)} of ${moves.length}`
-              : "How it is punished"}
-          </span>
-          <MoveSequence
-            moves={moves.slice(
-              0,
-              Math.max(f.shown, f.stage === "back" ? moves.length : 0)
-            )}
-            startPly={f.startPly}
-            wrap
-          />
-        </Moves>
-        {f.stage === "back" && (
-          <Actions>
-            <span
-              style={{
-                fontSize: "var(--text-sm)",
-                color: "var(--color-ink-2)",
-              }}
-            >
-              Back to the position. Find a better move.
-            </span>
+          {!playing && (
             <Button
               variant="text"
               size="small"
               onClick={p.actions.replayMistake}
+              startIcon={<UiIcon name="undo" size={16} />}
+              sx={{ margin: "-6px -8px -6px 0", flex: "none", minHeight: 36 }}
             >
               Watch again
             </Button>
-          </Actions>
-        )}
+          )}
+        </div>
+        <Note style={{ color: "var(--color-ink)", lineHeight: 1.4 }}>
+          <MoveProse text={firstSentence(f.mistake.why)} fallback={f.side} />
+        </Note>
+        {playing ? (
+          <Moves>
+            <span className="lbl">
+              How it is punished, move {Math.max(f.shown, 1)} of {moves.length}
+            </span>
+            <MoveSequence
+              moves={moves.slice(0, f.shown)}
+              startPly={f.startPly}
+              wrap
+            />
+          </Moves>
+        ) : null}
       </Stack>
     </Panel>
   );
@@ -742,7 +763,7 @@ function IntroBlock({ children }: { children: ReactNode }) {
         endIcon={
           <UiIcon name={open ? "chevronDown" : "chevronRight"} size={16} />
         }
-        sx={{ marginLeft: "-8px" }}
+        sx={{ marginLeft: "-8px", minHeight: 32 }}
       >
         About this lesson
       </Button>
@@ -782,8 +803,10 @@ function GuidedView({
       lines={lesson.lines.length}
       done={doneSteps}
       total={total}
+      barOnly={!lineDone}
     />
   );
+  const count = `Move ${Math.min(doneSteps + 1, total)} of ${total}`;
 
   let body: ReactNode;
   if (viewing) {
@@ -821,8 +844,31 @@ function GuidedView({
               ? `Your move as ${sideWord(side)}`
               : `${sideWord(side === "w" ? "b" : "w")} is thinking`}
           </span>
+          {phone && (
+            <span
+              style={{
+                fontWeight: 400,
+                color: "var(--color-muted)",
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {count}
+            </span>
+          )}
         </Prompt>
-        <Idea aria-live="polite">
+        <Idea
+          aria-live="polite"
+          style={
+            phone && p.feedback?.kind === "mistake"
+              ? {
+                  display: "-webkit-box",
+                  WebkitBoxOrient: "vertical",
+                  WebkitLineClamp: 2,
+                  overflow: "hidden",
+                }
+              : undefined
+          }
+        >
           <MoveProse
             text={shownStep.text}
             fen={shownStep.fen}
@@ -931,7 +977,7 @@ function GuidedView({
           )}
         </>
       ) : (
-        <Card padding="md">
+        <Card padding={phone ? "sm" : "md"}>
           <Stack>
             {p.resumed && !viewing && (
               <Resumed>
@@ -1106,38 +1152,25 @@ function SummaryView({ p, ctx }: { p: LessonPlayer; ctx: LessonContext }) {
   );
   return (
     <>
-      <HeroCard
-        scene="allDone"
-        label="Lesson done"
-        title={
-          <span
-            style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
-          >
-            <UiIcon name="check" size={22} strokeWidth={3} />
-            Lesson done
-          </span>
-        }
+      <div
+        role="status"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "var(--space-sm)",
+          minHeight: 32,
+        }}
       >
-        <Stack>
-          <div>
-            <StatusChip
-              variant="ok"
-              icon="check"
-              label={
-                errors === 0
-                  ? "No errors"
-                  : `${plural(errors, "error")} on the way`
-              }
-            />
-          </div>
-          <Note style={{ color: "inherit" }}>
-            <MoveProse
-              text={lesson.goal}
-              fallback={lesson.side === "white" ? "w" : "b"}
-            />
-          </Note>
-        </Stack>
-      </HeroCard>
+        <H2>Lines played</H2>
+        <StatusChip
+          variant="ok"
+          icon="check"
+          label={
+            errors === 0 ? "No errors" : `${plural(errors, "error")} on the way`
+          }
+        />
+      </div>
       <Card as="section" padding="md" aria-label="Key takeaways">
         <Stack>
           <H2>Key takeaways</H2>
@@ -1157,7 +1190,7 @@ function SummaryView({ p, ctx }: { p: LessonPlayer; ctx: LessonContext }) {
       </Card>
       <Card as="section" padding="md" aria-label="Quiz from memory">
         <Stack>
-          <H2>Now from memory</H2>
+          <H2>Quiz pending: from memory</H2>
           <Note>
             Replay {recallCount === 1 ? "the line" : `the ${recallCount} lines`}{" "}
             without the text. A line you miss comes back for review tomorrow.

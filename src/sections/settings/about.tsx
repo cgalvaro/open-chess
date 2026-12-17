@@ -31,6 +31,7 @@ export default function AboutSettings() {
   return (
     <SettingsCard
       id="about"
+      collapsible
       icon="info"
       title="About"
       description={`Open Chess version ${packageJson.version}. A private, ad-free chess trainer under the MIT licence.`}

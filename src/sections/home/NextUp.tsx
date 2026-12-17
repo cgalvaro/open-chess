@@ -196,6 +196,7 @@ export function NextUp({ state }: { state: BlockState<NextAction> }) {
               href={next.href}
               variant="contained"
               size="hero"
+              aria-keyshortcuts="N"
               endIcon={
                 <span className="hint">
                   <KeyHint keys={["N"]} tone="onAccent" />

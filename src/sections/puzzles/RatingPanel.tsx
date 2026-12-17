@@ -235,9 +235,12 @@ export function RatingPanel({
 export function RatingChip({
   progress,
   lastDelta,
+  missPending = false,
 }: {
   progress: PuzzleProgress;
   lastDelta?: number;
+  /** A miss is already counted but the puzzle is not finished. */
+  missPending?: boolean;
 }) {
   const { rating, today, loading } = progress;
   if (loading) return null;
@@ -276,6 +279,12 @@ export function RatingChip({
             }}
           >
             {rounded > 0 ? `+${rounded}` : `\u2212${Math.abs(rounded)}`}
+            {missPending && rounded < 0 ? " for this miss" : ""}
+          </b>
+        )}
+        {missPending && (rounded === undefined || rounded === 0) && (
+          <b style={{ marginLeft: 6, color: "var(--color-error)" }}>
+            counts as a miss
           </b>
         )}
       </span>

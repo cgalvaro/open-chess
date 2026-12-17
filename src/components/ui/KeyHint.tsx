@@ -61,10 +61,7 @@ export interface KeyHintProps {
  */
 export function KeyHint({ keys, tone = "default", standalone }: KeyHintProps) {
   return (
-    <Row
-      style={standalone ? { marginLeft: 0 } : undefined}
-      aria-label={`Shortcut: ${keys.join(" plus ")}`}
-    >
+    <Row style={standalone ? { marginLeft: 0 } : undefined} aria-hidden>
       {keys.map((k) => (
         <Kbd key={k} tone={tone} aria-hidden>
           {k}

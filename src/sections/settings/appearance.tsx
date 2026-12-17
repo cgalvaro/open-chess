@@ -306,10 +306,12 @@ export default function AppearanceSettings() {
           <Block>
             <GroupTitle id="theme-label">
               Mode
-              <span>
-                Match the device follows the light or dark setting of this
-                computer or phone.
-              </span>
+              {preference === "system" && (
+                <span>
+                  Match the device follows the light or dark setting of this
+                  computer or phone.
+                </span>
+              )}
             </GroupTitle>
             <Options
               role="radiogroup"

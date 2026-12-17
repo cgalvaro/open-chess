@@ -123,6 +123,15 @@ const ReviewLink = styled(NextLink)({
   "&::before": { content: '""', position: "absolute", inset: "-4px" },
 });
 
+const visuallyHidden = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+} as const;
+
 export interface GameRowProps {
   outcome: GameOutcome;
   opponent: ReactNode;
@@ -160,14 +169,25 @@ export function GameRow({
   const tc = timeClass ? TIME_CLASS[timeClass] : undefined;
   const trailing =
     accuracy !== undefined ? (
-      <Figure>
-        <span className="v">{accuracy.toFixed(1)}</span>
-        <span className="l">Accuracy</span>
+      <Figure
+        role="group"
+        aria-label={`Accuracy ${Math.round(accuracy)} percent`}
+      >
+        <span className="v" aria-hidden>
+          {Math.round(accuracy)}
+        </span>
+        <span className="l" aria-hidden>
+          acc.
+        </span>
       </Figure>
     ) : href ? (
-      <ReviewTag aria-hidden>Review</ReviewTag>
+      <ReviewTag>
+        Review<span style={visuallyHidden}> game</span>
+      </ReviewTag>
     ) : reviewHref ? (
-      <ReviewLink href={reviewHref}>Review</ReviewLink>
+      <ReviewLink href={reviewHref}>
+        Review<span style={visuallyHidden}> game</span>
+      </ReviewLink>
     ) : (
       <span />
     );

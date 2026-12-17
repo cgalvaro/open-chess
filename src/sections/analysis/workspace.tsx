@@ -1,6 +1,6 @@
 import { Box, Tab, Tabs, useMediaQuery } from "@mui/material";
 import { useAtom, useAtomValue } from "jotai";
-import { ReactNode, useState } from "react";
+import { ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { Panel } from "@/components/ui";
 import { shell } from "@/theme/tokens";
 import Board from "./board";
@@ -12,8 +12,9 @@ import { bestLinePreviewAtom } from "./review/previewState";
 import EngineLines from "./panelBody/analysisTab/engineLines";
 import GraphTab from "./panelBody/graphTab";
 import ClassificationTab from "./panelBody/classificationTab";
-import { gameEvalAtom, treeAtom } from "./states";
-import { countMoves, getMainLineMoves } from "@/lib/tree";
+import { cursorAtom, gameEvalAtom, treeAtom } from "./states";
+import ReviewDoneCard from "./review/doneCard";
+import { countMoves, getMainLineMoves, ROOT_ID } from "@/lib/tree";
 import ExplorerSection, { AnalysisExplorer } from "./explorerSection";
 import { useLinkedPosition } from "./hooks/useLinkedPosition";
 
@@ -61,7 +62,12 @@ function TabPanel({
       id={`analysis-tabpanel-${id}`}
       aria-labelledby={`analysis-tab-${id}`}
       hidden={!active}
-      sx={{ display: active ? "block" : "none" }}
+      sx={{
+        display: active ? "block" : "none",
+        // Tall enough that a tab switch never shortens the page under the
+        // reader (see the tab bar anchoring above).
+        minHeight: "100dvh",
+      }}
     >
       {children}
     </Box>
@@ -77,6 +83,7 @@ function TabPanel({
 export default function AnalysisWorkspace() {
   const wide = useMediaQuery(WIDE_QUERY, { noSsr: true });
   const gameEval = useAtomValue(gameEvalAtom);
+  const cursor = useAtomValue(cursorAtom);
   const tree = useAtomValue(treeAtom);
   const hasMoves = countMoves(tree) > 0;
   // Full-move rows of the main line, for the moves list's minimum height.
@@ -86,6 +93,21 @@ export default function AnalysisWorkspace() {
   // The explorer mounts on first use and then stays, keeping its tab.
   const [explorerSeen, setExplorerSeen] = useState(false);
   useLinkedPosition();
+
+  // Switching tabs swaps panels of different heights; the page keeps the tab
+  // bar where it was under the finger instead of jumping under the app bar.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const tabsTopBefore = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const before = tabsTopBefore.current;
+    tabsTopBefore.current = null;
+    const el = tabsRef.current;
+    if (before === null || !el) return;
+    const delta = el.getBoundingClientRect().top - before;
+    if (Math.abs(delta) > 0.5) {
+      window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
+    }
+  }, [tab]);
 
   if (wide) {
     return (
@@ -206,10 +228,12 @@ export default function AnalysisWorkspace() {
           players and a horizontal evaluation bar share one row above it. */}
       <Board compact fit="width" />
 
-      <Box sx={{ position: "relative" }}>
+      <Box ref={tabsRef} sx={{ position: "relative" }}>
         <Tabs
           value={tab}
           onChange={(_, value: TabId) => {
+            tabsTopBefore.current =
+              tabsRef.current?.getBoundingClientRect().top ?? null;
             // A preview belongs to the review: another tab ends it.
             setPreview(undefined);
             setTab(value);
@@ -263,8 +287,13 @@ export default function AnalysisWorkspace() {
       </Box>
 
       {/* Mounted for good: it owns the N, B, S and W keys. */}
+      {gameEval && tab === "review" && cursor === ROOT_ID && <ReviewDoneCard />}
       {gameEval && (
-        <Box sx={{ display: tab === "review" ? "block" : "none" }}>
+        <Box
+          sx={{
+            display: tab === "review" && cursor !== ROOT_ID ? "block" : "none",
+          }}
+        >
           <ReviewVerdict compact />
         </Box>
       )}

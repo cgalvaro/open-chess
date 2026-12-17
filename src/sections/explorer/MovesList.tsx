@@ -1,5 +1,11 @@
 import { styled } from "@mui/material/styles";
-import { Card, MoveSequence, StatusChip, rowSeparator } from "@/components/ui";
+import {
+  Card,
+  MoveSequence,
+  StatusChip,
+  UiIcon,
+  rowSeparator,
+} from "@/components/ui";
 import type { ExplorerPosition, UserExplorerPosition } from "@/lib/explorer";
 import { MastersBar, UserBar } from "./ResultBar";
 
@@ -63,7 +69,7 @@ const Row = styled("button")({
   columnGap: "var(--space-md)",
   width: "100%",
   minHeight: 56,
-  padding: "6px var(--row-pad-x)",
+  padding: "6px calc(var(--row-pad-x) + 22px) 6px var(--row-pad-x)",
   border: "none",
   borderRadius: "var(--radius-control)",
   background: "transparent",
@@ -78,6 +84,16 @@ const Row = styled("button")({
   },
   "&:active": { background: "var(--color-paper-3)" },
   "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+  // A chevron at the end says the whole row plays the move.
+  "& .go": {
+    position: "absolute",
+    right: "var(--row-pad-x)",
+    top: "50%",
+    transform: "translateY(-50%)",
+    color: "var(--color-muted)",
+    display: "grid",
+  },
+  "&:active .go": { color: "var(--color-ink)" },
   "& .move": {
     fontSize: "var(--text-md)",
     fontWeight: 600,
@@ -134,6 +150,12 @@ const Row = styled("button")({
     outlineOffset: 2,
   },
 });
+
+const GoMark = () => (
+  <span className="go" aria-hidden>
+    <UiIcon name="chevronRight" size={18} />
+  </span>
+);
 
 const Move = styled(MoveSequence)({
   "&&": { fontSize: "var(--text-md)", color: "var(--color-ink)" },
@@ -208,6 +230,7 @@ export function MastersMoves({
                 <MastersBar result={move.resultPct} />
                 <span className="fig num wide">{move.avgRating}</span>
                 <span className="fig num wide">{move.lastYear}</span>
+                <GoMark />
               </Row>
             </li>
           ))}
@@ -286,6 +309,7 @@ export function UserMoves({
                   )}
                   <span>{formatGameDate(move.lastDate)}</span>
                 </span>
+                <GoMark />
                 {move.uci === usual && (
                   <span className="note narrow-only">
                     <StatusChip

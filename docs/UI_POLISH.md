@@ -28,6 +28,11 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 
 ## Log
 
+### 2026-12-17 13:00 UTC: audit round 4 (second fresh-eyes audit)
+- Audit grades rose (Home 8/8, Lesson 8/7, Puzzles 8/7, Game 8/8, Review phone 7/6, Explorer 7/6; desktop Analysis 9/8). Top problems fixed: one board size on phones (352 px: lesson, puzzles in every state, explorer); lesson mistake card shrunk to a title + one sentence with "Watch again", takeaways first, "Lesson done" only after the quiz, trophy only when every line is solid, honest quiz copy; puzzle result compact above the dock, the rating chip shows the cost of a miss right away, Show solution as a text button; Explorer hint "Tap a move to play it", labelled dock (Start, Back, Main line, Flip, Analyse) and row chevrons; review finishes on a summary card (accuracy, played like, error counts, "Go to first mistake"); analysis dock of 4 keys with First/Last/Save/Copy in a "…" menu; no scroll jump on tab switch; eval bar outlined in dark; end card shows the ladder outcome and "Bots beaten n of 10"; each bot's own mark in game headers and the Home plan; one status per chess.com account in Settings; rarely used Settings sections folded on phones; "Reviewed" filter chip, one accuracy format, no empty "reviewed" bar; Home empty-state actions as buttons; key hints hidden from screen readers.
+- Not seen on screen: the "Pip beaten. Mara unlocked." line after a real win.
+- Gates: lint clean, 1,602 tests, webpack build.
+
 ### 2026-12-17 08:30 UTC: puzzle rating bug fixed
 - Owner report: puzzles moved the rating only ~2 points. Cause: the puzzle rating summed stored deltas recorded on the old 350 start; on the new 200/150 start the deviation fell below the floor and clamped at 30. Fix: puzzle rating is now a deterministic replay of stored results (shared helper `src/lib/rating/replay.ts`, also used by the play rating), with its own floor (deviation 56) and start volatility 0.045 so a settled even puzzle moves about ±8-9 (owner's target), early puzzles more (cap ±32). Unrated attempts ignored. Stored records untouched; devices converge.
 - Gates: lint clean, 1,597 tests, webpack build.
@@ -144,3 +149,15 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 - Parity suites a02, a03, a05, a10, a11, a12 now report differences in API "surface" snapshots (new props and exports added by the UI rounds: board `playersRow`, `endCardDismissedAtom`, button sizes, sound names) and the played-like estimate in synthetic walks. These are intended UI changes, not regressions; the goldens were not re-recorded. Re-record or add documented rules when the parity harness is next used.
 
 (none yet)
+
+### 2026-12-17 Learn lesson, second UX audit (phone)
+- Board 352 px (full width minus gutters) at 390x844; header 40 px, gaps 6, one prompt row ("Your move as White" + "Move n of m", thin bar), feedback tighter; instruction, feedback and Hint stay above the dock in start, right, wrong and mistake states.
+- Mistake card: title, one sentence, "Watch again" beside the title; the punishment line only shows while it plays.
+- Takeaways phase: "Lines played" row, takeaways first, quiz card ("Quiz pending") right below; board steps aside on phones in takeaways and result. Result: allDone only when all lines solid, else neutral card.
+- Quiz copy: "A miss here means this line comes back tomorrow."
+
+### 2026-12-17 UTC: audit 2, puzzles and explorer (phones)
+- Board full width on phones (352 px at 390) and fixed across puzzle states; the result card shrinks instead (compact header row + one line, "More" for solution and analysis; meta line moved behind More). Wrong state is one short card. Card padding sm on phones.
+- Rating chip shows the cost of a recorded miss while solving ("−19 for this miss"), then the plain "−19" when done. Show solution gets an eye icon next to its caption (Hint outlined, Show solution text button).
+- Explorer: full-width board (352 px), "Tap a move to play it" above the rows, chevron on every move row, own dock `ExplorerDock` with visible labels (Start, Back, Main line, Flip, Analyse), 52 px keys.
+- Known: done card on 390x844 ends about at the dock edge (697 vs 696 px). Shots `a2-pz-*`, `a2-ex-*` in the scratchpad.

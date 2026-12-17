@@ -176,6 +176,7 @@ export default function DataSettings() {
     <>
       <SettingsCard
         id="data"
+        collapsible
         icon="database"
         title="Data"
         description={

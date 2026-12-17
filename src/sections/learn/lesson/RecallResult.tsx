@@ -203,7 +203,8 @@ export function RecallResult({
   return (
     <>
       <HeroCard
-        scene="allDone"
+        scene={again.length === 0 ? "allDone" : "learn"}
+        neutral={again.length > 0}
         label="Result"
         title={
           <span

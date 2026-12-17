@@ -144,24 +144,28 @@ export function Summary({ r }: { r: Record3 }) {
         </div>
         <div>
           <div className="v">
-            {r.reviewed} of {r.total}
+            {r.reviewed ? `${r.reviewed} of ${r.total}` : "None"}
           </div>
-          <div className="l">Reviewed here</div>
-          <Track
-            role="progressbar"
-            aria-label="Share of games reviewed here"
-            aria-valuenow={
-              r.total ? Math.round((r.reviewed / r.total) * 100) : 0
-            }
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <i
-              style={{
-                width: `${r.total ? (r.reviewed / r.total) * 100 : 0}%`,
-              }}
-            />
-          </Track>
+          <div className="l">
+            {r.reviewed ? "Reviewed here" : "reviewed yet"}
+          </div>
+          {r.reviewed > 0 && (
+            <Track
+              role="progressbar"
+              aria-label="Share of games reviewed here"
+              aria-valuenow={
+                r.total ? Math.round((r.reviewed / r.total) * 100) : 0
+              }
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <i
+                style={{
+                  width: `${r.total ? (r.reviewed / r.total) * 100 : 0}%`,
+                }}
+              />
+            </Track>
+          )}
         </div>
       </Facts>
     </Card>

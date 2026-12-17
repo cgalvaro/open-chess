@@ -62,6 +62,8 @@ export interface PlayerStripExtras {
   clock?: ReactNode;
   /** The clock brightens while it runs. */
   clockRunning?: boolean;
+  /** Piece code ("wN") drawn on the side's tile instead of its king. */
+  markPiece?: string;
 }
 
 export type MoveInput =

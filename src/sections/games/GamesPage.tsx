@@ -277,7 +277,7 @@ export default function GamesPage() {
                   onChange={(tc) => set({ tc })}
                 />
                 <MenuChip
-                  label="Review"
+                  label="Reviewed"
                   value={filters.review}
                   options={options.review}
                   onChange={(review) => set({ review })}

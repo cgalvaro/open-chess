@@ -165,6 +165,18 @@ export default function EvaluationBar({
           inset: 0,
           borderRadius: "inherit",
           boxShadow: "inset 0 0 0 1px var(--color-rule)",
+          // Dark: the black segment would melt into the page, so the track
+          // gets a visible 1 px outline in the ink colour.
+          '[data-theme="dark"] &': {
+            boxShadow:
+              "inset 0 0 0 1px color-mix(in oklch, var(--color-ink) 45%, transparent)",
+          },
+          "@media (prefers-color-scheme: dark)": {
+            ":root:not([data-theme]) &": {
+              boxShadow:
+                "inset 0 0 0 1px color-mix(in oklch, var(--color-ink) 45%, transparent)",
+            },
+          },
           pointerEvents: "none",
           zIndex: 1,
         }}

@@ -62,6 +62,8 @@ export interface PlanRow {
   /** The word on the right: "Done", "4 to retry", "In progress". */
   chip: string;
   href: string;
+  /** The bot this row is about: its own mark replaces the icon. */
+  botId?: string;
 }
 
 export interface RatingStat {
@@ -489,6 +491,7 @@ export const useHomeData = (): HomeData => {
             state: n.resume ? "going" : "todo",
             chip: n.resume ? "In progress" : "To do",
             href: n.href,
+            botId: n.bot.id,
           }
         : {
             kind: "ladder",

@@ -212,14 +212,31 @@ function Row({
           </Name>
           <span className="slot">
             {g.accuracy !== undefined ? (
-              <Figure aria-label={`Accuracy ${g.accuracy.toFixed(1)} percent`}>
+              <Figure
+                role="group"
+                aria-label={`Accuracy ${Math.round(g.accuracy)} percent`}
+              >
                 <UiIcon name="target" size={14} />
-                {g.accuracy.toFixed(1)}%
+                <span aria-hidden>{Math.round(g.accuracy)} acc.</span>
               </Figure>
             ) : g.reviewed ? (
               <Tag done>Reviewed</Tag>
             ) : (
-              <Tag aria-hidden>Review</Tag>
+              <Tag>
+                Review
+                <span
+                  style={{
+                    position: "absolute",
+                    width: 1,
+                    height: 1,
+                    overflow: "hidden",
+                    clip: "rect(0 0 0 0)",
+                  }}
+                >
+                  {" "}
+                  game
+                </span>
+              </Tag>
             )}
           </span>
         </span>

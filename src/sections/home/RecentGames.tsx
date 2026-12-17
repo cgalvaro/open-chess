@@ -1,4 +1,6 @@
+import { Button } from "@mui/material";
 import { styled } from "@mui/material/styles";
+import NextLink from "next/link";
 import {
   Card,
   EmptyState,
@@ -77,10 +79,22 @@ export function RecentGames({
                 description="Play a bot, or link your chess.com account in Settings and your latest games arrive here by themselves. Each one can be reviewed to find the move that decided it."
                 actions={
                   <>
-                    <TextLink href="/play">Play a bot</TextLink>{" "}
-                    <TextLink href="/settings#accounts">
+                    <Button
+                      component={NextLink}
+                      href="/play"
+                      variant="outlined"
+                      sx={{ minHeight: 44 }}
+                    >
+                      Play a bot
+                    </Button>
+                    <Button
+                      component={NextLink}
+                      href="/settings#accounts"
+                      variant="outlined"
+                      sx={{ minHeight: 44 }}
+                    >
                       Link chess.com
-                    </TextLink>
+                    </Button>
                   </>
                 }
               />

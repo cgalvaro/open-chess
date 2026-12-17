@@ -34,10 +34,9 @@ import {
   gameAtom as analysisGameAtom,
   gameEvalAtom,
 } from "@/sections/analysis/states";
-import { NavButton } from "@/sections/analysis/ui";
-import { shell } from "@/theme/tokens";
 import { Color } from "@/types/enums";
 import { Chess } from "chess.js";
+import { ExplorerDock } from "./ExplorerDock";
 import { OpeningSearch } from "./OpeningSearch";
 import { PositionMoves, Source } from "./PositionMoves";
 import { SourceToggle } from "./SourceToggle";
@@ -421,6 +420,11 @@ export default function ExplorerPage() {
             <Box sx={{ marginBottom: "var(--space-sm)" }}>
               <SourceToggle value={source} onChange={setSource} />
             </Box>
+            {!wide && topMove && (
+              <Hint style={{ margin: "0 0 var(--space-xs)" }}>
+                Tap a move to play it
+              </Hint>
+            )}
             <PositionMoves
               source={source}
               fen={fen}
@@ -466,13 +470,13 @@ export default function ExplorerPage() {
   );
 
   if (!wide) {
-    // The board stays in view while the list scrolls under it.
+    // The board is the full width (the same size as the game board) and the
+    // list scrolls below it.
     return (
       <Box>
         <Box
           sx={{
             width: "100%",
-            maxWidth: "max(240px, min(100%, 28dvh))",
             marginX: "auto",
             paddingBlock: "var(--space-xs)",
           }}
@@ -485,62 +489,47 @@ export default function ExplorerPage() {
           {aside}
         </Box>
         {/* Keeps the last row clear of the docked bar. */}
-        <Box aria-hidden sx={{ height: 96 }} />
-        <Box
-          role="toolbar"
-          aria-label="Explorer navigation"
-          sx={{
-            position: "fixed",
-            left: 0,
-            right: 0,
-            bottom: `calc(${shell.mobileBarHeight}px + env(safe-area-inset-bottom))`,
-            zIndex: "var(--z-sticky)",
-            display: "flex",
-            alignItems: "center",
-            gap: "6px",
-            padding:
-              "4px max(var(--space-md), env(safe-area-inset-right)) 0 max(var(--space-md), env(safe-area-inset-left))",
-            background: "var(--color-paper)",
-            boxShadow: "0 -1px 0 0 var(--color-rule-2)",
-          }}
-        >
-          <NavButton
-            label="Start over"
-            icon="first"
-            onClick={reset}
-            disabled={atStart}
-            fill
-          />
-          <NavButton
-            label="Back one move"
-            icon="chevronLeft"
-            onClick={back}
-            disabled={atStart}
-            shortcut="ArrowLeft"
-            fill
-          />
-          <NavButton
-            label="Play the most common move"
-            icon="chevronRight"
-            onClick={playTop}
-            disabled={!topMove}
-            shortcut="ArrowRight"
-            fill
-          />
-          <NavButton
-            label="Flip board"
-            icon="flip"
-            onClick={() => setFlipped((f) => !f)}
-            fill
-          />
-          <NavButton
-            label="Analyse"
-            icon="analysis"
-            onClick={openInAnalysis}
-            disabled={atStart}
-            fill
-          />
-        </Box>
+        <Box aria-hidden sx={{ height: 112 }} />
+        <ExplorerDock
+          items={[
+            {
+              label: "Start",
+              name: "Start over",
+              icon: "first",
+              onClick: reset,
+              disabled: atStart,
+            },
+            {
+              label: "Back",
+              name: "Back one move",
+              icon: "chevronLeft",
+              onClick: back,
+              disabled: atStart,
+              shortcut: "ArrowLeft",
+            },
+            {
+              label: "Main line",
+              name: "Play the most common move",
+              icon: "chevronRight",
+              onClick: playTop,
+              disabled: !topMove,
+              shortcut: "ArrowRight",
+            },
+            {
+              label: "Flip",
+              name: "Flip board",
+              icon: "flip",
+              onClick: () => setFlipped((f) => !f),
+            },
+            {
+              label: "Analyse",
+              name: "Open in analysis",
+              icon: "analysis",
+              onClick: openInAnalysis,
+              disabled: atStart,
+            },
+          ]}
+        />
       </Box>
     );
   }

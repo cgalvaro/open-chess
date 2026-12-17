@@ -1,6 +1,7 @@
 import { useEffect, useRef, type Ref } from "react";
 import Board, { type BoardHandle } from "@/components/board";
 import { Color } from "@/types/enums";
+import { botMarkPiece } from "@/sections/ladder/labels";
 import { ENGINE_NAMES } from "./newSession";
 import { PlaySession, turnColor } from "./session";
 import { useAtom, useAtomValue } from "jotai";
@@ -67,6 +68,7 @@ export default function PlayBoard({
       boardOrientation={playerColor}
       playerExtras={{
         [botSide]: {
+          markPiece: session.botId ? botMarkPiece(session.botId) : undefined,
           subtitle:
             playing && thinking
               ? "Thinking"

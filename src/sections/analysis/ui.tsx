@@ -128,7 +128,7 @@ const NavButtonRoot = styled("button", {
 interface NavButtonProps {
   label: string;
   icon: UiIconName;
-  onClick?: () => void;
+  onClick?: (event?: React.MouseEvent<HTMLButtonElement>) => void;
   disabled?: boolean;
   /** Shortcut shown in the tooltip, e.g. "ArrowLeft". */
   shortcut?: string;

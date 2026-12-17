@@ -171,8 +171,11 @@ export default function PuzzlesWorkspace() {
   const newMistakes = mistakes.puzzles.filter(
     (m) => !progress.attempted.has(m.id)
   ).length;
-  const lastDelta =
-    player.phase === "done" ? player.outcome?.recorded?.delta : undefined;
+  // The change is known as soon as a miss is recorded, so the chip shows it
+  // then instead of changing the number without a word.
+  const lastDelta = player.outcome?.recorded?.delta;
+  const missPending =
+    player.phase !== "done" && !!player.outcome && !player.outcome.solved;
 
   const filtered = !!(query.theme || query.opening || query.level !== "normal");
   const filterSummary = [
@@ -296,7 +299,11 @@ export default function PuzzlesWorkspace() {
         <VisuallyHidden as="h1">Puzzles</VisuallyHidden>
         {tabs}
         {player.status !== "empty" && player.status !== "error" && (
-          <RatingChip progress={progress} lastDelta={lastDelta} />
+          <RatingChip
+            progress={progress}
+            lastDelta={lastDelta}
+            missPending={missPending}
+          />
         )}
         {player.status === "empty" ? (
           empty
@@ -305,13 +312,9 @@ export default function PuzzlesWorkspace() {
         ) : (
           <Box
             sx={{
+              // Full width and the same size in every state: the result
+              // card is made smaller instead (see PuzzlePanel).
               width: "100%",
-              // A shown result takes about 120 px of the screen: the board
-              // gives that back so the result stays above the dock.
-              maxWidth:
-                player.phase === "done"
-                  ? "max(240px, min(100%, calc(100dvh - 570px)))"
-                  : "max(280px, min(100%, calc(100dvh - 524px)))",
               marginX: "auto",
             }}
           >
