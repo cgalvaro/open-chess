@@ -118,3 +118,62 @@ export const describeSwing = (
   if (b > -150 && a <= -300) return "A playable position becomes a losing one.";
   return undefined;
 };
+
+/**
+ * The one description of the played move's quality, shared by the verdict,
+ * the actions under it and the preview banner, so they never disagree.
+ */
+export interface PlayedMoveQuality {
+  /** Annotation after the move in text: "?!", "?", "??", "!!" or "". */
+  glyph: string;
+  /** With its article, for "Why it's …": "an inaccuracy", "a good move". */
+  word: string;
+  /** Inaccuracy, mistake or blunder. */
+  isError: boolean;
+}
+
+const QUALITY_WORD: Record<MoveClassification, string> = {
+  [MoveClassification.Splendid]: "brilliant",
+  [MoveClassification.Perfect]: "the only good move",
+  [MoveClassification.Best]: "the best move",
+  [MoveClassification.Excellent]: "excellent",
+  [MoveClassification.Okay]: "a good move",
+  [MoveClassification.Opening]: "a book move",
+  [MoveClassification.Forced]: "forced",
+  [MoveClassification.Inaccuracy]: "an inaccuracy",
+  [MoveClassification.Mistake]: "a mistake",
+  [MoveClassification.Blunder]: "a blunder",
+};
+
+const QUALITY_GLYPH: Partial<Record<MoveClassification, string>> = {
+  [MoveClassification.Splendid]: "!!",
+  [MoveClassification.Inaccuracy]: "?!",
+  [MoveClassification.Mistake]: "?",
+  [MoveClassification.Blunder]: "??",
+};
+
+export const playedMoveQuality = (
+  classification?: MoveClassification
+): PlayedMoveQuality | undefined =>
+  classification
+    ? {
+        glyph: QUALITY_GLYPH[classification] ?? "",
+        word: QUALITY_WORD[classification],
+        isError: isErrorClassification(classification),
+      }
+    : undefined;
+
+/**
+ * What the review offers beside a played move that was not the engine's
+ * choice: after an error, "Best" and "Why it's a mistake"; after a fine move,
+ * only "Engine's choice", which does not suggest the move was wrong.
+ */
+export const reviewActions = (
+  classification: MoveClassification | undefined,
+  playedBest: boolean
+): { alternative?: "Best" | "Engine's choice"; why?: string } => {
+  if (playedBest) return {};
+  const q = playedMoveQuality(classification);
+  if (q?.isError) return { alternative: "Best", why: `Why it's ${q.word}` };
+  return { alternative: "Engine's choice" };
+};

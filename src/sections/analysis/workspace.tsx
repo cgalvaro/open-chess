@@ -1,5 +1,5 @@
 import { Box, Tab, Tabs, useMediaQuery } from "@mui/material";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { ReactNode, useState } from "react";
 import { Panel } from "@/components/ui";
 import { shell } from "@/theme/tokens";
@@ -7,6 +7,8 @@ import Board from "./board";
 import PanelHeader from "./panelHeader";
 import PanelToolBar from "./panelToolbar";
 import { ReviewSummary, ReviewVerdict } from "./review";
+import PreviewBar from "./review/previewBar";
+import { bestLinePreviewAtom } from "./review/previewState";
 import EngineLines from "./panelBody/analysisTab/engineLines";
 import GraphTab from "./panelBody/graphTab";
 import ClassificationTab from "./panelBody/classificationTab";
@@ -80,6 +82,7 @@ export default function AnalysisWorkspace() {
   // Full-move rows of the main line, for the moves list's minimum height.
   const moveRows = Math.ceil(getMainLineMoves(tree).length / 2);
   const [tab, setTab] = useState<TabId>("review");
+  const [preview, setPreview] = useAtom(bestLinePreviewAtom);
   // The explorer mounts on first use and then stays, keeping its tab.
   const [explorerSeen, setExplorerSeen] = useState(false);
   useLinkedPosition();
@@ -135,9 +138,11 @@ export default function AnalysisWorkspace() {
               // Focus returning to an edge control must never scroll sideways.
               overflowX: "hidden",
               scrollbarWidth: "thin",
-              // Room for focus rings at the edges of the scroll area.
-              padding: "2px",
-              margin: "-2px",
+              // Room for focus rings at the edges of the scroll area, and
+              // below the last engine line so it never ends under the
+              // controls' edge.
+              padding: "2px 2px var(--space-md)",
+              margin: "-2px -2px 0",
               // The summary follows the verdict at every height, so the
               // accuracy of both players is in view without scrolling; the
               // engine lines below are the part that scrolls.
@@ -197,61 +202,70 @@ export default function AnalysisWorkspace() {
     <Box
       sx={{ display: "flex", flexDirection: "column", gap: "var(--space-sm)" }}
     >
-      <Box
-        sx={{
-          width: "100%",
-          maxWidth: "max(280px, calc(100dvh - 548px))",
-          marginX: "auto",
-        }}
-      >
-        <Board compact fit="width" />
+      {/* Full width inside the page gutters, like the game board: the
+          players and a horizontal evaluation bar share one row above it. */}
+      <Board compact fit="width" />
+
+      <Box sx={{ position: "relative" }}>
+        <Tabs
+          value={tab}
+          onChange={(_, value: TabId) => {
+            // A preview belongs to the review: another tab ends it.
+            setPreview(undefined);
+            setTab(value);
+            if (value === "explorer") setExplorerSeen(true);
+          }}
+          aria-label="Analysis panels"
+          variant="fullWidth"
+          sx={{
+            minHeight: 40,
+            "& .MuiTab-root": { minHeight: 40, padding: "6px 4px" },
+          }}
+        >
+          <Tab
+            value="review"
+            label="Review"
+            id="analysis-tab-review"
+            aria-controls="analysis-tabpanel-review"
+          />
+          <Tab
+            value="engine"
+            label="Engine"
+            id="analysis-tab-engine"
+            aria-controls="analysis-tabpanel-engine"
+          />
+          <Tab
+            value="moves"
+            label="Moves"
+            id="analysis-tab-moves"
+            aria-controls="analysis-tabpanel-moves"
+          />
+          <Tab
+            value="explorer"
+            label="Explorer"
+            id="analysis-tab-explorer"
+            aria-controls="analysis-tabpanel-explorer"
+          />
+        </Tabs>
+        {/* While a line is previewed, its banner covers the tabs: nothing
+            below the board moves, and the way back sits under the thumb. */}
+        {preview && (
+          <Box
+            sx={{
+              position: "absolute",
+              inset: "-4px 0",
+              zIndex: 2,
+            }}
+          >
+            <PreviewBar compact />
+          </Box>
+        )}
       </Box>
-
-      <PanelToolBar compact />
-
-      <Tabs
-        value={tab}
-        onChange={(_, value: TabId) => {
-          setTab(value);
-          if (value === "explorer") setExplorerSeen(true);
-        }}
-        aria-label="Analysis panels"
-        variant="fullWidth"
-        sx={{
-          minHeight: 40,
-          "& .MuiTab-root": { minHeight: 40, padding: "6px 4px" },
-        }}
-      >
-        <Tab
-          value="review"
-          label="Review"
-          id="analysis-tab-review"
-          aria-controls="analysis-tabpanel-review"
-        />
-        <Tab
-          value="engine"
-          label="Engine"
-          id="analysis-tab-engine"
-          aria-controls="analysis-tabpanel-engine"
-        />
-        <Tab
-          value="moves"
-          label="Moves"
-          id="analysis-tab-moves"
-          aria-controls="analysis-tabpanel-moves"
-        />
-        <Tab
-          value="explorer"
-          label="Explorer"
-          id="analysis-tab-explorer"
-          aria-controls="analysis-tabpanel-explorer"
-        />
-      </Tabs>
 
       {/* Mounted for good: it owns the N, B, S and W keys. */}
       {gameEval && (
         <Box sx={{ display: tab === "review" ? "block" : "none" }}>
-          <ReviewVerdict />
+          <ReviewVerdict compact />
         </Box>
       )}
 
@@ -305,6 +319,9 @@ export default function AnalysisWorkspace() {
       </TabPanel>
       {/* Keeps the last content clear of the docked navigation bar. */}
       {hasMoves && <Box aria-hidden sx={{ height: 64 }} />}
+      {/* Docked over the tab bar; last in the column so it adds no gap and
+          comes last in the tab order, where it sits on screen. */}
+      <PanelToolBar compact />
     </Box>
   );
 }

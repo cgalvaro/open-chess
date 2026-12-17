@@ -6,6 +6,8 @@ import {
   reviewHeadlineParts,
   formatEval,
   formatMoveLabel,
+  playedMoveQuality,
+  reviewActions,
 } from "./reviewText";
 
 describe("review text", () => {
@@ -102,5 +104,50 @@ describe("review text", () => {
       verdict: "is a book move",
       opening: "King's Knight Opening",
     });
+  });
+});
+
+describe("playedMoveQuality and reviewActions", () => {
+  it("gives errors their glyph and word", () => {
+    expect(playedMoveQuality(MoveClassification.Mistake)).toEqual({
+      glyph: "?",
+      word: "a mistake",
+      isError: true,
+    });
+    expect(playedMoveQuality(MoveClassification.Inaccuracy)?.glyph).toBe("?!");
+    expect(playedMoveQuality(MoveClassification.Blunder)?.glyph).toBe("??");
+  });
+
+  it("never marks a fine move with a question mark", () => {
+    for (const c of [
+      MoveClassification.Okay,
+      MoveClassification.Excellent,
+      MoveClassification.Best,
+      MoveClassification.Opening,
+      MoveClassification.Forced,
+      MoveClassification.Perfect,
+    ]) {
+      const q = playedMoveQuality(c);
+      expect(q?.glyph).not.toContain("?");
+      expect(q?.isError).toBe(false);
+    }
+    expect(playedMoveQuality(MoveClassification.Okay)?.word).toBe(
+      "a good move"
+    );
+    expect(playedMoveQuality(undefined)).toBeUndefined();
+  });
+
+  it("offers Why only after an error", () => {
+    expect(reviewActions(MoveClassification.Blunder, false)).toEqual({
+      alternative: "Best",
+      why: "Why it's a blunder",
+    });
+    expect(reviewActions(MoveClassification.Okay, false)).toEqual({
+      alternative: "Engine's choice",
+    });
+    expect(reviewActions(MoveClassification.Excellent, false)).toEqual({
+      alternative: "Engine's choice",
+    });
+    expect(reviewActions(MoveClassification.Best, true)).toEqual({});
   });
 });

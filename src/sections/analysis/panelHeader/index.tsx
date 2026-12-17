@@ -22,6 +22,7 @@ import {
   currentPositionAtom,
   evaluationProgressAtom,
   gameAtom,
+  gameEvalAtom,
   gameLoadedAtom,
   treeAtom,
 } from "../states";
@@ -178,6 +179,7 @@ export default function PanelHeader() {
   const tree = useAtomValue(treeAtom);
   const gameLoaded = useAtomValue(gameLoadedAtom);
   const position = useAtomValue(currentPositionAtom);
+  const reviewed = !!useAtomValue(gameEvalAtom);
   const { gameFromUrl } = useGameDatabase();
   const { white, black } = usePlayersData(gameAtom);
   const headers = game.getHeaders();
@@ -224,129 +226,153 @@ export default function PanelHeader() {
         padding={empty ? "lg" : "md"}
         style={{ display: "grid", gap: "var(--space-sm)" }}
       >
-        {empty && (
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: "var(--space-md)",
-              minWidth: 0,
-            }}
-          >
-            <Box
-              aria-hidden
-              sx={{
-                flex: "none",
-                lineHeight: 0,
-                "& svg": { display: "block" },
-              }}
-            >
-              <Illustration name="review" size={92} />
-            </Box>
-            <Box sx={{ minWidth: 0 }}>
-              <Box component="h1" sx={headingSx("var(--text-xl)")}>
-                {title}
-              </Box>
-              <Meta style={{ marginTop: 4 }}>
-                Load a game and the engine marks every move, then says in plain
-                words where it turned. It runs on this device; nothing is
-                uploaded.
-              </Meta>
-            </Box>
-          </Box>
-        )}
-        {hasPlayers && (
-          <>
-            <VisuallyHidden as="h1">{title}</VisuallyHidden>
+        <Box
+          data-reviewed={reviewed ? "" : undefined}
+          sx={{
+            display: "grid",
+            gap: "var(--space-sm)",
+            minWidth: 0,
+            // Wide panel after a review: the summary below already names both
+            // players (and the board their ratings), so the header keeps only
+            // the result beside the actions, giving its row to the moves.
+            "@container review-panel (min-width: 1px)": {
+              "&[data-reviewed]": {
+                gridTemplateColumns: "minmax(0, 1fr) auto",
+                alignItems: "center",
+                "& .header-players": { display: "none" },
+                "& .header-who": { gridColumn: 2, gridRow: 1 },
+                "& .header-actions": { gridColumn: 1, gridRow: 1 },
+              },
+            },
+          }}
+        >
+          {empty && (
             <Box
               sx={{
                 display: "flex",
                 alignItems: "center",
-                gap: "var(--space-sm)",
+                gap: "var(--space-md)",
                 minWidth: 0,
               }}
             >
-              <Box sx={{ flex: 1, minWidth: 0, display: "grid", gap: "4px" }}>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    columnGap: "var(--space-md)",
-                    rowGap: "6px",
-                    minWidth: 0,
-                    "& > *": { flex: "0 1 auto" },
-                  }}
-                >
-                  <PlayerLine side="w" player={white} />
-                  <PlayerLine side="b" player={black} />
+              <Box
+                aria-hidden
+                sx={{
+                  flex: "none",
+                  lineHeight: 0,
+                  "& svg": { display: "block" },
+                }}
+              >
+                <Illustration name="review" size={92} />
+              </Box>
+              <Box sx={{ minWidth: 0 }}>
+                <Box component="h1" sx={headingSx("var(--text-xl)")}>
+                  {title}
                 </Box>
-                {facts.length > 0 && (
-                  <Meta
-                    title={facts.join(", ")}
+                <Meta style={{ marginTop: 4 }}>
+                  Load a game and the engine marks every move, then says in
+                  plain words where it turned. It runs on this device; nothing
+                  is uploaded.
+                </Meta>
+              </Box>
+            </Box>
+          )}
+          {hasPlayers && (
+            <>
+              <VisuallyHidden as="h1">{title}</VisuallyHidden>
+              <Box
+                className="header-who"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "var(--space-sm)",
+                  minWidth: 0,
+                }}
+              >
+                <Box
+                  className="header-players"
+                  sx={{ flex: 1, minWidth: 0, display: "grid", gap: "4px" }}
+                >
+                  <Box
                     sx={{
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      // The wide panel keeps the header to the players.
-                      "@container review-panel (min-width: 1px)": {
-                        display: "none",
-                      },
+                      display: "flex",
+                      flexWrap: "wrap",
+                      columnGap: "var(--space-md)",
+                      rowGap: "6px",
+                      minWidth: 0,
+                      "& > *": { flex: "0 1 auto" },
                     }}
                   >
-                    {facts.join(", ")}
-                  </Meta>
-                )}
+                    <PlayerLine side="w" player={white} />
+                    <PlayerLine side="b" player={black} />
+                  </Box>
+                  {facts.length > 0 && (
+                    <Meta
+                      sx={{
+                        // Wraps rather than cutting the termination or site.
+                        overflowWrap: "anywhere",
+                        // The wide panel keeps the header to the players.
+                        "@container review-panel (min-width: 1px)": {
+                          display: "none",
+                        },
+                      }}
+                    >
+                      {facts.join(", ")}
+                    </Meta>
+                  )}
+                </Box>
+                {outcome ? (
+                  <ResultBadge outcome={outcome} size={44} />
+                ) : result ? (
+                  <ResultChip title="Result">{result}</ResultChip>
+                ) : null}
               </Box>
-              {outcome ? (
-                <ResultBadge outcome={outcome} size={44} />
-              ) : result ? (
-                <ResultChip title="Result">{result}</ResultChip>
-              ) : null}
+            </>
+          )}
+          {!hasPlayers && !empty && (
+            <Box component="h1" sx={headingSx("var(--text-lg)")} title={title}>
+              {title}
             </Box>
-          </>
-        )}
-        {!hasPlayers && !empty && (
-          <Box component="h1" sx={headingSx("var(--text-lg)")} title={title}>
-            {title}
-          </Box>
-        )}
-        {!hasPlayers && facts.length > 0 && <Meta>{facts.join(", ")}</Meta>}
-        {opening && hasPlayers && (
+          )}
+          {!hasPlayers && facts.length > 0 && <Meta>{facts.join(", ")}</Meta>}
+          {opening && hasPlayers && (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "var(--space-xs)",
+                minWidth: 0,
+                fontSize: "var(--text-sm)",
+                color: "var(--color-ink-2)",
+                // Wide panels already show the opening above the moves.
+                "@container review-panel (min-width: 1px)": { display: "none" },
+              }}
+              title={opening}
+            >
+              <UiIcon name="book" size={16} />
+              <span>{opening}</span>
+            </Box>
+          )}
           <Box
+            className="header-actions"
             sx={{
               display: "flex",
               alignItems: "center",
               gap: "var(--space-xs)",
-              minWidth: 0,
-              fontSize: "var(--text-sm)",
-              color: "var(--color-ink-2)",
-              // Wide panels already show the opening above the moves.
-              "@container review-panel (min-width: 1px)": { display: "none" },
+              flexWrap: "wrap",
+              "&:empty": { display: "none" },
+              "@container review-panel (min-width: 1px)": {
+                "& .MuiButton-root": { height: 40 },
+              },
+              ...(empty && {
+                "& > *": { flex: "1 1 100%" },
+                "& .MuiButton-root": { width: "100%" },
+              }),
             }}
-            title={opening}
           >
-            <UiIcon name="book" size={16} />
-            <span>{opening}</span>
+            <LoadGame hero={empty} />
+            <AnalyzeButton />
           </Box>
-        )}
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--space-xs)",
-            flexWrap: "wrap",
-            "&:empty": { display: "none" },
-            "@container review-panel (min-width: 1px)": {
-              "& .MuiButton-root": { height: 40 },
-            },
-            ...(empty && {
-              "& > *": { flex: "1 1 100%" },
-              "& .MuiButton-root": { width: "100%" },
-            }),
-          }}
-        >
-          <LoadGame hero={empty} />
-          <AnalyzeButton />
         </Box>
       </Card>
       {empty && <RecentShortcuts />}

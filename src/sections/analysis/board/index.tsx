@@ -111,8 +111,11 @@ export default function BoardContainer({
         interactive={false}
         fit={fit}
         compact={compact}
+        playersRow={compact}
         justify={justify}
-        below={<PreviewBar compact={compact} />}
+        // Phones draw the banner over the tabs instead (see the workspace),
+        // so the page below the board never moves.
+        below={compact ? undefined : <PreviewBar />}
         belowHeight={compact ? 0 : GRAPH_HEIGHT + GRAPH_LABEL_ROW + GRAPH_CARD}
       />
     );
@@ -134,6 +137,7 @@ export default function BoardContainer({
       ariaLabel="Analysis board"
       fit={fit}
       compact={compact}
+      playersRow={compact}
       justify={justify}
       below={
         showGraph ? (

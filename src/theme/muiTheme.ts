@@ -590,8 +590,19 @@ export const createAppTheme = (): Theme =>
       },
       MuiTooltip: {
         // Hover waits; keyboard focus shows at once.
-        defaultProps: { arrow: false, enterDelay: 800, enterNextDelay: 400 },
+        // Touch: a tap fires the emulated hover and the tooltip never gets
+        // its "leave", so it stuck over the page. Touch screens rely on the
+        // visible labels and accessible names instead; no long-press tip.
+        defaultProps: {
+          arrow: false,
+          enterDelay: 800,
+          enterNextDelay: 400,
+          disableTouchListener: true,
+        },
         styleOverrides: {
+          popper: {
+            "@media (hover: none)": { display: "none" },
+          },
           tooltip: {
             backgroundColor: c("ink"),
             color: c("paper"),

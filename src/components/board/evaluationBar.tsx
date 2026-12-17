@@ -6,10 +6,16 @@ import { Color } from "@/types/enums";
 import type { CurrentPosition } from "@/types/eval";
 
 interface Props {
-  /** Height in px, the board's edge. */
+  /** Height in px: the board's edge, or the thickness when horizontal. */
   height: number;
   /** Default 24. Under 20 px the figure is left to the accessible name. */
   width?: number;
+  /**
+   * "horizontal" lays the bar along the top of a phone board, as wide as its
+   * container: the side at the top of the board on the left, the side at
+   * the bottom on the right, like the players' names beside it.
+   */
+  direction?: "vertical" | "horizontal";
   /** The side at the bottom of the board. Default White. */
   boardOrientation?: Color;
   currentPositionAtom?: PrimitiveAtom<CurrentPosition>;
@@ -29,6 +35,7 @@ const HOLD_MS = 600;
 export default function EvaluationBar({
   height,
   width = 24,
+  direction = "vertical",
   boardOrientation = Color.White,
   currentPositionAtom = fallbackAtom,
 }: Props) {
@@ -72,7 +79,16 @@ export default function EvaluationBar({
   const sign =
     evalBar.label.startsWith("M") || isResult ? "" : whiteBetter ? "+" : "−";
   const labelText = evalBar.label === "0.0" ? "0.0" : `${sign}${evalBar.label}`;
-  const showFigure = width >= 20;
+  const horizontal = direction === "horizontal";
+  const showFigure = !horizontal && width >= 20;
+  // Horizontal: the bottom side's share grows from the right edge.
+  const whiteOrigin = horizontal
+    ? whiteAtBottom
+      ? "right"
+      : "left"
+    : whiteAtBottom
+      ? "bottom"
+      : "top";
 
   return (
     <Box
@@ -88,10 +104,11 @@ export default function EvaluationBar({
       }
       sx={{
         position: "relative",
-        flex: "none",
-        width,
+        flex: horizontal ? "1 1 auto" : "none",
+        width: horizontal ? "auto" : width,
+        minWidth: horizontal ? 48 : undefined,
         height,
-        borderRadius: "var(--radius-sm)",
+        borderRadius: horizontal ? 999 : "var(--radius-sm)",
         overflow: "hidden",
         background: "var(--color-eval-black)",
       }}
@@ -102,8 +119,8 @@ export default function EvaluationBar({
           position: "absolute",
           inset: 0,
           background: "var(--color-eval-white)",
-          transformOrigin: whiteAtBottom ? "bottom" : "top",
-          transform: `scaleY(${evalBar.whiteBarPercentage / 100})`,
+          transformOrigin: whiteOrigin,
+          transform: `${horizontal ? "scaleX" : "scaleY"}(${evalBar.whiteBarPercentage / 100})`,
           transition: "transform var(--dur-eval-bar) var(--ease-out)",
         }}
       />
@@ -111,10 +128,9 @@ export default function EvaluationBar({
         aria-hidden
         sx={{
           position: "absolute",
-          left: 0,
-          right: 0,
-          top: "calc(50% - 0.5px)",
-          height: "1px",
+          ...(horizontal
+            ? { top: 0, bottom: 0, left: "calc(50% - 0.5px)", width: "1px" }
+            : { left: 0, right: 0, top: "calc(50% - 0.5px)", height: "1px" }),
           background: "var(--color-muted)",
           opacity: 0.6,
         }}

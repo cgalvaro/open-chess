@@ -238,3 +238,76 @@ export default function PlayerHeader({
     </Box>
   );
 }
+
+/** Height of the phone row that carries both players and the bar. */
+export const PLAYERS_ROW_HEIGHT = 24;
+
+/**
+ * One player in the phone row above the board: the side's king on a small
+ * tile and the name, which gives way first. `align` puts the tile on the
+ * outer edge of the row.
+ */
+export function PlayerTag({
+  player,
+  color,
+  align = "start",
+}: {
+  player: Player;
+  color: Color;
+  align?: "start" | "end";
+}) {
+  const pieceSet = useAtomValue(pieceSetAtom);
+  const isWhite = color === Color.White;
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: align === "end" ? "row-reverse" : "row",
+        position: "relative",
+        alignItems: "center",
+        gap: "6px",
+        minWidth: 0,
+        flex: "0 1 auto",
+        maxWidth: "40%",
+      }}
+    >
+      <Box
+        aria-hidden
+        sx={{
+          width: 20,
+          height: 20,
+          flex: "none",
+          borderRadius: "var(--radius-sm)",
+          backgroundColor: "var(--sq-light)",
+          backgroundImage: `url(${assetPath(
+            `/piece/${pieceSet}/${isWhite ? "w" : "b"}K.svg`
+          )})`,
+          backgroundSize: "78%",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+      <Box
+        component="span"
+        title={player.name}
+        sx={{
+          minWidth: 0,
+          fontSize: "var(--text-sm)",
+          fontWeight: 600,
+          lineHeight: 1.2,
+          color: "var(--color-ink)",
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+        }}
+      >
+        {player.name}
+      </Box>
+      {/* Outside the clipped name: a hidden node at the end of a long name
+          would sit past the screen's edge and widen the page. */}
+      <VisuallyHidden>{`, ${isWhite ? "White" : "Black"}${
+        player.rating ? `, rated ${player.rating}` : ""
+      }`}</VisuallyHidden>
+    </Box>
+  );
+}

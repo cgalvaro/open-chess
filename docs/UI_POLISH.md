@@ -28,6 +28,13 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 
 ## Log
 
+### 2026-12-17 07:10 UTC: audit round 3 (fresh-eyes whole-app audit)
+- Audit by a separate agent acting as a user through every journey (phone and desktop, light and dark). Grades (looks/usability): Home 8/7, Lesson 8/6, Puzzles 8/6, Ladder 7/7, Game 7/6, End card 8/8, Analysis phone 6/5, Games 8/8, Explorer 6/6, Settings 7/7, Dark 8/8.
+- Fixed (`834a6b5`, `18e28af` and this commit): positive rating deltas readable (success colour); one source of truth for a played move's quality (verdict, buttons, W key and Why banner agree; "Why it's a …" only on real errors; "Engine's choice ★" when the move was fine); phone analysis board full width with players and a flat eval bar in one row; tooltips off on touch screens (theme); desktop analysis panel scrolls clear of the controls, header no longer repeats players; previews end on tab switch and don't shift layout; game screen: moves strip and Resign right under the board, "How to beat" collapsed; resign confirm states the rating cost; Play and Home no longer repeat the hero; "Game rating" vs "Puzzle rating" with a "?" explanation; lesson instruction and puzzle result always above the dock; course status follows lesson progress; Explorer moves in one card; muted Games stat labels; header icons no longer look stuck; desktop Puzzles board capped at 720 px.
+- Not changed (rating rules, owner decision pending): a first ladder loss costs about 250 points because a new game rating starts very uncertain.
+- Still open: on touch, buttons keep their hover tint after a tap (theme-wide fix); the evaluation graph tooltip can linger after a tap; phone analysis board drops captured pieces.
+- Gates: lint clean, 1,574 tests, webpack build.
+
 ### 2026-12-17 05:30 UTC: Explorer redesigned (phase 2); phase 2 complete
 - Phone: centred board (not sticky) so three candidate rows show above the dock after a few moves (about 2.6 at the start position); opening and ECO on one row with a search button that opens "Find an opening" above the moves (chips as one scrolling 44 px row); the line played as 44 px steps with the current one ringed; Masters / My games segmented control (green selected segment); "N games" and the overall result bar on one row; candidate moves as raised 56 px rows with figurines, count, share and the result bar with figures; slim dock (start over, back, most common move, flip, Analyse) with tooltips and labels for assistive tech; smaller illustrations in the empty states.
 - Desktop: aligned header labels ("Year" instead of "Last played"), 7 rows at 1440x900, Flip with a tooltip. The source toggle is shared with the Analysis Explorer tab.

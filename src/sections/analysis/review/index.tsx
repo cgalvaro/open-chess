@@ -30,6 +30,8 @@ import {
   buildReviewHeadline,
   describeSwing,
   isErrorClassification,
+  playedMoveQuality,
+  reviewActions,
   reviewHeadlineParts,
 } from "../reviewText";
 import MovesClassificationsRecap from "../panelBody/classificationTab/movesClassificationsRecap";
@@ -74,13 +76,6 @@ const ERRORS = [
   MoveClassification.Blunder,
 ];
 
-/** The annotation after a played move that was not the best. */
-const GLYPH: Partial<Record<MoveClassification, string>> = {
-  [MoveClassification.Inaccuracy]: "?!",
-  [MoveClassification.Mistake]: "?",
-  [MoveClassification.Blunder]: "??",
-};
-
 const ERROR_BY_QUALITY = {
   inaccuracy: MoveClassification.Inaccuracy,
   mistake: MoveClassification.Mistake,
@@ -121,7 +116,13 @@ const evaluationOf = (line?: LineEval) =>
  * after as chips, and the jump to the next error (N). Mount it once: it owns
  * the N key.
  */
-export function ReviewVerdict() {
+export function ReviewVerdict({
+  compact = false,
+}: {
+  /** Phones: tighter padding, and the headline leaves the engine's move to
+   * the "Best" button right under it, so the panel fits above the dock. */
+  compact?: boolean;
+}) {
   const gameEval = useAtomValue(gameEvalAtom);
   const position = useAtomValue(currentPositionAtom);
   const { jump, findNext } = useJumpToClassification();
@@ -174,9 +175,7 @@ export function ReviewVerdict() {
         ? {
             san: lastMove.san,
             glyph:
-              (position.eval?.moveClassification &&
-                GLYPH[position.eval.moveClassification]) ||
-              "",
+              playedMoveQuality(position.eval?.moveClassification)?.glyph ?? "",
             side: (lastMove.color === "b" ? "b" : "w") as "w" | "b",
           }
         : undefined,
@@ -258,14 +257,17 @@ export function ReviewVerdict() {
     setPlaying(!reducedMotion);
   }, [preview?.mode, whyReady, whyLine, closePreview, showStep, reducedMotion]);
 
+  // One source for the played move's quality: the actions follow it.
+  const actions = reviewActions(position.eval?.moveClassification, playedBest);
+  const offersWhy = !!actions.why;
   const keys = useMemo(
     () => ({
       n: () => jump(ERRORS),
       b: playedBest ? () => {} : toggleBest,
       s: toggleShow,
-      w: playedBest ? () => {} : toggleWhy,
+      w: offersWhy ? toggleWhy : () => {},
     }),
-    [jump, toggleBest, toggleShow, toggleWhy, playedBest]
+    [jump, toggleBest, toggleShow, toggleWhy, playedBest, offersWhy]
   );
   useBoardKeys(keys);
 
@@ -348,16 +350,6 @@ export function ReviewVerdict() {
   const hasNextError = findNext(ERRORS) > 0;
   const side = lastMove?.color === "b" ? "b" : "w";
 
-  const whyWord =
-    classification === MoveClassification.Blunder
-      ? "a blunder"
-      : classification === MoveClassification.Mistake
-        ? "a mistake"
-        : classification === MoveClassification.Inaccuracy
-          ? "an inaccuracy"
-          : undefined;
-  const whyLabel = whyWord ? `Why it's ${whyWord}` : "Why?";
-
   const evalChips =
     parts && (before || after) ? (
       <Box
@@ -390,7 +382,7 @@ export function ReviewVerdict() {
       </Box>
     ) : null;
 
-  const nextButtonFor = (where: "row" | "head" | "solo") => (
+  const nextButtonFor = (where: "head" | "solo") => (
     <Button
       variant="contained"
       onClick={() => jump(ERRORS)}
@@ -400,30 +392,14 @@ export function ReviewVerdict() {
         ...HIT_44,
         flex: "1 1 auto",
         padding: "0 14px",
-        // In the panel the button sits beside the evaluations; on phones
-        // it ends the row of actions.
-        ...(where === "head"
-          ? {
-              display: "none",
-              "@container review-panel (min-width: 1px)": {
-                display: "inline-flex",
-                flex: "none",
-              },
-            }
-          : where === "row"
-            ? {
-                "@container review-panel (min-width: 1px)": {
-                  display: "none",
-                },
-              }
-            : {}),
+        // Beside the evaluations, at every width.
+        ...(where === "head" && { flex: "none" }),
       }}
     >
       Next error
       <KeyHint keys={["N"]} tone="onAccent" />
     </Button>
   );
-  const nextButton = nextButtonFor("row");
 
   const actionSx = {
     ...HIT_44,
@@ -437,9 +413,13 @@ export function ReviewVerdict() {
   return (
     <Panel
       as="section"
-      padding="md"
+      padding={compact ? "none" : "md"}
       aria-labelledby="review-headline"
-      style={{ display: "grid", gap: "var(--space-sm)" }}
+      style={{
+        display: "grid",
+        gap: compact ? "6px" : "var(--space-sm)",
+        ...(compact && { padding: "10px 12px" }),
+      }}
     >
       <Box
         sx={{
@@ -480,7 +460,7 @@ export function ReviewVerdict() {
               minWidth: 0,
               margin: 0,
               fontFamily: "var(--font-display)",
-              fontSize: "var(--text-lg)",
+              fontSize: compact ? "var(--text-md)" : "var(--text-lg)",
               lineHeight: 1.3,
               fontWeight: "var(--display-weight)",
               letterSpacing: "var(--tracking-head)",
@@ -494,7 +474,7 @@ export function ReviewVerdict() {
                 <span aria-hidden>
                   <span>{parts.number}</span>
                   <MoveText san={parts.san} side={side} /> {parts.verdict}
-                  {parts.bestSan ? (
+                  {parts.bestSan && !compact ? (
                     <>
                       : the engine preferred{" "}
                       <MoveText san={parts.bestSan} side={side} />
@@ -543,7 +523,7 @@ export function ReviewVerdict() {
       )}
 
       {onMainLine && (
-        <Box sx={{ display: "grid", gap: "var(--space-xs)" }}>
+        <Box sx={{ display: "grid", gap: compact ? "6px" : "var(--space-xs)" }}>
           <Box
             sx={{
               display: "flex",
@@ -579,7 +559,7 @@ export function ReviewVerdict() {
                     onClick={toggleBest}
                     aria-pressed={preview?.mode === "best"}
                     aria-keyshortcuts="B"
-                    aria-label={`Best move ${bestSan}, show on the board`}
+                    aria-label={`${actions.alternative === "Best" ? "Best move" : "Engine's choice"} ${bestSan}, show on the board`}
                     sx={{
                       ...actionSx,
                       // Pressed, the button is the light accent fill even in dark
@@ -588,7 +568,7 @@ export function ReviewVerdict() {
                         { filter: "none" },
                     }}
                   >
-                    <span aria-hidden>Best</span>
+                    <span aria-hidden>{actions.alternative}</span>
                     <BestStar inherit={preview?.mode === "best"} />
                     <MoveText
                       san={bestSan}
@@ -609,7 +589,7 @@ export function ReviewVerdict() {
                 >
                   {playedBest ? "Continuation" : "Best line"}
                 </Button>
-                {!playedBest && (
+                {offersWhy && (
                   <Button
                     variant={preview?.mode === "why" ? "contained" : "outlined"}
                     onClick={toggleWhy}
@@ -620,7 +600,7 @@ export function ReviewVerdict() {
                     sx={actionSx}
                   >
                     <span aria-hidden>
-                      {position.eval ? whyLabel : "Finding the reply…"}
+                      {position.eval ? actions.why : "Finding the reply…"}
                     </span>
                   </Button>
                 )}
@@ -636,7 +616,6 @@ export function ReviewVerdict() {
                 Finding the best move…
               </Box>
             ) : null}
-            {nextButton}
           </Box>
           {(preview?.mode === "line" || preview?.mode === "why") && (
             <Box
@@ -791,9 +770,12 @@ export function ReviewSummary() {
                 <Box
                   title={name}
                   sx={{
+                    // Two lines before a long name gives way.
+                    display: "-webkit-box",
+                    WebkitLineClamp: 2,
+                    WebkitBoxOrient: "vertical",
                     overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
+                    overflowWrap: "anywhere",
                     fontSize: "var(--text-sm)",
                     fontWeight: 600,
                     color: "var(--color-ink)",
@@ -806,9 +788,6 @@ export function ReviewSummary() {
                     fontSize: "var(--text-xs)",
                     color: "var(--color-muted)",
                     fontVariantNumeric: "tabular-nums",
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
                   }}
                 >
                   {elo

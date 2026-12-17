@@ -1,6 +1,5 @@
 import { Box, Button } from "@mui/material";
 import { useAtom } from "jotai";
-import { useLayoutEffect, useRef } from "react";
 import { KeyHint, MoveText } from "@/components/ui";
 import { bestLinePreviewAtom } from "./previewState";
 
@@ -10,53 +9,47 @@ import { bestLinePreviewAtom } from "./previewState";
  */
 export default function PreviewBar({ compact = false }: { compact?: boolean }) {
   const [preview, setPreview] = useAtom(bestLinePreviewAtom);
-  const ref = useRef<HTMLDivElement>(null);
-  const shown = !!preview;
-  // On phones the bar spans the page gutters (16 px each side), wider than the
-  // board: measure where it sits and shift it, whatever the parent's layout.
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!compact || !el) return;
-    const fit = () => {
-      el.style.transform = "none";
-      const width = document.documentElement.clientWidth - 32;
-      el.style.width = `${width}px`;
-      const left = el.getBoundingClientRect().left;
-      el.style.transform = `translateX(${16 - left}px)`;
-    };
-    fit();
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
-  }, [compact, shown]);
   if (!preview) return null;
+  const other = preview.played?.side === "w" ? "Black" : "White";
   return (
     <Box
-      ref={ref}
       sx={{
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
         gap: "var(--space-sm)",
         flexWrap: compact ? "nowrap" : "wrap",
-        minHeight: compact ? 56 : 64,
-        padding: "var(--space-xs) var(--space-sm)",
+        boxSizing: "border-box",
+        height: compact ? "100%" : undefined,
+        minHeight: compact ? 0 : 64,
+        padding: compact
+          ? "0 var(--space-xs) 0 var(--space-sm)"
+          : "var(--space-xs) var(--space-sm)",
         borderRadius: "var(--radius-md)",
         background: "var(--color-paper-2)",
-        ...(compact && { boxSizing: "border-box", maxWidth: "none" }),
       }}
     >
-      <Box sx={{ minWidth: 0 }}>
-        <Box sx={{ fontWeight: 600, color: "var(--color-ink)" }}>
+      <Box sx={{ minWidth: 0, lineHeight: 1.25 }}>
+        <Box
+          sx={{
+            fontWeight: 600,
+            fontSize: compact ? "var(--text-sm)" : undefined,
+            color: "var(--color-ink)",
+            whiteSpace: compact ? "nowrap" : undefined,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}
+        >
           {preview.mode === "best" ? (
             "Preview: best move"
           ) : preview.mode === "why" && preview.played ? (
             <>
               After{" "}
               <MoveText san={preview.played.san} side={preview.played.side} />
-              {preview.played.glyph || "?"}
+              {preview.played.glyph}
               {preview.line.sans[1] ? (
                 <>
-                  , {preview.played.side === "w" ? "Black" : "White"} plays{" "}
+                  , {other} plays{" "}
                   <MoveText
                     san={preview.line.sans[1]}
                     side={preview.played.side === "w" ? "b" : "w"}
@@ -68,23 +61,33 @@ export default function PreviewBar({ compact = false }: { compact?: boolean }) {
             "Best line"
           )}
         </Box>
-        <Box sx={{ fontSize: "var(--text-sm)", color: "var(--color-ink-2)" }}>
+        <Box
+          sx={{
+            fontSize: compact ? "var(--text-xs)" : "var(--text-sm)",
+            color: "var(--color-ink-2)",
+          }}
+        >
           {preview.mode !== "best" ? (
             <span role="status" aria-live="polite">
               Move {preview.step} of {preview.line.ucis.length}
               {compact ? "" : ". "}
             </span>
           ) : null}
-          {compact ? "" : "Your game is unchanged."}
+          {compact
+            ? preview.mode === "best"
+              ? "Your game is unchanged"
+              : ""
+            : "Your game is unchanged."}
         </Box>
       </Box>
       <Button
         variant="contained"
         onClick={() => setPreview(undefined)}
+        aria-label="Back to game"
         sx={{ minHeight: 44, flex: "none" }}
       >
-        Back to game
-        <KeyHint keys={["Esc"]} tone="onAccent" />
+        {compact ? "Back" : "Back to game"}
+        {!compact && <KeyHint keys={["Esc"]} tone="onAccent" />}
       </Button>
     </Box>
   );

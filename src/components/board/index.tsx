@@ -22,7 +22,11 @@ import type { Player } from "@/types/game";
 import EvaluationBar from "./evaluationBar";
 import { fitBoardSize, parseUciMove, type Orientation } from "./geometry";
 import BoardOverlay from "./overlay";
-import PlayerHeader, { STRIP_HEIGHT } from "./playerHeader";
+import PlayerHeader, {
+  PLAYERS_ROW_HEIGHT,
+  PlayerTag,
+  STRIP_HEIGHT,
+} from "./playerHeader";
 import PromotionPicker, { type PromotionPiece } from "./promotionPicker";
 import {
   isPlayablePiece,
@@ -91,6 +95,13 @@ export interface Props {
   arrows?: BoardArrow[];
   squareMarks?: SquareMark[];
   hidePlayers?: boolean;
+  /**
+   * Phones: one slim row above the board instead of the two player strips,
+   * the top side's name on the left, the bottom side's on the right and the
+   * evaluation bar (when shown) laid horizontally between them, so the
+   * board can take the full width.
+   */
+  playersRow?: boolean;
   compact?: boolean;
   /** Rank and file labels inside the squares. Default true. */
   coordinates?: boolean;
@@ -200,6 +211,7 @@ export default function Board({
   arrows = [],
   squareMarks = [],
   hidePlayers = false,
+  playersRow = false,
   compact = false,
   coordinates = true,
   playerExtras,
@@ -249,14 +261,17 @@ export default function Board({
   // Sizes.
   const narrow = compact || (avail.width > 0 && avail.width < 520);
   const gap = narrow ? 6 : 10;
-  const barWidth = showEvaluationBar ? (narrow ? 10 : 22) : 0;
-  const barGap = showEvaluationBar ? gap : 0;
-  const stripHeight = hidePlayers
-    ? 0
-    : narrow
-      ? STRIP_HEIGHT.compact
-      : STRIP_HEIGHT.regular;
-  const stripGap = hidePlayers ? 0 : gap;
+  const sideBar = showEvaluationBar && !playersRow;
+  const barWidth = sideBar ? (narrow ? 10 : 22) : 0;
+  const barGap = sideBar ? gap : 0;
+  const stripHeight =
+    hidePlayers || playersRow
+      ? 0
+      : narrow
+        ? STRIP_HEIGHT.compact
+        : STRIP_HEIGHT.regular;
+  const stripGap = hidePlayers || playersRow ? 0 : gap;
+  const rowHeight = playersRow ? PLAYERS_ROW_HEIGHT + gap : 0;
   const indent = barWidth + barGap;
   const reserved = below ? belowHeight + gap : 0;
   const edge = boardSize
@@ -264,7 +279,7 @@ export default function Board({
     : fitBoardSize(
         avail.width - indent,
         fit === "contain"
-          ? avail.height - 2 * (stripHeight + stripGap) - reserved
+          ? avail.height - 2 * (stripHeight + stripGap) - rowHeight - reserved
           : undefined
       );
   const measured = avail.width > 0 && (fit !== "contain" || avail.height > 0);
@@ -514,7 +529,7 @@ export default function Board({
   const turnMark = (interactive && !!canPlay) || history.length > 0;
 
   const strip = (color: Color, edgeGap: "marginBottom" | "marginTop") =>
-    hidePlayers ? null : (
+    hidePlayers || playersRow ? null : (
       <Box
         sx={{
           marginLeft: `${indent}px`,
@@ -563,9 +578,34 @@ export default function Board({
           sx={{ width: columnWidth, flex: "none", minWidth: 0 }}
         >
           {strip(top, "marginBottom")}
+          {playersRow && (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "var(--space-sm)",
+                height: PLAYERS_ROW_HEIGHT,
+                marginBottom: `${gap}px`,
+                minWidth: 0,
+              }}
+            >
+              <PlayerTag player={playerOf(top)} color={top} />
+              {showEvaluationBar ? (
+                <EvaluationBar
+                  direction="horizontal"
+                  height={8}
+                  boardOrientation={boardOrientation}
+                  currentPositionAtom={currentPositionAtom}
+                />
+              ) : (
+                <Box sx={{ flex: 1 }} />
+              )}
+              <PlayerTag player={playerOf(bottom)} color={bottom} align="end" />
+            </Box>
+          )}
 
           <Box sx={{ display: "flex", gap: `${barGap}px` }}>
-            {showEvaluationBar && (
+            {sideBar && (
               <EvaluationBar
                 height={edge}
                 width={barWidth}
