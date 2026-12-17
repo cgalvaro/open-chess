@@ -23,9 +23,17 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 | Analysis / review panels | Done (phase 2, first pass), see log 03:40 |
 | Settings | Done (phase 2, first pass), see log 04:10 |
 | Desktop sidebar and toolbars check | Done, see log 04:40 |
-| Usability passes | To do |
+| Explorer | Done (phase 2, first pass), see log 05:30 |
+| Usability passes | Next |
 
 ## Log
+
+### 2026-12-17 05:30 UTC: Explorer redesigned (phase 2); phase 2 complete
+- Phone: centred board (not sticky) so three candidate rows show above the dock after a few moves (about 2.6 at the start position); opening and ECO on one row with a search button that opens "Find an opening" above the moves (chips as one scrolling 44 px row); the line played as 44 px steps with the current one ringed; Masters / My games segmented control (green selected segment); "N games" and the overall result bar on one row; candidate moves as raised 56 px rows with figurines, count, share and the result bar with figures; slim dock (start over, back, most common move, flip, Analyse) with tooltips and labels for assistive tech; smaller illustrations in the empty states.
+- Desktop: aligned header labels ("Year" instead of "Last played"), 7 rows at 1440x900, Flip with a tooltip. The source toggle is shared with the Analysis Explorer tab.
+- Independent review of the first version: clearly better but only one candidate row visible on phones, triple chrome, dark result bar hard to read. Fixes applied; checked by eye on the phone line shot.
+- Gates: lint clean, 1,566 tests, webpack build.
+- Still open: board narrower than the card gutters on phones (deliberate, to fit rows); average rating hidden on phones; out-of-book description scrolls partly under the dock.
 
 ### 2026-12-17 04:40 UTC: shell and desktop pass
 - Sidebar: full page height (it stopped at the first viewport), `surface` colour with a right rule, 44 px items with labels, active item as the solid green pill like the mobile tab bar; workspace rail tooltips no longer clipped.

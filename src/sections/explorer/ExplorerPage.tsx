@@ -1,14 +1,15 @@
-import { Box, Button, Tab, Tabs, useMediaQuery } from "@mui/material";
+import { Box, Button, IconButton, Tooltip, useMediaQuery } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useSetAtom } from "jotai";
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import Board from "@/components/board";
 import type { Square } from "@/components/board/types";
 import {
+  EmptyState,
+  Illustration,
   KeyHint,
   NO_KEYBOARD_MEDIA,
-  MoveSequence,
   PageHeader,
   Section,
   UiIcon,
@@ -33,19 +34,41 @@ import {
   gameAtom as analysisGameAtom,
   gameEvalAtom,
 } from "@/sections/analysis/states";
+import { NavButton } from "@/sections/analysis/ui";
 import { shell } from "@/theme/tokens";
 import { Color } from "@/types/enums";
 import { Chess } from "chess.js";
 import { OpeningSearch } from "./OpeningSearch";
 import { PositionMoves, Source } from "./PositionMoves";
+import { SourceToggle } from "./SourceToggle";
 import { explorerGameAtom } from "./states";
+import { Trail } from "./Trail";
 
 const Aside = styled("aside")({
   display: "flex",
   flexDirection: "column",
-  gap: "var(--space-lg)",
+  gap: "var(--space-sm)",
   minWidth: 0,
   paddingBottom: "var(--space-lg)",
+  "@media (min-width: 960px)": { gap: "var(--space-md)" },
+});
+
+/** The opening on phones: name and code on one row, no region heading size. */
+const PhoneTitle = styled("div")({
+  display: "flex",
+  alignItems: "center",
+  gap: "var(--space-sm)",
+  "& h2": {
+    flex: 1,
+    minWidth: 0,
+    margin: 0,
+    fontSize: "var(--text-md)",
+    fontWeight: 600,
+    lineHeight: 1.3,
+    letterSpacing: "var(--tracking-head)",
+    color: "var(--color-ink)",
+    textWrap: "balance",
+  },
 });
 
 const Toolbar = styled("div")({
@@ -53,8 +76,7 @@ const Toolbar = styled("div")({
   flexWrap: "wrap",
   alignItems: "center",
   gap: "var(--space-2xs) var(--space-xs)",
-  marginTop: "var(--space-xs)",
-  marginLeft: "calc(-1 * var(--space-xs))",
+  marginTop: "var(--space-sm)",
 });
 
 const Line = styled("div")({
@@ -81,29 +103,6 @@ const Eco = styled("span")({
   fontSize: "var(--text-sm)",
   fontWeight: 400,
   color: "var(--color-muted)",
-});
-
-const OutOfBook = styled("div")({
-  padding: "var(--space-xs) 0",
-  "& h3": {
-    margin: 0,
-    fontSize: "var(--text-md)",
-    fontWeight: 600,
-    color: "var(--color-ink)",
-  },
-  "& p": {
-    margin: "var(--space-2xs) 0 var(--space-sm)",
-    maxWidth: "52ch",
-    fontSize: "var(--text-sm)",
-    lineHeight: 1.6,
-    color: "var(--color-ink-2)",
-  },
-  "& .actions": {
-    display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: "var(--space-xs)",
-  },
 });
 
 const Notice = styled("p")({
@@ -164,6 +163,7 @@ export default function ExplorerPage() {
   const [source, setSource] = useState<Source>("masters");
   const [flipped, setFlipped] = useState(false);
   const [searching, setSearching] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [hover, setHover] = useState<{ fen: string; uci: string }>();
   const [topMove, setTopMove] = useState<string>();
   const setGame = useSetAtom(explorerGameAtom);
@@ -259,35 +259,35 @@ export default function ExplorerPage() {
   );
 
   const outOfBook = (
-    <OutOfBook>
-      <h3>Out of the book</h3>
-      {lastKnown === undefined ? (
-        <p role="status">Checking how far back the book goes.</p>
-      ) : lastKnown === null || lastKnown === 0 ? (
-        <p>
-          Fewer than five master games reached this position, so the database
-          has nothing to show. You can still study it with the engine.
-        </p>
-      ) : (
-        <p>
-          Fewer than five master games reached this position. The last known
-          position was {lastKnown} {lastKnown === 1 ? "move" : "moves"} back.
-        </p>
-      )}
-      <div className="actions">
-        {typeof lastKnown === "number" && lastKnown > 0 && (
-          <Button
-            variant="contained"
-            onClick={() => goTo(path.length - lastKnown)}
-          >
-            Go back {lastKnown} {lastKnown === 1 ? "move" : "moves"}
+    <EmptyState
+      size="inline"
+      align="center"
+      visualAbove
+      illustration={<Illustration name="explorer" size={56} />}
+      title="Out of the book"
+      description={
+        lastKnown === undefined
+          ? "Checking how far back the book goes."
+          : lastKnown === null || lastKnown === 0
+            ? "Fewer than five master games reached this position, so the database has nothing to show. You can still study it with the engine."
+            : `Fewer than five master games reached this position. The last known position was ${lastKnown} ${lastKnown === 1 ? "move" : "moves"} back.`
+      }
+      actions={
+        <>
+          {typeof lastKnown === "number" && lastKnown > 0 && (
+            <Button
+              variant="contained"
+              onClick={() => goTo(path.length - lastKnown)}
+            >
+              Go back {lastKnown} {lastKnown === 1 ? "move" : "moves"}
+            </Button>
+          )}
+          <Button variant="outlined" onClick={openInAnalysis}>
+            Open in analysis
           </Button>
-        )}
-        <Button variant="text" onClick={openInAnalysis}>
-          Open in analysis
-        </Button>
-      </div>
-    </OutOfBook>
+        </>
+      }
+    />
   );
 
   const openingTitle = opening
@@ -295,6 +295,111 @@ export default function ExplorerPage() {
     : atStart
       ? "Starting position"
       : "Unnamed line";
+
+  const search = (
+    <OpeningSearch
+      onPick={(line) => {
+        jumpToLine(line);
+        setSearchOpen(false);
+      }}
+      onActiveChange={setSearching}
+      showPicks={atStart}
+      autoFocus={!wide}
+    />
+  );
+
+  const wrapLine = (children: ReactNode) =>
+    wide ? (
+      <Section
+        title={openingTitle}
+        note={opening ? <Eco>{opening.eco}</Eco> : undefined}
+        titleAs="h2"
+      >
+        {children}
+      </Section>
+    ) : (
+      <section aria-label="Line">
+        <PhoneTitle>
+          <h2>{openingTitle}</h2>
+          {opening && <Eco>{opening.eco}</Eco>}
+          <IconButton
+            aria-label="Find an opening"
+            aria-pressed={searchOpen}
+            onClick={() => {
+              setSearchOpen((open) => !open);
+              setSearching(false);
+            }}
+            sx={{
+              flex: "none",
+              width: 44,
+              height: 44,
+              marginRight: "-10px",
+            }}
+          >
+            <UiIcon name="search" size={22} />
+          </IconButton>
+        </PhoneTitle>
+        {children}
+      </section>
+    );
+
+  const lineHeader = wrapLine(
+    <>
+      {atStart ? (
+        <Line style={wide ? undefined : { display: "none" }}>
+          <Hint style={{ margin: 0 }}>
+            {wide
+              ? "Play a move on the board, or pick one below."
+              : "Tap a move, or play one on the board."}
+          </Hint>
+        </Line>
+      ) : (
+        <Trail moves={replay.sans} onGoTo={goTo} />
+      )}
+      {rejected !== undefined && (
+        <Notice role="status">
+          A move in the link was not legal, so the line stops before it.
+        </Notice>
+      )}
+      {wide && (
+        <Toolbar>
+          <Button
+            variant="outlined"
+            disabled={atStart}
+            onClick={back}
+            startIcon={<UiIcon name="undo" size={18} />}
+          >
+            Back
+          </Button>
+          <Button
+            variant="outlined"
+            disabled={atStart}
+            onClick={reset}
+            startIcon={<UiIcon name="first" size={18} />}
+          >
+            Start over
+          </Button>
+          <Tooltip title="Flip board">
+            <Button
+              variant="outlined"
+              aria-label="Flip board"
+              onClick={() => setFlipped((f) => !f)}
+              sx={{ minWidth: 44, paddingInline: 0 }}
+            >
+              <UiIcon name="flip" size={20} />
+            </Button>
+          </Tooltip>
+          <Button
+            variant="outlined"
+            onClick={openInAnalysis}
+            startIcon={<UiIcon name="analysis" size={18} />}
+          >
+            Open in analysis
+          </Button>
+        </Toolbar>
+      )}
+    </>
+  );
 
   const aside = (
     <Aside aria-label="Explorer">
@@ -304,89 +409,18 @@ export default function ExplorerPage() {
         <VisuallyHidden as="h1">Explorer</VisuallyHidden>
       )}
 
-      <OpeningSearch
-        onPick={jumpToLine}
-        onActiveChange={setSearching}
-        showPicks={atStart}
-      />
+      {wide && search}
+
+      {!wide && searchOpen && search}
 
       {!searching && (
         <>
-          <Section
-            title={openingTitle}
-            note={opening ? <Eco>{opening.eco}</Eco> : undefined}
-            titleAs="h2"
-          >
-            <Line>
-              {atStart ? (
-                <Hint style={{ margin: 0 }}>
-                  Play a move on the board, or pick one below.
-                </Hint>
-              ) : (
-                <MoveSequence
-                  moves={replay.sans}
-                  startPly={0}
-                  emphasizeFirst={false}
-                  clickable="all"
-                  wrap
-                  onMoveClick={(i) => goTo(i + 1)}
-                />
-              )}
-            </Line>
-            {rejected !== undefined && (
-              <Notice role="status">
-                A move in the link was not legal, so the line stops before it.
-              </Notice>
-            )}
-            <Toolbar>
-              <Button
-                variant="text"
-                size="small"
-                disabled={atStart}
-                onClick={back}
-                startIcon={<UiIcon name="undo" size={18} />}
-              >
-                Back
-              </Button>
-              <Button
-                variant="text"
-                size="small"
-                disabled={atStart}
-                onClick={reset}
-                startIcon={<UiIcon name="first" size={18} />}
-              >
-                Start over
-              </Button>
-              <Button
-                variant="text"
-                size="small"
-                aria-label="Flip board"
-                onClick={() => setFlipped((f) => !f)}
-                startIcon={<UiIcon name="flip" size={18} />}
-              >
-                Flip
-              </Button>
-              <Button
-                variant="text"
-                size="small"
-                onClick={openInAnalysis}
-                startIcon={<UiIcon name="analysis" size={18} />}
-              >
-                Analyse
-              </Button>
-            </Toolbar>
-          </Section>
+          {lineHeader}
 
           <section aria-label="Moves from this position">
-            <Tabs
-              value={source}
-              onChange={(_, value: Source) => setSource(value)}
-              aria-label="Source of games"
-              sx={{ marginBottom: "var(--space-sm)" }}
-            >
-              <Tab value="masters" label="Masters" />
-              <Tab value="mine" label="My games" />
-            </Tabs>
+            <Box sx={{ marginBottom: "var(--space-sm)" }}>
+              <SourceToggle value={source} onChange={setSource} />
+            </Box>
             <PositionMoves
               source={source}
               fen={fen}
@@ -437,27 +471,75 @@ export default function ExplorerPage() {
       <Box>
         <Box
           sx={{
-            position: "sticky",
-            top: shell.mobileTopBarHeight,
-            zIndex: 2,
+            width: "100%",
+            maxWidth: "max(240px, min(100%, 28dvh))",
+            marginX: "auto",
             paddingBlock: "var(--space-xs)",
-            background: "var(--color-paper)",
           }}
         >
-          <Box
-            sx={{
-              width: "100%",
-              maxWidth: "max(240px, min(100%, 40dvh))",
-              marginX: "auto",
-            }}
-          >
-            {board}
-          </Box>
+          {board}
         </Box>
         <Box
-          sx={{ paddingX: "var(--space-xs)", paddingTop: "var(--space-md)" }}
+          sx={{ paddingX: "var(--space-xs)", paddingTop: "var(--space-xs)" }}
         >
           {aside}
+        </Box>
+        {/* Keeps the last row clear of the docked bar. */}
+        <Box aria-hidden sx={{ height: 64 }} />
+        <Box
+          role="toolbar"
+          aria-label="Explorer navigation"
+          sx={{
+            position: "fixed",
+            left: 0,
+            right: 0,
+            bottom: `calc(${shell.mobileBarHeight}px + env(safe-area-inset-bottom))`,
+            zIndex: "var(--z-sticky)",
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            padding:
+              "4px max(var(--space-md), env(safe-area-inset-right)) 0 max(var(--space-md), env(safe-area-inset-left))",
+            background: "var(--color-paper)",
+            boxShadow: "0 -1px 0 0 var(--color-rule-2)",
+          }}
+        >
+          <NavButton
+            label="Start over"
+            icon="first"
+            onClick={reset}
+            disabled={atStart}
+            fill
+          />
+          <NavButton
+            label="Back one move"
+            icon="chevronLeft"
+            onClick={back}
+            disabled={atStart}
+            shortcut="ArrowLeft"
+            fill
+          />
+          <NavButton
+            label="Play the most common move"
+            icon="chevronRight"
+            onClick={playTop}
+            disabled={!topMove}
+            shortcut="ArrowRight"
+            fill
+          />
+          <NavButton
+            label="Flip board"
+            icon="flip"
+            onClick={() => setFlipped((f) => !f)}
+            fill
+          />
+          <NavButton
+            label="Analyse"
+            icon="analysis"
+            onClick={openInAnalysis}
+            disabled={atStart}
+            fill
+          />
         </Box>
       </Box>
     );

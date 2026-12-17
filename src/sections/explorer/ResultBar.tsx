@@ -27,7 +27,7 @@ const Track = styled("span", {
   height: size === "md" ? 28 : 24,
   borderRadius: "var(--radius-sm)",
   overflow: "hidden",
-  background: "var(--color-paper-3)",
+  background: "var(--color-inset)",
   fontSize: "var(--text-xs)",
   fontWeight: 500,
   fontVariantNumeric: "tabular-nums",
@@ -39,20 +39,23 @@ const Track = styled("span", {
     overflow: "hidden",
     whiteSpace: "nowrap",
   },
-  "& .part + .part": { boxShadow: "-1px 0 0 var(--color-paper)" },
+  "& .part + .part": { boxShadow: "-1px 0 0 var(--color-surface)" },
   "& .white": {
     background: "var(--color-eval-white)",
     color: "var(--color-eval-black)",
-    boxShadow: "inset 0 0 0 1px var(--color-rule)",
+    boxShadow:
+      "inset 0 0 0 1px color-mix(in oklch, var(--color-ink) 55%, transparent)",
   },
   "& .black": {
     background: "var(--color-eval-black)",
     color: "var(--color-eval-white)",
-    boxShadow: "inset 0 0 0 1px var(--color-rule)",
+    boxShadow:
+      "inset 0 0 0 1px color-mix(in oklch, var(--color-ink) 55%, transparent)",
   },
   "& .draw": {
-    background: "var(--color-paper-3)",
-    color: "var(--color-ink-2)",
+    background:
+      "color-mix(in oklch, var(--color-ink) 16%, var(--color-surface))",
+    color: "var(--color-ink)",
   },
   "& .win": {
     background: "var(--color-accent-soft)",

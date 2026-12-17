@@ -1,9 +1,9 @@
-import { Tab, Tabs } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useState } from "react";
 import { plyOfFen } from "@/lib/explorer";
 import { findOpening } from "@/lib/openings";
 import { PositionMoves, Source } from "./PositionMoves";
+import { SourceToggle } from "./SourceToggle";
 
 const Root = styled("section")({
   minWidth: 0,
@@ -18,13 +18,6 @@ const Root = styled("section")({
     fontFamily: "var(--font-outlier)",
     fontSize: "var(--text-xs)",
     color: "var(--color-muted)",
-  },
-  "& .MuiTabs-root": { minHeight: 40 },
-  "& .MuiTab-root": {
-    minHeight: 40,
-    minWidth: 0,
-    paddingInline: 0,
-    marginRight: 20,
   },
 });
 
@@ -71,14 +64,7 @@ export function ExplorerPanel({
 
   return (
     <Root aria-label={ariaLabel}>
-      <Tabs
-        value={source}
-        onChange={(_, value: Source) => setSource(value)}
-        aria-label="Source of games"
-      >
-        <Tab value="masters" label="Masters" />
-        <Tab value="mine" label="My games" />
-      </Tabs>
+      <SourceToggle value={source} onChange={setSource} />
       {opening && (
         <p className="opening">
           <code>{opening.eco}</code>

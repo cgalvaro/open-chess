@@ -2,7 +2,7 @@ import { Button } from "@mui/material";
 import { reachedPositionTail } from "./copy";
 import { styled } from "@mui/material/styles";
 import { ReactNode, useEffect, useState } from "react";
-import { EmptyState, TextLink } from "@/components/ui";
+import { EmptyState, Illustration, TextLink } from "@/components/ui";
 import { formatCount, MastersMoves, SplitWords, UserMoves } from "./MovesList";
 import { hasTinyPart, MastersBar, UserBar } from "./ResultBar";
 import { useMasterPosition, useUserExplorer } from "./hooks";
@@ -29,9 +29,9 @@ const Skeleton = styled("div")({
   gap: "var(--space-xs)",
   "& i": {
     display: "block",
-    height: 48,
+    height: 60,
     borderRadius: "var(--radius-control)",
-    background: "var(--color-paper-2)",
+    background: "var(--color-inset)",
   },
   "& i:nth-of-type(2)": { opacity: 0.75 },
   "& i:nth-of-type(3)": { opacity: 0.55 },
@@ -54,8 +54,22 @@ const Loading = ({ label }: { label: string }) => (
   </Skeleton>
 );
 
+/** A position with no data: the illustration, then what it means. */
+const Empty = ({ title, children }: { title: string; children: ReactNode }) => (
+  <EmptyState
+    size="inline"
+    align="center"
+    visualAbove
+    illustration={<Illustration name="explorer" size={56} />}
+    title={title}
+    description={children}
+  />
+);
+
+const MOBILE = "@media (max-width: 959px)";
+
 const Summary = styled("div")({
-  marginBottom: "var(--space-md)",
+  marginBottom: "var(--space-sm)",
   "& .count": {
     display: "flex",
     alignItems: "baseline",
@@ -64,6 +78,20 @@ const Summary = styled("div")({
     marginBottom: "var(--space-xs)",
     fontSize: "var(--text-sm)",
     color: "var(--color-muted)",
+  },
+  "& .short": { display: "none" },
+  [MOBILE]: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    columnGap: "var(--space-sm)",
+    rowGap: "var(--space-2xs)",
+    marginBottom: "var(--space-xs)",
+    "& .count": { marginBottom: 0, flex: "none", whiteSpace: "nowrap" },
+    "& .count .tail": { display: "none" },
+    "& .count .short": { display: "inline" },
+    "& > span": { flex: "1 1 150px", minWidth: 0 },
+    "& > p": { flexBasis: "100%", margin: 0 },
   },
   "& .count b": {
     fontSize: "var(--text-lg)",
@@ -136,12 +164,9 @@ function MastersView({
   if (!position)
     return (
       outOfBook ?? (
-        <Quiet>
-          <p>
-            <strong>Out of the book.</strong> Fewer than five master games
-            reached this position.
-          </p>
-        </Quiet>
+        <Empty title="Out of the book">
+          Fewer than five master games reached this position.
+        </Empty>
       )
     );
 
@@ -151,14 +176,12 @@ function MastersView({
       <Summary>
         <div className="count">
           <span>
-            <b>{formatCount(position.games)}</b> games reached this position
+            <b>{formatCount(position.games)}</b>
+            <span className="tail"> games reached this position</span>
+            <span className="short"> games</span>
           </span>
         </div>
-        <MastersBar
-          tinyNote={false}
-          result={resultPct}
-          size={variant === "page" ? "md" : "sm"}
-        />
+        <MastersBar tinyNote={false} result={resultPct} size="sm" />
         {(variant === "panel" ||
           hasTinyPart([resultPct.white, resultPct.draws, resultPct.black])) && (
           <SplitWords
@@ -208,7 +231,9 @@ function MineView({
     return (
       <EmptyState
         size="inline"
-        icon="games"
+        align="center"
+        visualAbove
+        illustration={<Illustration name="explorer" size={56} />}
         title="No games to learn from yet"
         description={
           total.skipped > 0
@@ -221,12 +246,9 @@ function MineView({
   const position = total.lookup(fen);
   if (!position)
     return (
-      <Quiet>
-        <p>
-          <strong>None of your games reached this position.</strong>
-          {` ${total.games} saved ${total.games === 1 ? "game was" : "games were"} checked.`}
-        </p>
-      </Quiet>
+      <Empty title="None of your games got here">
+        {`${total.games} saved ${total.games === 1 ? "game was" : "games were"} checked. Play on with the masters, or go back a move.`}
+      </Empty>
     );
 
   const { resultPct } = position;
@@ -236,12 +258,13 @@ function MineView({
         <div className="count">
           <span>
             <b>{position.games}</b>
-            {reachedPositionTail()}
+            <span className="tail">{reachedPositionTail()}</span>
+            <span className="short"> games</span>
           </span>
         </div>
         <UserBar
           tinyNote={false}
-          size={variant === "page" ? "md" : "sm"}
+          size="sm"
           result={resultPct}
           counts={{
             wins: position.wins,

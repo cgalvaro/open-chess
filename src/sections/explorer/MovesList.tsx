@@ -1,11 +1,5 @@
 import { styled } from "@mui/material/styles";
-import {
-  MoveSequence,
-  StatusChip,
-  rowHover,
-  rowRecipe,
-  rowSeparator,
-} from "@/components/ui";
+import { MoveSequence, StatusChip } from "@/components/ui";
 import type { ExplorerPosition, UserExplorerPosition } from "@/lib/explorer";
 import { MastersBar, UserBar } from "./ResultBar";
 
@@ -24,15 +18,16 @@ const Frame = styled("div")({
   minWidth: 0,
 });
 
-const GRID_WIDE = "76px 64px minmax(170px, 1fr) 68px 76px";
-const GRID_MID = "76px 64px minmax(120px, 1fr)";
-const GRID_USER_WIDE = "76px 64px minmax(170px, 1fr) 132px";
+const GRID_WIDE = "64px 60px minmax(130px, 1fr) 76px 52px";
+const GRID_MID = "72px 60px minmax(110px, 1fr)";
+const GRID_USER_WIDE = "64px 60px minmax(130px, 1fr) 120px";
 
 const Head = styled("div")({
-  display: "grid",
+  display: "none",
   alignItems: "end",
   columnGap: "var(--space-md)",
-  padding: "0 var(--row-pad-x) var(--space-2xs)",
+  whiteSpace: "nowrap",
+  padding: "0 calc(var(--row-pad-x) + 1px) var(--space-2xs)",
   fontSize: "var(--text-xs)",
   fontWeight: 500,
   color: "var(--color-muted)",
@@ -40,45 +35,67 @@ const Head = styled("div")({
   "& .num": { textAlign: "right" },
   "& .wide": { display: "none" },
   "@container (min-width: 520px)": {
+    display: "grid",
+    columnGap: "var(--space-sm)",
     gridTemplateColumns: GRID_WIDE,
     "&[data-user='true']": { gridTemplateColumns: GRID_USER_WIDE },
     "& .wide": { display: "block" },
-  },
-  "@container (max-width: 359px)": {
-    gridTemplateColumns: "74px 64px minmax(80px, 1fr)",
-    columnGap: "var(--space-sm)",
   },
 });
 
 const List = styled("ul")({
   listStyle: "none",
-  margin: "0 calc(-1 * var(--row-pad-x))",
+  margin: 0,
   padding: 0,
-  "& > li + li > .row::before": rowSeparator,
-  "& > li:hover > .row::before, & > li:hover + li > .row::before": {
-    opacity: 0,
-  },
+  display: "grid",
+  gap: "var(--space-xs)",
+  "@container (min-width: 520px)": { gap: "var(--space-2xs)" },
 });
 
 const Row = styled("button")({
-  ...rowRecipe,
-  ...rowHover,
+  position: "relative",
   display: "grid",
   alignItems: "center",
   columnGap: "var(--space-md)",
   width: "100%",
   minHeight: 56,
+  padding: "6px var(--row-pad-x)",
   border: "none",
-  background: "transparent",
+  borderRadius: "var(--radius-control)",
+  // A raised key: a solid face on its hard lower edge, dropped when pressed.
+  background: "var(--color-surface)",
+  boxShadow:
+    "0 0 0 1px var(--color-rule-2), 0 var(--edge-press) 0 0 var(--color-edge)",
+  marginBottom: "var(--edge-press)",
   font: "inherit",
   textAlign: "left",
   color: "var(--color-ink-2)",
   cursor: "pointer",
+  transition:
+    "background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out)",
   gridTemplateColumns: GRID_MID,
+  "@media (hover: hover)": {
+    "&:hover": { background: "var(--color-paper-2)" },
+  },
+  "&:active": {
+    transform: "translateY(var(--edge-press))",
+    boxShadow: "0 0 0 1px var(--color-rule-2)",
+  },
+  "@media (prefers-reduced-motion: reduce)": {
+    transition: "none",
+    "&:active": { transform: "none" },
+  },
   "& .move": {
     fontSize: "var(--text-md)",
-    fontWeight: 500,
+    fontWeight: 600,
     minWidth: 0,
+  },
+  "& .move small": {
+    display: "block",
+    fontSize: "var(--text-xs)",
+    fontWeight: 400,
+    color: "var(--color-muted)",
+    fontVariantNumeric: "tabular-nums",
   },
   "& .move > span": { fontSize: "inherit" },
   "& .games": {
@@ -107,17 +124,22 @@ const Row = styled("button")({
   },
   "& .note": { gridColumn: "1 / -1", marginTop: 4 },
   "@container (min-width: 520px)": {
+    columnGap: "var(--space-sm)",
+    minHeight: 50,
     gridTemplateColumns: GRID_WIDE,
     "&[data-user='true']": { gridTemplateColumns: GRID_USER_WIDE },
     "& .wide": { display: "block" },
     "& .stack.wide": { display: "flex" },
-    "& .narrow-only": { display: "none" },
+    "& .narrow-only, & .move small.narrow-only": { display: "none" },
   },
   "@container (max-width: 359px)": {
     gridTemplateColumns: "74px 64px minmax(80px, 1fr)",
     columnGap: "var(--space-sm)",
   },
-  "&:focus-visible": { outlineOffset: -2 },
+  "&:focus-visible": {
+    outline: "2px solid var(--color-focus)",
+    outlineOffset: 2,
+  },
 });
 
 const Move = styled(MoveSequence)({
@@ -125,9 +147,18 @@ const Move = styled(MoveSequence)({
 });
 
 /** One row of a moves list: the same layout for both sources. */
-const MoveCell = ({ san, ply }: { san: string; ply: number }) => (
+const MoveCell = ({
+  san,
+  ply,
+  avg,
+}: {
+  san: string;
+  ply: number;
+  avg?: number;
+}) => (
   <span className="move">
     <Move moves={[san]} startPly={ply} />
+    {avg ? <small className="narrow-only">avg {avg}</small> : null}
   </span>
 );
 
@@ -163,7 +194,7 @@ export function MastersMoves({
         <span className="num">Games</span>
         <span>Results</span>
         <span className="num wide">Avg rating</span>
-        <span className="num wide">Last played</span>
+        <span className="num wide">Year</span>
       </Head>
       <List aria-label="Moves played by masters">
         {position.moves.map((move) => (

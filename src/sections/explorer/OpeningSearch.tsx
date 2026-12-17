@@ -29,27 +29,42 @@ const Eco = styled("span")({
 
 const Picks = styled("div")({
   display: "flex",
-  flexWrap: "wrap",
   alignItems: "center",
-  gap: "var(--space-2xs) var(--space-xs)",
+  gap: "var(--space-xs)",
   marginTop: "var(--space-xs)",
+  marginInline: "calc(-1 * var(--space-xs))",
+  paddingInline: "var(--space-xs)",
+  overflowX: "auto",
+  scrollbarWidth: "none",
+  "&::-webkit-scrollbar": { display: "none" },
+  // Fades at the right edge: more chips are scrolled out of view.
+  maskImage: "linear-gradient(to right, black calc(100% - 28px), transparent)",
   fontSize: "var(--text-sm)",
   color: "var(--color-muted)",
+  "& > span": { flex: "none" },
   "& button": {
-    minHeight: 32,
-    padding: "0 var(--space-xs)",
+    flex: "none",
+    minHeight: 44,
+    padding: "0 var(--space-sm)",
     border: "none",
-    borderRadius: "var(--radius-sm)",
-    background: "transparent",
+    borderRadius: "var(--radius-control)",
+    background: "var(--color-accent-soft)",
     font: "inherit",
     fontWeight: 600,
-    color: "var(--color-accent)",
+    color: "var(--color-accent-soft-ink)",
     cursor: "pointer",
     transition: "background-color var(--dur-micro) var(--ease-out)",
     "@media (hover: hover)": {
-      "&:hover": { background: "var(--color-accent-soft)" },
+      "&:hover": {
+        background:
+          "color-mix(in oklch, var(--color-accent-soft) 88%, var(--color-accent))",
+      },
     },
     "&:active": { background: "var(--color-paper-3)" },
+    "&:focus-visible": {
+      outline: "2px solid var(--color-focus)",
+      outlineOffset: 2,
+    },
   },
 });
 
@@ -68,6 +83,8 @@ export interface OpeningSearchProps {
   showPicks?: boolean;
   /** Called when the search has results or a query on screen, so the host can hide what they replace. */
   onActiveChange?: (active: boolean) => void;
+  /** Focus the field when it mounts (it was opened on purpose). */
+  autoFocus?: boolean;
 }
 
 /** A field that finds named openings and lines; the list loads on first use. */
@@ -75,6 +92,7 @@ export function OpeningSearch({
   onPick,
   showPicks = true,
   onActiveChange,
+  autoFocus = false,
 }: OpeningSearchProps) {
   const [query, setQuery] = useState("");
   const [engaged, setEngaged] = useState(false);
@@ -100,6 +118,15 @@ export function OpeningSearch({
         fullWidth
         size="small"
         type="search"
+        sx={{
+          "& .MuiOutlinedInput-root": { minHeight: 44 },
+          "& .MuiOutlinedInput-root:focus-within": {
+            outline: "2px solid var(--color-focus)",
+            outlineOffset: 2,
+          },
+          "& .MuiOutlinedInput-root:focus-within .MuiOutlinedInput-notchedOutline":
+            { borderColor: "var(--color-accent)" },
+        }}
         placeholder="Find an opening"
         value={query}
         onFocus={() => setEngaged(true)}
@@ -114,7 +141,7 @@ export function OpeningSearch({
           }
         }}
         slotProps={{
-          htmlInput: { "aria-label": "Find an opening" },
+          htmlInput: { "aria-label": "Find an opening", autoFocus },
           input: {
             startAdornment: (
               <InputAdornment position="start">
