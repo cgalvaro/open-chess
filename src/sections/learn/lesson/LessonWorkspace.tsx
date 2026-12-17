@@ -180,7 +180,7 @@ function LessonStage({
         <Box
           sx={{
             width: "100%",
-            maxWidth: "max(260px, calc(100dvh - 530px))",
+            maxWidth: "max(260px, calc(100dvh - 560px))",
             marginX: "auto",
           }}
         >

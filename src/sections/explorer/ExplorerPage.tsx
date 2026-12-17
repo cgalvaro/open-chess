@@ -485,7 +485,7 @@ export default function ExplorerPage() {
           {aside}
         </Box>
         {/* Keeps the last row clear of the docked bar. */}
-        <Box aria-hidden sx={{ height: 64 }} />
+        <Box aria-hidden sx={{ height: 96 }} />
         <Box
           role="toolbar"
           aria-label="Explorer navigation"

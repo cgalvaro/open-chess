@@ -47,8 +47,8 @@ const Facts = styled("div")({
   },
   "& .l": {
     fontSize: "var(--text-sm)",
-    fontWeight: 600,
-    color: "var(--color-ink-2)",
+    fontWeight: 400,
+    color: "var(--color-muted)",
     marginTop: 2,
   },
   "& .s": { fontSize: "var(--text-xs)", color: "var(--color-muted)" },

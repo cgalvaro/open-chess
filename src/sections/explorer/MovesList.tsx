@@ -1,5 +1,5 @@
 import { styled } from "@mui/material/styles";
-import { MoveSequence, StatusChip } from "@/components/ui";
+import { Card, MoveSequence, StatusChip, rowSeparator } from "@/components/ui";
 import type { ExplorerPosition, UserExplorerPosition } from "@/lib/explorer";
 import { MastersBar, UserBar } from "./ResultBar";
 
@@ -47,9 +47,13 @@ const List = styled("ul")({
   listStyle: "none",
   margin: 0,
   padding: 0,
-  display: "grid",
-  gap: "var(--space-xs)",
-  "@container (min-width: 520px)": { gap: "var(--space-2xs)" },
+  display: "flex",
+  flexDirection: "column",
+  // One raised card, rows parted by a faint rule like the Games list.
+  "& > li + li > .row::before": rowSeparator,
+  "& > li:hover > .row::before, & > li:hover + li > .row::before": {
+    opacity: 0,
+  },
 });
 
 const Row = styled("button")({
@@ -62,29 +66,18 @@ const Row = styled("button")({
   padding: "6px var(--row-pad-x)",
   border: "none",
   borderRadius: "var(--radius-control)",
-  // A raised key: a solid face on its hard lower edge, dropped when pressed.
-  background: "var(--color-surface)",
-  boxShadow:
-    "0 0 0 1px var(--color-rule-2), 0 var(--edge-press) 0 0 var(--color-edge)",
-  marginBottom: "var(--edge-press)",
+  background: "transparent",
   font: "inherit",
   textAlign: "left",
   color: "var(--color-ink-2)",
   cursor: "pointer",
-  transition:
-    "background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out)",
+  transition: "background-color var(--dur-micro) var(--ease-out)",
   gridTemplateColumns: GRID_MID,
   "@media (hover: hover)": {
     "&:hover": { background: "var(--color-paper-2)" },
   },
-  "&:active": {
-    transform: "translateY(var(--edge-press))",
-    boxShadow: "0 0 0 1px var(--color-rule-2)",
-  },
-  "@media (prefers-reduced-motion: reduce)": {
-    transition: "none",
-    "&:active": { transform: "none" },
-  },
+  "&:active": { background: "var(--color-paper-3)" },
+  "@media (prefers-reduced-motion: reduce)": { transition: "none" },
   "& .move": {
     fontSize: "var(--text-md)",
     fontWeight: 600,
@@ -196,28 +189,30 @@ export function MastersMoves({
         <span className="num wide">Avg rating</span>
         <span className="num wide">Year</span>
       </Head>
-      <List aria-label="Moves played by masters">
-        {position.moves.map((move) => (
-          <li key={move.uci}>
-            <Row
-              type="button"
-              className="row"
-              onClick={() => onPlay(move.san, move.uci)}
-              aria-label={`Play ${move.san}, ${formatCount(move.games)} games`}
-              {...hoverProps(onHover, move.uci)}
-            >
-              <MoveCell san={move.san} ply={ply} />
-              <span className="games">
-                {formatCount(move.games)}
-                <small>{formatShare(move.sharePct)}</small>
-              </span>
-              <MastersBar result={move.resultPct} />
-              <span className="fig num wide">{move.avgRating}</span>
-              <span className="fig num wide">{move.lastYear}</span>
-            </Row>
-          </li>
-        ))}
-      </List>
+      <Card padding="none" style={{ padding: "var(--space-2xs) 0" }}>
+        <List aria-label="Moves played by masters">
+          {position.moves.map((move) => (
+            <li key={move.uci}>
+              <Row
+                type="button"
+                className="row"
+                onClick={() => onPlay(move.san, move.uci)}
+                aria-label={`Play ${move.san}, ${formatCount(move.games)} games`}
+                {...hoverProps(onHover, move.uci)}
+              >
+                <MoveCell san={move.san} ply={ply} />
+                <span className="games">
+                  {formatCount(move.games)}
+                  <small>{formatShare(move.sharePct)}</small>
+                </span>
+                <MastersBar result={move.resultPct} />
+                <span className="fig num wide">{move.avgRating}</span>
+                <span className="fig num wide">{move.lastYear}</span>
+              </Row>
+            </li>
+          ))}
+        </List>
+      </Card>
     </Frame>
   );
 }
@@ -255,55 +250,57 @@ export function UserMoves({
         <span>Your results</span>
         <span className="num wide">Last played</span>
       </Head>
-      <List aria-label="Moves from your games">
-        {position.moves.map((move) => (
-          <li key={move.uci}>
-            <Row
-              type="button"
-              className="row"
-              data-user="true"
-              onClick={() => onPlay(move.san, move.uci)}
-              aria-label={`Play ${move.san}, ${move.games} of your games`}
-              {...hoverProps(onHover, move.uci)}
-            >
-              <MoveCell san={move.san} ply={ply} />
-              <span className="games">
-                {formatCount(move.games)}
-                <small>{formatShare(move.sharePct)}</small>
-              </span>
-              <UserBar
-                result={move.resultPct}
-                counts={{
-                  wins: move.wins,
-                  draws: move.draws,
-                  losses: move.losses,
-                }}
-              />
-              <span className="fig num wide stack">
-                {move.uci === usual && (
-                  <StatusChip
-                    variant="accent"
-                    icon="check"
-                    size="sm"
-                    label="You play this"
-                  />
-                )}
-                <span>{formatGameDate(move.lastDate)}</span>
-              </span>
-              {move.uci === usual && (
-                <span className="note narrow-only">
-                  <StatusChip
-                    variant="accent"
-                    icon="check"
-                    size="sm"
-                    label="You play this"
-                  />
+      <Card padding="none" style={{ padding: "var(--space-2xs) 0" }}>
+        <List aria-label="Moves from your games">
+          {position.moves.map((move) => (
+            <li key={move.uci}>
+              <Row
+                type="button"
+                className="row"
+                data-user="true"
+                onClick={() => onPlay(move.san, move.uci)}
+                aria-label={`Play ${move.san}, ${move.games} of your games`}
+                {...hoverProps(onHover, move.uci)}
+              >
+                <MoveCell san={move.san} ply={ply} />
+                <span className="games">
+                  {formatCount(move.games)}
+                  <small>{formatShare(move.sharePct)}</small>
                 </span>
-              )}
-            </Row>
-          </li>
-        ))}
-      </List>
+                <UserBar
+                  result={move.resultPct}
+                  counts={{
+                    wins: move.wins,
+                    draws: move.draws,
+                    losses: move.losses,
+                  }}
+                />
+                <span className="fig num wide stack">
+                  {move.uci === usual && (
+                    <StatusChip
+                      variant="accent"
+                      icon="check"
+                      size="sm"
+                      label="You play this"
+                    />
+                  )}
+                  <span>{formatGameDate(move.lastDate)}</span>
+                </span>
+                {move.uci === usual && (
+                  <span className="note narrow-only">
+                    <StatusChip
+                      variant="accent"
+                      icon="check"
+                      size="sm"
+                      label="You play this"
+                    />
+                  </span>
+                )}
+              </Row>
+            </li>
+          ))}
+        </List>
+      </Card>
     </Frame>
   );
 }

@@ -545,7 +545,9 @@ export function CourseView({
             />
           </span>
           {s.completed === 0
-            ? "Not started"
+            ? s.open
+              ? "In progress"
+              : "Not started"
             : s.completed === s.total
               ? "All done"
               : `${s.completed} of ${s.total} done`}

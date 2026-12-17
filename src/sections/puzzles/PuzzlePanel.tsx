@@ -301,9 +301,14 @@ const FAILURE_TEXT = {
 function ResultStatus({
   player,
   meta,
+  compact = false,
+  more,
 }: {
   player: PuzzlePlayer;
   meta?: string | null;
+  /** Phones: one header row and one short line; the rest goes behind More. */
+  compact?: boolean;
+  more?: ReactNode;
 }) {
   const { outcome, puzzle, card } = player;
   if (!outcome || !puzzle) return null;
@@ -349,6 +354,88 @@ function ResultStatus({
       : "Counts as a miss."
     : "";
 
+  const changeText =
+    change === undefined
+      ? ""
+      : change > 0
+        ? `+${change}`
+        : change < 0
+          ? `\u2212${Math.abs(change)}`
+          : "0";
+  const changeColor =
+    change === undefined
+      ? undefined
+      : change > 0
+        ? "var(--color-success)"
+        : change < 0
+          ? "var(--color-error)"
+          : "var(--color-ink)";
+
+  if (compact) {
+    const line = rating || (missed ? "Counts as a miss." : "");
+    return (
+      <Status key="result">
+        <Box
+          sx={{ display: "flex", alignItems: "center", gap: "var(--space-sm)" }}
+        >
+          {outcome.solved ? (
+            <ResultBadge outcome="win" size={36} />
+          ) : shown ? (
+            <ResultBadge outcome="loss" size={36} />
+          ) : (
+            <WarnBadge aria-label="Counts as a miss">!</WarnBadge>
+          )}
+          <Box sx={{ minWidth: 0, flex: 1 }}>
+            <Title as="div" sx={{ fontSize: "var(--text-lg)" }}>
+              {title}
+            </Title>
+            {meta && (
+              <Muted as="span" sx={{ display: "block", marginTop: "2px" }}>
+                {meta}
+              </Muted>
+            )}
+          </Box>
+          {change !== undefined && (
+            <Box sx={{ textAlign: "right", flex: "none" }}>
+              <Box
+                component="span"
+                sx={{
+                  display: "block",
+                  fontFamily: "var(--font-display)",
+                  fontSize: "var(--text-xl)",
+                  fontWeight: "var(--figure-weight)",
+                  lineHeight: 1,
+                  fontVariantNumeric: "tabular-nums lining-nums",
+                  color: changeColor,
+                }}
+              >
+                {changeText}
+              </Box>
+              <Muted as="span" sx={{ display: "block", marginTop: 2 }}>
+                now {Math.round(recorded?.after ?? 0)}
+              </Muted>
+            </Box>
+          )}
+        </Box>
+        {(line || next) && (
+          <Text sx={{ fontSize: "var(--text-sm)", lineHeight: 1.4 }}>
+            {line}
+            {line && next ? " " : ""}
+            {next}
+          </Text>
+        )}
+        {altMate && (
+          <Muted sx={{ marginTop: "var(--space-xs)" }}>
+            Your <NoWrapMove san={altMate.san} side={player.userColor} /> mates
+            too; the stored line ends with{" "}
+            <NoWrapMove san={altMate.stored} side={player.userColor} />.
+          </Muted>
+        )}
+        {more}
+      </Status>
+    );
+  }
+
   return (
     <Status key="result">
       <Box
@@ -387,19 +474,10 @@ function ResultStatus({
               fontWeight: "var(--figure-weight)",
               lineHeight: 1,
               fontVariantNumeric: "tabular-nums lining-nums",
-              color:
-                change > 0
-                  ? "var(--color-accent-ink)"
-                  : change < 0
-                    ? "var(--color-error)"
-                    : "var(--color-ink)",
+              color: changeColor,
             }}
           >
-            {change > 0
-              ? `+${change}`
-              : change < 0
-                ? `\u2212${Math.abs(change)}`
-                : "0"}
+            {changeText}
           </Box>
           <Box
             component="span"
@@ -538,11 +616,14 @@ function Solution({ player }: { player: PuzzlePlayer }) {
 
 export interface PuzzlePanelProps {
   player: PuzzlePlayer;
+  /** Phones: a compact result with the extras behind "More". */
+  compact?: boolean;
 }
 
-export function PuzzlePanel({ player }: PuzzlePanelProps) {
+export function PuzzlePanel({ player, compact = false }: PuzzlePanelProps) {
   const { puzzle, phase } = player;
   const [copied, setCopied] = useState(false);
+  const [moreFor, setMoreFor] = useState<string>();
   if (!puzzle) return null;
   const done = phase === "done";
   const mine = isMistakePuzzle(puzzle) ? puzzle : undefined;
@@ -560,6 +641,69 @@ export function PuzzlePanel({ player }: PuzzlePanelProps) {
     }
   };
 
+  const extras = done ? (
+    <>
+      <Box
+        sx={{
+          marginTop: "var(--space-md)",
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "var(--space-xs)",
+        }}
+      >
+        <Button
+          variant="outlined"
+          component={NextLink as ElementType}
+          {...({
+            href: mine
+              ? `/analysis?gameId=${mine.gameId}`
+              : puzzleAnalysisLink(puzzle),
+          } as { href: string })}
+          startIcon={<UiIcon name="analysis" size={18} />}
+        >
+          {mine ? "Open the game in analysis" : "Open in analysis"}
+        </Button>
+        {!mine && (
+          <Button variant="text" onClick={copyFen}>
+            {copied ? "FEN copied" : "Copy FEN"}
+          </Button>
+        )}
+      </Box>
+      <Box
+        sx={{
+          marginTop: "var(--space-lg)",
+          display: "grid",
+          gap: "var(--space-md)",
+        }}
+      >
+        <Solution player={player} />
+        <Themes puzzle={puzzle} />
+      </Box>
+    </>
+  ) : null;
+  const moreOpen = moreFor === puzzle.id;
+  const more = compact ? (
+    <>
+      <Button
+        variant="text"
+        size="small"
+        aria-expanded={moreOpen}
+        aria-controls="puzzle-more"
+        onClick={() => setMoreFor(moreOpen ? undefined : puzzle.id)}
+        endIcon={<UiIcon name="chevronDown" size={16} />}
+        sx={{
+          marginTop: "var(--space-2xs)",
+          marginLeft: "calc(-1 * var(--space-sm))",
+        }}
+      >
+        {moreOpen ? "Less" : "More: solution, analysis"}
+      </Button>
+      <Box id="puzzle-more" hidden={!moreOpen}>
+        {moreOpen && extras}
+      </Box>
+    </>
+  ) : undefined;
+
   return (
     <Box>
       <Card as="section" padding="md" aria-label="Puzzle status">
@@ -568,10 +712,15 @@ export function PuzzlePanel({ player }: PuzzlePanelProps) {
           aria-live="polite"
           data-puzzle-id={puzzle.id}
           data-phase={phase}
-          sx={{ minHeight: 96 }}
+          sx={{ minHeight: compact ? 0 : 96 }}
         >
           {done ? (
-            <ResultStatus player={player} meta={meta} />
+            <ResultStatus
+              player={player}
+              meta={meta}
+              compact={compact}
+              more={more}
+            />
           ) : (
             <>
               <SolvingStatus player={player} />
@@ -579,46 +728,7 @@ export function PuzzlePanel({ player }: PuzzlePanelProps) {
             </>
           )}
         </Box>
-        {done && (
-          <Box
-            sx={{
-              marginTop: "var(--space-md)",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "var(--space-xs)",
-            }}
-          >
-            <Button
-              variant="outlined"
-              component={NextLink as ElementType}
-              {...({
-                href: mine
-                  ? `/analysis?gameId=${mine.gameId}`
-                  : puzzleAnalysisLink(puzzle),
-              } as { href: string })}
-              startIcon={<UiIcon name="analysis" size={18} />}
-            >
-              {mine ? "Open the game in analysis" : "Open in analysis"}
-            </Button>
-            {!mine && (
-              <Button variant="text" onClick={copyFen}>
-                {copied ? "FEN copied" : "Copy FEN"}
-              </Button>
-            )}
-          </Box>
-        )}
-        {done && (
-          <Box
-            sx={{
-              marginTop: "var(--space-lg)",
-              display: "grid",
-              gap: "var(--space-md)",
-            }}
-          >
-            <Solution player={player} />
-            <Themes puzzle={puzzle} />
-          </Box>
-        )}
+        {done && !compact && extras}
       </Card>
     </Box>
   );

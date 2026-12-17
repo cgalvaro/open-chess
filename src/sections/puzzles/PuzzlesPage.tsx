@@ -216,7 +216,7 @@ export default function PuzzlesWorkspace() {
 
   const status =
     player.status === "ready" ? (
-      <PuzzlePanel player={player} />
+      <PuzzlePanel player={player} compact={!wide} />
     ) : player.status === "loading" ? (
       <Loading
         label={
@@ -306,7 +306,12 @@ export default function PuzzlesWorkspace() {
           <Box
             sx={{
               width: "100%",
-              maxWidth: "max(280px, min(100%, calc(100dvh - 524px)))",
+              // A shown result takes about 120 px of the screen: the board
+              // gives that back so the result stays above the dock.
+              maxWidth:
+                player.phase === "done"
+                  ? "max(240px, min(100%, calc(100dvh - 570px)))"
+                  : "max(280px, min(100%, calc(100dvh - 524px)))",
               marginX: "auto",
             }}
           >
@@ -327,7 +332,9 @@ export default function PuzzlesWorkspace() {
     <Box
       sx={{
         display: "grid",
-        gridTemplateColumns: "minmax(0, 1fr) clamp(340px, 32%, 420px)",
+        // The board stops at 720 px so the panel gets the rest of the room.
+        gridTemplateColumns: "minmax(0, 720px) minmax(340px, 480px)",
+        justifyContent: "center",
         columnGap: { md: "var(--space-xl)", lg: "var(--space-2xl)" },
         ...stageHeight,
         minHeight: 560,

@@ -113,9 +113,27 @@ const iconBtn = {
     },
   },
   "&:active": { background: "var(--color-paper-3)" },
+  WebkitTapHighlightColor: "transparent",
+  "&:focus-visible": {
+    outline: "2px solid var(--color-focus)",
+    outlineOffset: -2,
+  },
+  // The current page: an accent icon with a short bar under it, not a filled
+  // square that reads as a stuck pressed or focus state.
   "&[aria-current='page']": {
     color: "var(--color-accent)",
-    background: "var(--color-accent-soft)",
+    background: "transparent",
+    "&::after": {
+      content: '""',
+      position: "absolute",
+      left: "50%",
+      bottom: 5,
+      width: 16,
+      height: 3,
+      marginLeft: -8,
+      borderRadius: "var(--radius-pill)",
+      background: "var(--color-accent)",
+    },
   },
 };
 

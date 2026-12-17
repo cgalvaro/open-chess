@@ -272,7 +272,7 @@ export function RatingChip({
             style={{
               marginLeft: 6,
               color:
-                rounded > 0 ? "var(--color-accent-ink)" : "var(--color-error)",
+                rounded > 0 ? "var(--color-success)" : "var(--color-error)",
             }}
           >
             {rounded > 0 ? `+${rounded}` : `\u2212${Math.abs(rounded)}`}

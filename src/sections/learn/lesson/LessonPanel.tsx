@@ -641,7 +641,7 @@ function FeedbackView({ f, p }: { f: Feedback; p: LessonPlayer }) {
               <>
                 <span className="head">Move your {f.piece}</span>
                 <span className="more">
-                  It is marked on the board. Choose Show the move to see it.
+                  It is marked on the board. Choose Show move to see it.
                 </span>
               </>
             ) : (
@@ -861,7 +861,7 @@ function GuidedView({
           disabled={!learnerTurn || p.busy}
           startIcon={<UiIcon name="bulb" size={17} />}
         >
-          {p.hint === 0 ? "Hint" : p.hint === 1 ? "Show the move" : "Shown"}
+          {p.hint === 0 ? "Hint" : p.hint === 1 ? "Show move" : "Shown"}
           <KeyHint keys={["H"]} />
         </Button>
       )}
@@ -933,7 +933,6 @@ function GuidedView({
       ) : (
         <Card padding="md">
           <Stack>
-            {phone && progress}
             {p.resumed && !viewing && (
               <Resumed>
                 <span>Picked up where you stopped.</span>
@@ -943,7 +942,10 @@ function GuidedView({
               </Resumed>
             )}
             {p.reply && !viewing && (
-              <Reply aria-live="polite">
+              <Reply
+                aria-live="polite"
+                style={phone ? { order: 1 } : undefined}
+              >
                 <span className="mv">
                   {p.reply.ply % 2 === 1
                     ? `${Math.floor(p.reply.ply / 2) + 1}...`
@@ -964,11 +966,13 @@ function GuidedView({
             )}
             {body}
             {player.lineIndex === 0 && player.stepIndex === 0 && !p.resumed && (
-              <IntroBlock>
-                <MoveProse text={lesson.goal} fallback={side} />
-              </IntroBlock>
+              <div style={phone ? { order: 1 } : undefined}>
+                <IntroBlock>
+                  <MoveProse text={lesson.goal} fallback={side} />
+                </IntroBlock>
+              </div>
             )}
-            {!phone && progress}
+            <div style={phone ? { order: 2 } : undefined}>{progress}</div>
           </Stack>
         </Card>
       )}
@@ -1041,11 +1045,7 @@ function GuidedView({
                 disabled={!learnerTurn || p.busy}
                 startIcon={<UiIcon name="bulb" size={18} />}
               >
-                {p.hint === 0
-                  ? "Hint"
-                  : p.hint === 1
-                    ? "Show the move"
-                    : "Shown"}
+                {p.hint === 0 ? "Hint" : p.hint === 1 ? "Show move" : "Shown"}
               </Button>
               {player.stepIndex > 0 && (
                 <Button
