@@ -3,11 +3,14 @@ import { styled } from "@mui/material/styles";
 import NextLink from "next/link";
 import { useEffect, useState } from "react";
 import {
+  Card,
   EmptyState,
+  Illustration,
   MiniBoard,
   PageHeader,
   ProgressBar,
   StatusChip,
+  StickyActionBar,
   TextLink,
   UiIcon,
   VisuallyHidden,
@@ -20,6 +23,8 @@ import {
   stepOrdinal,
 } from "@/lib/lessons/learnPlan";
 import { puzzleLoader } from "@/lib/puzzles";
+import { shell } from "@/theme/tokens";
+import { CourseBadge } from "./CourseBadge";
 import { courseActionLabel } from "./CourseRow";
 import { LearnData, useCourse, useLessonSummaries } from "./hooks";
 import {
@@ -30,6 +35,20 @@ import {
 } from "./links";
 import { MoveProse } from "./MoveProse";
 import { dueWords } from "./words";
+
+const Hero = styled("div")({
+  display: "flex",
+  alignItems: "flex-start",
+  gap: "var(--space-md)",
+  "& > svg": { marginTop: 4 },
+  "& header": { marginBottom: "var(--space-xl)" },
+  "@media (max-width: 599px)": {
+    "& > svg": { width: 56, height: 56 },
+  },
+});
+
+const PHONE = `@media (max-width: ${shell.mobileMax}px)`;
+const WIDE = `@media (min-width: ${shell.mobileMax + 1}px)`;
 
 const Layout = styled("div")({
   display: "grid",
@@ -72,44 +91,31 @@ const Facts = styled("div")({
 
 const Lessons = styled("ol")({
   listStyle: "none",
-  margin: "0 calc(-1 * var(--row-pad-x))",
+  margin: 0,
   padding: 0,
   display: "flex",
   flexDirection: "column",
-  gap: "var(--space-2xs)",
+  gap: "var(--space-md)",
 });
 
-const LessonLink = styled(NextLink)({
+const LessonBody = styled("span")({
   display: "grid",
-  gridTemplateColumns: "36px minmax(0, 1fr) auto",
+  gridTemplateColumns: "40px minmax(0, 1fr) auto",
   columnGap: "var(--space-md)",
   alignItems: "start",
-  padding: "var(--space-md) var(--row-pad-x)",
-  borderRadius: "var(--radius-card)",
-  color: "var(--color-ink-2)",
-  textDecoration: "none",
-  transition: "background-color var(--dur-micro) var(--ease-out)",
-  "@media (hover: hover)": {
-    "&:hover": { background: "var(--color-paper-2)" },
-  },
-  "&:active": { background: "var(--color-paper-3)" },
-  "&[aria-current='step']": { background: "var(--color-accent-soft)" },
   "& .title": {
     display: "block",
     fontSize: "var(--text-md)",
-    fontWeight: 600,
-    lineHeight: 1.35,
+    fontWeight: 700,
+    lineHeight: 1.3,
     color: "var(--color-ink)",
   },
   "& .goal": {
-    display: "-webkit-box",
+    display: "block",
     marginTop: 4,
     fontSize: "var(--text-sm)",
     lineHeight: 1.5,
     color: "var(--color-ink-2)",
-    WebkitLineClamp: 2,
-    WebkitBoxOrient: "vertical",
-    overflow: "hidden",
   },
   "& .meta": {
     display: "block",
@@ -125,11 +131,12 @@ const LessonLink = styled(NextLink)({
     paddingTop: 2,
   },
   "@media (max-width: 599px)": {
-    gridTemplateColumns: "32px minmax(0, 1fr)",
+    gridTemplateColumns: "36px minmax(0, 1fr)",
     columnGap: "var(--space-sm)",
     "& .trail": {
       gridColumn: "2",
       flexDirection: "row",
+      flexWrap: "wrap",
       alignItems: "center",
       justifyContent: "flex-start",
       marginTop: "var(--space-xs)",
@@ -137,15 +144,30 @@ const LessonLink = styled(NextLink)({
   },
 });
 
+const UpNext = styled("span")({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 4,
+  minHeight: 36,
+  padding: "0 14px",
+  borderRadius: "var(--radius-control)",
+  background: "var(--color-accent)",
+  color: "var(--color-accent-ink)",
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+  boxShadow: "0 var(--edge-button) 0 0 var(--color-accent-edge)",
+  marginBottom: "var(--edge-button)",
+});
+
 const Step = styled("span", {
   shouldForwardProp: (p) => p !== "state",
 })<{ state: "done" | "current" | "todo" }>(({ state }) => ({
   display: "grid",
   placeItems: "center",
-  width: 32,
-  height: 32,
-  borderRadius: "var(--radius-sm)",
-  fontSize: "var(--text-sm)",
+  width: 36,
+  height: 36,
+  borderRadius: "var(--radius-control)",
+  fontSize: "var(--text-md)",
   fontWeight: 600,
   fontVariantNumeric: "tabular-nums",
   background:
@@ -244,63 +266,75 @@ function LessonRow({
         label={summary?.lastRecallPassed ? "Done, recalled" : "Done"}
       />
     );
-  else if (current) chip = <StatusChip variant="accent" label="Up next" />;
+  else if (current)
+    chip = (
+      <UpNext>
+        Up next
+        <UiIcon name="chevronRight" size={16} strokeWidth={2.6} />
+      </UpNext>
+    );
 
   return (
     <li>
-      <LessonLink
+      <Card
         href={lessonHref(entry.id)}
+        padding="md"
+        tone={current ? "tint" : "raised"}
         aria-current={current ? "step" : undefined}
       >
-        <Step state={state} aria-hidden>
-          {done ? (
-            <UiIcon name="check" size={16} strokeWidth={2.2} />
-          ) : (
-            index + 1
-          )}
-        </Step>
-        <span style={{ minWidth: 0 }}>
-          <span className="title">
-            <VisuallyHidden>{`Lesson ${index + 1}: `}</VisuallyHidden>
-            {entry.title}
-          </span>
-          <span className="goal">
-            {l ? (
-              <MoveProse
-                text={l.goal}
-                fallback={l.side === "white" ? "w" : "b"}
-              />
-            ) : lesson.error ? (
-              "This lesson file could not load."
+        <LessonBody>
+          <Step state={state} aria-hidden>
+            {done ? (
+              <UiIcon name="check" size={16} strokeWidth={2.2} />
             ) : (
-              " "
+              index + 1
+            )}
+          </Step>
+          <span style={{ minWidth: 0 }}>
+            <span className="title">
+              <VisuallyHidden>{`Lesson ${index + 1}: `}</VisuallyHidden>
+              {entry.title}
+            </span>
+            <span className="goal">
+              {l ? (
+                <MoveProse
+                  text={l.goal}
+                  fallback={l.side === "white" ? "w" : "b"}
+                />
+              ) : lesson.error ? (
+                "This lesson file could not load."
+              ) : (
+                " "
+              )}
+            </span>
+            {l && (
+              <span className="meta">
+                {lines} {lines === 1 ? "line" : "lines"}, you play{" "}
+                {l.side === "white" ? "White" : "Black"}
+              </span>
             )}
           </span>
-          {l && (
-            <span className="meta">
-              {lines} {lines === 1 ? "line" : "lines"}, you play{" "}
-              {l.side === "white" ? "White" : "Black"}
-            </span>
-          )}
-        </span>
-        <span className="trail">
-          {chip}
-          {due === 0 && nextReview && (
-            <StatusChip
-              variant="neutral"
-              icon="clock"
-              label={`Review ${dueWords(nextReview)}`}
-            />
-          )}
-          {due > 0 && (
-            <StatusChip
-              variant="solid"
-              icon="clock"
-              label={due === 1 ? "1 line to review" : `${due} lines to review`}
-            />
-          )}
-        </span>
-      </LessonLink>
+          <span className="trail">
+            {chip}
+            {due === 0 && nextReview && (
+              <StatusChip
+                variant="neutral"
+                icon="clock"
+                label={`Review ${dueWords(nextReview)}`}
+              />
+            )}
+            {due > 0 && (
+              <StatusChip
+                variant="solid"
+                icon="clock"
+                label={
+                  due === 1 ? "1 line to review" : `${due} lines to review`
+                }
+              />
+            )}
+          </span>
+        </LessonBody>
+      </Card>
     </li>
   );
 }
@@ -407,7 +441,7 @@ export function CourseView({
       <>
         {back}
         <EmptyState
-          icon="learn"
+          illustration={<Illustration name="offline" size={140} />}
           title="The course could not load"
           description={`${data.error.message} Lessons load once with a connection, then work offline.`}
           actions={
@@ -435,7 +469,7 @@ export function CourseView({
       <>
         {back}
         <EmptyState
-          icon="learn"
+          illustration={<Illustration name="learn" size={140} />}
           title="This course does not exist"
           description="It may have been renamed. Pick one from the library."
           actions={
@@ -468,20 +502,27 @@ export function CourseView({
   return (
     <Box sx={{ paddingBottom: "var(--space-2xl)" }}>
       {back}
-      <PageHeader
-        title={s.course.title}
-        description={s.course.summary}
-        actions={
-          <Button
-            variant="contained"
-            size="large"
-            component={NextLink}
-            href={href}
-          >
-            {label}
-          </Button>
-        }
-      />
+      <Hero>
+        <CourseBadge group={s.course.group} courseId={s.course.id} size={72} />
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <PageHeader
+            title={s.course.title}
+            description={s.course.summary}
+            actions={
+              <Box sx={{ [PHONE]: { display: "none" } }}>
+                <Button
+                  variant="contained"
+                  size="hero"
+                  component={NextLink}
+                  href={href}
+                >
+                  {label}
+                </Button>
+              </Box>
+            }
+          />
+        </div>
+      </Hero>
       <Facts>
         <span>
           <UiIcon name="learn" size={17} />
@@ -539,6 +580,18 @@ export function CourseView({
         </section>
         <CourseAside s={s} />
       </Layout>
+      <Box sx={{ [WIDE]: { display: "none" } }}>
+        <StickyActionBar label="Course action">
+          <Button
+            variant="contained"
+            size="hero"
+            component={NextLink}
+            href={href}
+          >
+            {label}
+          </Button>
+        </StickyActionBar>
+      </Box>
     </Box>
   );
 }

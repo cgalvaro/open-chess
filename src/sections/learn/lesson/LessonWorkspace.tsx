@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import NextLink from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import Board from "@/components/board";
-import { EmptyState } from "@/components/ui";
+import { EmptyState, Illustration } from "@/components/ui";
 import { stageHeight, WIDE_QUERY } from "@/sections/analysis/workspace";
 import { Color } from "@/types/enums";
 import {
@@ -21,6 +21,7 @@ import { puzzleLoader } from "@/lib/puzzles";
 import { lessonGameAtom } from "../states";
 import { openingFamilyFor, openingPuzzlesHref } from "../links";
 import {
+  Header,
   LessonContext,
   LessonFeedback,
   LessonPanel,
@@ -66,7 +67,9 @@ function Message({
   return (
     <Box sx={{ maxWidth: 640, marginX: "auto", paddingTop: "var(--space-xl)" }}>
       <EmptyState
-        icon="learn"
+        illustration={
+          <Illustration name={retry ? "offline" : "learn"} size={140} />
+        }
         size="page"
         title={title}
         description={description}
@@ -160,21 +163,24 @@ function LessonStage({
       ariaLabel={`Lesson board, you play ${lesson.side === "white" ? "White" : "Black"}`}
     />
   );
-  const panel = <LessonPanel p={p} ctx={ctx} feedbackOutside={!wide} />;
+  const panel = (
+    <LessonPanel p={p} ctx={ctx} feedbackOutside={!wide} hideHeader={!wide} />
+  );
 
   if (!wide) {
     return (
       <Box
         sx={{
           display: "grid",
-          gap: "var(--space-lg)",
+          gap: "var(--space-sm)",
           paddingBottom: "var(--space-xl)",
         }}
       >
+        <Header p={p} ctx={ctx} compact />
         <Box
           sx={{
             width: "100%",
-            maxWidth: "max(300px, calc(68dvh - 40px))",
+            maxWidth: "max(260px, calc(100dvh - 530px))",
             marginX: "auto",
           }}
         >

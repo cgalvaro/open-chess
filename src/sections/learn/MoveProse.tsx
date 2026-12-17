@@ -1,3 +1,4 @@
+import { styled } from "@mui/material/styles";
 import { Fragment, useMemo } from "react";
 import { MoveText } from "@/components/ui";
 import { splitMoveText } from "@/lib/lessons/textMoves";
@@ -10,6 +11,15 @@ export interface MoveProseProps {
   fallback?: "w" | "b";
 }
 
+/* A figurine keeps a thin ring in the text colour, so a black piece stays
+ * readable on the dark cards and a white one on the light ones. */
+const Prose = styled("span")({
+  "& img": {
+    filter:
+      "drop-shadow(0 0 0.9px var(--color-ink)) drop-shadow(0 0 0.9px var(--color-ink))",
+  },
+});
+
 /** Lesson prose with every move in it drawn through MoveText (figurines). */
 export function MoveProse({ text, fen, fallback = "w" }: MoveProseProps) {
   const parts = useMemo(
@@ -17,7 +27,7 @@ export function MoveProse({ text, fen, fallback = "w" }: MoveProseProps) {
     [text, fen, fallback]
   );
   return (
-    <>
+    <Prose>
       {parts.map((p, i) =>
         p.kind === "text" ? (
           <Fragment key={i}>{p.text}</Fragment>
@@ -28,6 +38,6 @@ export function MoveProse({ text, fen, fallback = "w" }: MoveProseProps) {
           </Fragment>
         )
       )}
-    </>
+    </Prose>
   );
 }

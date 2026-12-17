@@ -2,14 +2,15 @@ import { Button } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import NextLink from "next/link";
 import {
+  Card,
   KeyHint,
-  Panel,
   RowItem,
   RowList,
   StatusChip,
   UiIcon,
 } from "@/components/ui";
 import type { LessonContext } from "./LessonPanel";
+import { Actions, Dock, HeroCard, btnSize, usePhone } from "./dock";
 import type { LessonPlayer, RecallLineOutcome } from "./useLessonPlayer";
 import { courseHref, lessonHref } from "../links";
 import { dueWords } from "../words";
@@ -34,13 +35,6 @@ const Lead = styled("p")({
 const Stack = styled("div")({
   display: "flex",
   flexDirection: "column",
-  gap: "var(--space-sm)",
-});
-
-const Actions = styled("div")({
-  display: "flex",
-  alignItems: "center",
-  flexWrap: "wrap",
   gap: "var(--space-sm)",
 });
 
@@ -103,6 +97,9 @@ export function RecallResult({
   p: LessonPlayer;
   ctx: LessonContext;
 }) {
+  const phone = usePhone();
+  const size = btnSize(phone);
+  const hint = <KeyHint keys={["Enter"]} tone="onAccent" />;
   const lines = p.outcome?.lines ?? [];
   const solid = lines.filter((l) => l.errors === 0);
   const again = lines.filter((l) => l.errors > 0);
@@ -114,7 +111,7 @@ export function RecallResult({
         ? "You remembered the line"
         : `You remembered all ${lines.length} lines`
       : solid.length === 0
-        ? "These lines need another look"
+        ? "No line solid yet"
         : `${solid.length} of ${lines.length} lines solid`;
 
   const review = ctx.review;
@@ -122,21 +119,23 @@ export function RecallResult({
     review.next ? (
       <Button
         variant="contained"
+        size={size}
         data-learn-primary=""
         onClick={review.next.onNext}
       >
         Next review: {review.next.title}
-        <KeyHint keys={["Enter"]} tone="onAccent" />
+        {!phone && hint}
       </Button>
     ) : (
       <Button
         variant="contained"
+        size={size}
         data-learn-primary=""
         component={NextLink}
         href="/learn"
       >
         Back to Learn
-        <KeyHint keys={["Enter"]} tone="onAccent" />
+        {!phone && hint}
       </Button>
     )
   ) : ctx.puzzles ? (
@@ -147,7 +146,7 @@ export function RecallResult({
       href={ctx.puzzles.href}
     >
       Practise {ctx.puzzles.name} puzzles
-      <KeyHint keys={["Enter"]} tone="onAccent" />
+      {!phone && hint}
     </Button>
   ) : ctx.nextLesson ? (
     <Button
@@ -159,7 +158,7 @@ export function RecallResult({
       {ctx.nextLesson.title.length <= 30
         ? `Next: ${ctx.nextLesson.title}`
         : "Next lesson"}
-      <KeyHint keys={["Enter"]} tone="onAccent" />
+      {!phone && hint}
     </Button>
   ) : (
     <Button
@@ -169,27 +168,84 @@ export function RecallResult({
       href={ctx.course ? courseHref(ctx.course.id) : "/learn"}
     >
       Back to the course
-      <KeyHint keys={["Enter"]} tone="onAccent" />
+      {!phone && hint}
     </Button>
+  );
+
+  const secondary = (
+    <>
+      {!review && ctx.puzzles && ctx.nextLesson && (
+        <Button
+          variant="outlined"
+          component={NextLink}
+          href={lessonHref(ctx.nextLesson.id)}
+        >
+          Next lesson
+        </Button>
+      )}
+      {!review && (ctx.puzzles || ctx.nextLesson) && ctx.course && (
+        <Button
+          variant="text"
+          component={NextLink}
+          href={courseHref(ctx.course.id)}
+        >
+          Back to the course
+        </Button>
+      )}
+      {!review && (
+        <Button variant="text" onClick={p.actions.beginRecall}>
+          Quiz again
+        </Button>
+      )}
+    </>
   );
 
   return (
     <>
-      <Stack>
-        <H2>{headline}</H2>
-        <Lead>
-          {errors === 0
-            ? again.length === 0 && solid.some((l) => l.card)
-              ? "Clean. Lines that were due move further out in the schedule."
-              : "Clean from memory. Nothing to review for this lesson."
-            : "Lines with an error come back on a growing schedule: tomorrow, then 3, 7, 14 and 30 days while you keep them clean."}
-        </Lead>
-        {p.outcome?.error && (
-          <Lead role="alert" style={{ color: "var(--color-error)" }}>
-            The result could not be saved: {p.outcome.error}
+      <HeroCard
+        scene="allDone"
+        label="Result"
+        title={
+          <span
+            style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
+          >
+            <UiIcon name="check" size={22} strokeWidth={3} />
+            Lesson done
+          </span>
+        }
+      >
+        <Stack>
+          <Lead style={{ color: "inherit" }}>
+            {headline}.{" "}
+            {errors === 0 &&
+              (again.length === 0 && solid.some((l) => l.card)
+                ? "Lines that were due move further out."
+                : "Nothing to review for this lesson.")}
           </Lead>
-        )}
-      </Stack>
+          {p.outcome?.error && (
+            <Lead role="alert" style={{ color: "var(--color-error)" }}>
+              The result could not be saved: {p.outcome.error}
+            </Lead>
+          )}
+          {!phone && <Actions>{primary}</Actions>}
+        </Stack>
+      </HeroCard>
+
+      {again.length > 0 && (
+        <Card
+          padding="md"
+          as="section"
+          aria-label="Lines that need another look"
+        >
+          <Stack>
+            <H2>These lines need another look</H2>
+            <Lead>
+              They come back for review: tomorrow, then after 3, 7, 14 and 30
+              days.
+            </Lead>
+          </Stack>
+        </Card>
+      )}
 
       {solid.length > 0 && (
         <section aria-label="Solid lines">
@@ -211,7 +267,7 @@ export function RecallResult({
       )}
 
       {ctx.puzzles && !review && (
-        <Panel padding="md">
+        <Card padding="md">
           <Stack>
             <H2>Use it in real positions</H2>
             <Lead>
@@ -220,35 +276,11 @@ export function RecallResult({
               {ctx.puzzles.name}; a short set shows the same ideas in action.
             </Lead>
           </Stack>
-        </Panel>
+        </Card>
       )}
 
-      <Actions>
-        {primary}
-        {!review && ctx.puzzles && ctx.nextLesson && (
-          <Button
-            variant="outlined"
-            component={NextLink}
-            href={lessonHref(ctx.nextLesson.id)}
-          >
-            Next lesson
-          </Button>
-        )}
-        {!review && (ctx.puzzles || ctx.nextLesson) && ctx.course && (
-          <Button
-            variant="text"
-            component={NextLink}
-            href={courseHref(ctx.course.id)}
-          >
-            Back to the course
-          </Button>
-        )}
-        {!review && (
-          <Button variant="text" onClick={p.actions.beginRecall}>
-            Quiz again
-          </Button>
-        )}
-      </Actions>
+      <Actions>{secondary}</Actions>
+      {phone && <Dock label="Next step">{primary}</Dock>}
     </>
   );
 }

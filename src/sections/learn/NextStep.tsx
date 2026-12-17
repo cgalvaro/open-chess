@@ -3,7 +3,14 @@ import { styled } from "@mui/material/styles";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
 import { ReactNode, useEffect } from "react";
-import { KeyHint, MiniBoard, Panel, TextLink, UiIcon } from "@/components/ui";
+import {
+  Card,
+  Illustration,
+  IllustrationName,
+  KeyHint,
+  TextLink,
+  UiIcon,
+} from "@/components/ui";
 import { findLessonEntry, useLesson } from "@/lib/lessons";
 import {
   Recommendation,
@@ -15,87 +22,95 @@ import type { LearnData } from "./hooks";
 import { MoveProse } from "./MoveProse";
 import { courseHref, lessonHref, reviewHref } from "./links";
 
-/* The one next step on /learn, as Home leads with its next action: the same
- * soft green panel, the heading first with the course as a muted line under
- * it, a primary button and a TextLink secondary, and the real position on
- * the right. */
+/* The one next step on /learn, as Home leads with its next action: the green
+ * hero card with the learn picture, the heading, one hero button. Phone: the
+ * picture sits beside the title; desktop: it stands at the left. */
 
-const Lead = styled("div")({
+const Layout = styled("div")({
   display: "grid",
-  gridTemplateColumns: "minmax(0, 1fr) 216px",
-  gap: "var(--space-2xl)",
+  gridTemplateAreas: '"title art" "body body"',
+  gridTemplateColumns: "minmax(0, 1fr) auto",
+  columnGap: "var(--space-md)",
   alignItems: "center",
-  "@media (max-width: 799px)": { gap: "var(--space-xl)" },
-  "@media (max-width: 599px)": {
-    gridTemplateColumns: "minmax(0, 1fr)",
-    gap: "var(--space-md)",
-    "& figure": { display: "none" },
+  "& .title": { gridArea: "title", minWidth: 0 },
+  "& .art": { gridArea: "art", display: "grid", placeItems: "center" },
+  "& .art .big": { display: "none" },
+  "& .body": { gridArea: "body", minWidth: 0 },
+  "@media (min-width: 720px)": {
+    gridTemplateAreas: '"art title" "art body"',
+    gridTemplateColumns: "auto minmax(0, 1fr)",
+    columnGap: "var(--space-xl)",
+    alignItems: "start",
+    "& .art": { alignSelf: "center", gridRow: "1 / span 2" },
+    "& .art .small": { display: "none" },
+    "& .art .big": { display: "block" },
   },
 });
 
-const Copy = styled("div")({
-  minWidth: 0,
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "flex-start",
-  gap: "var(--space-sm)",
-  padding: "var(--space-xs) 0 var(--space-xs) var(--space-xs)",
-  "@media (max-width: 599px)": { padding: 0 },
-});
-
 const Context = styled("p")({
-  margin: 0,
+  margin: "0 0 var(--space-2xs)",
   fontSize: "var(--text-sm)",
-  color: "var(--color-muted)",
+  fontWeight: 600,
+  color: "var(--color-accent-soft-ink)",
 });
 
 const Title = styled("h2")({
   margin: 0,
+  fontFamily: "var(--font-display)",
   fontSize: "var(--text-xl)",
   lineHeight: 1.2,
-  letterSpacing: "var(--tracking-head)",
-  maxWidth: "34ch",
+  fontWeight: "var(--title-weight)",
+  letterSpacing: "var(--tracking-display)",
+  color: "var(--color-ink)",
   textWrap: "balance",
-  "@media (max-width: 599px)": { fontSize: "var(--text-lg)" },
 });
 
 const Text = styled("p")({
-  margin: 0,
-  maxWidth: "54ch",
-  color: "var(--color-ink-2)",
-  lineHeight: 1.55,
-  "@media (max-width: 599px)": { fontSize: "var(--text-sm)" },
+  margin: "var(--space-sm) 0 0",
+  maxWidth: "56ch",
+  fontSize: "var(--text-md)",
+  lineHeight: 1.5,
+  color: "var(--color-accent-soft-ink)",
+  textWrap: "pretty",
+  "@media (max-width: 719px)": {
+    fontSize: "var(--text-sm)",
+    display: "-webkit-box",
+    WebkitLineClamp: 3,
+    WebkitBoxOrient: "vertical",
+    overflow: "hidden",
+  },
 });
 
 const Facts = styled("p")({
-  margin: 0,
+  margin: "var(--space-sm) 0 0",
   display: "flex",
   alignItems: "center",
   flexWrap: "wrap",
-  gap: "var(--space-xs) var(--space-md)",
+  gap: "var(--space-2xs) var(--space-md)",
   fontSize: "var(--text-sm)",
-  color: "var(--color-ink-2)",
-  "& > span": { display: "inline-flex", alignItems: "center", gap: 8 },
-  "& svg": { color: "var(--color-muted)" },
+  fontWeight: 600,
+  color: "var(--color-accent-soft-ink)",
+  "& > span": { display: "inline-flex", alignItems: "center", gap: 6 },
 });
 
 const Action = styled("div")({
-  marginTop: "var(--space-sm)",
+  marginTop: "var(--space-md)",
   display: "flex",
+  alignItems: "center",
   flexWrap: "wrap",
-  gap: "var(--space-sm)",
+  gap: "var(--space-md)",
+  "& > .MuiButton-root": { marginBottom: "var(--edge-button)" },
+  "@media (hover: none)": { "& .hint": { display: "none" } },
   "@media (max-width: 599px)": {
-    gridColumn: "1 / -1",
-    width: "100%",
-    marginTop: 0,
-    "& .MuiButton-contained": { width: "100%" },
+    "& > .MuiButton-root": { flex: "1 1 100%" },
   },
 });
 
 const Skeleton = styled("div")({
-  height: 216,
-  borderRadius: "var(--radius-panel)",
-  background: "var(--color-paper-2)",
+  minHeight: 200,
+  borderRadius: "var(--radius-card)",
+  background: "var(--color-accent-soft)",
+  opacity: 0.6,
   marginBottom: "var(--region-gap)",
 });
 
@@ -270,19 +285,65 @@ export function NextStep({ data }: { data: LearnData }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [href, router]);
   if (!rec || data.loading) return <Skeleton aria-hidden />;
+
+  const art: IllustrationName =
+    rec.kind === "review"
+      ? "review"
+      : rec.kind === "allDone"
+        ? "allDone"
+        : "learn";
+  if (rec.kind === "allDone")
+    return (
+      <Card
+        as="section"
+        tone="tint"
+        aria-labelledby="learn-next-title"
+        style={{ marginBottom: "var(--region-gap)" }}
+      >
+        <Layout>
+          <div className="title">
+            <Title id="learn-next-title">Every lesson is done</Title>
+          </div>
+          <div className="art" aria-hidden>
+            <span className="small">
+              <Illustration name="allDone" size={80} />
+            </span>
+            <span className="big">
+              <Illustration name="allDone" size={144} />
+            </span>
+          </div>
+          <div className="body">
+            <Text>
+              Replay any course from its page, or turn the ideas into practice
+              with puzzles.
+            </Text>
+          </div>
+        </Layout>
+      </Card>
+    );
   if (!view) return null;
 
   return (
-    <Panel
+    <Card
       as="section"
       tone="tint"
       aria-labelledby="learn-next-title"
       style={{ marginBottom: "var(--region-gap)" }}
     >
-      <Lead>
-        <Copy>
-          <Title id="learn-next-title">{view.title}</Title>
+      <Layout>
+        <div className="title">
           {view.context && <Context>{view.context}</Context>}
+          <Title id="learn-next-title">{view.title}</Title>
+        </div>
+        <div className="art" aria-hidden>
+          <span className="small">
+            <Illustration name={art} size={80} />
+          </span>
+          <span className="big">
+            <Illustration name={art} size={144} />
+          </span>
+        </div>
+        <div className="body">
           <Text>{view.text}</Text>
           {view.facts.length > 0 && (
             <Facts>
@@ -297,12 +358,16 @@ export function NextStep({ data }: { data: LearnData }) {
           <Action>
             <Button
               variant="contained"
-              size="large"
+              size="hero"
               component={NextLink}
               href={view.href}
+              endIcon={
+                <span className="hint">
+                  <KeyHint keys={["Enter"]} tone="onAccent" />
+                </span>
+              }
             >
               {view.label}
-              <KeyHint keys={["Enter"]} tone="onAccent" />
             </Button>
             {view.secondary && (
               <TextLink href={view.secondary.href}>
@@ -310,27 +375,8 @@ export function NextStep({ data }: { data: LearnData }) {
               </TextLink>
             )}
           </Action>
-        </Copy>
-        <figure style={{ margin: 0, minWidth: 0 }}>
-          {view.fen ? (
-            <MiniBoard
-              fen={view.fen}
-              orientation={view.orientation}
-              size="100%"
-              coordinates
-              label={`Position: ${view.title}`}
-            />
-          ) : (
-            <div
-              style={{
-                aspectRatio: "1 / 1",
-                borderRadius: "var(--board-radius)",
-                background: "var(--color-paper-3)",
-              }}
-            />
-          )}
-        </figure>
-      </Lead>
-    </Panel>
+        </div>
+      </Layout>
+    </Card>
   );
 }

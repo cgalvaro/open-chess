@@ -17,15 +17,25 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 | Design system (phase 1) | Done, `8bfb87b` |
 | Home | Done (phase 2, first pass), see log 00:30 |
 | Play / ladder, in-game panel, end card | Done (phase 2, first pass), see log 00:30 |
-| Puzzles | To do |
+| Puzzles | In progress: review fixes being applied |
 | Games | To do |
-| Learn | To do |
+| Learn | Done (phase 2, first pass), see log 01:15 |
 | Analysis / review panels | To do |
 | Settings | To do |
 | Desktop sidebar and toolbars check | To do |
 | Usability passes | To do |
 
 ## Log
+
+### 2026-12-17 01:15 UTC: Learn redesigned (phase 2)
+- /learn: "continue" hero card with illustration; courses as raised cards with their own badge (piece and colour per course), level in words, progress "n of m lessons", check when done; one scrolling row of category chips; descriptions wrap, no mid-word truncation. Course page: hero with badge, lesson cards, docked primary action on phones.
+- Lesson player: one-row header; board, instruction and feedback visible together above the dock at 390x844; feedback with glyph and words ("Right" ✓ / "Not quite" ×); 48 px nav buttons; played moves as pills; "About this lesson" collapsible at the start; "Lesson done" card with the allDone illustration, "lines need another look" only after mistakes; desktop "Start over" as a button and a "Lines in this lesson" list.
+- Independent review of the first version: "mixed" (index and course better, lesson worse on phones because the instruction fell below the dock). Not shipped; all six fixes applied, then checked by eye on the phone lesson shots.
+- Gates: lint clean, 1,563 tests, webpack build (checked without the in-progress Puzzles files).
+- Still open: in dark mode the black-knight figurine inside the hero text is faint; the thin "Move n of m" row can sit partly under the dock after a wrong move.
+
+### 2026-12-17 01:10 UTC: Puzzles reviewed, not shipped yet
+- Independent review: clearly better (status card, docked actions, rating change) but not finished: result card sliced by the dock, unclear failed state, Show solution looked like a peer of Hint, confusing "Solved after a miss −32" under a neutral tile, loose empty states. Fixes in progress.
 
 ### 2026-12-17 00:30 UTC: Home and Play redesigned (phase 2)
 - Home: hero card with illustration for the next step (one primary action per phone screen; the docked Play bar shows only when the hero has no action), Puzzles card (rating with "?" while provisional and an explanation, today's progress, streak), rating tiles in a 2-column grid (chess.com Rapid only when linked), Today's plan with chevrons and clear status, recent games with result badges and accuracy (opening wraps, no ellipsis), ladder and streak cards; key moment hidden when empty. Phone order: hero, plan, puzzles, ratings, games, ladder, streak. Desktop: balanced two columns.

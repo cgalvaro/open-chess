@@ -4,6 +4,7 @@ import { useRouter } from "next/router";
 import { useMemo } from "react";
 import {
   EmptyState,
+  Illustration,
   PageHeader,
   RowItem,
   RowList,
@@ -32,16 +33,25 @@ const Regions = styled("div")({
 
 const Jump = styled("nav")({
   display: "flex",
-  flexWrap: "wrap",
+  flexWrap: "nowrap",
+  overflowX: "auto",
+  scrollbarWidth: "none",
+  "&::-webkit-scrollbar": { display: "none" },
+  "@media (max-width: 599px)": {
+    margin:
+      "calc(-1 * var(--space-lg)) calc(-1 * var(--space-md)) var(--space-xl)",
+    padding: "0 var(--space-md)",
+  },
   gap: "var(--space-xs)",
   marginTop: "calc(-1 * var(--space-lg))",
   marginBottom: "var(--space-xl)",
   "& a": {
+    flex: "none",
     display: "inline-flex",
     alignItems: "center",
     gap: 6,
-    height: 34,
-    padding: "0 14px",
+    minHeight: 44,
+    padding: "0 16px",
     borderRadius: "var(--radius-pill)",
     background: "var(--color-paper-2)",
     color: "var(--color-ink-2)",
@@ -56,11 +66,11 @@ const Jump = styled("nav")({
 
 const SkeletonRows = styled("div")({
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 420px), 1fr))",
-  gap: "var(--space-md) var(--space-lg)",
+  gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 380px), 1fr))",
+  gap: "var(--space-md)",
   "& i": {
     display: "block",
-    height: 96,
+    height: 168,
     borderRadius: "var(--radius-card)",
     background: "var(--color-paper-2)",
   },
@@ -177,7 +187,7 @@ function Library({ data }: { data: LearnData }) {
       <PageHeader title="Learn" description={description} />
       {data.error ? (
         <EmptyState
-          icon="learn"
+          illustration={<Illustration name="offline" size={140} />}
           title="The lessons could not load"
           description={`${data.error.message} Lessons load once with a connection, then work offline.`}
           actions={
@@ -212,7 +222,7 @@ function Library({ data }: { data: LearnData }) {
               </Section>
             ) : groups.length === 0 ? (
               <EmptyState
-                icon="learn"
+                illustration={<Illustration name="learn" size={140} />}
                 title="No courses yet"
                 description="The lesson catalogue is empty. Courses appear here as soon as they are added."
               />
