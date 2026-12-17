@@ -4,133 +4,183 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  InputAdornment,
   Snackbar,
-  Tab,
-  Tabs,
-  TextField,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
+import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import { PageTitle } from "@/components/pageTitle";
 import {
-  EmptyState,
-  Label,
+  Card,
+  CardTitle,
+  Illustration,
   Meta,
-  MiniBoard,
   PageHeader,
-  Panel,
-  ProgressBar,
-  ResultTile,
-  StatTile,
-  TextLink,
+  StickyActionBar,
+  TIME_CLASS,
   UiIcon,
 } from "@/components/ui";
 import LoadGameButton from "@/sections/loadGame/loadGameButton";
-import { GamesTable } from "./GamesTable";
+import { shell } from "@/theme/tokens";
+import { ChipRow, MenuChip, SearchField } from "./FilterBar";
+import {
+  applyFilters,
+  Filters,
+  isFiltered,
+  NO_FILTERS,
+  ORIGIN_LABEL,
+  GameOrigin,
+  summarize,
+  TIME_CLASSES,
+  toListGame,
+} from "./gameFacts";
+import { GameList } from "./GameList";
+import { Summary } from "./Summary";
 import { useGameSummaries } from "./useGameSummaries";
 
-type Filter = "all" | "toReview" | "reviewed";
+const WIDE = `@media (min-width: ${shell.mobileMax + 1}px)`;
+const PHONE = `@media (max-width: ${shell.mobileMax}px)`;
 
-const Toolbar = styled("div")({
-  display: "flex",
-  alignItems: "flex-end",
-  justifyContent: "space-between",
+const Layout = styled("div")({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
+  gap: "var(--space-lg)",
+  alignItems: "start",
+  [WIDE]: {
+    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 380px)",
+    columnGap: "var(--space-3xl)",
+    "& > .aside": { order: 2, position: "sticky", top: "var(--space-lg)" },
+  },
+  [PHONE]: { "& > .aside": { order: 0 } },
+});
+
+/* On phones the top bar already names the page: keep the heading for screen readers only. */
+const PageTitleBar = styled("div")({
+  [PHONE]: {
+    position: "absolute",
+    width: 1,
+    height: 1,
+    overflow: "hidden",
+    clip: "rect(0 0 0 0)",
+  },
+});
+
+const Stack = styled("div")({
+  display: "grid",
+  gap: "var(--space-sm)",
+  minWidth: 0,
+});
+
+const Aside = styled("div")({
+  display: "grid",
   gap: "var(--space-md)",
-  flexWrap: "wrap",
-  marginBottom: "var(--space-xs)",
-  "& .MuiTabs-root": { borderBottom: 0 },
-  "& .count": {
-    marginLeft: 6,
-    fontWeight: 400,
-    color: "var(--color-muted)",
-    fontVariantNumeric: "tabular-nums",
-  },
-  "@media (max-width: 699px)": {
-    flexDirection: "column-reverse",
-    alignItems: "stretch",
-  },
+  minWidth: 0,
 });
 
-const Search = styled("div")({
-  width: 280,
-  paddingBottom: "var(--space-xs)",
-  "@media (max-width: 699px)": { width: "100%" },
-});
+/* On desktop the add card leads the side column; on phones the docked bar replaces it. */
+const DesktopOnly = styled("div")({ [PHONE]: { display: "none" } });
+const PhoneOnly = styled("div")({ [WIDE]: { display: "none" } });
 
-const Body = styled("div")({
-  marginTop: "var(--space-sm)",
+const Count = styled("div")({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  margin: 0,
+  fontSize: "var(--text-sm)",
+  color: "var(--color-muted)",
+  fontVariantNumeric: "tabular-nums",
 });
 
 const Skeleton = styled("div")({
-  display: "flex",
-  flexDirection: "column",
+  display: "grid",
   gap: "var(--space-xs)",
   "& i": {
     display: "block",
-    height: 52,
+    height: 76,
     borderRadius: "var(--radius-control)",
-    background: "var(--color-paper-2)",
+    background: "var(--color-paper-3)",
   },
+  "& i:first-of-type": { height: 120 },
 });
 
-/* The record in one soft panel: real figures from the saved games. */
-const Figures = styled("div")({
-  display: "grid",
-  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-  gap: "var(--space-lg) var(--space-xl)",
-  "@media (max-width: 699px)": { gridTemplateColumns: "minmax(0, 1fr)" },
-});
-
-const Record = styled("div")({
+const Centered = styled("div")({
   display: "flex",
+  flexDirection: "column",
   alignItems: "center",
-  gap: "var(--space-md)",
-  marginTop: "var(--space-xs)",
-  "& > span": {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: 6,
-    fontSize: "var(--text-lg)",
-    fontWeight: 600,
-    color: "var(--color-ink)",
-    fontVariantNumeric: "tabular-nums",
-  },
+  textAlign: "center",
+  gap: "var(--space-sm)",
+  padding: "var(--space-lg) 0",
+  "& p": { margin: 0, maxWidth: "36ch" },
+  "& .art": { marginBottom: "var(--space-xs)" },
+  "& .MuiButton-root": { marginTop: "var(--space-sm)" },
+  [PHONE]: { "& .MuiButton-root": { width: "100%" } },
 });
 
-const ITALIAN =
-  "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4";
+const ORIGINS: GameOrigin[] = ["chesscom", "lichess", "here", "pgn"];
 
 export default function GamesPage() {
-  const { summaries, games, loaded, deleteGame } = useGameSummaries();
-  const [filter, setFilter] = useState<Filter>("all");
-  const [query, setQuery] = useState("");
+  const { summaries, games: rows, loaded, deleteGame } = useGameSummaries();
+  const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [pendingDelete, setPendingDelete] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  const counts = useMemo(
-    () => ({
-      all: summaries.length,
-      toReview: summaries.filter((s) => !s.reviewed).length,
-      reviewed: summaries.filter((s) => s.reviewed).length,
-    }),
-    [summaries]
-  );
+  const all = useMemo(() => {
+    const byId = new Map(rows.map((g) => [g.id, g]));
+    return summaries.map((s) => toListGame(s, byId.get(s.id)));
+  }, [summaries, rows]);
 
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return summaries.filter((s) => {
-      if (filter === "toReview" && s.reviewed) return false;
-      if (filter === "reviewed" && !s.reviewed) return false;
-      if (!q) return true;
-      return [s.white.name, s.black.name, s.opening.name, s.opening.eco]
-        .filter(Boolean)
-        .some((v) => v!.toLowerCase().includes(q));
-    });
-  }, [summaries, filter, query]);
+  const visible = useMemo(() => applyFilters(all, filters), [all, filters]);
+  const record = useMemo(() => summarize(all), [all]);
+  const filtered = isFiltered(filters);
+
+  // Only the choices that exist, with how many games each holds.
+  const options = useMemo(() => {
+    const count = (f: (g: (typeof all)[number]) => boolean) =>
+      all.filter(f).length;
+    return {
+      origin: ORIGINS.map((o) => ({
+        value: o,
+        label: ORIGIN_LABEL[o],
+        count: count((g) => g.origin === o),
+      })).filter((o) => o.count),
+      result: (
+        [
+          ["win", "Won"],
+          ["draw", "Drawn"],
+          ["loss", "Lost"],
+        ] as const
+      )
+        .map(([value, label]) => ({
+          value,
+          label,
+          count: count((g) => g.outcome === value),
+        }))
+        .filter((o) => o.count),
+      tc: TIME_CLASSES.map((t) => ({
+        value: t,
+        label: TIME_CLASS[t].label,
+        count: count((g) => g.tc === t),
+      })).filter((o) => o.count),
+      review: [
+        {
+          value: "toReview" as const,
+          label: "To review",
+          count: count((g) => !g.reviewed),
+        },
+        {
+          value: "reviewed" as const,
+          label: "Reviewed",
+          count: count((g) => g.reviewed),
+        },
+      ].filter((o) => o.count),
+    };
+  }, [all]);
+
+  const set = (patch: Partial<Filters>) =>
+    setFilters((f) => ({ ...f, ...patch }));
 
   const handleCopy = async (id: number) => {
-    const game = games.find((g) => g.id === id);
+    const game = rows.find((g) => g.id === id);
     if (!game) return;
     try {
       await navigator.clipboard.writeText(game.pgn);
@@ -147,234 +197,144 @@ export default function GamesPage() {
     setToast("Game deleted");
   };
 
-  const pending = summaries.find((s) => s.id === pendingDelete);
-
-  const record = useMemo(() => {
-    const own = summaries.filter((s) => s.outcome);
-    const accs = summaries
-      .map((s) => s.accuracy?.own)
-      .filter((a): a is number => a !== undefined);
-    return {
-      win: own.filter((s) => s.outcome === "win").length,
-      draw: own.filter((s) => s.outcome === "draw").length,
-      loss: own.filter((s) => s.outcome === "loss").length,
-      own: own.length,
-      accuracy: accs.length
-        ? accs.reduce((a, b) => a + b, 0) / accs.length
-        : undefined,
-      accuracyCount: accs.length,
-    };
-  }, [summaries]);
-  const empty = loaded && summaries.length === 0;
+  const pending = all.find((g) => g.id === pendingDelete);
+  const empty = loaded && all.length === 0;
 
   return (
     <>
       <PageTitle title="Games" />
-      <PageHeader
-        title="Games"
-        description={
-          loaded && !empty
-            ? `${counts.all} saved on this device, ${
-                counts.toReview
-                  ? `${counts.toReview} waiting for a review.`
-                  : "every one reviewed."
-              }`
-            : undefined
-        }
-        actions={!empty ? <LoadGameButton label="Add game" /> : undefined}
-      />
-
-      {empty ? (
-        <EmptyState
-          size="page"
-          illustration={
-            <MiniBoard
-              fen={ITALIAN}
-              size="100%"
-              coordinates
-              label="The Italian Game after 3...Bc5"
-            />
-          }
-          title="No saved games yet"
-          description="Games you import or play here are kept on this device. A review finds the moves that decided each one."
-          items={[
-            <>
-              <b>Import</b> from chess.com or Lichess, or paste a PGN.
-            </>,
-            <>
-              <b>Play</b> a bot on the ladder; finished games are saved here.
-            </>,
-            <>
-              <b>Review</b> it in Analysis for accuracy and the key mistake.
-            </>,
-          ]}
+      <PageTitleBar>
+        <PageHeader
+          title="Games"
+          compact
           actions={
-            <>
-              <LoadGameButton label="Add a game" />
-              <TextLink href="/play">Open the ladder</TextLink>
-            </>
+            loaded && !empty ? (
+              <DesktopOnly>
+                <LoadGameButton size="large" label="Add a game" />
+              </DesktopOnly>
+            ) : undefined
           }
         />
+      </PageTitleBar>
+
+      {empty ? (
+        <Card>
+          <Centered>
+            <div className="art">
+              <Illustration name="emptyGames" size={160} />
+            </div>
+            <CardTitle as="h2">No saved games yet</CardTitle>
+            <Meta as="p">
+              Games you import or play here stay on this device. A review finds
+              the moves that decided each one.
+            </Meta>
+            <LoadGameButton size="hero" label="Add a game" fullWidth={false} />
+            <Button
+              component={NextLink}
+              href="/play"
+              variant="outlined"
+              sx={{ minHeight: 48 }}
+            >
+              Or play a bot
+            </Button>
+          </Centered>
+        </Card>
+      ) : !loaded ? (
+        <Skeleton aria-busy aria-label="Loading games">
+          <i />
+          <i />
+          <i />
+          <i />
+        </Skeleton>
       ) : (
-        <section aria-busy={!loaded} aria-label="Saved games">
-          {loaded && (
-            <Panel
-              aria-label="Your record"
-              style={{ marginBottom: "var(--space-xl)" }}
-            >
-              <Figures>
-                <div>
-                  <Label>Your results</Label>
-                  {record.own ? (
-                    <Record
-                      aria-label={`${record.win} won, ${record.draw} drawn, ${record.loss} lost`}
-                    >
-                      <span>
-                        <ResultTile outcome="win" size={24} />
-                        {record.win}
-                      </span>
-                      <span>
-                        <ResultTile outcome="draw" size={24} />
-                        {record.draw}
-                      </span>
-                      <span>
-                        <ResultTile outcome="loss" size={24} />
-                        {record.loss}
-                      </span>
-                    </Record>
-                  ) : (
-                    <Meta style={{ marginTop: "var(--space-xs)" }}>
-                      Shown once a game has you as a player. Add your chess.com
-                      or Lichess name in Settings.
-                    </Meta>
-                  )}
-                </div>
-                <StatTile
-                  label="Your average accuracy"
-                  size="md"
-                  value={
-                    record.accuracy !== undefined
-                      ? Math.round(record.accuracy)
-                      : undefined
-                  }
-                  emptyValue="Not yet"
-                  sub={
-                    record.accuracyCount
-                      ? `Over ${record.accuracyCount} reviewed ${record.accuracyCount === 1 ? "game" : "games"}`
-                      : "Review a game of yours to see it"
-                  }
+        <>
+          <Layout>
+            <Aside className="aside">
+              <Summary r={record} />
+            </Aside>
+            <Stack>
+              <SearchField
+                value={filters.query}
+                onChange={(query) => set({ query })}
+              />
+              <ChipRow>
+                <MenuChip
+                  label="Source"
+                  value={filters.origin}
+                  options={options.origin}
+                  onChange={(origin) => set({ origin })}
                 />
-                <div>
-                  <StatTile
-                    label="Reviewed"
-                    size="md"
-                    value={`${counts.reviewed} of ${counts.all}`}
-                  />
-                  <div style={{ marginTop: "var(--space-sm)", maxWidth: 200 }}>
-                    <ProgressBar
-                      value={
-                        counts.all ? (counts.reviewed / counts.all) * 100 : 0
-                      }
-                      height={6}
-                      label="Share of games reviewed"
-                    />
-                  </div>
-                </div>
-              </Figures>
-            </Panel>
-          )}
-          <Toolbar>
-            <Tabs
-              value={filter}
-              onChange={(_, v: Filter) => setFilter(v)}
-              aria-label="Filter games"
-              variant="scrollable"
-              scrollButtons={false}
-            >
-              <Tab
-                value="all"
-                label={
-                  <span>
-                    All<span className="count">{counts.all}</span>
+                <MenuChip
+                  label="Result"
+                  value={filters.result}
+                  options={options.result}
+                  onChange={(result) => set({ result })}
+                />
+                <MenuChip
+                  label="Time"
+                  value={filters.tc}
+                  options={options.tc}
+                  onChange={(tc) => set({ tc })}
+                />
+                <MenuChip
+                  label="Review"
+                  value={filters.review}
+                  options={options.review}
+                  onChange={(review) => set({ review })}
+                />
+              </ChipRow>
+              {filtered && (
+                <Count>
+                  <span role="status">
+                    {visible.length} of {all.length}{" "}
+                    {all.length === 1 ? "game" : "games"}
                   </span>
-                }
-              />
-              <Tab
-                value="toReview"
-                label={
-                  <span>
-                    To review<span className="count">{counts.toReview}</span>
-                  </span>
-                }
-              />
-              <Tab
-                value="reviewed"
-                label={
-                  <span>
-                    Reviewed<span className="count">{counts.reviewed}</span>
-                  </span>
-                }
-              />
-            </Tabs>
-            <Search>
-              <TextField
-                fullWidth
-                type="search"
-                placeholder="Player, opening or ECO"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                slotProps={{
-                  htmlInput: { "aria-label": "Search games" },
-                  input: {
-                    startAdornment: (
-                      <InputAdornment
-                        position="start"
-                        sx={{ color: "var(--color-muted)" }}
-                      >
-                        <UiIcon name="search" size={16} />
-                      </InputAdornment>
-                    ),
-                  },
-                }}
-              />
-            </Search>
-          </Toolbar>
-          <Body>
-            {!loaded ? (
-              <Skeleton aria-hidden>
-                <i />
-                <i />
-                <i />
-                <i />
-              </Skeleton>
-            ) : visible.length ? (
-              <GamesTable
-                games={visible}
-                onCopy={handleCopy}
-                onDelete={setPendingDelete}
-                label="Saved games"
-              />
-            ) : (
-              <EmptyState
-                size="inline"
-                title={
-                  query
-                    ? "No games match"
-                    : filter === "toReview"
-                      ? "Nothing waits for a review"
-                      : "No reviewed games yet"
-                }
-                description={
-                  query
-                    ? `Nothing found for \u201c${query.trim()}\u201d. Search looks at player names and openings.`
-                    : filter === "toReview"
-                      ? "Every saved game has been reviewed."
-                      : "Open a game in Analysis and run a review."
-                }
-              />
-            )}
-          </Body>
-        </section>
+                  {visible.length > 0 && (
+                    <Button
+                      variant="text"
+                      size="small"
+                      onClick={() => setFilters(NO_FILTERS)}
+                      sx={{ minHeight: 44 }}
+                    >
+                      Clear filters
+                    </Button>
+                  )}
+                </Count>
+              )}
+              {visible.length ? (
+                <GameList
+                  games={visible}
+                  onCopy={handleCopy}
+                  onDelete={setPendingDelete}
+                />
+              ) : (
+                <Card>
+                  <Centered>
+                    <UiIcon name="search" size={28} />
+                    <CardTitle as="h2">No games match</CardTitle>
+                    <Meta as="p">
+                      {filters.query.trim()
+                        ? `Nothing found for \u201c${filters.query.trim()}\u201d with these filters.`
+                        : "No saved game fits these filters."}
+                    </Meta>
+                    <Button
+                      variant="outlined"
+                      onClick={() => setFilters(NO_FILTERS)}
+                      sx={{ minHeight: 44 }}
+                    >
+                      Clear filters
+                    </Button>
+                  </Centered>
+                </Card>
+              )}
+            </Stack>
+          </Layout>
+          <PhoneOnly>
+            <StickyActionBar label="Add a game">
+              <LoadGameButton size="hero" label="Add a game" fullWidth />
+            </StickyActionBar>
+          </PhoneOnly>
+        </>
       )}
 
       <Dialog
@@ -387,14 +347,23 @@ export default function GamesPage() {
         <DialogTitle id="delete-game-title">Delete this game?</DialogTitle>
         <DialogContent>
           {pending
-            ? `The game against ${pending.opponent.name} (${pending.dateLabel}) and its review will be removed from this device.`
+            ? `The game against ${pending.title} (${pending.dateLabel}) and its review will be removed from this device.`
             : "The game and its review will be removed from this device."}
         </DialogContent>
         <DialogActions>
-          <Button variant="text" onClick={() => setPendingDelete(null)}>
+          <Button
+            variant="text"
+            onClick={() => setPendingDelete(null)}
+            sx={{ minHeight: 44 }}
+          >
             Cancel
           </Button>
-          <Button variant="contained" color="error" onClick={confirmDelete}>
+          <Button
+            variant="contained"
+            color="error"
+            onClick={confirmDelete}
+            sx={{ minHeight: 44 }}
+          >
             Delete game
           </Button>
         </DialogActions>
@@ -406,7 +375,7 @@ export default function GamesPage() {
         onClose={() => setToast(null)}
         message={toast}
         anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-        sx={{ bottom: { xs: 84, md: 24 } }}
+        sx={{ bottom: { xs: 168, md: 24 } }}
       />
     </>
   );

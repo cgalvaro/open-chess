@@ -1,4 +1,11 @@
-import { Autocomplete, Box, IconButton, List, TextField } from "@mui/material";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  IconButton,
+  List,
+  TextField,
+} from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { UiIcon } from "@/components/ui";
@@ -75,7 +82,10 @@ export function SearchTab<G extends LoadedGame>({
   // null until the owner has touched the field in this mounting.
   const [typed, setTyped] = useState<string | null>(null);
   const value = typed ?? owner;
-  const searched = useDebounce(value, delayMs);
+  const debounced = useDebounce(value, delayMs);
+  // "Find games" searches at once instead of waiting for the pause.
+  const [forced, setForced] = useState<string | null>(null);
+  const searched = forced === value ? value : debounced;
 
   const writeNames = (next: string[]) => {
     if (stored === null) return;
@@ -190,8 +200,20 @@ export function SearchTab<G extends LoadedGame>({
             </Box>
           );
         }}
-        renderInput={(params) => <TextField {...params} label={label} />}
+        renderInput={(params) => (
+          <TextField {...params} label={label} placeholder="Username" />
+        )}
       />
+      <Button
+        variant="contained"
+        size="hero"
+        fullWidth
+        disabled={!value.trim()}
+        onClick={() => setForced(value)}
+        sx={{ marginTop: "var(--space-sm)" }}
+      >
+        Find games
+      </Button>
       {searched !== "" ? (
         <Box sx={{ marginTop: "var(--space-sm)", minHeight: 100 }}>{body}</Box>
       ) : null}

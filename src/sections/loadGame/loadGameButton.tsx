@@ -8,8 +8,9 @@ import NewGameDialog from "./loadGameDialog";
 interface LoadGameButtonProps {
   setGame?: (game: Chess, pgn: string) => Promise<void>;
   label?: string;
-  size?: "small" | "medium" | "large";
+  size?: ButtonProps["size"];
   variant?: ButtonProps["variant"];
+  fullWidth?: boolean;
 }
 
 export default function LoadGameButton({
@@ -17,6 +18,7 @@ export default function LoadGameButton({
   label = "Load a game",
   size,
   variant = "contained",
+  fullWidth,
 }: LoadGameButtonProps) {
   const [open, setOpen] = useState(false);
 
@@ -25,8 +27,9 @@ export default function LoadGameButton({
       <Button
         variant={variant}
         size={size}
+        fullWidth={fullWidth}
         onClick={() => setOpen(true)}
-        startIcon={<UiIcon name="upload" size={15} />}
+        startIcon={<UiIcon name="upload" size={size === "hero" ? 20 : 15} />}
         sx={{ minHeight: 44 }}
       >
         {label}

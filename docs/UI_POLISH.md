@@ -18,14 +18,21 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 | Home | Done (phase 2, first pass), see log 00:30 |
 | Play / ladder, in-game panel, end card | Done (phase 2, first pass), see log 00:30 |
 | Puzzles | Done (phase 2, first pass), see log 01:45 |
-| Games | In progress: review fixes being applied |
+| Games | Done (phase 2, first pass), see log 02:30 |
 | Learn | Done (phase 2, first pass), see log 01:15 |
-| Analysis / review panels | To do |
+| Analysis / review panels | In progress |
 | Settings | To do |
 | Desktop sidebar and toolbars check | To do |
 | Usability passes | To do |
 
 ## Log
+
+### 2026-12-17 02:30 UTC: Games redesigned (phase 2)
+- One compact summary card (Won/Drawn/Lost badges and bar, average accuracy "N games with a score", "n of N reviewed here"); search plus one scrolling chip row of filters (Source, Result, Time, Review) with counts, fade at the edge, "Clear filters" next to "n of N games"; rows open the game (chevron), fixed right slot for accuracy or Review, opening on one line on phones, 44 px "…" menu (Copy PGN, Delete with confirm); "Add a game" docked on phones and in the header on desktop; illustrated empty state with "Add a game" and "Or play a bot".
+- Import dialog: three big source tiles; on phones a bottom sheet sized to its content; Chess.com and Lichess tabs get a "Username" field and a "Find games" primary (disabled until typed); PGN tab shows a "Ready: A against B, n moves" status and "Paste from clipboard".
+- Independent review of the first version: clearly better but not finished (tall stats, counts that looked contradictory, dialog tabs without a primary action, rows not obviously tappable, mixed labels). Fixes applied; checked by eye on the phone shot.
+- Gates: lint clean, 1,566 tests, webpack build (without the in-progress Analysis files).
+- Still open: about 2.9 rows above the dock on 390x844; "Find games" uses the existing search logic, not tested against the real services here; `GamesTable.tsx` is now only used for `analysisHref`.
 
 ### 2026-12-17 01:45 UTC: Puzzles redesigned (phase 2)
 - Phone: rating chip above the board ("Rating 1032? −32", "n of 10 today"); result card with glyph tile (+ right, − missed or solution shown, ! solved after a miss or with a hint, with "Counts as a miss" and "This puzzle comes back tomorrow"), big signed rating change; Hint as outlined hero and Show solution as a text button, each captioned "counts as a miss"; during intro/replay a status line instead of unexplained disabled buttons; Next puzzle as the single primary after a puzzle. Desktop: rating hero card with illustration and sparkline. Empty states: illustration centred above the title, full-width action, learn illustration for an empty review queue (trophy kept for "all caught up").

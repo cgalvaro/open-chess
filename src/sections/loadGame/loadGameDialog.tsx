@@ -5,14 +5,15 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  IconButton,
   ToggleButton,
   ToggleButtonGroup,
-  useMediaQuery,
 } from "@mui/material";
 import type { Chess } from "chess.js";
 import { useSetAtom } from "jotai";
 import { useState } from "react";
-import { Meta } from "@/components/ui";
+import { Meta, UiIcon } from "@/components/ui";
+import type { UiIconName } from "@/components/ui";
 import { useGameDatabase } from "@/hooks/useGameDatabase";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { getGameFromPgn } from "@/lib/chess";
@@ -47,7 +48,6 @@ export default function NewGameDialog({
   onClose,
   setGame,
 }: NewGameDialogProps) {
-  const fullScreen = useMediaQuery("(max-width: 599px)");
   const [storedOrigin, setStoredOrigin] = useLocalStorage<GameOrigin>(
     ORIGIN_KEY,
     GameOrigin.ChessCom
@@ -58,12 +58,14 @@ export default function NewGameDialog({
 
   const [pgn, setPgn] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const { addGame } = useGameDatabase();
   const setBoardOrientation = useSetAtom(boardOrientationAtom);
 
   const close = () => {
     setPgn("");
     setError("");
+    setBusy(false);
     onClose();
   };
 
@@ -76,6 +78,7 @@ export default function NewGameDialog({
       setError("Paste a PGN first.");
       return;
     }
+    setBusy(true);
     try {
       const game = getGameFromPgn(text);
       if (setGame) {
@@ -86,6 +89,7 @@ export default function NewGameDialog({
         const match = await findStoredGame(text);
         if (match?.kind === "live") {
           setError("This game is already in Games.");
+          setBusy(false);
           return;
         }
         await addGame(game, text);
@@ -99,6 +103,7 @@ export default function NewGameDialog({
           ? `This PGN could not be read. ${e.message}`
           : "This PGN could not be read."
       );
+      setBusy(false);
     }
   };
 
@@ -126,48 +131,95 @@ export default function NewGameDialog({
       onClose={close}
       maxWidth="sm"
       fullWidth
-      fullScreen={fullScreen}
       aria-labelledby="load-game-title"
       sx={{
         "& .MuiDialog-container": {
           "@media (min-width: 600px)": { alignItems: "flex-start" },
+          "@media (max-width: 599px)": { alignItems: "flex-end" },
         },
         "& .MuiDialog-paper": {
           "@media (min-width: 600px)": { marginTop: "8vh" },
+          // A bottom sheet on phones: as tall as its content, never a blank page.
+          "@media (max-width: 599px)": {
+            margin: 0,
+            width: "100%",
+            maxWidth: "100%",
+            maxHeight: "92dvh",
+            borderRadius: "var(--radius-panel) var(--radius-panel) 0 0",
+          },
         },
       }}
     >
-      <DialogTitle id="load-game-title">
+      <DialogTitle id="load-game-title" sx={{ paddingRight: "64px" }}>
         {setGame ? "Load a game" : "Add a game"}
       </DialogTitle>
+      <IconButton
+        aria-label="Close"
+        onClick={close}
+        sx={{
+          position: "absolute",
+          top: 10,
+          right: 10,
+          width: 44,
+          height: 44,
+          color: "var(--color-muted)",
+        }}
+      >
+        <UiIcon name="close" size={20} />
+      </IconButton>
       <DialogContent>
         <ToggleButtonGroup
           exclusive
-          size="small"
+          fullWidth
           value={origin}
           onChange={(_event, next: GameOrigin | null) => chooseOrigin(next)}
           aria-label="Where the game comes from"
-          sx={{ marginTop: "var(--space-xs)" }}
+          sx={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+            gap: "var(--space-xs)",
+            padding: 0,
+            background: "transparent",
+            marginTop: "var(--space-xs)",
+            "& .MuiToggleButtonGroup-grouped": {
+              border: "1px solid var(--color-rule) !important",
+              borderRadius: "var(--radius-control) !important",
+              margin: 0,
+              height: "auto",
+              minHeight: 76,
+              flexDirection: "column",
+              gap: "6px",
+              background: "var(--color-surface)",
+              color: "var(--color-ink-2)",
+            },
+            "& .MuiToggleButtonGroup-grouped.Mui-selected": {
+              background: "var(--color-accent-soft)",
+              color: "var(--color-accent-soft-ink)",
+              borderColor: "var(--color-accent) !important",
+              boxShadow: "inset 0 0 0 1px var(--color-accent)",
+            },
+            "& .MuiToggleButtonGroup-grouped:focus-visible": {
+              outline: "2px solid var(--color-focus)",
+              outlineOffset: 2,
+            },
+          }}
         >
           {(
             [
-              [GameOrigin.Pgn, "PGN"],
-              [GameOrigin.ChessCom, "Chess.com"],
-              [GameOrigin.Lichess, "Lichess"],
-            ] as const
-          ).map(([value, text]) => (
-            <ToggleButton
-              key={value}
-              value={value}
-              sx={{ minHeight: 44, paddingX: "var(--space-md)" }}
-            >
+              [GameOrigin.Pgn, "PGN", "games"],
+              [GameOrigin.ChessCom, "Chess.com", "pawn"],
+              [GameOrigin.Lichess, "Lichess", "swords"],
+            ] as [GameOrigin, string, UiIconName][]
+          ).map(([value, text, icon]) => (
+            <ToggleButton key={value} value={value}>
+              <UiIcon name={icon} size={22} />
               {text}
             </ToggleButton>
           ))}
         </ToggleButtonGroup>
         <Meta
           style={{
-            marginTop: "var(--space-xs)",
+            marginTop: "var(--space-md)",
             marginBottom: "var(--space-md)",
           }}
         >
@@ -186,6 +238,19 @@ export default function NewGameDialog({
             onSelect={(text, orientation) => void submit(text, orientation)}
           />
         )}
+        {origin !== GameOrigin.Pgn && busy && !error ? (
+          <Box
+            role="status"
+            sx={{
+              marginTop: "var(--space-sm)",
+              fontSize: "var(--text-sm)",
+              fontWeight: 600,
+              color: "var(--color-ink-2)",
+            }}
+          >
+            Adding the game…
+          </Box>
+        ) : null}
         {origin !== GameOrigin.Pgn && error ? (
           <Box
             role="alert"
@@ -199,15 +264,24 @@ export default function NewGameDialog({
           </Box>
         ) : null}
       </DialogContent>
-      <DialogActions>
+      <DialogActions
+        sx={{
+          "@media (max-width: 599px)": {
+            flexDirection: "column-reverse",
+            alignItems: "stretch",
+            "& .MuiButton-root": { width: "100%" },
+          },
+        }}
+      >
         <Button variant="text" onClick={close} sx={{ minHeight: 44 }}>
           Cancel
         </Button>
         {origin === GameOrigin.Pgn ? (
           <Button
             variant="contained"
+            size="hero"
+            disabled={busy}
             onClick={() => void submit(pgn)}
-            sx={{ minHeight: 44 }}
           >
             {setGame ? "Load game" : "Add game"}
           </Button>
