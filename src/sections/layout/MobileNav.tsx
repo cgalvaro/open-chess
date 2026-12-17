@@ -13,7 +13,8 @@ import {
 import { IconLink } from "./navItem";
 import { BrandMark } from "./BrandMark";
 import { StatusLine } from "./StatusLine";
-import { ThemeToggle, ThemeToggleIcon } from "./ThemeToggle";
+import { THEME_MODE_LABELS, useThemeMode } from "@/theme";
+import { ThemeToggleIcon } from "./ThemeToggle";
 
 const MOBILE = `@media (max-width: ${shell.mobileMax}px)`;
 
@@ -148,7 +149,10 @@ const TabButton = styled("button")(tab);
 
 const Sheet = styled("div")({
   padding:
-    "var(--space-xs) var(--space-sm) calc(var(--space-md) + env(safe-area-inset-bottom))",
+    "var(--space-xs) var(--space-md) calc(var(--space-md) + env(safe-area-inset-bottom))",
+  display: "flex",
+  flexDirection: "column",
+  gap: "var(--space-sm)",
 });
 
 const Handle = styled("div")({
@@ -156,32 +160,113 @@ const Handle = styled("div")({
   height: 4,
   borderRadius: 2,
   background: "var(--color-rule)",
-  margin: "0 auto var(--space-sm)",
+  margin: "0 auto var(--space-xs)",
 });
 
-const SheetLink = styled(NextLink)({
+const SheetTitle = styled("h2")({
+  margin: 0,
+  fontFamily: "var(--font-display)",
+  fontSize: "var(--text-lg)",
+  fontWeight: 600,
+  letterSpacing: "var(--tracking-head)",
+  color: "var(--color-ink)",
+});
+
+/* A raised row: the kit's card recipe at 56 px, with its edge reserved. */
+const sheetRow = {
   display: "flex",
   alignItems: "center",
   gap: 14,
-  height: 52,
-  padding: "0 var(--space-sm)",
-  borderRadius: "var(--radius-control)",
-  color: "var(--color-ink-2)",
+  width: "100%",
+  minHeight: 56,
+  padding: "0 var(--space-md)",
+  marginBottom: "var(--edge-card)",
+  border: "none",
+  borderRadius: "var(--radius-card)",
+  background: "var(--color-surface)",
+  boxShadow: "var(--elev-raised)",
+  color: "var(--color-ink)",
+  fontFamily: "inherit",
   fontSize: "var(--text-md)",
+  fontWeight: 600,
+  textAlign: "left" as const,
   textDecoration: "none",
-  "& svg": { color: "var(--color-muted)" },
-  "&:active": { background: "var(--color-paper-2)" },
-  "&[aria-current='page']": {
+  cursor: "pointer",
+  transition: "transform var(--dur-micro) var(--ease-out)",
+  "& .row-icon": {
+    display: "grid",
+    placeItems: "center",
+    flex: "none",
+    width: 36,
+    height: 36,
+    borderRadius: "var(--radius-control)",
     background: "var(--color-accent-soft)",
     color: "var(--color-accent-soft-ink)",
-    fontWeight: 600,
-    "& svg": { color: "var(--color-accent)" },
   },
-});
+  "& .row-end": { marginLeft: "auto", color: "var(--color-muted)" },
+  "&:active": { transform: "translateY(var(--edge-press))" },
+  "&[aria-current='page']": {
+    "& .row-icon": {
+      background: "var(--color-accent)",
+      color: "var(--color-accent-ink)",
+    },
+    "& .row-end": { color: "var(--color-accent-soft-ink)" },
+  },
+  "@media (prefers-reduced-motion: reduce)": {
+    transition: "none",
+    "&:active": { transform: "none" },
+  },
+};
+
+const SheetLink = styled(NextLink)(sheetRow);
+const SheetButton = styled("button")(sheetRow);
 
 const SheetFoot = styled("div")({
-  marginTop: "var(--space-md)",
+  marginTop: "var(--space-xs)",
 });
+
+function SheetModeRow() {
+  const { toggleMode } = useThemeMode();
+  return (
+    <SheetButton
+      type="button"
+      onClick={toggleMode}
+      aria-label="Switch between light and dark mode"
+    >
+      <span className="row-icon">
+        <span className="only-dark" style={{ display: "contents" }}>
+          <UiIcon name="sun" size={20} />
+        </span>
+        <span className="only-light" style={{ display: "contents" }}>
+          <UiIcon name="moon" size={20} />
+        </span>
+      </span>
+      <span className="only-dark">{THEME_MODE_LABELS.light} mode</span>
+      <span className="only-light">{THEME_MODE_LABELS.dark} mode</span>
+    </SheetButton>
+  );
+}
+
+function SheetItem({
+  item,
+  pathname,
+}: {
+  item: (typeof MOBILE_MORE)[number];
+  pathname: string;
+}) {
+  return (
+    <SheetLink
+      href={item.href}
+      aria-current={isItemActive(item, pathname) ? "page" : undefined}
+    >
+      <span className="row-icon">
+        <UiIcon name={item.icon} size={20} />
+      </span>
+      {item.label}
+      <UiIcon name="chevronRight" size={18} className="row-end" />
+    </SheetLink>
+  );
+}
 
 export function MobileTopBar({
   pathname,
@@ -256,34 +341,19 @@ export function MobileBottomBar({ pathname }: { pathname: string }) {
           paper: {
             sx: {
               borderRadius: "var(--radius-panel) var(--radius-panel) 0 0",
-              backgroundColor: "var(--color-surface)",
+              backgroundColor: "var(--color-paper)",
             },
           },
         }}
       >
         <Sheet role="navigation" aria-label="More">
           <Handle aria-hidden />
-          {MOBILE_MORE.filter((i) => i !== SETTINGS_ITEM).map((item) => (
-            <SheetLink
-              key={item.href}
-              href={item.href}
-              aria-current={isItemActive(item, pathname) ? "page" : undefined}
-            >
-              <UiIcon name={item.icon} size={20} />
-              {item.label}
-            </SheetLink>
+          <SheetTitle>More</SheetTitle>
+          {MOBILE_MORE.map((item) => (
+            <SheetItem key={item.href} item={item} pathname={pathname} />
           ))}
+          <SheetModeRow />
           <SheetFoot>
-            <SheetLink
-              href={SETTINGS_ITEM.href}
-              aria-current={
-                isItemActive(SETTINGS_ITEM, pathname) ? "page" : undefined
-              }
-            >
-              <UiIcon name={SETTINGS_ITEM.icon} size={20} />
-              {SETTINGS_ITEM.label}
-            </SheetLink>
-            <ThemeToggle />
             <StatusLine />
           </SheetFoot>
         </Sheet>

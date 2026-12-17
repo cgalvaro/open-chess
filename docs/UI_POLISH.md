@@ -22,10 +22,16 @@ Running log of the interface work on Open Chess: what changed, why, who reviewed
 | Learn | Done (phase 2, first pass), see log 01:15 |
 | Analysis / review panels | Done (phase 2, first pass), see log 03:40 |
 | Settings | Done (phase 2, first pass), see log 04:10 |
-| Desktop sidebar and toolbars check | To do |
+| Desktop sidebar and toolbars check | Done, see log 04:40 |
 | Usability passes | To do |
 
 ## Log
+
+### 2026-12-17 04:40 UTC: shell and desktop pass
+- Sidebar: full page height (it stopped at the first viewport), `surface` colour with a right rule, 44 px items with labels, active item as the solid green pill like the mobile tab bar; workspace rail tooltips no longer clipped.
+- Mobile "More": a titled sheet with raised 56 px rows (icon tile, chevron, current page highlighted) including the dark-mode switch.
+- Toolbar audit on all routes at 1440 and 390: one real misalignment fixed (analysis Flip button 2 px high). Focus audit (first 12 Tab stops on 8 routes): all visible except the Explorer "Find an opening" input (left to the Explorer pass).
+- Gates: lint clean, 1,566 tests, webpack build.
 
 ### 2026-12-17 04:10 UTC: Settings redesigned (phase 2)
 - Order: Appearance, Board and pieces, Accounts, Sync, Engine, Data, About; sticky chip nav on phones with the active section highlighted and an edge fade; section index with active state on desktop.

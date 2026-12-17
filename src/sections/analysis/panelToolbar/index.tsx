@@ -171,6 +171,9 @@ export default function PanelToolBar({ compact = false }: Props) {
           sx={{
             minWidth: 0,
             height: 44,
+            // Flat keys sit centred in their 48px slot; centre this one's face too.
+            marginTop: "2px",
+            marginBottom: "2px",
             "@container review-panel (max-width: 399px)": {
               minWidth: 44,
               "& .MuiButton-startIcon": { margin: 0 },

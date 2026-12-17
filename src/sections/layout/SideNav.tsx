@@ -15,29 +15,37 @@ import { StatusLine } from "./StatusLine";
  */
 const collapsed = '&[data-collapsed="true"]';
 
-const railAside = {
-  width: shell.railWidth,
-  padding: "var(--space-md) 12px",
+const railInner = {
+  padding: "var(--space-md) 10px",
   alignItems: "center",
   overflow: "visible",
 };
 
+/* The aside is the full-height column (its fill runs the whole page, also in a
+   full-page capture); the sticky Inner holds the content at viewport height. */
 const Aside = styled("aside")({
+  width: shell.sidebarWidth,
+  flex: "none",
+  alignSelf: "stretch",
+  background: "var(--color-surface)",
+  boxShadow: "1px 0 0 var(--color-rule-2)",
+  zIndex: "var(--z-sticky)",
+  [`@media (max-width: ${shell.mobileMax}px)`]: { display: "none" },
+  [collapsed]: { width: shell.railWidth },
+  [RAIL]: { width: shell.railWidth },
+});
+
+const Inner = styled("div")({
   position: "sticky",
   top: 0,
   height: "100dvh",
-  width: shell.sidebarWidth,
-  flex: "none",
   display: "flex",
   flexDirection: "column",
   padding: "var(--space-lg) var(--space-sm) var(--space-md)",
-  background: "var(--color-paper-2)",
   overflowY: "auto",
   overflowX: "hidden",
-  zIndex: "var(--z-sticky)",
-  [`@media (max-width: ${shell.mobileMax}px)`]: { display: "none" },
-  [collapsed]: railAside,
-  [RAIL]: railAside,
+  ['[data-collapsed="true"] &']: railInner,
+  [RAIL]: railInner,
 });
 
 /* Pieces that only show in the full sidebar, or only in the rail. */
@@ -86,7 +94,7 @@ const Monogram = styled(NextLink)({
 const Group = styled("div")({
   display: "flex",
   flexDirection: "column",
-  gap: 2,
+  gap: 4,
   width: "100%",
   // Groups are parted by space alone.
   "& + &": { marginTop: "var(--space-lg)" },
@@ -114,7 +122,7 @@ function Item({ item, pathname }: { item: NavItem; pathname: string }) {
       data-label={item.label}
       aria-label={item.label}
     >
-      <UiIcon name={item.icon} size={18} />
+      <UiIcon name={item.icon} size={20} />
       <span className="nav-label">{item.label}</span>
     </NavItemLink>
   );
@@ -133,29 +141,31 @@ export function SideNav({ pathname, collapsed: isCollapsed }: SideNavProps) {
       data-collapsed={isCollapsed ? "true" : "false"}
       aria-label="Main"
     >
-      <Brand href="/" aria-label="Open Chess, home">
-        <BrandMark />
-        Open Chess
-      </Brand>
-      <Monogram href="/" aria-label="Open Chess, home">
-        <BrandMark size={26} />
-      </Monogram>
+      <Inner>
+        <Brand href="/" aria-label="Open Chess, home">
+          <BrandMark />
+          Open Chess
+        </Brand>
+        <Monogram href="/" aria-label="Open Chess, home">
+          <BrandMark size={26} />
+        </Monogram>
 
-      <nav aria-label="Sections" style={{ display: "contents" }}>
-        {NAV_GROUPS.map((group) => (
-          <Group key={group.label} role="group" aria-label={group.label}>
-            {group.items.map((item) => (
-              <Item key={item.href} item={item} pathname={pathname} />
-            ))}
-          </Group>
-        ))}
-      </nav>
+        <nav aria-label="Sections" style={{ display: "contents" }}>
+          {NAV_GROUPS.map((group) => (
+            <Group key={group.label} role="group" aria-label={group.label}>
+              {group.items.map((item) => (
+                <Item key={item.href} item={item} pathname={pathname} />
+              ))}
+            </Group>
+          ))}
+        </nav>
 
-      <Foot>
-        <Item item={SETTINGS_ITEM} pathname={pathname} />
-        <ThemeToggle />
-        <StatusLine />
-      </Foot>
+        <Foot>
+          <Item item={SETTINGS_ITEM} pathname={pathname} />
+          <ThemeToggle />
+          <StatusLine />
+        </Foot>
+      </Inner>
     </Aside>
   );
 }

@@ -10,8 +10,9 @@ export const navItemStyles = {
   display: "flex",
   alignItems: "center",
   gap: 12,
-  height: 40,
+  height: 44,
   padding: "0 12px",
+  marginBottom: 2,
   borderRadius: "var(--radius-control)",
   color: "var(--color-ink-2)",
   fontSize: "var(--text-sm)",
@@ -33,14 +34,21 @@ export const navItemStyles = {
       color: "var(--color-ink)",
       "& svg": { color: "var(--color-ink-2)" },
     },
+    "&[aria-current='page']:hover": {
+      background: "var(--color-accent)",
+      color: "var(--color-accent-ink)",
+      "& svg": { color: "var(--color-accent-ink)" },
+    },
   },
   "&:active": { background: "var(--color-rule-2)" },
-  // The current page: the soft green tint, the icon in the accent.
+  "&[aria-current='page']:active": { background: "var(--color-accent)" },
+  // The current page: the solid green pill, as in the mobile tab bar.
   "&[aria-current='page']": {
-    background: "var(--color-accent-soft)",
-    color: "var(--color-accent-soft-ink)",
-    fontWeight: 600,
-    "& svg": { color: "var(--color-accent)" },
+    background: "var(--color-accent)",
+    color: "var(--color-accent-ink)",
+    fontWeight: 700,
+    boxShadow: "0 2px 0 0 var(--color-accent-edge)",
+    "& svg": { color: "var(--color-accent-ink)" },
   },
 };
 
