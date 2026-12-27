@@ -42,13 +42,17 @@ export interface Command extends Findable {
 }
 
 export const pageCommands = (): Command[] =>
-  [...NAV_GROUPS.flatMap((g) => g.items), SETTINGS_ITEM].map((item) => ({
-    id: `page:${item.href}`,
-    group: "Go to",
-    title: item.label,
-    icon: item.icon,
-    href: item.href,
-  }));
+  [...NAV_GROUPS.flatMap((g) => g.items), SETTINGS_ITEM].flatMap((item) =>
+    (item.tabs ?? [item]).map((page) => ({
+      id: `page:${page.href}`,
+      group: "Go to" as const,
+      title: page.label,
+      words: item.tabs ? item.label : undefined,
+      note: page.hint,
+      icon: item.icon,
+      href: page.href,
+    }))
+  );
 
 const SETTINGS_PLACES = [
   ["appearance", "Appearance", "dark light mode theme notation figurines"],

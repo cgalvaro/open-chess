@@ -174,14 +174,14 @@ const SheetTitle = styled("h2")({
   color: "var(--color-ink)",
 });
 
-/* A plain row of 56 px over a rule. */
+/* A plain row of 60 px over a rule. */
 const sheetRow = {
   display: "flex",
   alignItems: "center",
   gap: 14,
   width: "100%",
-  minHeight: 56,
-  padding: 0,
+  minHeight: 60,
+  padding: "6px 0",
   border: "none",
   borderRadius: 0,
   background: "transparent",
@@ -198,19 +198,20 @@ const sheetRow = {
     display: "grid",
     placeItems: "center",
     flex: "none",
-    width: 36,
-    height: 36,
-    borderRadius: "var(--radius-control)",
-    background: "var(--color-accent-soft)",
-    color: "var(--color-accent-soft-ink)",
+    width: 24,
+    color: "var(--color-muted)",
+  },
+  "& .row-hint": {
+    display: "block",
+    color: "var(--color-muted)",
+    fontSize: "var(--text-sm)",
+    fontWeight: 400,
   },
   "& .row-end": { marginLeft: "auto", color: "var(--color-muted)" },
   "&:active": { transform: "translateY(var(--edge-press))" },
   "&[aria-current='page']": {
-    "& .row-icon": {
-      background: "var(--color-accent)",
-      color: "var(--color-accent-ink)",
-    },
+    color: "var(--color-accent-soft-ink)",
+    "& .row-icon": { color: "inherit" },
     "& .row-end": { color: "var(--color-accent-soft-ink)" },
   },
   "@media (prefers-reduced-motion: reduce)": {
@@ -263,7 +264,10 @@ function SheetItem({
       <span className="row-icon">
         <UiIcon name={item.icon} size={20} />
       </span>
-      {item.label}
+      <span>
+        {item.label}
+        {item.hint && <span className="row-hint">{item.hint}</span>}
+      </span>
       <UiIcon name="chevronRight" size={18} className="row-end" />
     </SheetLink>
   );

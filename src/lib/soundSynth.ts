@@ -1,10 +1,10 @@
 /**
  * The board sounds, synthesised from scratch: no recordings, so there is
- * nothing to license. Each is built from the same physical idea, a weighted
- * boxwood piece with a felt base set down on a wooden board: a short dull
- * contact that sets the board ringing in a few low modes, which die away in
- * some hundredths of a second. Pure and deterministic, so it can be tested
- * without an audio device.
+ * nothing to license. They are the short, dry tock of online chess: a light
+ * hard piece on a hollow board, heard from close by. A crisp contact of a
+ * couple of milliseconds wakes a crowd of unrelated resonances, and all
+ * of it is over in some fifty. Pure and deterministic, so it can be tested without an
+ * audio device.
  */
 
 export type SoundName =
@@ -21,13 +21,13 @@ export const SOUND_TAKES = 4;
 
 /** Length in seconds of each sound. */
 const DURATION: Record<SoundName, number> = {
-  move: 0.24,
-  capture: 0.32,
-  castle: 0.4,
-  check: 0.7,
-  promotion: 0.95,
-  illegalMove: 0.3,
-  gameEnd: 1.6,
+  move: 0.12,
+  capture: 0.15,
+  castle: 0.24,
+  check: 0.34,
+  promotion: 0.6,
+  illegalMove: 0.22,
+  gameEnd: 1,
 };
 
 /** Small linear congruential generator in [-1, 1): same noise every time. */
@@ -52,15 +52,17 @@ const lowPass = (cutoff: number, rate: number) => {
   };
 };
 
-/** The modes of the board under a piece: pitch in Hz, level, and decay in s. */
-const BOARD_MODES = [
-  [164, 0.55, 0.05],
-  [251, 1, 0.042],
-  [398, 0.62, 0.03],
-  [611, 0.34, 0.02],
-  [934, 0.15, 0.012],
-  [1420, 0.06, 0.007],
-] as const;
+/** Resonances of the board under a piece. Few of them ring like a bell; a
+ * crowd of unrelated ones, each gone at once, is what the ear calls wood. */
+const MODES = 34;
+const LOWEST = 220;
+const HIGHEST = 5200;
+
+/** How strongly the board answers at a pitch: a hump around 620 Hz. */
+const response = (freq: number): number => {
+  const octaves = Math.log2(freq / 620);
+  return Math.exp(-(octaves ** 2) / (octaves < 0 ? 0.9 : 3.4));
+};
 
 interface Contact {
   /** When it lands, in seconds. */
@@ -68,32 +70,40 @@ interface Contact {
   level: number;
   /** 1 is a middling piece; lower is heavier. */
   pitch: number;
-  /** Cutoff of the contact itself in Hz: the felt under the piece. */
-  felt: number;
+  /** Cutoff of the contact itself in Hz: higher is harder and crisper. */
+  snap: number;
 }
 
 /** Adds one piece landing on the board to `out`. */
 const land = (
   out: Float32Array,
   rate: number,
-  { at, level, pitch, felt }: Contact,
+  { at, level, pitch, snap }: Contact,
   random: () => number
 ) => {
   const start = Math.round(at * rate);
-  const filter = lowPass(felt, rate);
-  // Each landing excites the modes a little differently.
-  const modes = BOARD_MODES.map(([freq, gain, decay]) => ({
-    w: 2 * Math.PI * freq * pitch * (1 + 0.012 * random()),
-    gain: gain * (1 + 0.18 * random()),
-    decay,
-  }));
+  const filter = lowPass(snap, rate);
+  const modes = Array.from({ length: MODES }, (_, i) => {
+    // Evenly spread by ear, then jittered so no two are in tune.
+    const place = (i + 0.5 + 0.45 * random()) / MODES;
+    const freq = LOWEST * (HIGHEST / LOWEST) ** place * pitch;
+    return {
+      w: 2 * Math.PI * freq,
+      phase: Math.PI * random(),
+      gain: response(freq / pitch) * (0.75 + 0.25 * random()),
+      // Wood swallows the high end first.
+      decay: 0.013 * (620 / freq) ** 0.6,
+      hard: 1 / (1 + (freq / snap) ** 2),
+    };
+  });
   for (let i = start; i < out.length; i++) {
     const t = (i - start) / rate;
-    // The felt gives way over about 2 ms: no hard edge at the front.
-    const press = 1 - Math.exp(-t / 0.0011);
-    let v = filter(random()) * Math.exp(-t / 0.004) * 1.5;
+    // Fast enough to be crisp, not so fast that it clicks.
+    const press = 1 - Math.exp(-t / 0.0005);
+    let v = filter(random()) * Math.exp(-t / 0.0022) * 2.2;
     for (const m of modes) {
-      v += Math.sin(m.w * t) * m.gain * Math.exp(-t / m.decay);
+      v +=
+        Math.sin(m.w * t + m.phase) * m.gain * m.hard * Math.exp(-t / m.decay);
     }
     out[i] += v * press * level;
   }
@@ -123,18 +133,13 @@ const bar = (
   }
 };
 
-/** A few early reflections of a quiet room, darker than the sound itself. */
-const inRoom = (dry: Float32Array, rate: number): Float32Array => {
+/** One faint reflection off the table; anything more would blur the tock. */
+const onTable = (dry: Float32Array, rate: number): Float32Array => {
   const out = Float32Array.from(dry);
-  const taps = [
-    [0.013, 0.16],
-    [0.021, 0.11],
-    [0.034, 0.075],
-    [0.047, 0.05],
-  ] as const;
+  const taps = [[0.007, 0.1]] as const;
   for (const [delay, gain] of taps) {
     const d = Math.round(delay * rate);
-    const filter = lowPass(1300, rate);
+    const filter = lowPass(2200, rate);
     for (let i = d; i < out.length; i++) out[i] += filter(dry[i - d]) * gain;
   }
   return out;
@@ -148,8 +153,8 @@ const finish = (
   let max = 0;
   for (const v of data) max = Math.max(max, Math.abs(v));
   const gain = max > 0 ? peak / max : 1;
-  // The last 30 ms fade to silence, so no sound ends on a click.
-  const fade = Math.min(data.length, Math.round(0.03 * rate));
+  // The last 20 ms fade to silence, so no sound ends on a click.
+  const fade = Math.min(data.length, Math.round(0.02 * rate));
   const from = data.length - fade;
   for (let i = 0; i < data.length; i++) {
     data[i] *= gain * (i < from ? 1 : (data.length - 1 - i) / fade);
@@ -168,46 +173,43 @@ export const renderSound = (
 ): Float32Array => {
   const out = new Float32Array(Math.round(DURATION[name] * rate));
   const random = noiseSource(take + 1);
-  // Takes differ by a few per cent in pitch, as different squares do.
-  const tune = 1 + 0.035 * random();
-  const put = (at: number, level: number, pitch = 1, felt = 1500) =>
-    land(out, rate, { at, level, pitch: pitch * tune, felt }, random);
+  // Takes differ by a hair, as different squares do.
+  const tune = 1 + 0.015 * random();
+  const put = (at: number, level: number, pitch = 1, snap = 3200) =>
+    land(out, rate, { at, level, pitch: pitch * tune, snap }, random);
 
   switch (name) {
     case "move":
       put(0, 1);
-      // The base settles flat.
-      put(0.021 + 0.003 * random(), 0.16, 1.12, 1100);
       break;
     case "capture":
-      // One piece knocks the other, then takes its square.
-      put(0, 0.5, 1.45, 2100);
-      put(0.062 + 0.004 * random(), 1, 0.9, 1600);
+      // One piece clacks against the other and takes its square at once.
+      put(0, 0.75, 1.4, 5200);
+      put(0.026 + 0.001 * random(), 1, 1.05, 4000);
       break;
     case "castle":
-      put(0, 0.9, 0.92);
-      put(0.135 + 0.006 * random(), 0.75, 1.1);
+      put(0, 0.9);
+      put(0.1 + 0.002 * random(), 1, 1.06);
       break;
     case "check":
-      put(0, 1);
-      bar(out, rate, 0.03, 440, 0.34, 0.17);
+      put(0, 1, 1.08, 3600);
+      bar(out, rate, 0.012, 740, 0.4, 0.07);
       break;
     case "promotion":
-      put(0, 0.9, 0.92);
-      bar(out, rate, 0.07, 329.6, 0.36, 0.2);
-      bar(out, rate, 0.18, 440, 0.36, 0.24);
+      put(0, 0.9);
+      bar(out, rate, 0.05, 587.3, 0.45, 0.09);
+      bar(out, rate, 0.14, 880, 0.45, 0.12);
       break;
     case "illegalMove":
-      // A piece set back where it was: two dull, low touches.
-      put(0, 0.8, 0.72, 520);
-      put(0.1, 0.55, 0.64, 420);
+      // Two low, muted taps: nothing moved.
+      put(0, 0.8, 0.62, 800);
+      put(0.085, 0.8, 0.62, 800);
       break;
     case "gameEnd":
-      bar(out, rate, 0, 220, 0.8, 0.4);
-      bar(out, rate, 0.15, 277.2, 0.7, 0.42);
-      bar(out, rate, 0.3, 329.6, 0.75, 0.5);
+      bar(out, rate, 0, 440, 0.8, 0.16);
+      bar(out, rate, 0.12, 659.3, 0.8, 0.28);
       break;
   }
   const peak = name === "illegalMove" ? 0.55 : name === "gameEnd" ? 0.6 : 0.85;
-  return finish(inRoom(out, rate), rate, peak);
+  return finish(onTable(out, rate), rate, peak);
 };
