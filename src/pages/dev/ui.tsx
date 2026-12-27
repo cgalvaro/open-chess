@@ -212,13 +212,13 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
             letterSpacing: "var(--tracking-display)",
           }}
         >
-          Page title at 29
+          Page title
         </h1>
         <CardTitle>Region heading at 19</CardTitle>
         <ItemTitle>Item heading at 16</ItemTitle>
         <Prose>
-          Body text in Epilogue at 16 on 1.6. A move named in prose stays in the
-          reading face; <em>emphasis is weight</em>, never italic, and{" "}
+          Body text in Libre Franklin at 16 on 1.6. A move named in prose stays
+          in the reading face; <em>emphasis is weight</em>, never italic, and{" "}
           <em className="warn">14.Nxe5</em> takes the mistake colour.
         </Prose>
         <Meta>Secondary text a step smaller, muted.</Meta>
@@ -359,10 +359,10 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
             <Meta>Inset: a recessed well</Meta>
           </Card>
           <Card tone="flat" padding="md">
-            <Meta>Flat: a surface, no edge</Meta>
+            <Meta>Flat: a surface, no frame</Meta>
           </Card>
           <Card padding="md">
-            <Meta>Raised: on its solid edge</Meta>
+            <Meta>Raised: a frame</Meta>
           </Card>
         </div>
       </Group>
@@ -387,27 +387,10 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
           </div>
         </Card>
         <TileRow aria-label="Sample ratings">
-          <Tile
-            icon="clock"
-            value={814}
-            label="Rapid"
-            corner="+12"
-            href="/play"
-          />
-          <Tile
-            icon="bolt"
-            value={702}
-            label="Blitz"
-            corner="−8"
-            href="/play"
-          />
-          <Tile icon="puzzle" value={1290} label="Puzzles" progress={64} />
-          <Tile
-            icon="bullet"
-            label="Bullet"
-            emptyValue="Not rated"
-            sub="Play one game"
-          />
+          <Tile value={814} label="Rapid" corner="+12" href="/play" />
+          <Tile value={702} label="Blitz" corner="−8" href="/play" />
+          <Tile value={1290} label="Puzzles" progress={64} />
+          <Tile label="Bullet" emptyValue="Not rated" sub="Play one game" />
         </TileRow>
         <Card href="/learn" padding="md">
           <Row style={{ justifyContent: "space-between" }}>

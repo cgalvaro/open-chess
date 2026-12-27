@@ -111,7 +111,7 @@ export function Notation({
   return <NotationRoot tone={tone} size={size} {...rest} />;
 }
 
-/** Region heading (Epilogue 600, the section size). */
+/** Region heading (the display face, the section size). */
 export const CardTitle = styled("h2")({
   margin: 0,
   fontFamily: "var(--font-display)",
@@ -122,14 +122,13 @@ export const CardTitle = styled("h2")({
   color: "var(--color-ink)",
 });
 
-/** Item heading inside a list or table row (Epilogue 600, body size). */
+/** Item heading inside a list or table row (the body face at 600). */
 export const ItemTitle = styled("h3")({
   margin: 0,
-  fontFamily: "var(--font-display)",
+  fontFamily: "var(--font-body)",
   fontSize: "var(--text-title)",
   fontWeight: 600,
   lineHeight: 1.3,
-  letterSpacing: "var(--tracking-head)",
   color: "var(--color-ink)",
 });
 

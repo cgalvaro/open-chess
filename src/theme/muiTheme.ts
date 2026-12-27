@@ -31,6 +31,9 @@ declare module "@mui/material/styles" {
 }
 
 declare module "@mui/material/Button" {
+  interface ButtonPropsColorOverrides {
+    wood: true;
+  }
   interface ButtonPropsSizeOverrides {
     /** The main action of a screen: 56px (60 on touch), full weight. */
     hero: true;
@@ -106,9 +109,9 @@ type HeadStyle = {
 };
 
 const head = (size: keyof typeof typeScale, line: number): HeadStyle => ({
-  fontFamily: fonts.body,
+  fontFamily: size === "md" || size === "sm" ? fonts.body : fonts.display,
   fontSize: rem(size),
-  fontWeight: 600,
+  fontWeight: size === "md" || size === "sm" ? 600 : 400,
   lineHeight: line,
   letterSpacing:
     size === "2xl" || size === "3xl"
@@ -156,15 +159,15 @@ export const createAppTheme = (): Theme =>
     },
     shape: { borderRadius: radius.control },
     typography: {
-      fontFamily: fonts.display,
+      fontFamily: fonts.body,
       htmlFontSize: 16,
       fontSize: 16,
       fontWeightLight: 400,
       fontWeightRegular: 400,
       fontWeightMedium: 600,
       fontWeightBold: 700,
-      h1: { ...head("2xl", 1.1), fontWeight: 700 },
-      h2: { ...head("xl", 1.15), fontWeight: 700 },
+      h1: head("2xl", 1.08),
+      h2: head("xl", 1.15),
       h3: head("lg", 1.2),
       h4: head("md", 1.3),
       h5: head("md", 1.3),
@@ -176,7 +179,7 @@ export const createAppTheme = (): Theme =>
       caption: { fontSize: rem("xs"), lineHeight: 1.4 },
       button: {
         fontSize: rem("md"),
-        fontWeight: 700,
+        fontWeight: 600,
         textTransform: "none",
         letterSpacing: 0,
         lineHeight: 1,
@@ -191,7 +194,6 @@ export const createAppTheme = (): Theme =>
       },
       stat: {
         ...head("2xl", 1),
-        fontWeight: 700,
         fontVariantNumeric: "tabular-nums lining-nums",
       },
       notation: {
@@ -251,8 +253,8 @@ export const createAppTheme = (): Theme =>
             padding: "0 20px",
             borderRadius: radius.button,
             border: "1px solid transparent",
-            fontSize: rem("md"),
-            fontWeight: 700,
+            fontSize: rem("sm"),
+            fontWeight: 600,
             whiteSpace: "nowrap",
             // Colour changes are instant state; only the press moves, by transform.
             transition: transition("transform"),
@@ -291,13 +293,13 @@ export const createAppTheme = (): Theme =>
             style: {
               height: 56,
               padding: "0 28px",
-              fontSize: rem("lg"),
-              borderRadius: radius.button + 2,
+              fontSize: rem("md"),
+              borderRadius: radius.button,
               [TOUCH]: { height: 60 },
             },
           },
           {
-            // Primary: the green fill standing on its darker edge.
+            // Primary: the solid green.
             props: { variant: "contained" },
             style: {
               backgroundColor: c("accent"),
@@ -319,23 +321,38 @@ export const createAppTheme = (): Theme =>
                 borderColor: c("paper-3"),
                 color: c("muted"),
                 boxShadow: "none",
-                transform: "translateY(var(--edge-press))",
+                transform: "none",
               },
             },
           },
           {
-            // Secondary: a solid surface on the neutral edge.
+            // On a photograph: boxwood, like the pieces.
+            props: { variant: "contained", color: "wood" },
+            style: {
+              backgroundColor: c("wood"),
+              borderColor: c("wood"),
+              color: c("wood-ink"),
+              "@media (hover: hover)": {
+                "&:hover": {
+                  backgroundColor: `color-mix(in oklch, ${c("wood")} 86%, ${c("ink")})`,
+                  borderColor: "transparent",
+                },
+              },
+            },
+          },
+          {
+            // Secondary: an ink outline on the page.
             props: { variant: "outlined" },
             style: {
-              backgroundColor: c("surface"),
-              borderColor: c("rule"),
+              backgroundColor: "transparent",
+              borderColor: `color-mix(in oklch, ${c("ink")} 45%, transparent)`,
               color: c("ink"),
               boxShadow: edge("edge", "var(--edge-button)"),
               marginBottom: "var(--edge-button)",
               "@media (hover: hover)": {
                 "&:hover": {
                   backgroundColor: c("paper-2"),
-                  borderColor: c("rule"),
+                  borderColor: c("ink"),
                 },
               },
               "&:active": {
@@ -348,7 +365,7 @@ export const createAppTheme = (): Theme =>
                 borderColor: c("rule-2"),
                 color: c("muted"),
                 boxShadow: "none",
-                transform: "translateY(var(--edge-press))",
+                transform: "none",
               },
             },
           },
@@ -412,7 +429,7 @@ export const createAppTheme = (): Theme =>
       },
       MuiToggleButtonGroup: {
         styleOverrides: {
-          // A recessed well; the chosen segment is a raised surface inside it.
+          // A recessed well; the chosen segment is the plain page inside it.
           root: {
             backgroundColor: c("inset"),
             borderRadius: radius.control,
@@ -444,7 +461,7 @@ export const createAppTheme = (): Theme =>
               backgroundColor: c("surface"),
               color: c("ink"),
               fontWeight: 700,
-              boxShadow: edge("edge", "2px", `0 0 0 1px ${c("rule-2")}`),
+              boxShadow: `0 0 0 1px ${c("rule")}`,
               "@media (hover: hover)": {
                 "&:hover": { backgroundColor: c("surface") },
               },
@@ -539,8 +556,8 @@ export const createAppTheme = (): Theme =>
             },
           },
           indicator: {
-            height: 3,
-            borderRadius: 3,
+            height: 2,
+            borderRadius: 0,
             backgroundColor: c("accent"),
           },
         },
@@ -571,6 +588,7 @@ export const createAppTheme = (): Theme =>
       MuiDialog: {
         styleOverrides: {
           paper: {
+            animation: `oc-rise-in ${v("dur-long")} ${v("ease-glide")} backwards`,
             backgroundColor: c("surface"),
             border: "none",
             borderRadius: radius.panel,

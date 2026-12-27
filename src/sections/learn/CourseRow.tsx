@@ -1,80 +1,71 @@
 import { styled } from "@mui/material/styles";
-import { Card, ProgressBar, StatusChip, UiIcon } from "@/components/ui";
+import NextLink from "next/link";
+import { ProgressBar, UiIcon } from "@/components/ui";
 import { CourseStatus } from "@/lib/lessons/learnPlan";
-import { CourseBadge } from "./CourseBadge";
+import { CourseBoard } from "./CourseBoard";
 import { courseHref } from "./links";
 
-/* A raised card for one course: a chess glyph, the title and summary, the
- * level in words, progress as "n of m" with a bar, and what to do next. The
- * whole card is a link. A finished course carries a check and the word Done. */
+/* One course as an entry of a catalogue: its own position on a board, the
+ * title in the roman, the summary, and what comes next. The whole entry is a
+ * link. A progress line appears once the course has been started. */
 
-const Body = styled("span")({
+const Entry = styled(NextLink)({
   display: "grid",
-  gridTemplateColumns: "56px minmax(0, 1fr)",
-  columnGap: "var(--space-md)",
+  gridTemplateColumns: "132px minmax(0, 1fr)",
+  columnGap: "var(--space-lg)",
   alignItems: "start",
-  "& .badge": { position: "relative", display: "block", width: 56, height: 56 },
-  "& .done": {
-    position: "absolute",
-    right: -4,
-    bottom: -4,
-    display: "grid",
-    placeItems: "center",
-    width: 24,
-    height: 24,
-    borderRadius: "50%",
-    background: "var(--color-accent)",
-    color: "var(--color-accent-ink)",
-    boxShadow: "0 0 0 3px var(--color-surface)",
+  color: "var(--color-ink-2)",
+  textDecoration: "none",
+  "@media (max-width: 599px)": {
+    gridTemplateColumns: "104px minmax(0, 1fr)",
+    columnGap: "var(--space-md)",
   },
-  "& .main": {
-    minWidth: 0,
-    display: "flex",
-    flexDirection: "column",
-    gap: 4,
-  },
+  "& .main": { minWidth: 0, display: "grid", gap: "var(--space-xs)" },
   "& .title": {
-    fontSize: "var(--text-md)",
-    fontWeight: 700,
-    lineHeight: 1.25,
+    marginTop: -5,
+    fontFamily: "var(--font-display)",
+    fontSize: "var(--text-lg)",
+    lineHeight: 1.2,
     color: "var(--color-ink)",
+    textWrap: "balance",
   },
   "& .summary": {
     fontSize: "var(--text-sm)",
-    lineHeight: 1.45,
+    lineHeight: 1.5,
     color: "var(--color-muted)",
   },
-  "& .tags": {
+  "& .foot": {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: 6,
-    marginTop: 4,
-  },
-  "& .progress": {
-    gridColumn: "1 / -1",
-    marginTop: "var(--space-md)",
-    display: "flex",
-    flexDirection: "column",
-    gap: 6,
-  },
-  "& .row": {
-    display: "flex",
-    alignItems: "center",
     justifyContent: "space-between",
-    gap: "var(--space-sm)",
+    gap: "2px var(--space-md)",
     fontSize: "var(--text-sm)",
-  },
-  "& .count": {
-    color: "var(--color-ink-2)",
+    color: "var(--color-muted)",
     fontVariantNumeric: "tabular-nums",
   },
   "& .next": {
     display: "inline-flex",
     alignItems: "center",
-    gap: 2,
-    fontWeight: 700,
-    color: "var(--color-accent-soft-ink)",
+    gap: 4,
+    fontWeight: 600,
+    color: "var(--color-accent)",
+    "& svg": { transition: "transform var(--dur-micro) var(--ease-out)" },
+  },
+  "& .board": {
+    transition: "transform var(--dur-short) var(--ease-out)",
+  },
+  "@media (hover: hover)": {
+    "&:hover .title": { color: "var(--color-accent)" },
+    "&:hover .next svg": { transform: "translateX(3px)" },
+    "&:hover .board": { transform: "translateY(-3px)" },
+  },
+  "&:focus-visible": {
+    outline: "2px solid var(--color-focus)",
+    outlineOffset: 8,
+  },
+  "@media (prefers-reduced-motion: reduce)": {
+    "& .board, & .next svg": { transition: "none" },
   },
 });
 
@@ -106,69 +97,52 @@ export function CourseRow({ s }: { s: CourseStatus }) {
   const label = courseActionLabel(s);
   const ratio = s.total ? (s.completed / s.total) * 100 : 0;
   const finished = s.total > 0 && s.completed === s.total;
+  const level = (LEVEL[course.level] ?? course.level).toLowerCase();
   return (
     <li>
-      <Card
+      <Entry
         href={courseHref(course.id)}
-        padding="md"
         aria-label={`${course.title}. ${LEVEL[course.level] ?? course.level}. ${s.completed} of ${s.total} lessons done. ${label}.`}
       >
-        <Body>
-          <span className="badge">
-            <CourseBadge group={course.group} courseId={course.id} size={56} />
-            {finished && (
-              <span className="done" aria-hidden>
-                <UiIcon name="check" size={14} strokeWidth={3} />
-              </span>
-            )}
-          </span>
-          <span className="main">
-            <span className="title">{course.title}</span>
-            <span className="summary">{course.summary}</span>
-            <span className="tags">
-              <StatusChip
-                label={LEVEL[course.level] ?? course.level}
-                variant="solid"
-                size="sm"
-              />
-              {finished && (
-                <StatusChip label="Done" variant="ok" icon="check" size="sm" />
+        <span className="board">
+          <CourseBoard courseId={course.id} title={course.title} />
+        </span>
+        <span className="main">
+          <span className="title">{course.title}</span>
+          <span className="summary">{course.summary}</span>
+          {s.completed > 0 && !finished && (
+            <ProgressBar
+              value={ratio}
+              height={4}
+              label={`${course.title} progress`}
+            />
+          )}
+          <span className="foot">
+            <span>
+              {s.completed === 0
+                ? `${s.total} ${s.total === 1 ? "lesson" : "lessons"}, ${level}`
+                : `${s.completed} of ${s.total} lessons`}
+            </span>
+            <span className="next">
+              {finished && <UiIcon name="check" size={16} strokeWidth={2.4} />}
+              {label}
+              {s.action.kind !== "done" && (
+                <UiIcon name="chevronRight" size={16} />
               )}
             </span>
           </span>
-          <span className="progress">
-            <ProgressBar
-              value={ratio}
-              height={8}
-              label={`${course.title} progress`}
-            />
-            <span className="row">
-              <span className="count">
-                {s.completed === 0
-                  ? `${s.total} ${s.total === 1 ? "lesson" : "lessons"}`
-                  : `${s.completed} of ${s.total} lessons`}
-              </span>
-              <span className="next">
-                {label}
-                {s.action.kind !== "done" && (
-                  <UiIcon name="chevronRight" size={16} strokeWidth={2.4} />
-                )}
-              </span>
-            </span>
-          </span>
-        </Body>
-      </Card>
+        </span>
+      </Entry>
     </li>
   );
 }
 
 export const CourseGrid = styled("ul")({
   listStyle: "none",
-  margin: 0,
+  margin: "var(--space-sm) 0 0",
   padding: 0,
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 380px), 1fr))",
-  gap: "var(--space-md)",
-  "& > li": { minWidth: 0, display: "flex", flexDirection: "column" },
-  "& > li > [data-card]": { flex: 1 },
+  gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 420px), 1fr))",
+  gap: "var(--space-xl) var(--space-2xl)",
+  "& > li": { minWidth: 0 },
 });

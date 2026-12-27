@@ -1,6 +1,7 @@
 import { styled } from "@mui/material/styles";
 import NextLink from "next/link";
 import { UiIcon } from "@/components/ui";
+import { SearchButton } from "@/sections/command/SearchButton";
 import { shell } from "@/theme/tokens";
 import { isItemActive, NAV_GROUPS, NavItem, SETTINGS_ITEM } from "./navConfig";
 import { NavItemLink, RAIL } from "./navItem";
@@ -27,8 +28,7 @@ const Aside = styled("aside")({
   width: shell.sidebarWidth,
   flex: "none",
   alignSelf: "stretch",
-  background: "var(--color-surface)",
-  boxShadow: "1px 0 0 var(--color-rule-2)",
+  background: "var(--color-baize)",
   zIndex: "var(--z-sticky)",
   [`@media (max-width: ${shell.mobileMax}px)`]: { display: "none" },
   [collapsed]: { width: shell.railWidth },
@@ -44,6 +44,8 @@ const Inner = styled("div")({
   padding: "var(--space-lg) var(--space-sm) var(--space-md)",
   overflowY: "auto",
   overflowX: "hidden",
+  background: "var(--color-baize)",
+  color: "var(--color-ink-2)",
   ['[data-collapsed="true"] &']: railInner,
   [RAIL]: railInner,
 });
@@ -65,10 +67,10 @@ const Brand = styled(NextLink)({
   gap: 10,
   height: 44,
   padding: "0 10px",
-  marginBottom: "var(--space-xl)",
+  marginBottom: "var(--space-md)",
   fontFamily: "var(--font-display)",
-  fontSize: "var(--text-lg)",
-  fontWeight: 600,
+  fontSize: "1.5rem",
+  fontWeight: 400,
   letterSpacing: "var(--tracking-head)",
   color: "var(--color-ink)",
   textDecoration: "none",
@@ -81,7 +83,7 @@ const Monogram = styled(NextLink)({
   placeItems: "center",
   width: 44,
   height: 44,
-  marginBottom: "var(--space-xl)",
+  marginBottom: "var(--space-sm)",
   fontFamily: "var(--font-display)",
   fontSize: "var(--text-md)",
   fontWeight: 600,
@@ -98,6 +100,7 @@ const Group = styled("div")({
   width: "100%",
   // Groups are parted by space alone.
   "& + &": { marginTop: "var(--space-lg)" },
+  "@media (max-height: 819px)": { "& + &": { marginTop: "var(--space-sm)" } },
   ['[data-collapsed="true"] &']: { alignItems: "center" },
   [RAIL]: { alignItems: "center" },
 });
@@ -138,10 +141,11 @@ export function SideNav({ pathname, collapsed: isCollapsed }: SideNavProps) {
   return (
     <Aside
       data-shell-nav
+      data-theme="dark"
       data-collapsed={isCollapsed ? "true" : "false"}
       aria-label="Main"
     >
-      <Inner>
+      <Inner className="vt-nav">
         <Brand href="/" aria-label="Open Chess, home">
           <BrandMark />
           Open Chess
@@ -150,6 +154,9 @@ export function SideNav({ pathname, collapsed: isCollapsed }: SideNavProps) {
           <BrandMark size={26} />
         </Monogram>
 
+        <Group style={{ marginBottom: "var(--space-md)" }}>
+          <SearchButton />
+        </Group>
         <nav aria-label="Sections" style={{ display: "contents" }}>
           {NAV_GROUPS.map((group) => (
             <Group key={group.label} role="group" aria-label={group.label}>

@@ -4,8 +4,6 @@ import { useRouter } from "next/router";
 import { useMemo } from "react";
 import {
   EmptyState,
-  Illustration,
-  PageHeader,
   RowItem,
   RowList,
   Section,
@@ -28,39 +26,32 @@ import { dueWords, plural } from "./words";
 const Regions = styled("div")({
   display: "flex",
   flexDirection: "column",
-  gap: "var(--region-gap)",
+  gap: "var(--space-3xl)",
 });
 
-const Jump = styled("nav")({
+/* The catalogue opens with what it holds and where each part starts. */
+const Lead = styled("div")({
   display: "flex",
-  flexWrap: "nowrap",
-  overflowX: "auto",
-  scrollbarWidth: "none",
-  "&::-webkit-scrollbar": { display: "none" },
-  "@media (max-width: 599px)": {
-    margin:
-      "calc(-1 * var(--space-lg)) calc(-1 * var(--space-md)) var(--space-xl)",
-    padding: "0 var(--space-md)",
+  alignItems: "baseline",
+  justifyContent: "space-between",
+  flexWrap: "wrap",
+  gap: "var(--space-xs) var(--space-xl)",
+  margin: "var(--space-xl) 0 var(--space-2xl)",
+  "& p": { margin: 0, color: "var(--color-muted)" },
+  "& nav": {
+    display: "flex",
+    flexWrap: "wrap",
+    columnGap: "var(--space-lg)",
   },
-  gap: "var(--space-xs)",
-  marginTop: "calc(-1 * var(--space-lg))",
-  marginBottom: "var(--space-xl)",
   "& a": {
-    flex: "none",
     display: "inline-flex",
     alignItems: "center",
-    gap: 6,
     minHeight: 44,
-    padding: "0 16px",
-    borderRadius: "var(--radius-pill)",
-    background: "var(--color-paper-2)",
-    color: "var(--color-ink-2)",
+    color: "var(--color-ink)",
     fontSize: "var(--text-sm)",
-    fontWeight: 500,
+    fontWeight: 600,
     textDecoration: "none",
-    transition: "background-color var(--dur-micro) var(--ease-out)",
-    "&:hover": { background: "var(--color-paper-3)" },
-    "& .n": { color: "var(--color-muted)", fontVariantNumeric: "tabular-nums" },
+    "&:hover": { color: "var(--color-accent)" },
   },
 });
 
@@ -184,10 +175,8 @@ function Library({ data }: { data: LearnData }) {
 
   return (
     <>
-      <PageHeader title="Learn" description={description} />
       {data.error ? (
         <EmptyState
-          illustration={<Illustration name="offline" size={140} />}
           title="The lessons could not load"
           description={`${data.error.message} Lessons load once with a connection, then work offline.`}
           actions={
@@ -199,16 +188,18 @@ function Library({ data }: { data: LearnData }) {
       ) : (
         <>
           <NextStep data={data} />
-          {groups.length > 1 && (
-            <Jump aria-label="Course groups">
-              {groups.map((g) => (
-                <a key={g.group} href={`#group-${g.group}`}>
-                  {g.title}
-                  <span className="n">{g.statuses.length}</span>
-                </a>
-              ))}
-            </Jump>
-          )}
+          <Lead>
+            <p>{description}</p>
+            {groups.length > 1 && (
+              <nav aria-label="Course groups">
+                {groups.map((g) => (
+                  <a key={g.group} href={`#group-${g.group}`}>
+                    {g.title}
+                  </a>
+                ))}
+              </nav>
+            )}
+          </Lead>
           <Regions>
             <Reviews data={data} />
             {data.loading && !data.catalogue ? (
@@ -222,7 +213,6 @@ function Library({ data }: { data: LearnData }) {
               </Section>
             ) : groups.length === 0 ? (
               <EmptyState
-                illustration={<Illustration name="learn" size={140} />}
                 title="No courses yet"
                 description="The lesson catalogue is empty. Courses appear here as soon as they are added."
               />

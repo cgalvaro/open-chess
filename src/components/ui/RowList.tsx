@@ -35,7 +35,7 @@ export const rowSeparator = {
   right: "var(--row-pad-x)",
   top: -1,
   height: 1,
-  background: "var(--color-rule)",
+  background: "var(--color-rule-2)",
 };
 
 const List = styled("ul", {

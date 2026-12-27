@@ -1,3 +1,4 @@
+import { useRepertoireDue } from "@/sections/repertoire";
 import { Chess } from "chess.js";
 import { useEffect, useMemo, useState } from "react";
 import type { UiIconName } from "@/components/ui";
@@ -54,7 +55,7 @@ export interface NextAction {
 export type PlanState = "todo" | "due" | "done" | "going";
 
 export interface PlanRow {
-  kind: "puzzles" | "lesson" | "ladder";
+  kind: "puzzles" | "lesson" | "repertoire" | "ladder";
   icon: UiIconName;
   title: string;
   meta: string;
@@ -409,6 +410,7 @@ export const useHomeData = (): HomeData => {
     summaries.games,
   ]);
 
+  const repertoire = useRepertoireDue();
   const plan = useMemo((): BlockState<PlanRow[]> => {
     if (
       puzzlesToday.status === "loading" ||
@@ -476,6 +478,28 @@ export const useHomeData = (): HomeData => {
       });
     }
 
+    // Only for an owner who has prepared something.
+    if (repertoire.total > 0) {
+      const todo = repertoire.due + repertoire.fresh;
+      rows.push({
+        kind: "repertoire",
+        icon: "book",
+        title:
+          repertoire.due > 0
+            ? `Review ${plural(repertoire.due, "opening move", "opening moves")}`
+            : repertoire.fresh > 0
+              ? "Learn new opening moves"
+              : "Opening moves reviewed",
+        meta:
+          repertoire.fresh > 0
+            ? `${repertoire.fresh} of ${repertoire.total} never trained`
+            : `${plural(repertoire.total, "move", "moves")} in your repertoire`,
+        state: repertoire.due > 0 ? "due" : todo > 0 ? "todo" : "done",
+        chip: repertoire.due > 0 ? "To review" : todo > 0 ? "To do" : "Done",
+        href: repertoire.href,
+      });
+    }
+
     const n = nextGame.next;
     rows.push(
       n
@@ -514,6 +538,7 @@ export const useHomeData = (): HomeData => {
     lessonReviews,
     nextGame,
     lessonDoneToday,
+    repertoire,
   ]);
 
   const firstRun =

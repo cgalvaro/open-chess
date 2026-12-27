@@ -26,7 +26,9 @@ Static export only, so dynamic ids travel as query parameters, never as path seg
 - `/play` bot ladder, `/play/game` the game board
 - `/puzzles`
 - `/learn`, `/learn/lesson?id=...`
-- `/analysis` analysis board and game review, `?gameId=` loads a saved game
+- `/coach` habits found in your reviewed games
+- `/repertoire` opening repertoire, `?side=&view=&moves=`
+- `/analysis` analysis board and game review, `?gameId=` loads a saved game, `&ply=` opens it at a move
 - `/explorer` moves database
 - `/games` saved games
 - `/settings`
@@ -51,13 +53,14 @@ Non-negotiable:
 
 - Colours and fonts only through the tokens (CSS variables or the MUI theme). No literal colour or font family in feature code.
 - Light is the default mode; dark is derived from the same roles and fully designed. The accent is the chess green: the primary fill, the current selection and the "in" state.
-- Epilogue for everything you read, headings at 600 in sentence case; IBM Plex Mono only for evaluations, clocks and codes. Moves always go through `MoveText` or `MoveSequence` (figurines or letters, per the setting).
-- Solid and tactile: three surface levels (page, raised card, recessed inset); anything pressable is raised on a solid darker edge and drops when pressed (see "Elevation" and "Card" in `design.md`). Rows (`RowList`, `DataTable`, `GameRow`) are 64 px with a clear separator. One hero action per screen, docked in `StickyActionBar` on phones. Original flat SVG illustrations from `src/components/ui/illustrations`, never copied art.
+- Old Standard at 400 for titles and large figures (never bold, never under 20 px); Libre Franklin for everything you read or press; IBM Plex Mono only for evaluations, clocks and codes. Moves always go through `MoveText` or `MoveSequence` (figurines or letters, per the setting).
+- An open page, not a stack of cards: content sits on the paper, grouped by space, on one left edge. No rule beside or under a title, no coloured line at the side of an item to mark it, no phrase squeezed to one word per line. A photograph (`Scene`) opens each place; the board is the picture everywhere else. No cartoon art. One main action per screen, docked in `StickyActionBar` on phones.
+- Movement comes from `src/theme/motion.css` and `src/lib/motion`, sounds from `src/lib/soundSynth.ts`.
 - No gradients or glows, no italic or coloured words in headings, no tracked uppercase or eyebrow labels, no middle-dot meta strings, no emoji icons, no `transition: all`.
 - Move quality and results never rely on colour alone: every state carries a glyph, letter or word.
 - Every control has visible focus, hover, active and disabled states and a 44 px target; motion is state only, transform and opacity, with a reduced-motion fallback.
 - Every region that loads data draws loading, empty and full states; never invent a number.
-- Board workspaces (analysis, play) follow the "Board workspaces" section of `design.md`: board paired with the panel, the verdict and the engine in soft panels, moves in figurine rows.
+- Board workspaces (analysis, play) follow the "Board workspaces" section of `design.md`: board paired with the panel, moves in figurine rows.
 - Must work from a 390 px phone to a wide desktop.
 
 ## Data and privacy

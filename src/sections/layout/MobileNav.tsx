@@ -11,11 +11,13 @@ import {
   SETTINGS_ITEM,
 } from "./navConfig";
 import { IconLink } from "./navItem";
+import { SearchIcon } from "@/sections/command/SearchButton";
 import { BrandMark } from "./BrandMark";
 import { StatusLine } from "./StatusLine";
 import { useShellStatus } from "./useShellStatus";
 import { THEME_MODE_LABELS, useThemeMode } from "@/theme";
-import { ThemeToggleIcon } from "./ThemeToggle";
+import { revealTheme } from "@/lib/motion/viewTransition";
+import { centreOf } from "./ThemeToggle";
 
 const MOBILE = `@media (max-width: ${shell.mobileMax}px)`;
 
@@ -41,8 +43,8 @@ const Wordmark = styled(NextLink)({
   gap: "var(--space-xs)",
   minWidth: 0,
   fontFamily: "var(--font-display)",
-  fontSize: "var(--text-md)",
-  fontWeight: 600,
+  fontSize: "var(--text-lg)",
+  fontWeight: 400,
   letterSpacing: "var(--tracking-head)",
   color: "var(--color-ink)",
   textDecoration: "none",
@@ -129,34 +131,18 @@ const tab = {
     background: "var(--color-paper-3)",
     transform: "scale(0.94)",
   },
-  // The indicator: a short green bar on the top edge of the current tab.
-  "&::before": {
-    content: '""',
-    position: "absolute",
-    top: 0,
-    left: "50%",
-    width: 32,
-    height: 3,
-    marginLeft: -16,
-    borderRadius: "0 0 3px 3px",
-    background: "var(--color-accent)",
-    transform: "scaleX(0)",
-    transition: "transform var(--dur-short) var(--ease-out)",
-  },
-  // The current tab: the icon filled in a solid green pill, the label in ink at 700.
+  // The current tab: a green pill behind the icon, the label in ink at 700.
   "&[aria-current='page'], &[data-active='true']": {
     color: "var(--color-ink)",
     fontWeight: 700,
-    "&::before": { transform: "scaleX(1)" },
     "& .tab-icon": {
-      background: "var(--color-accent)",
-      color: "var(--color-accent-ink)",
-      boxShadow: "0 2px 0 0 var(--color-accent-edge)",
+      background: "var(--color-accent-soft)",
+      color: "var(--color-accent-soft-ink)",
     },
     "& .tab-icon svg": { strokeWidth: 2.2 },
   },
   "@media (prefers-reduced-motion: reduce)": {
-    "& .tab-icon, &::before": { transition: "none" },
+    "& .tab-icon": { transition: "none" },
     "&:active .tab-icon": { transform: "none" },
   },
 };
@@ -169,7 +155,6 @@ const Sheet = styled("div")({
     "var(--space-xs) var(--space-md) calc(var(--space-md) + env(safe-area-inset-bottom))",
   display: "flex",
   flexDirection: "column",
-  gap: "var(--space-sm)",
 });
 
 const Handle = styled("div")({
@@ -189,19 +174,18 @@ const SheetTitle = styled("h2")({
   color: "var(--color-ink)",
 });
 
-/* A raised row: the kit's card recipe at 56 px, with its edge reserved. */
+/* A plain row of 56 px over a rule. */
 const sheetRow = {
   display: "flex",
   alignItems: "center",
   gap: 14,
   width: "100%",
   minHeight: 56,
-  padding: "0 var(--space-md)",
-  marginBottom: "var(--edge-card)",
+  padding: 0,
   border: "none",
-  borderRadius: "var(--radius-card)",
-  background: "var(--color-surface)",
-  boxShadow: "var(--elev-raised)",
+  borderRadius: 0,
+  background: "transparent",
+  boxShadow: "inset 0 -1px 0 0 var(--color-rule)",
   color: "var(--color-ink)",
   fontFamily: "inherit",
   fontSize: "var(--text-md)",
@@ -247,7 +231,7 @@ function SheetModeRow() {
   return (
     <SheetButton
       type="button"
-      onClick={toggleMode}
+      onClick={(e) => revealTheme(toggleMode, centreOf(e.currentTarget))}
       aria-label="Switch between light and dark mode"
     >
       <span className="row-icon">
@@ -294,7 +278,7 @@ export function MobileTopBar({
 }) {
   const { online } = useShellStatus();
   return (
-    <TopBar>
+    <TopBar className="vt-top">
       <Wordmark href="/" aria-label="Open Chess, home">
         <BrandMark size={20} />
         Open Chess
@@ -307,7 +291,7 @@ export function MobileTopBar({
             Offline
           </OfflinePill>
         )}
-        <ThemeToggleIcon />
+        <SearchIcon />
         <IconLink
           href={SETTINGS_ITEM.href}
           aria-label="Settings"
@@ -330,7 +314,7 @@ export function MobileBottomBar({ pathname }: { pathname: string }) {
 
   return (
     <>
-      <Bar aria-label="Main">
+      <Bar aria-label="Main" className="vt-tabs">
         {MOBILE_PRIMARY.map((item) => (
           <TabLink
             key={item.href}

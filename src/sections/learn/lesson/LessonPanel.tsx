@@ -933,8 +933,6 @@ function GuidedView({
         <>
           {!phone && <Card padding="md">{progress}</Card>}
           <HeroCard
-            compact={phone}
-            scene="learn"
             neutral={errors > 0}
             title={`Line ${player.lineIndex + 1} done${errors > 0 ? ", with misses" : ""}`}
           >
@@ -1300,9 +1298,7 @@ function RecallView({
       )}
       {lineDone && (
         <HeroCard
-          compact={phone}
           neutral={recall.errors > 0}
-          scene={recall.errors === 0 ? "allDone" : "learn"}
           title={
             recall.errors === 0
               ? "Line remembered"

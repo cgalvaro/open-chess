@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import {
   Card,
   EmptyState,
-  Illustration,
   MiniBoard,
   PageHeader,
   ProgressBar,
@@ -24,7 +23,6 @@ import {
 } from "@/lib/lessons/learnPlan";
 import { puzzleLoader } from "@/lib/puzzles";
 import { shell } from "@/theme/tokens";
-import { CourseBadge } from "./CourseBadge";
 import { courseActionLabel } from "./CourseRow";
 import { LearnData, useCourse, useLessonSummaries } from "./hooks";
 import {
@@ -35,17 +33,6 @@ import {
 } from "./links";
 import { MoveProse } from "./MoveProse";
 import { dueWords } from "./words";
-
-const Hero = styled("div")({
-  display: "flex",
-  alignItems: "flex-start",
-  gap: "var(--space-md)",
-  "& > svg": { marginTop: 4 },
-  "& header": { marginBottom: "var(--space-xl)" },
-  "@media (max-width: 599px)": {
-    "& > svg": { width: 56, height: 56 },
-  },
-});
 
 const PHONE = `@media (max-width: ${shell.mobileMax}px)`;
 const WIDE = `@media (min-width: ${shell.mobileMax + 1}px)`;
@@ -106,7 +93,7 @@ const LessonBody = styled("span")({
   "& .title": {
     display: "block",
     fontSize: "var(--text-md)",
-    fontWeight: 700,
+    fontWeight: 600,
     lineHeight: 1.3,
     color: "var(--color-ink)",
   },
@@ -148,15 +135,9 @@ const UpNext = styled("span")({
   display: "inline-flex",
   alignItems: "center",
   gap: 4,
-  minHeight: 36,
-  padding: "0 14px",
-  borderRadius: "var(--radius-control)",
-  background: "var(--color-accent)",
-  color: "var(--color-accent-ink)",
-  fontSize: "var(--text-sm)",
-  fontWeight: 700,
-  boxShadow: "0 var(--edge-button) 0 0 var(--color-accent-edge)",
-  marginBottom: "var(--edge-button)",
+  color: "var(--color-accent)",
+  fontSize: "var(--text-md)",
+  fontWeight: 600,
 });
 
 const Step = styled("span", {
@@ -202,6 +183,7 @@ const AsideNote = styled("div")({
   color: "var(--color-ink-2)",
   "& h2": {
     margin: 0,
+    fontFamily: "var(--font-body)",
     fontSize: "var(--text-md)",
     fontWeight: 600,
     color: "var(--color-ink)",
@@ -270,7 +252,7 @@ function LessonRow({
     chip = (
       <UpNext>
         Up next
-        <UiIcon name="chevronRight" size={16} strokeWidth={2.6} />
+        <UiIcon name="chevronRight" size={16} strokeWidth={2} />
       </UpNext>
     );
 
@@ -279,7 +261,6 @@ function LessonRow({
       <Card
         href={lessonHref(entry.id)}
         padding="md"
-        tone={current ? "tint" : "raised"}
         aria-current={current ? "step" : undefined}
       >
         <LessonBody>
@@ -441,7 +422,6 @@ export function CourseView({
       <>
         {back}
         <EmptyState
-          illustration={<Illustration name="offline" size={140} />}
           title="The course could not load"
           description={`${data.error.message} Lessons load once with a connection, then work offline.`}
           actions={
@@ -469,7 +449,6 @@ export function CourseView({
       <>
         {back}
         <EmptyState
-          illustration={<Illustration name="learn" size={140} />}
           title="This course does not exist"
           description="It may have been renamed. Pick one from the library."
           actions={
@@ -502,27 +481,22 @@ export function CourseView({
   return (
     <Box sx={{ paddingBottom: "var(--space-2xl)" }}>
       {back}
-      <Hero>
-        <CourseBadge group={s.course.group} courseId={s.course.id} size={72} />
-        <div style={{ minWidth: 0, flex: 1 }}>
-          <PageHeader
-            title={s.course.title}
-            description={s.course.summary}
-            actions={
-              <Box sx={{ [PHONE]: { display: "none" } }}>
-                <Button
-                  variant="contained"
-                  size="hero"
-                  component={NextLink}
-                  href={href}
-                >
-                  {label}
-                </Button>
-              </Box>
-            }
-          />
-        </div>
-      </Hero>
+      <PageHeader
+        title={s.course.title}
+        description={s.course.summary}
+        actions={
+          <Box sx={{ [PHONE]: { display: "none" } }}>
+            <Button
+              variant="contained"
+              size="hero"
+              component={NextLink}
+              href={href}
+            >
+              {label}
+            </Button>
+          </Box>
+        }
+      />
       <Facts>
         <span>
           <UiIcon name="learn" size={17} />

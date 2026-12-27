@@ -1,7 +1,7 @@
 /*
  * Settings that travel with the progress data: the owner's chess.com and
  * Lichess usernames, and the appearance choices (mode, board colours, piece
- * set, notation). The app reads them synchronously from localStorage, so
+ * set, notation, sound volume). The app reads them synchronously from localStorage, so
  * localStorage stays the working copy; this module mirrors each group into
  * one record of the "settings" collection, so export, import and GitHub sync
  * carry it (docs/STORAGE.md).
@@ -19,6 +19,7 @@
  * The GitHub token, the sync configuration and the chess.com import status
  * never go into a settings record.
  */
+import { SOUND_VOLUME_KEY } from "@/lib/sounds";
 import { COLLECTIONS, defineCollection, StoredRecord } from "@/lib/storage";
 import { DARK_MODE_STORAGE_KEY } from "@/theme/themeMode";
 import { NOTATION_STORAGE_KEY } from "@/theme/notation";
@@ -42,6 +43,7 @@ export const APPEARANCE_KEYS = [
   "pieceSet",
   "boardHue",
   NOTATION_STORAGE_KEY,
+  SOUND_VOLUME_KEY,
 ] as const;
 
 /** Remembers which version of each record this browser already applied or wrote. */

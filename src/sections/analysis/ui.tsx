@@ -25,7 +25,7 @@ export const BlockHeader = styled("div")({
   minWidth: 0,
 });
 
-/** Region title: Epilogue 600 at body size, sentence case. */
+/** Region title in the display face, sentence case. */
 export function BlockTitle({
   children,
   as = "h2",
@@ -46,7 +46,7 @@ export function BlockTitle({
         gap: "var(--space-xs)",
         fontFamily: "var(--font-display)",
         fontWeight: "var(--display-weight)",
-        fontSize: "var(--text-md)",
+        fontSize: "var(--text-lg)",
         lineHeight: 1.3,
         letterSpacing: "var(--tracking-head)",
         color: "var(--color-ink)",
@@ -83,36 +83,23 @@ const NavButtonRoot = styled("button", {
   padding: 0,
   borderRadius: "var(--radius-control)",
   border: "1px solid var(--color-rule)",
-  background:
-    tone === "accent" ? "var(--color-accent-soft)" : "var(--color-surface)",
+  background: tone === "accent" ? "var(--color-accent-soft)" : "transparent",
   color:
     tone === "accent" ? "var(--color-accent-soft-ink)" : "var(--color-ink)",
-  // A raised key on its solid lower edge, like every kit button.
-  boxShadow:
-    tone === "accent"
-      ? "0 var(--edge-button) 0 0 var(--color-accent-soft-edge)"
-      : "0 var(--edge-button) 0 0 var(--color-edge)",
-  marginBottom: "var(--edge-button)",
   cursor: "pointer",
   transition:
-    "background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out)",
+    "background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out)",
   "@media (hover: hover)": {
     "&:hover:not(:disabled)": { background: "var(--color-paper-2)" },
   },
   "&:active:not(:disabled)": {
     background: "var(--color-paper-2)",
     transform: "translateY(var(--edge-press))",
-    boxShadow:
-      tone === "accent"
-        ? "0 calc(var(--edge-button) - var(--edge-press)) 0 0 var(--color-accent-soft-edge)"
-        : "0 calc(var(--edge-button) - var(--edge-press)) 0 0 var(--color-edge)",
   },
   "&:disabled": {
     cursor: "not-allowed",
     color: tone === "accent" ? undefined : "var(--color-muted)",
     background: tone === "accent" ? undefined : "var(--color-paper-2)",
-    boxShadow: tone === "accent" ? undefined : "none",
-    transform: tone === "accent" ? undefined : "translateY(var(--edge-press))",
     opacity: tone === "accent" ? 1 : 0.7,
   },
   "&:focus-visible": {

@@ -1,6 +1,6 @@
 import { Box, IconButton } from "@mui/material";
 import { keyframes } from "@mui/material/styles";
-import { ProgressBar, ResultBadge, UiIcon } from "@/components/ui";
+import { CountUp, ProgressBar, ResultBadge, UiIcon } from "@/components/ui";
 import { LADDER } from "@/lib/bots";
 import { useLadderOverview } from "@/sections/ladder/hooks";
 import { signed } from "@/sections/ladder/labels";
@@ -70,14 +70,14 @@ export default function EndCard({ session, onDismiss }: Props) {
           borderRadius: "var(--radius-card)",
           background: "var(--color-surface)",
           boxShadow: "var(--elev-overlay)",
-          animation: `${rise} 250ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
+          animation: `${rise} var(--dur-page) var(--ease-glide) both`,
           "@media (prefers-reduced-motion: reduce)": { animation: "none" },
         }}
       >
         <Box
           sx={{ display: "flex", alignItems: "center", gap: "var(--space-sm)" }}
         >
-          <ResultBadge outcome={end.result} size={40} />
+          <ResultBadge className="oc-pop" outcome={end.result} size={40} />
           <Box sx={{ minWidth: 0, flex: 1 }}>
             <Box
               component="p"
@@ -102,7 +102,12 @@ export default function EndCard({ session, onDismiss }: Props) {
                   fontVariantNumeric: "tabular-nums",
                 }}
               >
-                Rating {Math.round(outcome.ratingAfter)} ({signed(delta)})
+                Rating{" "}
+                <CountUp
+                  value={Math.round(outcome.ratingAfter)}
+                  from={Math.round(outcome.ratingAfter - delta)}
+                />{" "}
+                ({signed(delta)})
               </Box>
             )}
           </Box>

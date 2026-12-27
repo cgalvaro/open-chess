@@ -22,13 +22,18 @@ Removed on purpose: every other set that came with the fork. Those with copyleft
 
 ## Sounds
 
-The three board sounds (move, capture, illegal move) are synthesised at run time with the Web Audio API in `src/lib/soundSynth.ts`. There are no sound files, and no third-party recordings.
+The board sounds are synthesised at run time with the Web Audio API in `src/lib/soundSynth.ts`. There are no sound files, and no third-party recordings.
+
+## Photographs
+
+The pictures in `public/scenes` are rendered by our own code in `scripts/scenes`. They contain no third-party model, texture or photograph.
 
 ## Fonts
 
 | Font | Package | Licence | Evidence |
 |---|---|---|---|
-| Epilogue (variable) | `@fontsource-variable/epilogue` 5.3.1, copyright 2020 The Epilogue Project Authors | SIL OFL-1.1 | package `license` field and `LICENSE` file |
+| Old Standard TT | `@fontsource/old-standard-tt` | SIL OFL-1.1 | package `license` field and `LICENSE` file |
+| Libre Franklin (variable) | `@fontsource-variable/libre-franklin` | SIL OFL-1.1 | package `license` field and `LICENSE` file |
 | IBM Plex Mono | `@fontsource/ibm-plex-mono` 5.3.2, copyright 2017 IBM Corp. | SIL OFL-1.1 | package `license` field and `LICENSE` file |
 
 ## Icons

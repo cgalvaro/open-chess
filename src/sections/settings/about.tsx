@@ -1,5 +1,5 @@
 import { Box, Link, Typography } from "@mui/material";
-import { SettingsCard, SETTINGS_PAD } from "./parts";
+import { SettingsCard } from "./parts";
 import packageJson from "../../../package.json";
 
 const Line = ({ children }: { children: React.ReactNode }) => (
@@ -32,11 +32,10 @@ export default function AboutSettings() {
     <SettingsCard
       id="about"
       collapsible
-      icon="info"
       title="About"
       description={`Open Chess version ${packageJson.version}. A private, ad-free chess trainer under the MIT licence.`}
     >
-      <Box sx={{ maxWidth: 680, px: SETTINGS_PAD, py: "var(--space-xs)" }}>
+      <Box sx={{ maxWidth: 680, py: "var(--space-xs)" }}>
         <Line>
           Open Chess is a private, ad-free chess trainer. Everything runs in
           your browser. After the first visit the app keeps working offline:
@@ -89,8 +88,9 @@ export default function AboutSettings() {
             (CC0).
           </Line>
           <Line>
-            Type is set in Epilogue and IBM Plex Mono (SIL Open Font License
-            1.1). Icons are Material Design Icons (Apache-2.0).
+            Type is set in Old Standard, Libre Franklin and IBM Plex Mono (SIL
+            Open Font License 1.1). Icons are Material Design Icons
+            (Apache-2.0).
           </Line>
           <Line>
             Piece sets: Chessnut by Alexis Luengas (Apache-2.0); Fantasy,

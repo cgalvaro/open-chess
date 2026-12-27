@@ -19,7 +19,8 @@ export interface DataColumn<T> {
 
 const Root = styled("div")({
   display: "grid",
-  width: "100%",
+  // Rows reach past the text on both sides, so cells line up with the title.
+  margin: "0 calc(-1 * var(--row-pad-x))",
   minWidth: 0,
   containerType: "inline-size",
 });

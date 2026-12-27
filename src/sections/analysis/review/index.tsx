@@ -17,6 +17,8 @@ import { pieceSetAtom } from "@/components/board/states";
 import { usePlayersData } from "@/hooks/usePlayersData";
 import { assetPath } from "@/lib/assetPath";
 import { moveLineUciToSan } from "@/lib/chess";
+import { explainMistake } from "@/lib/insights";
+import { ReasonText } from "@/sections/coach/ReasonText";
 import { Color, MoveClassification } from "@/types/enums";
 import type { LineEval } from "@/types/eval";
 import {
@@ -323,6 +325,22 @@ export function ReviewVerdict({
     return moveLineUciToSan(lastMove.before)(best);
   }, [position.lastEval?.bestMove, lastMove]);
 
+  // Why it was a mistake, read off the engine's own lines.
+  const reason = useMemo(
+    () =>
+      lastMove &&
+      playedUci &&
+      isErrorClassification(position.eval?.moveClassification)
+        ? explainMistake({
+            fenBefore: lastMove.before,
+            played: playedUci,
+            bestLine: position.lastEval?.lines[0],
+            replyLine: position.eval?.lines[0],
+          })
+        : undefined,
+    [lastMove, playedUci, position.lastEval, position.eval]
+  );
+
   if (!gameEval) return null;
 
   const onMainLine = ply !== undefined && ply > 0 && !!lastMove;
@@ -514,6 +532,21 @@ export function ReviewVerdict({
             line and the way into the first error. */}
         {oneRow && nextButtonFor("head")}
       </Box>
+
+      {onMainLine && reason && (
+        <Box
+          component="p"
+          sx={{
+            margin: 0,
+            fontSize: "var(--text-md)",
+            lineHeight: 1.5,
+            color: "var(--color-ink)",
+            textWrap: "pretty",
+          }}
+        >
+          <ReasonText reason={reason} />
+        </Box>
+      )}
 
       {swing && (
         <Box
@@ -739,7 +772,7 @@ export function ReviewSummary() {
 
   return (
     <Box component="section" aria-label="Review summary" sx={{ minWidth: 0 }}>
-      <Card padding="none" style={{ padding: "4px var(--space-md)" }}>
+      <Card padding="none" style={{ padding: "4px 0" }}>
         <Box
           component="ul"
           aria-label="Accuracy and errors per player"

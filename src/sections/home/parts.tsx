@@ -59,22 +59,15 @@ export function Block<T>({
   return <>{children(state.data)}</>;
 }
 
-/** The icon on a paper step that leads a plan row. */
+/** The icon that leads a plan row; a check once it is done. */
 export const IconStep = styled("span")({
   display: "inline-grid",
-  placeItems: "center",
+  // On the left edge of the row, in the width a bot's mark takes.
+  placeItems: "center start",
   width: 40,
   height: 40,
-  borderRadius: "var(--radius-control)",
-  background: "var(--color-paper-3)",
   color: "var(--color-ink-2)",
-  "[data-state='due'] &, [data-state='going'] &": {
-    background: "var(--color-accent-soft)",
-    color: "var(--color-accent-soft-ink)",
-  },
-  // Done is a solid green square with a check, so it reads at a glance.
-  "[data-state='done'] &": {
-    background: "var(--color-accent)",
-    color: "var(--color-accent-ink)",
+  "[data-state='due'] &, [data-state='going'] &, [data-state='done'] &": {
+    color: "var(--color-accent)",
   },
 });

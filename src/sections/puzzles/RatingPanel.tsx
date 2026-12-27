@@ -1,13 +1,7 @@
 import { Box, Tooltip } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useAtomValue } from "jotai";
-import {
-  Card,
-  Illustration,
-  ProgressBar,
-  Sparkline,
-  UiIcon,
-} from "@/components/ui";
+import { Card, CountUp, ProgressBar, Sparkline, UiIcon } from "@/components/ui";
 import { DAILY_PUZZLE_GOAL, isProvisionalPuzzleRating } from "@/lib/puzzles";
 import type { PuzzleProgress } from "./hooks";
 import { puzzleSessionAtom } from "./states";
@@ -96,11 +90,7 @@ export interface RatingPanelProps {
 }
 
 /** The puzzle rating, big, with what "?" means, today's goal and the sitting. */
-export function RatingPanel({
-  progress,
-  lastDelta,
-  compact,
-}: RatingPanelProps) {
+export function RatingPanel({ progress, lastDelta }: RatingPanelProps) {
   const session = useAtomValue(puzzleSessionAtom);
   const { rating, history, today, loading } = progress;
   const value = Math.round(rating.rating);
@@ -117,10 +107,9 @@ export function RatingPanel({
       role="region"
       aria-label="Puzzle rating"
       aria-busy={loading}
-      illustration={<Illustration name="puzzles" size={compact ? 84 : 104} />}
     >
       <Label>Puzzle rating</Label>
-      <Figure aria-live="polite">
+      <Figure>
         {loading ? (
           "–"
         ) : provisional ? (
@@ -136,11 +125,11 @@ export function RatingPanel({
               aria-label={`${value}, provisional rating, still settling`}
               style={{ cursor: "help" }}
             >
-              {value}?
+              <CountUp value={value} />?
             </span>
           </Tooltip>
         ) : (
-          value
+          <CountUp value={value} />
         )}
         {rounded !== undefined && rounded !== 0 && (
           <Delta sign={rounded}>

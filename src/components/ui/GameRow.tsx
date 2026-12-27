@@ -104,7 +104,6 @@ const reviewLook = {
   borderRadius: "var(--radius-control)",
   background: "var(--color-surface)",
   border: "1px solid var(--color-rule)",
-  boxShadow: "0 2px 0 0 var(--color-edge)",
   color: "var(--color-ink)",
   fontSize: "var(--text-sm)",
   fontWeight: 700,
@@ -120,7 +119,7 @@ const ReviewLink = styled(NextLink)({
   "@media (hover: hover)": {
     "&:hover": { background: "var(--color-paper-2)" },
   },
-  "&:active": { transform: "translateY(2px)", boxShadow: "none" },
+  "&:active": { transform: "translateY(1px)" },
   // A 44px target around the 36px chip.
   "&::before": { content: '""', position: "absolute", inset: "-4px" },
 });

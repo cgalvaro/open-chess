@@ -6,18 +6,19 @@ const Track = styled("div", {
   position: "relative",
   height,
   minWidth: 24,
-  background: "var(--color-inset)",
+  background: "var(--color-paper-3)",
   borderRadius: height / 2,
   overflow: "hidden",
 }));
 
 /* The fill scales from the left: transform only, never width. */
 const Fill = styled("div")({
+  // It fills from empty the first time it is drawn (see motion.css).
   position: "absolute",
   inset: 0,
   borderRadius: "inherit",
   transformOrigin: "left center",
-  transition: "transform var(--dur-long) var(--ease-out)",
+  transition: "transform var(--dur-page) var(--ease-glide)",
 });
 
 export interface ProgressBarProps {
@@ -52,6 +53,7 @@ export function ProgressBar({
       aria-valuenow={Math.round(clamped)}
     >
       <Fill
+        className="oc-fill"
         style={{ transform: `scaleX(${clamped / 100})`, background: color }}
       />
     </Track>

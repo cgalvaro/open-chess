@@ -109,7 +109,7 @@ const ThemeButton = styled("button")({
   minHeight: 44,
   padding: "0 16px",
   border: "none",
-  borderRadius: "var(--radius-pill)",
+  borderRadius: "var(--radius-control)",
   background: "var(--color-paper-2)",
   color: "var(--color-ink-2)",
   font: "inherit",
@@ -222,7 +222,11 @@ function SolvingStatus({
     return (
       <Status key={`wrong-${feedback.san}-${player.pstate?.mistakes}`}>
         <Title>
-          <ResultBadge outcome="loss" size={compact ? 32 : 40} />
+          <ResultBadge
+            className="oc-pop"
+            outcome="loss"
+            size={compact ? 32 : 40}
+          />
           Not this one
         </Title>
         <Text>
@@ -246,7 +250,7 @@ function SolvingStatus({
     return (
       <Status key={`ok-${player.pstate?.step}`}>
         <Title>
-          <ResultBadge outcome="win" size={40} />
+          <ResultBadge className="oc-pop" outcome="win" size={40} />
           {phase === "replay" ? "Right" : "Right, keep going"}
         </Title>
         <Text>
@@ -390,9 +394,9 @@ function ResultStatus({
           sx={{ display: "flex", alignItems: "center", gap: "var(--space-sm)" }}
         >
           {outcome.solved ? (
-            <ResultBadge outcome="win" size={36} />
+            <ResultBadge className="oc-pop" outcome="win" size={36} />
           ) : shown ? (
-            <ResultBadge outcome="loss" size={36} />
+            <ResultBadge className="oc-pop" outcome="loss" size={36} />
           ) : (
             <WarnBadge aria-label="Counts as a miss">!</WarnBadge>
           )}
@@ -407,9 +411,9 @@ function ResultStatus({
                 component="span"
                 sx={{
                   display: "block",
-                  fontFamily: "var(--font-display)",
+                  fontFamily: "var(--font-body)",
                   fontSize: "var(--text-xl)",
-                  fontWeight: "var(--figure-weight)",
+                  fontWeight: 600,
                   lineHeight: 1,
                   fontVariantNumeric: "tabular-nums lining-nums",
                   color: changeColor,
@@ -445,9 +449,9 @@ function ResultStatus({
         sx={{ display: "flex", alignItems: "center", gap: "var(--space-sm)" }}
       >
         {outcome.solved ? (
-          <ResultBadge outcome="win" size={40} />
+          <ResultBadge className="oc-pop" outcome="win" size={40} />
         ) : shown ? (
-          <ResultBadge outcome="loss" size={40} />
+          <ResultBadge className="oc-pop" outcome="loss" size={40} />
         ) : (
           <WarnBadge aria-label="Counts as a miss">!</WarnBadge>
         )}
@@ -472,9 +476,9 @@ function ResultStatus({
           <Box
             component="span"
             sx={{
-              fontFamily: "var(--font-display)",
+              fontFamily: "var(--font-body)",
               fontSize: "var(--text-2xl)",
-              fontWeight: "var(--figure-weight)",
+              fontWeight: 600,
               lineHeight: 1,
               fontVariantNumeric: "tabular-nums lining-nums",
               color: changeColor,
@@ -806,7 +810,6 @@ export function PuzzleActions({
         fontSize: "var(--text-md)",
         fontWeight: 600,
         color: "var(--color-ink-2)",
-        marginBottom: "var(--edge-button)",
       }}
     >
       {phase === "intro" ? "The opponent is moving…" : "Playing the solution…"}
@@ -869,7 +872,6 @@ export function PuzzleActions({
         "& > .MuiButton-root": {
           flex: "1 1 0",
           minWidth: 150,
-          marginBottom: "var(--edge-button)",
         },
       }}
     >

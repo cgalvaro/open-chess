@@ -15,11 +15,13 @@ const Row = styled("div")({
   overflowX: "auto",
   scrollbarWidth: "none",
   "&::-webkit-scrollbar": { display: "none" },
-  padding: "2px 2px 4px",
+  // Room for the focus ring, without moving the first chip in.
+  margin: "0 -4px",
+  padding: "4px",
   // A soft fade at the right edge says the row scrolls on.
   "@media (max-width: 599px)": {
     margin: "0 calc(-1 * var(--space-md))",
-    padding: "2px var(--space-md) 4px",
+    padding: "4px var(--space-md)",
     maskImage: "linear-gradient(to right, #000 calc(100% - 40px), transparent)",
     WebkitMaskImage:
       "linear-gradient(to right, #000 calc(100% - 40px), transparent)",
@@ -36,7 +38,7 @@ const Chip = styled("button", {
   gap: 6,
   height: 40,
   padding: "0 14px",
-  borderRadius: "var(--radius-pill)",
+  borderRadius: "var(--radius-control)",
   font: "inherit",
   fontSize: "var(--text-sm)",
   fontWeight: 600,

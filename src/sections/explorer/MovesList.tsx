@@ -20,6 +20,8 @@ export const formatCount = (n: number) => number.format(n);
 export const formatShare = (pct: number) => (pct < 1 ? "<1%" : `${pct}%`);
 
 const Frame = styled("div")({
+  // Rows reach past the text on both sides, so moves line up with the title.
+  margin: "0 calc(-1 * var(--row-pad-x))",
   containerType: "inline-size",
   minWidth: 0,
 });
@@ -34,7 +36,7 @@ const Head = styled("div")({
   alignItems: "end",
   columnGap: "var(--space-md)",
   whiteSpace: "nowrap",
-  padding: "0 calc(var(--row-pad-x) + 1px) var(--space-2xs)",
+  padding: "0 var(--row-pad-x) var(--space-2xs)",
   fontSize: "var(--text-xs)",
   fontWeight: 500,
   color: "var(--color-muted)",

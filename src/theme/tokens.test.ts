@@ -61,6 +61,10 @@ const ROLES: (keyof ColorTokens)[] = [
   "illoSky",
   "illoSkyEdge",
   "illoSpot",
+  "wood",
+  "woodInk",
+  "room",
+  "baize",
 ];
 
 const hue = (value: string) =>
@@ -135,48 +139,55 @@ describe("the token block", () => {
     );
   });
 
-  it("sets cards clearly apart from the page in both modes", () => {
-    for (const t of [lightColors, darkColors]) {
-      // A raised card is a visible step from the page, and its edge is darker than both.
-      expect(contrast(t.surface, t.paper)).toBeGreaterThan(1.12);
-      expect(lightness(t.edge)).toBeLessThan(lightness(t.paper));
-      expect(lightness(t.edge)).toBeLessThan(lightness(t.surface));
-      expect(lightness(t.accentEdge)).toBeLessThan(lightness(t.accent));
-      expect(lightness(t.errorEdge)).toBeLessThan(lightness(t.error));
-      expect(hue(t.accentEdge)).toBe(hue(t.accent));
-      // Wells sit below the card they are in.
-      expect(contrast(t.inset, t.surface)).toBeGreaterThan(1.1);
+  it("keeps the page one sheet: frames, not lifted cards", () => {
+    for (const [mode, t] of [
+      ["light", lightColors],
+      ["dark", darkColors],
+    ] as const) {
+      const vars = modeVars(mode);
+      expect(vars["--elev-flat"]).toBe("none");
+      // Raised is a hairline frame: no offset, no blur.
+      expect(vars["--elev-raised"]).toBe("0 0 0 1px var(--color-rule)");
+      // Only what floats casts a shadow.
+      expect(vars["--elev-overlay"]).toMatch(/48px/);
+      // A frame is seen on the page and on a surface.
+      expect(contrast(t.rule, t.paper)).toBeGreaterThan(1.3);
+      expect(contrast(t.rule, t.surface)).toBeGreaterThan(1.3);
+      // A track is seen on the page.
+      expect(contrast(t.paper3, t.paper)).toBeGreaterThan(1.12);
+      expect(lightness(t.surface)).toBeGreaterThan(lightness(t.paper));
       for (const role of ["surface", "edge", "inset"] as const) {
         expect(chroma(t[role]), role).toBeLessThanOrEqual(0.015);
       }
     }
-    // Dark: a card rises lighter than the page; the edge drops below it.
-    expect(lightness(darkColors.surface)).toBeGreaterThan(
-      lightness(darkColors.paper)
-    );
-    expect(lightness(lightColors.surface)).toBeGreaterThan(
-      lightness(lightColors.paper)
-    );
-  });
-
-  it("declares the elevation steps as solid edges, never a blur at rest", () => {
-    for (const mode of ["light", "dark"] as const) {
-      const vars = modeVars(mode);
-      expect(vars["--elev-flat"]).toBe("none");
-      // Raised: a hairline ring and a hard offset edge with no blur.
-      expect(vars["--elev-raised"]).toMatch(/0 3px 0 0 var\(--color-edge\)/);
-    }
-    expect(modeVars("dark")["--elev-overlay"]).not.toMatch(
-      /\d+px \d+px -?\d+px oklch/
-    );
-  });
-
-  it("keeps fonts to Epilogue and IBM Plex Mono", () => {
     const shared = sharedVars();
-    expect(shared["--font-display"]).toMatch(/^"Epilogue Variable"/);
-    expect(shared["--font-body"]).toBe("var(--font-display)");
+    expect(shared["--edge-card"]).toBe("0px");
+    expect(shared["--edge-button"]).toBe("0px");
+  });
+
+  it("keeps the photographed room the same in both modes, and its words readable", () => {
+    for (const role of ["wood", "woodInk", "room"] as const) {
+      expect(darkColors[role]).toBe(lightColors[role]);
+    }
+    for (const t of [lightColors, darkColors]) {
+      expect(contrast(t.wood, t.room)).toBeGreaterThanOrEqual(7);
+      expect(contrast(t.wood, t.baize)).toBeGreaterThanOrEqual(7);
+      expect(contrast(t.woodInk, t.wood)).toBeGreaterThanOrEqual(7);
+      // Text on a photograph or the sidebar uses the dark roles.
+      for (const ground of [t.room, t.baize]) {
+        expect(contrast(darkColors.ink, ground)).toBeGreaterThanOrEqual(12);
+        expect(contrast(darkColors.ink2, ground)).toBeGreaterThanOrEqual(7);
+        expect(contrast(darkColors.muted, ground)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("keeps fonts to Old Standard, Libre Franklin and IBM Plex Mono", () => {
+    const shared = sharedVars();
+    expect(shared["--font-display"]).toMatch(/^"Old Standard TT"/);
+    expect(shared["--font-body"]).toMatch(/^"Libre Franklin Variable"/);
     expect(shared["--font-outlier"]).toMatch(/^"IBM Plex Mono"/);
-    expect(tokensCss()).not.toMatch(/Fraunces|IBM Plex Sans|Roboto/);
+    expect(tokensCss()).not.toMatch(/Fraunces|IBM Plex Sans|Roboto|Epilogue/);
   });
 
   it("maps every legacy name onto a current token", () => {

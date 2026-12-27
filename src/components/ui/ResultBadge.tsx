@@ -8,13 +8,10 @@ const GLYPH: Record<GameOutcome, string> = {
   loss: "M5.5 12h13",
 };
 
-const FILL: Record<GameOutcome, [string, string]> = {
-  win: ["var(--color-accent)", "var(--color-accent-edge)"],
-  loss: ["var(--color-error)", "var(--color-error-edge)"],
-  draw: [
-    "var(--color-muted)",
-    "color-mix(in oklch, var(--color-muted) 70%, var(--color-illo-line))",
-  ],
+const FILL: Record<GameOutcome, string> = {
+  win: "var(--color-accent)",
+  loss: "var(--color-error)",
+  draw: "var(--color-muted)",
 };
 
 const Badge = styled("span", {
@@ -26,12 +23,9 @@ const Badge = styled("span", {
   width: size,
   height: size,
   borderRadius: "var(--radius-sm)",
-  background: FILL[outcome][0],
-  // A solid lower edge inside the square, so it reads as a pressed stamp.
-  boxShadow: `inset 0 -${Math.max(2, Math.round(size / 12))}px 0 0 ${FILL[outcome][1]}`,
+  background: FILL[outcome],
   color: "var(--color-on-solid)",
   lineHeight: 0,
-  paddingBottom: Math.max(2, Math.round(size / 12)),
   boxSizing: "border-box",
   userSelect: "none",
 }));
@@ -40,6 +34,7 @@ export interface ResultBadgeProps {
   outcome: GameOutcome;
   /** Square size in px. Default 32. */
   size?: number;
+  className?: string;
 }
 
 /**
@@ -47,9 +42,14 @@ export interface ResultBadgeProps {
  * lost. The glyph and the accessible name carry the result, the fill only
  * repeats it.
  */
-export function ResultBadge({ outcome, size = 32 }: ResultBadgeProps) {
+export function ResultBadge({
+  outcome,
+  size = 32,
+  className,
+}: ResultBadgeProps) {
   return (
     <Badge
+      className={className}
       outcome={outcome}
       size={size}
       role="img"

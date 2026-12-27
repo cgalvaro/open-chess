@@ -33,9 +33,8 @@ const Option = styled("button")({
     "&:hover": { background: "var(--color-paper-3)" },
   },
   "&[aria-checked='true']": {
-    background: "var(--color-accent-soft)",
-    color: "var(--color-accent-soft-ink)",
-    boxShadow: "0 var(--edge-press) 0 0 var(--color-accent-soft-edge)",
+    background: "var(--color-surface)",
+    color: "var(--color-ink)",
   },
   "&:active": { transform: "translateY(1px)" },
   "&:focus-visible": {

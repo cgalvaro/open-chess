@@ -141,7 +141,7 @@ export default function BoardContainer({
       justify={justify}
       below={
         showGraph ? (
-          <Panel padding="none" style={{ padding: "8px 12px 10px" }}>
+          <Panel padding="none" style={{ padding: "8px 0 10px" }}>
             <GraphTab height={GRAPH_HEIGHT} />
           </Panel>
         ) : withGraph ? (
@@ -150,7 +150,7 @@ export default function BoardContainer({
           <Panel
             padding="none"
             style={{
-              padding: "8px 12px 10px",
+              padding: "8px 0 10px",
               height: GRAPH_HEIGHT + GRAPH_LABEL_ROW + GRAPH_CARD,
               display: "flex",
               flexDirection: "column",

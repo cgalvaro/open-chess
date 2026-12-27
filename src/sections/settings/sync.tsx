@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import { useAtomValue } from "jotai";
 import { ReactNode, useEffect, useId, useState } from "react";
-import { Card, Illustration, UiIcon, UiIconName } from "@/components/ui";
+import { Card, CardTitle, UiIcon, UiIconName } from "@/components/ui";
 import {
   DEFAULT_SYNC_CONFIG,
   isSyncConfigured,
@@ -38,7 +38,6 @@ import {
   OnOff,
   SettingRow,
   SettingsCard,
-  SETTINGS_PAD,
 } from "./parts";
 
 function Steps() {
@@ -46,7 +45,6 @@ function Steps() {
     <Box
       component="details"
       sx={{
-        px: SETTINGS_PAD,
         py: "var(--space-xs)",
         "& summary": {
           display: "flex",
@@ -255,20 +253,13 @@ export default function SyncSettings() {
             ? `Connected, last synced ${ago}`
             : "Connected, not synced yet";
   const tone = connected && phase === "ok" ? "tint" : "raised";
-  const art =
-    !connected || phase === "offline" ? (
-      <Illustration name="offline" size={96} />
-    ) : phase === "ok" ? (
-      <Illustration name="allDone" size={96} />
-    ) : undefined;
-
   return (
     <>
       <Card
         as="section"
         id="sync"
         tone={tone}
-        padding="lg"
+        padding={tone === "tint" ? "lg" : "none"}
         style={{ scrollMarginTop: 120 }}
       >
         <Box
@@ -279,43 +270,23 @@ export default function SyncSettings() {
             gap: "var(--space-md)",
           }}
         >
-          {art && (
-            <Box
-              aria-hidden
-              sx={{
-                display: { xs: "flex", sm: "none" },
-                justifyContent: "center",
-              }}
-            >
-              {art}
-            </Box>
-          )}
           <Box sx={{ minWidth: 0, flex: 1 }}>
-            <Typography
-              sx={{
-                fontSize: "var(--text-sm)",
-                fontWeight: 600,
-                color: "var(--color-muted)",
-              }}
-            >
-              Sync with GitHub
-            </Typography>
+            <CardTitle>Sync with GitHub</CardTitle>
             <Box
               role={phase === "error" ? "alert" : "status"}
               sx={{
                 display: "flex",
                 alignItems: "flex-start",
                 gap: "var(--space-xs)",
-                mt: "var(--space-3xs)",
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-lg)",
-                fontWeight: 700,
-                lineHeight: 1.3,
+                mt: "var(--space-xs)",
+                fontSize: "var(--text-md)",
+                fontWeight: 600,
+                lineHeight: 1.4,
                 color:
                   phase === "error" ? "var(--color-error)" : "var(--color-ink)",
               }}
             >
-              <Box sx={{ pt: "4px" }}>
+              <Box sx={{ pt: "2px" }}>
                 <UiIcon
                   name={STATUS_GLYPH[phase]}
                   size={20}
@@ -356,20 +327,11 @@ export default function SyncSettings() {
               <Feedback tone={feedback.tone}>{feedback.text}</Feedback>
             )}
           </Box>
-          {art && (
-            <Box
-              aria-hidden
-              sx={{ display: { xs: "none", sm: "block" }, flex: "none" }}
-            >
-              {art}
-            </Box>
-          )}
         </Box>
       </Card>
 
       <SettingsCard
         id="sync-setup"
-        icon="lock"
         title={connected ? "Connection" : "Connect a repository"}
         description={
           connected
@@ -407,7 +369,6 @@ export default function SyncSettings() {
                 display: "grid",
                 gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
                 gap: "var(--space-md)",
-                px: SETTINGS_PAD,
                 py: "var(--space-sm)",
               }}
             >
@@ -504,7 +465,6 @@ export default function SyncSettings() {
               display: "flex",
               flexWrap: "wrap",
               gap: "var(--space-xs)",
-              px: SETTINGS_PAD,
               py: "var(--space-sm)",
             }}
           >

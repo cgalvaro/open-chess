@@ -18,7 +18,7 @@ These parts are not covered by `LICENCE`. Each keeps its own licence, and `THIRD
 | Maia-2 rapid model | `public/maia/maia2-rapid.onnx` | MIT, CSSLab; text in `public/maia/LICENSE-maia2.txt`, origin in `public/maia/NOTICE.txt` |
 | ONNX Runtime Web | `public/maia/ort`, copied from `onnxruntime-web` at build | MIT, Microsoft |
 | Piece sets | `public/piece/*` | Apache-2.0, MIT, CC0 1.0 and CC BY 4.0, per set |
-| Fonts: Epilogue, IBM Plex Mono | from `@fontsource` packages | SIL OFL-1.1 |
+| Fonts: Old Standard TT, Libre Franklin, IBM Plex Mono | from `@fontsource` packages | SIL OFL-1.1 |
 | Icons: Material Design Icons | inlined into `src/lib/icons.generated.ts` from `@iconify-json/mdi` | Apache-2.0 |
 | Puzzles, explorer games, opening names | `public/puzzles`, `public/explorer`, `public/openings`, built from Lichess data | CC0 1.0 |
 | npm packages in the bundle | `node_modules`, compiled into `out/` | their own permissive licences; `npm run licences` lists them |

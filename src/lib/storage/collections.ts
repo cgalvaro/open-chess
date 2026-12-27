@@ -38,6 +38,8 @@ export const COLLECTIONS = {
    * wins), tombstoned when the game ends so the end syncs too.
    */
   playSession: "playSession",
+  /** Opening repertoire: one mutable record per move of a side (latest wins). */
+  repertoire: "repertoire",
 } as const;
 
 export type CollectionName = (typeof COLLECTIONS)[keyof typeof COLLECTIONS];

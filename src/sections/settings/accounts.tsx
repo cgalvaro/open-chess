@@ -29,14 +29,7 @@ import {
 } from "./accountsStore";
 import { accountStatus } from "./accountStatus";
 import { reconcileSettings } from "./syncedSettings";
-import {
-  Chip,
-  Feedback,
-  OnOff,
-  SETTINGS_PAD,
-  SettingRow,
-  SettingsCard,
-} from "./parts";
+import { Chip, Feedback, OnOff, SettingRow, SettingsCard } from "./parts";
 
 function UsernameRow({
   site,
@@ -302,7 +295,6 @@ export default function AccountsSettings() {
   return (
     <SettingsCard
       id="accounts"
-      icon="user"
       title="Accounts"
       description="Tells the app which side is you in imported games. Stays in this browser."
     >
@@ -328,7 +320,6 @@ export default function AccountsSettings() {
       <Box
         component="details"
         sx={{
-          px: SETTINGS_PAD,
           pb: "var(--space-xs)",
           "& summary": {
             display: "flex",

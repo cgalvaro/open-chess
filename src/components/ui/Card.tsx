@@ -7,13 +7,12 @@ import {
   ReactNode,
 } from "react";
 import { ProgressBar } from "./Progress";
-import { UiIcon, UiIconName } from "./UiIcon";
 
 /*
- * Cards: the raised surface of the kit. A card is a solid surface standing on
- * a hard lower edge (--elev-raised), so it reads as a thing on the page, and
- * a pressable card drops onto that edge when pressed. Never a card inside a
- * card: a nested one flattens to plain content.
+ * Cards: a part of the page, set apart by space alone, so its text starts on
+ * the same line as every title. No box, no fill, no rule. "tint" is the
+ * exception: the dark room the photographs are taken in, for the one thing to
+ * do now; everything inside it reads in the dark tokens.
  */
 
 export type CardTone = "raised" | "flat" | "inset" | "tint";
@@ -34,14 +33,14 @@ const toneStyles = (tone: CardTone) => {
       return { background: "var(--color-inset)", boxShadow: "none" };
     case "tint":
       return {
-        background: "var(--color-accent-soft)",
-        color: "var(--color-accent-soft-ink)",
-        boxShadow: "0 var(--edge-card) 0 0 var(--color-accent-soft-edge)",
+        background: "var(--color-room)",
+        color: "var(--color-ink-2)",
+        boxShadow: "none",
       };
     default:
       return {
-        background: "var(--color-surface)",
-        boxShadow: "var(--elev-raised)",
+        background: "transparent",
+        boxShadow: "none",
       };
   }
 };
@@ -50,24 +49,28 @@ const cardStyles = ({ tone, pad }: { tone: CardTone; pad: CardPadding }) => ({
   position: "relative" as const,
   display: "block",
   minWidth: 0,
-  borderRadius: "var(--radius-card)",
+  borderRadius: tone === "raised" ? 0 : "var(--radius-card)",
   color: "var(--color-ink-2)",
-  padding: PAD[pad],
+  padding: tone === "raised" ? 0 : PAD[pad],
   textDecoration: "none",
   // Room for the solid edge, so cards in a stack never touch.
   marginBottom: tone === "raised" || tone === "tint" ? "var(--edge-card)" : 0,
   ...toneStyles(tone),
   "@media (max-width: 599px)": {
-    padding: pad === "lg" ? "var(--card-pad-phone)" : PAD[pad],
+    padding:
+      tone === "raised" ? 0 : pad === "lg" ? "var(--card-pad-phone)" : PAD[pad],
   },
-  // Never a card inside a card.
-  "[data-card] &, [data-panel] &": {
-    background: "transparent",
-    boxShadow: "none",
-    padding: 0,
-    marginBottom: 0,
-    borderRadius: 0,
-  },
+  // Never a card inside a card; the dark one keeps its ground, or its light
+  // words would stand on the page.
+  ...(tone !== "tint" && {
+    "[data-card] &, [data-panel] &": {
+      background: "transparent",
+      boxShadow: "none",
+      padding: 0,
+      marginBottom: 0,
+      borderRadius: 0,
+    },
+  }),
 });
 
 const forward = (p: PropertyKey) => p !== "tone" && p !== "pad" && p !== "as";
@@ -81,21 +84,15 @@ const pressable = {
   cursor: "pointer",
   transition: "transform var(--dur-micro) var(--ease-out)",
   "@media (hover: hover)": {
-    "&:hover": { background: "var(--color-paper-2)" },
+    "&:hover": {
+      background: "color-mix(in oklch, var(--color-ink) 4%, transparent)",
+    },
     "&[data-tone='tint']:hover": {
       background:
-        "color-mix(in oklch, var(--color-accent-soft) 88%, var(--color-accent))",
+        "color-mix(in oklch, var(--color-room) 92%, var(--color-ink))",
     },
   },
-  "&:active": {
-    transform: "translateY(var(--edge-press))",
-    boxShadow:
-      "0 0 0 1px var(--color-rule-2), 0 calc(var(--edge-card) - var(--edge-press)) 0 0 var(--color-edge)",
-  },
-  "&[data-tone='tint']:active": {
-    boxShadow:
-      "0 calc(var(--edge-card) - var(--edge-press)) 0 0 var(--color-accent-soft-edge)",
-  },
+  "&:active": { transform: "translateY(var(--edge-press))" },
   "&:focus-visible": {
     outline: "2px solid var(--color-focus)",
     outlineOffset: 3,
@@ -188,6 +185,7 @@ export function Card({
         pad={padding}
         data-card=""
         data-tone={tone}
+        data-theme={tone === "tint" ? "dark" : undefined}
         {...(rest as ComponentPropsWithoutRef<"a">)}
       >
         {body}
@@ -203,6 +201,7 @@ export function Card({
         pad={padding}
         data-card=""
         data-tone={tone}
+        data-theme={tone === "tint" ? "dark" : undefined}
         {...(rest as ComponentPropsWithoutRef<"button">)}
       >
         {body}
@@ -216,6 +215,7 @@ export function Card({
       pad={padding}
       data-card=""
       data-tone={tone}
+      data-theme={tone === "tint" ? "dark" : undefined}
       {...rest}
     >
       {body}
@@ -225,30 +225,17 @@ export function Card({
 
 /* ---------- Tile: a card with one big figure ---------- */
 
-const TileIcon = styled("span")({
-  display: "grid",
-  placeItems: "center",
-  width: 36,
-  height: 36,
-  borderRadius: "var(--radius-control)",
-  background: "var(--color-accent-soft)",
-  color: "var(--color-accent-soft-ink)",
-  flex: "none",
-});
-
 const TileTop = styled("div")({
   display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "var(--space-xs)",
-  minHeight: 36,
+  alignItems: "baseline",
+  flexWrap: "wrap",
+  gap: "var(--space-2xs) var(--space-sm)",
 });
 
 const TileValue = styled("div", {
   shouldForwardProp: (p) => p !== "empty",
 })<{ empty: boolean }>(({ empty }) => ({
-  marginTop: "var(--space-sm)",
-  fontFamily: "var(--font-display)",
+  fontFamily: empty ? "var(--font-body)" : "var(--font-display)",
   fontSize: empty ? "var(--text-md)" : "var(--text-2xl)",
   fontWeight: empty ? 600 : "var(--figure-weight)",
   lineHeight: 1.05,
@@ -288,8 +275,7 @@ export interface TileProps {
   label: ReactNode;
   /** Shown instead of the figure while there is none. Default "Not yet". */
   emptyValue?: ReactNode;
-  icon?: UiIconName;
-  /** A short fact at the top right, e.g. "+12". */
+  /** A short fact beside the figure, e.g. "+12". */
   corner?: ReactNode;
   /** One muted line under the label. */
   sub?: ReactNode;
@@ -303,12 +289,11 @@ export interface TileProps {
   "aria-label"?: string;
 }
 
-/** A card with one big figure and its label ("814 Rapid"), an optional icon and progress bar. */
+/** A card with one big figure and its label ("814 Rapid") and an optional progress bar. */
 export function Tile({
   value,
   label,
   emptyValue = "Not yet",
-  icon,
   corner,
   sub,
   progress,
@@ -321,19 +306,10 @@ export function Tile({
   const empty = value === undefined || value === null;
   return (
     <Card href={href} onClick={onClick} tone={tone} padding="md" {...rest}>
-      {(icon || corner !== undefined) && (
-        <TileTop>
-          {icon ? (
-            <TileIcon aria-hidden>
-              <UiIcon name={icon} size={20} strokeWidth={2} />
-            </TileIcon>
-          ) : (
-            <span />
-          )}
-          {corner !== undefined && <TileCorner>{corner}</TileCorner>}
-        </TileTop>
-      )}
-      <TileValue empty={empty}>{empty ? emptyValue : value}</TileValue>
+      <TileTop>
+        <TileValue empty={empty}>{empty ? emptyValue : value}</TileValue>
+        {corner !== undefined && <TileCorner>{corner}</TileCorner>}
+      </TileTop>
       <TileLabel>{label}</TileLabel>
       {sub && <TileSub>{sub}</TileSub>}
       {progress !== undefined && (

@@ -121,7 +121,7 @@ export default function EvaluationBar({
           background: "var(--color-eval-white)",
           transformOrigin: whiteOrigin,
           transform: `${horizontal ? "scaleX" : "scaleY"}(${evalBar.whiteBarPercentage / 100})`,
-          transition: "transform var(--dur-eval-bar) var(--ease-out)",
+          transition: "transform var(--dur-eval-bar) var(--ease-glide)",
         }}
       />
       <Box

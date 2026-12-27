@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import NextLink from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import Board from "@/components/board";
-import { EmptyState, Illustration } from "@/components/ui";
+import { EmptyState } from "@/components/ui";
 import { stageHeight, WIDE_QUERY } from "@/sections/analysis/workspace";
 import { Color } from "@/types/enums";
 import {
@@ -67,9 +67,6 @@ function Message({
   return (
     <Box sx={{ maxWidth: 640, marginX: "auto", paddingTop: "var(--space-xl)" }}>
       <EmptyState
-        illustration={
-          <Illustration name={retry ? "offline" : "learn"} size={140} />
-        }
         size="page"
         title={title}
         description={description}

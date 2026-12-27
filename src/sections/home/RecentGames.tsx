@@ -2,10 +2,8 @@ import { Button } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import NextLink from "next/link";
 import {
-  Card,
   EmptyState,
   GameRow,
-  Illustration,
   ResultTile,
   RowItem,
   RowList,
@@ -70,70 +68,64 @@ export function RecentGames({
       >
         {(games) =>
           games.length === 0 ? (
-            <Card>
-              <EmptyState
-                size="inline"
-                visualAbove
-                illustration={<Illustration name="emptyGames" size={120} />}
-                title="No games yet"
-                description="Play a bot, or link your chess.com account in Settings and your latest games arrive here by themselves. Each one can be reviewed to find the move that decided it."
-                actions={
-                  <>
-                    <Button
-                      component={NextLink}
-                      href="/play"
-                      variant="outlined"
-                      sx={{ minHeight: 44 }}
-                    >
-                      Play a bot
-                    </Button>
-                    <Button
-                      component={NextLink}
-                      href="/settings#accounts"
-                      variant="outlined"
-                      sx={{ minHeight: 44 }}
-                    >
-                      Link chess.com
-                    </Button>
-                  </>
-                }
-              />
-            </Card>
+            <EmptyState
+              size="inline"
+              title="No games yet"
+              description="Play a bot, or link your chess.com account in Settings and your latest games arrive here by themselves. Each one can be reviewed to find the move that decided it."
+              actions={
+                <>
+                  <Button
+                    component={NextLink}
+                    href="/play"
+                    variant="outlined"
+                    sx={{ minHeight: 44 }}
+                  >
+                    Play a bot
+                  </Button>
+                  <Button
+                    component={NextLink}
+                    href="/settings#accounts"
+                    variant="outlined"
+                    sx={{ minHeight: 44 }}
+                  >
+                    Link chess.com
+                  </Button>
+                </>
+              }
+            />
           ) : (
-            <Card padding="sm">
-              <RowList aria-label="Recent games" bleed={false}>
-                {games
-                  .slice(0, COUNT)
-                  .map((g) =>
-                    g.outcome ? (
-                      <GameRow
-                        key={g.id}
-                        href={analysisHref(g.id)}
-                        outcome={g.outcome}
-                        opponent={g.title}
-                        rating={g.rating}
-                        timeClass={timeClass(g)}
-                        meta={meta(g)}
-                        accuracy={g.accuracy}
-                      />
-                    ) : (
-                      <RowItem
-                        key={g.id}
-                        href={analysisHref(g.id)}
-                        leading={
-                          g.outcome ? (
-                            <ResultTile outcome={g.outcome} />
-                          ) : (
-                            <RawResult>{rawText(g.result)}</RawResult>
-                          )
-                        }
-                        title={g.title}
-                        meta={meta(g)}
-                      />
-                    )
-                  )}
-              </RowList>
-            </Card>
+            <RowList aria-label="Recent games">
+              {games
+                .slice(0, COUNT)
+                .map((g) =>
+                  g.outcome ? (
+                    <GameRow
+                      key={g.id}
+                      href={analysisHref(g.id)}
+                      outcome={g.outcome}
+                      opponent={g.title}
+                      rating={g.rating}
+                      timeClass={timeClass(g)}
+                      meta={meta(g)}
+                      accuracy={g.accuracy}
+                    />
+                  ) : (
+                    <RowItem
+                      key={g.id}
+                      href={analysisHref(g.id)}
+                      leading={
+                        g.outcome ? (
+                          <ResultTile outcome={g.outcome} />
+                        ) : (
+                          <RawResult>{rawText(g.result)}</RawResult>
+                        )
+                      }
+                      title={g.title}
+                      meta={meta(g)}
+                    />
+                  )
+                )}
+            </RowList>
           )
         }
       </Block>

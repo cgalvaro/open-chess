@@ -7,7 +7,6 @@ import Board from "@/components/board";
 import type { Square } from "@/components/board/types";
 import {
   EmptyState,
-  Illustration,
   KeyHint,
   NO_KEYBOARD_MEDIA,
   PageHeader,
@@ -262,7 +261,6 @@ export default function ExplorerPage() {
       size="inline"
       align={wide ? "center" : "start"}
       visualAbove={wide}
-      illustration={<Illustration name="explorer" size={wide ? 56 : 48} />}
       title="Out of the book"
       description={
         lastKnown === undefined

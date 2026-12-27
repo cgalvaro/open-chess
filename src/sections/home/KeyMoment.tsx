@@ -86,7 +86,7 @@ export function KeyMoment({ state }: { state: HomeData["keyMoment"] }) {
   // Nothing to say yet: the review illustration and action live elsewhere.
   if (state.status === "ready" && !state.data) return null;
   return (
-    <Section title="Key moment" tone="sunken">
+    <Section title="Key moment">
       <Block
         state={state}
         skeleton={<RowsSkeleton rows={2} />}

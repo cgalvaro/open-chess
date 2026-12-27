@@ -1,13 +1,6 @@
 import { styled } from "@mui/material/styles";
 import { ReactNode, createContext, useContext } from "react";
-import {
-  Card,
-  Illustration,
-  IllustrationName,
-  StickyActionBar,
-  UiIcon,
-  UiIconName,
-} from "@/components/ui";
+import { Card, StickyActionBar, UiIcon, UiIconName } from "@/components/ui";
 
 export const Actions = styled("div")({
   display: "flex",
@@ -37,62 +30,39 @@ export function Dock({
 
 export const btnSize = (phone: boolean) => (phone ? "hero" : "large");
 
-const HeroGrid = styled("div")({
-  display: "grid",
-  gridTemplateAreas: '"title art" "body body"',
-  gridTemplateColumns: "minmax(0, 1fr) auto",
-  columnGap: "var(--space-md)",
-  rowGap: "var(--space-sm)",
-  alignItems: "center",
-  "& .title": { gridArea: "title", minWidth: 0 },
-  "& .title h2": {
-    margin: 0,
-    fontFamily: "var(--font-display)",
-    fontSize: "var(--text-lg)",
-    fontWeight: "var(--title-weight)",
-    lineHeight: 1.2,
-    letterSpacing: "var(--tracking-head)",
-    color: "var(--color-ink)",
-    textWrap: "balance",
-  },
-  "& .art": { gridArea: "art", display: "grid", placeItems: "center" },
-  "& .body": { gridArea: "body", minWidth: 0 },
+const HeroTitle = styled("h2")({
+  margin: "0 0 var(--space-sm)",
+  fontFamily: "var(--font-display)",
+  fontSize: "var(--text-xl)",
+  fontWeight: "var(--title-weight)",
+  lineHeight: 1.15,
+  letterSpacing: "var(--tracking-head)",
+  color: "var(--color-ink)",
+  textWrap: "balance",
 });
 
-/** The calm green card for a moment worth marking: a title beside a small picture, the words under both. */
+/** A moment worth marking: the dark ground for a clean result, the plain page for one with misses. */
 export function HeroCard({
   title,
-  scene,
   label,
   neutral = false,
-  compact = false,
   children,
 }: {
-  /** A smaller picture, for phones where the card must fit above the dock. */
-  compact?: boolean;
   title: ReactNode;
-  scene: IllustrationName;
   label?: string;
-  /** A raised neutral card instead of the green one, for results that are not a win. */
+  /** On the page instead of the dark ground, for results that are not a win. */
   neutral?: boolean;
   children: ReactNode;
 }) {
   return (
     <Card
       as="section"
+      className="oc-rise"
       tone={neutral ? "raised" : "tint"}
-      padding="md"
       aria-label={label}
     >
-      <HeroGrid>
-        <div className="title">
-          <h2>{title}</h2>
-        </div>
-        <div className="art" aria-hidden>
-          <Illustration name={scene} size={compact ? 48 : 80} />
-        </div>
-        <div className="body">{children}</div>
-      </HeroGrid>
+      <HeroTitle>{title}</HeroTitle>
+      {children}
     </Card>
   );
 }
@@ -108,15 +78,14 @@ const NavRoot = styled("button")({
   border: "none",
   background: "var(--color-surface)",
   color: "var(--color-ink)",
-  boxShadow: "0 0 0 1px var(--color-rule-2), 0 2px 0 0 var(--color-edge)",
+  boxShadow: "inset 0 0 0 1px var(--color-rule)",
   cursor: "pointer",
   transition: "transform var(--dur-micro) var(--ease-out)",
   "@media (hover: hover)": {
     "&:hover:not(:disabled)": { background: "var(--color-paper-2)" },
   },
   "&:active:not(:disabled)": {
-    transform: "translateY(2px)",
-    boxShadow: "0 0 0 1px var(--color-rule-2)",
+    transform: "translateY(1px)",
   },
   "&:disabled": {
     cursor: "not-allowed",

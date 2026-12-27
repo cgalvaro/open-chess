@@ -13,7 +13,6 @@ const Bar = styled("div", {
   gap: "var(--space-sm)",
   alignItems: "center",
   "& > *": { flex: "1 1 0", minWidth: 0 },
-  "& > .MuiButton-root": { marginBottom: "var(--edge-button)" },
   ...(placement === "dock" && {
     position: "sticky",
     bottom: "var(--space-md)",
@@ -67,7 +66,13 @@ export function StickyActionBar({
   return (
     <>
       {placement === "dock" && <Spacer aria-hidden />}
-      <Bar role="region" aria-label={label} placement={placement} {...rest} />
+      <Bar
+        role="region"
+        aria-label={label}
+        placement={placement}
+        data-docked={placement === "dock" ? "" : undefined}
+        {...rest}
+      />
     </>
   );
 }

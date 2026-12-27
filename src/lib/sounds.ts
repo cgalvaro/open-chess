@@ -1,42 +1,64 @@
 import type { Move } from "chess.js";
-import { renderSound } from "./soundSynth";
+import { getDefaultStore } from "jotai";
+import { atomWithStorage } from "jotai/utils";
+import { renderSound, SOUND_TAKES, type SoundName } from "./soundSynth";
 
-type Sound = "move" | "capture" | "illegalMove" | "gameEnd";
+export const SOUND_VOLUME_KEY = "sound-volume";
+export const DEFAULT_SOUND_VOLUME = 60;
 
-const VOLUME = 0.3;
+/** Loudness of the board sounds, 0 (silent) to 100. Stored in this browser. */
+export const soundVolumeAtom = atomWithStorage<number>(
+  SOUND_VOLUME_KEY,
+  DEFAULT_SOUND_VOLUME,
+  undefined,
+  { getOnInit: true }
+);
+
 const DEBOUNCE_MS = 1;
 
 let context: AudioContext | undefined;
-const buffers = new Map<Sound, AudioBuffer>();
+const buffers = new Map<string, AudioBuffer>();
 let pending: ReturnType<typeof setTimeout> | undefined;
+let lastTake = 0;
 
 const getContext = (): AudioContext => (context ??= new AudioContext());
 
-/** The sounds are synthesised once per name (no files, no requests) and cached. */
-const getBuffer = (ctx: AudioContext, name: Sound): AudioBuffer => {
-  const cached = buffers.get(name);
+/** The sounds are synthesised once per take (no files, no requests) and cached. */
+const getBuffer = (ctx: AudioContext, name: SoundName): AudioBuffer => {
+  // Never the same take twice in a row.
+  lastTake =
+    (lastTake + 1 + Math.floor(Math.random() * (SOUND_TAKES - 1))) %
+    SOUND_TAKES;
+  const key = `${name}:${lastTake}`;
+  const cached = buffers.get(key);
   if (cached) return cached;
-  const samples = renderSound(name, ctx.sampleRate);
+  const samples = renderSound(name, ctx.sampleRate, lastTake);
   const buffer = ctx.createBuffer(1, samples.length, ctx.sampleRate);
   buffer.getChannelData(0).set(samples);
-  buffers.set(name, buffer);
+  buffers.set(key, buffer);
   return buffer;
 };
 
-const sound = async (name: Sound): Promise<void> => {
+/** Half way on the slider sounds about half as loud, hence the square. */
+export const gainOf = (volume: number): number =>
+  Math.min(1, Math.max(0, volume / 100)) ** 2;
+
+const sound = async (name: SoundName): Promise<void> => {
+  const level = gainOf(getDefaultStore().get(soundVolumeAtom));
+  if (!(level > 0)) return;
   const ctx = getContext();
   if (ctx.state === "suspended") await ctx.resume();
   const source = ctx.createBufferSource();
   source.buffer = getBuffer(ctx, name);
   const gain = ctx.createGain();
-  gain.gain.value = VOLUME;
+  gain.gain.value = level;
   source.connect(gain);
   gain.connect(ctx.destination);
   source.start();
 };
 
 /** Only the last call within the debounce window plays; resolves at once. */
-export const play = (name: Sound): Promise<void> => {
+export const play = (name: SoundName): Promise<void> => {
   if (pending !== undefined) clearTimeout(pending);
   pending = setTimeout(() => {
     pending = undefined;
@@ -51,7 +73,15 @@ export const playIllegalMoveSound = (): Promise<void> => play("illegalMove");
 
 export const playGameEndSound = (): Promise<void> => play("gameEnd");
 
-export const playSoundFromMove = (move: Move | null): Promise<void> => {
-  if (!move) return playIllegalMoveSound();
-  return move.captured ? playCaptureSound() : playMoveSound();
+/** What a move sounds like: the rarest thing about it wins. */
+export const soundOfMove = (
+  move: Pick<Move, "san" | "captured" | "promotion">
+): SoundName => {
+  if (move.promotion) return "promotion";
+  if (/[+#]$/.test(move.san ?? "")) return "check";
+  if (move.san?.startsWith("O-O")) return "castle";
+  return move.captured ? "capture" : "move";
 };
+
+export const playSoundFromMove = (move: Move | null): Promise<void> =>
+  move ? play(soundOfMove(move)) : playIllegalMoveSound();
