@@ -120,24 +120,6 @@ const ButtonCardRoot = styled("button", { shouldForwardProp: forward })<{
   textAlign: "left",
 }));
 
-const Hero = styled("div")({
-  display: "grid",
-  gridTemplateColumns: "minmax(0, 1fr) auto",
-  alignItems: "center",
-  gap: "var(--space-md)",
-  "& > .card-art": {
-    display: "grid",
-    placeItems: "center",
-    alignSelf: "stretch",
-    minWidth: 0,
-  },
-  "@container (max-width: 340px)": {
-    gridTemplateColumns: "minmax(0, 1fr) 96px",
-  },
-});
-
-const HeroWrap = styled("div")({ containerType: "inline-size" });
-
 export interface CardProps
   extends Omit<ComponentPropsWithoutRef<"div">, "onClick"> {
   /** Element to render for a static card. Default div; use section with a heading inside. */
@@ -150,8 +132,6 @@ export interface CardProps
   href?: string;
   /** Makes the whole card a button (ignored with href). */
   onClick?: () => void;
-  /** A spot illustration beside the content: a hero card. Decorative. */
-  illustration?: ReactNode;
 }
 
 /** The raised card: a solid surface on a hard lower edge. */
@@ -161,22 +141,9 @@ export function Card({
   padding = "lg",
   href,
   onClick,
-  illustration,
   children,
   ...rest
 }: CardProps) {
-  const body = illustration ? (
-    <HeroWrap>
-      <Hero>
-        <div style={{ minWidth: 0 }}>{children}</div>
-        <div className="card-art" aria-hidden>
-          {illustration}
-        </div>
-      </Hero>
-    </HeroWrap>
-  ) : (
-    children
-  );
   if (href) {
     return (
       <LinkCardRoot
@@ -188,7 +155,7 @@ export function Card({
         data-theme={tone === "tint" ? "dark" : undefined}
         {...(rest as ComponentPropsWithoutRef<"a">)}
       >
-        {body}
+        {children}
       </LinkCardRoot>
     );
   }
@@ -204,7 +171,7 @@ export function Card({
         data-theme={tone === "tint" ? "dark" : undefined}
         {...(rest as ComponentPropsWithoutRef<"button">)}
       >
-        {body}
+        {children}
       </ButtonCardRoot>
     );
   }
@@ -218,7 +185,7 @@ export function Card({
       data-theme={tone === "tint" ? "dark" : undefined}
       {...rest}
     >
-      {body}
+      {children}
     </CardRoot>
   );
 }

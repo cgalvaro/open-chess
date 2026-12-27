@@ -1,8 +1,8 @@
 import { styled } from "@mui/material/styles";
-import { ComponentPropsWithoutRef, ReactNode } from "react";
+import { ComponentPropsWithoutRef, CSSProperties, ReactNode } from "react";
 import { assetPath } from "@/lib/assetPath";
 
-/** The photographs in public/scenes, rendered by scripts/scenes. */
+/** The photographs in public/scenes, rendered by scripts/scenes: each by day (`-day`) and by night. */
 export type SceneName =
   | "start"
   | "opening"
@@ -33,7 +33,7 @@ const Root = styled("section", {
     background: "var(--color-room)",
     color: "var(--color-ink-2)",
     "main > div > &:first-of-type, main > div > * > &:first-of-type": {
-      marginTop: "calc(-1 * var(--space-xl))",
+      marginTop: "calc(-1 * var(--page-top, 0px))",
     },
     "& > .words": {
       position: "relative",
@@ -56,11 +56,8 @@ const Root = styled("section", {
     "@media (max-width: 799px)": {
       display: "block",
       minHeight: 0,
-      paddingTop: "min(56vw, 300px)",
+      paddingTop: "min(64vw, 340px)",
       paddingBottom: "var(--space-lg)",
-      "main > div > &:first-of-type, main > div > * > &:first-of-type": {
-        marginTop: "calc(-1 * var(--space-lg))",
-      },
       "& > .words": { maxWidth: "none" },
     },
   };
@@ -69,45 +66,59 @@ const Root = styled("section", {
 /**
  * Where each photograph sits: how far it moves to the right of its box, and
  * the point of the box where it is fully clear. The words always stand on the
- * plain dark of the room, never on a piece.
+ * plain ground of the room, never on a piece.
  */
-const FRAMING: Record<SceneName, { shift: number; clear: number }> = {
-  start: { shift: 4, clear: 52 },
-  opening: { shift: 22, clear: 70 },
-  tactic: { shift: 6, clear: 54 },
-  endgame: { shift: 6, clear: 54 },
-  review: { shift: 6, clear: 54 },
-  outpost: { shift: 0, clear: 66 },
+const FRAMING: Record<
+  SceneName,
+  // By day the board shows further into the fade, so it starts later and is
+  // shorter.
+  // `y` is the height of the picture that stays in view on a low, wide page.
+  { shift: number; clear: number; day: number; y?: number }
+> = {
+  start: { shift: 4, clear: 52, day: 64, y: 50 },
+  opening: { shift: 22, clear: 70, day: 66 },
+  tactic: { shift: 6, clear: 54, day: 64 },
+  endgame: { shift: 6, clear: 54, day: 64 },
+  review: { shift: 6, clear: 54, day: 64, y: 30 },
+  outpost: { shift: 0, clear: 66, day: 66 },
 };
 
 const Picture = styled("div", {
   shouldForwardProp: (p) => p !== "name",
 })<{ name: SceneName }>(({ name }) => {
-  const { shift, clear } = FRAMING[name];
+  const { shift, clear, day, y = 62 } = FRAMING[name];
+  const fade = (from: number, to: number) =>
+    `linear-gradient(to right, transparent ${from}%, black ${to}%)`;
   return {
     position: "absolute",
     zIndex: -1,
     inset: "0 0 0 auto",
     width: "min(100%, 1180px)",
     overflow: "hidden",
-    maskImage: `linear-gradient(to right, transparent ${clear - 34}%, black ${clear}%)`,
-    "& img": {
-      display: "block",
+    maskImage: fade(day - 21, day),
+    '[data-theme="dark"] &': { maskImage: fade(clear - 34, clear) },
+    // A background, so the browser fetches the picture of this mode alone.
+    "& > .oc-scene": {
       width: "100%",
       height: "100%",
-      objectFit: "cover",
-      objectPosition: "72% 62%",
+      backgroundImage: "var(--day)",
+      backgroundSize: "cover",
+      backgroundPosition: `72% ${y}%`,
       translate: `${shift}% 0`,
     },
+    '[data-theme="dark"] & > .oc-scene': { backgroundImage: "var(--night)" },
     "@media (max-width: 1199px)": {
-      maskImage: `linear-gradient(to right, transparent ${clear - 18}%, black ${clear + 22}%)`,
+      maskImage: fade(day - 14, day + 12),
+      '[data-theme="dark"] &': { maskImage: fade(clear - 18, clear + 22) },
     },
     "@media (max-width: 799px)": {
       inset: "0 0 auto 0",
       height: "min(74vw, 400px)",
       width: "100%",
-      maskImage: "linear-gradient(to top, transparent, black 42%)",
-      "& img": { objectPosition: "78% 60%", translate: "none" },
+      '&, [data-theme="dark"] &': {
+        maskImage: "linear-gradient(to top, transparent, black 46%)",
+      },
+      "& > .oc-scene": { backgroundPosition: "78% 60%", translate: "none" },
     },
   };
 });
@@ -123,18 +134,17 @@ export interface SceneProps
 /** A photograph of real pieces with the words that go with it, edge to edge. */
 export function Scene({ name, size = "md", children, ...rest }: SceneProps) {
   return (
-    <Root size={size} data-theme="dark" data-scene="" {...rest}>
+    <Root size={size} data-scene="" {...rest}>
       <Picture name={name} aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element -- static export, a local WebP */}
-        <img
+        <div
           key={name}
           className="oc-scene"
-          src={assetPath(`/scenes/${name}.webp`)}
-          alt=""
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          draggable={false}
+          style={
+            {
+              "--day": `url("${assetPath(`/scenes/${name}-day.webp`)}")`,
+              "--night": `url("${assetPath(`/scenes/${name}.webp`)}")`,
+            } as CSSProperties
+          }
         />
       </Picture>
       <div className="words">{children}</div>

@@ -23,9 +23,9 @@ import { useLinkedPosition } from "./hooks/useLinkedPosition";
  * --space-lg from 1200 px and by --space-md below.
  */
 export const stageHeight = {
-  height: "calc(100dvh - 2 * var(--space-lg))",
+  height: "calc(100dvh - var(--tabs-h, 0px) - 2 * var(--space-lg))",
   [`@media (max-width: ${shell.railMax}px)`]: {
-    height: "calc(100dvh - 2 * var(--space-md))",
+    height: "calc(100dvh - var(--tabs-h, 0px) - 2 * var(--space-md))",
   },
 };
 

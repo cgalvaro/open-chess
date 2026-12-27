@@ -35,19 +35,20 @@ export const navItemStyles = {
       "& svg": { color: "var(--color-ink)" },
     },
     "&[aria-current='page']:hover": {
-      color: "var(--color-wood)",
-      "& svg": { color: "var(--color-wood)" },
+      background: "var(--color-accent-soft)",
+      color: "var(--color-accent-soft-ink)",
+      "& svg": { color: "var(--color-accent-soft-ink)" },
     },
   },
   "&:active": {
     background: "color-mix(in oklch, var(--color-ink) 11%, transparent)",
   },
-  // The current page: boxwood on the green cloth, on a lighter patch of it.
+  // The current page: a soft green patch, and the word in its ink.
   "&[aria-current='page']": {
-    background: "color-mix(in oklch, var(--color-wood) 13%, transparent)",
-    color: "var(--color-wood)",
+    background: "var(--color-accent-soft)",
+    color: "var(--color-accent-soft-ink)",
     fontWeight: 600,
-    "& svg": { color: "var(--color-wood)" },
+    "& svg": { color: "var(--color-accent-soft-ink)" },
   },
 };
 

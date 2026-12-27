@@ -27,7 +27,8 @@ Colour roles (`--color-*`):
 - `rule`, `rule-2`: field edges and frames, then the faint line between rows.
 - `accent` with `accent-ink`, `accent-soft`, `accent-soft-ink`: the deep chess green. The main action on paper, the current selection, links.
 - `error`, `error-soft`, `error-soft-ink`, `on-solid`, `success`, `warning`, `scrim`, `eval-white`, `eval-black`.
-- `wood`, `wood-ink`, `room`, `baize`: the room the photographs are taken in, the same in both modes. `room` is the dark the pictures melt into, `baize` the sidebar, `wood` the one action on a photograph and the current place in the sidebar. Wood is not used on paper.
+- `wood`, `wood-ink`, `room`: the room the photographs are taken in. In light it is a bright room whose ground is the paper itself and whose action is the green; in dark it is a dark room and the action is boxwood. Never a dark photograph on the light page.
+- `baize`: the sidebar. Pale green cloth in light, deep green in dark; its words use the roles of the mode.
 
 `tokens.test.ts` guards contrast (ink at least 12, muted and the green at least 4.5 on every paper step, wood on the room and its ink on wood at least 4.5), one hue for the accent across modes, near-neutral paper and ink, and quality glyphs on their fills.
 
@@ -52,9 +53,9 @@ Mode: with nothing stored the app is light. The "useDarkMode" key holds `true`, 
 
 ## Photographs
 
-`Scene` opens Home, Play, Puzzles, Learn, Coach, Repertoire and Games. The six pictures in `public/scenes` (start, opening, tactic, endgame, review, outpost) are ours: turned pieces modelled and lit in `scripts/scenes`, a small path tracer that runs in the browser (see its README). No stock photographs and no downloaded models.
+`Scene` opens Home, Play, Puzzles, Learn, Coach, Repertoire and Games. The six pictures in `public/scenes` (start, opening, tactic, endgame, review, outpost), each rendered twice, by day (`-day`) and by night, are ours: turned pieces modelled and lit in `scripts/scenes`, a small path tracer that runs in the browser (how to run it is at the top of `render.js`). No stock photographs and no downloaded models.
 
-- The picture runs from the sidebar to the window's edge and melts into `room`; the words stand on that plain dark, never on a piece. `FRAMING` in `Scene.tsx` says how far each picture moves and where it is clear.
+- The picture runs from the sidebar to the window's edge and melts into `room`; the words stand on that plain ground, never on a piece. `FRAMING` in `Scene.tsx` says how far each picture moves and where it is clear.
 - Words: at most one plain line above the title (`SceneContext`: the day, the course, what the numbers come from), the title, one short paragraph, one `wood` button and at most one quiet one. The title says what is true or what to do now, not the name of the page.
 - One scene per screen, at the top. Never next to a board, never behind a table.
 - On phones the picture is above and the words below, still on `room`.
@@ -103,12 +104,12 @@ Durations and easings are tokens (`--dur-*`, `--ease-*`), the shared classes are
 
 ## Sound
 
-`src/lib/soundSynth.ts` makes the sounds at run time: a weighted boxwood piece set down on a wooden board, with a felt base and a little of the room. Move, capture, castling, check, promotion, illegal move and end of the game share the same wood. Each has four takes, so two moves in a row never sound copied. Low and short; volume and switch in Settings.
+`src/lib/soundSynth.ts` makes the sounds at run time: the short, dry tock of online chess, a light hard piece on a hollow board heard from close by, over in some fifty milliseconds. It is a crowd of unrelated resonances, never a few pure tones: those ring like a toy. A capture is sharper (two contacts almost together), castling is two tocks, check adds a brief high note, an illegal move is two muted taps. No room, no long tail. Each has four takes that differ by a hair. They are our own synthesis: never copy or sample another site's sound files. Volume and switch in Settings.
 
 ## Controls
 
 - Buttons: 44 px (48 on touch), small 36 (44 on touch), hero 56; 16 px at 600. Flat fills, 3 px corners. A press moves the button 1 px.
-- Primary (`contained`): green on paper, `color="wood"` on a photograph. One per screen; a dialog counts as its own screen.
+- Primary (`contained`): green on paper, `color="wood"` on a photograph (green by day, boxwood by night). One per screen; a dialog counts as its own screen.
 - Secondary (`outlined`): a frame and no fill. Destructive: the red fill, or red text on the secondary. Text buttons for the quiet third.
 - `TextLink`: green at 600, underline on hover. Never an arrow glued to a label.
 - Fields: label above, a frame, 42 px tall (46 on touch), focus is the green outline.
@@ -158,7 +159,9 @@ Analysis, Play, Puzzles, lessons and the repertoire builder share one stage: the
 
 ## Shell
 
-The sidebar is green cloth (`baize`) in both modes: the mark and "Open Chess" in the roman, Search, then Home, Play, Puzzles and Learn, then Coach, Repertoire, Analysis, Explorer and Games, then Settings, the mode switch and the status in words. The current place is in `wood` on a lighter patch of the cloth. Board workspaces and widths 960 to 1199 use the 76 px rail, with a label under each icon.
+The sidebar is cloth (`baize`), pale in light and deep in dark: the mark and "Open Chess" in the roman, Search, then Home, Play, Puzzles and Learn, then My games, Openings and Analysis, then Settings, the mode switch and the status in words. The current place is a soft green patch (`accent-soft`) with the word in its ink. Board workspaces and widths 960 to 1199 use the 76 px rail, with a label under each icon.
+
+Two places hold two pages each, shown as tabs over the page (`SectionTabs`): My games has Games and Coach, Openings has Repertoire and Explorer. Every tab says what it is for in a few words; phones show the names alone. A new study page joins one of these before it earns a line in the menu.
 
 Under 960: a top bar (mark, section name, search, settings) and a five-tab bottom bar with a More sheet, 68 px plus the safe-area inset. The current tab has a soft green pill behind its icon and a bolder label.
 
@@ -179,6 +182,6 @@ One line set, `UiIcon`: 24 px grid, 1.6 stroke, round caps. Only where they help
 
 ## Kit
 
-`src/components/ui` holds the kit and `/dev/ui` shows it in both modes. The spot illustrations in `src/components/ui/illustrations` and their `illo-*` colours belong to the former style: no screen uses them, and new code must not.
+`src/components/ui` holds the kit and `/dev/ui` shows it in both modes.
 
 Legacy variable names (`--bg`, `--text`, `--line` and kin) still resolve to these roles for code not yet restyled; new code uses the names above.

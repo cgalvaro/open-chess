@@ -60,12 +60,21 @@ describe("renderSound", () => {
     }
   });
 
-  it("sounds like wood: dull, and gone within a tenth of a second", () => {
+  it("is a short crisp tock: bright at the front, gone in a twentieth of a second", () => {
     for (let take = 0; take < SOUND_TAKES; take++) {
       const move = renderSound("move", RATE, take);
-      expect(brightness(move, 1500)).toBeLessThan(0.12);
-      expect(energy(move, 0, 0.1) / energy(move, 0, 0.24)).toBeGreaterThan(0.9);
+      expect(brightness(move, 1500)).toBeGreaterThan(0.12);
+      expect(brightness(move, 1500)).toBeLessThan(0.5);
+      expect(energy(move, 0, 0.05) / energy(move, 0, 0.12)).toBeGreaterThan(
+        0.97
+      );
     }
+  });
+
+  it("makes a capture sharper than a move", () => {
+    expect(brightness(renderSound("capture", RATE), 1500)).toBeGreaterThan(
+      brightness(renderSound("move", RATE), 1500)
+    );
   });
 
   it("makes every sound and every take differ", () => {

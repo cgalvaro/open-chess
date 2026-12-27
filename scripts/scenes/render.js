@@ -2,6 +2,7 @@
 // profiles, set on a wooden board from a FEN, lit by a window. It runs on the
 // GPU of the machine that builds the art; the app only ships the images.
 //   ?scene=start&all=1&spp=480&w=1600&h=900&save=1
+// Add &day=1 for the same still lifes in a bright room, saved as <name>-day.
 
 /* ---------- Scenes: real positions, a camera and a light ---------- */
 // Coordinates are squares: a1 is the corner at x 0, z 0; ranks run to z -8.
@@ -39,6 +40,11 @@ export const SCENES = {
   },
 };
 const LIGHT = { exp: 0.62, fill: 0.03, key: -100, up: 31, rim: 60 };
+// The bright room: its backdrop is the paper of the light mode, so the picture
+// has no edge there. Aims for #f7f7f4 (--color-paper) once saved as WebP, which
+// lands about one step brighter than what is drawn.
+const PAPER = [246, 247, 243];
+const DAY = { exp: 0.62, up: 42, sun: 0.82, sky: 0.7 };
 
 /* ---------- Profiles (radius, height) ---------- */
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -246,18 +252,20 @@ float march(vec3 ro, vec3 rd, float far, out float m){
   return -1.;
 }
 /* The room: a tall window on one side, a thin warm strip behind the other, near dark elsewhere. */
-uniform vec3 uKey, uRim; uniform float uFill;
+uniform vec3 uKey, uRim, uBack; uniform float uFill, uDay, uSun, uSky;
 vec3 kx,ky,kz;
 float window_(vec3 d){ float z=dot(d,kz); if(z<=0.) return 0.; vec2 u=vec2(dot(d,kx),dot(d,ky))/z;
   if(abs(u.x)>.42||abs(u.y)>.62) return 0.;
   vec2 g=abs(vec2(fract((u.x+.42)/.42)-.5,fract((u.y+.62)/.4133)-.5)); return (g.x>.47||g.y>.47)?.12:1.; }
 vec3 room(vec3 d){
+  if(uDay>.5) return mix(vec3(.80,.79,.76),vec3(1.,1.,.99),smoothstep(-.1,.8,d.y))*uSky;
   vec3 c=mix(vec3(.010,.016,.013),vec3(.030,.040,.034),smoothstep(-.2,.9,d.y));
   float strip=smoothstep(.93,.99,dot(normalize(vec3(d.x,0,d.z)+1e-5),uRim))*smoothstep(.05,.2,d.y)*smoothstep(.8,.5,d.y);
   c+=vec3(1.,.72,.45)*strip*1.1;
   c+=vec3(.95,.97,1.)*uFill*smoothstep(.1,1.,d.y);
   return c; }
-const vec3 KEYCOL=vec3(1.,.93,.82)*13.;
+const vec3 KEYCOL_=vec3(1.,.93,.82)*13.;
+#define KEYCOL (KEYCOL_*uSun)
 vec3 cosine(vec3 n){ float a=6.2831853*rnd(),u=rnd(); vec3 t=normalize(abs(n.y)<.9?cross(n,vec3(0,1,0)):cross(n,vec3(1,0,0))),b=cross(n,t); float r=sqrt(u); return normalize(t*r*cos(a)+b*r*sin(a)+n*sqrt(1.-u)); }
 
 // Colour and roughness. No early return: ANGLE drops the values on Windows.
@@ -276,7 +284,7 @@ vec4 surface(vec3 p, float m){
       vec2 b=max(vec2(-p.x,p.z),vec2(p.x-8.,-8.-p.z)); float k=max(b.x,b.y); if(k<.03) col=vec3(.50,.33,.15); }
     else { bool dark=mod(c.x+c.y,2.)<.5; col=(dark?vec3(.045,.115,.062):vec3(.70,.50,.27))*tone*mix(.92,1.06,id); }
     rough=.24; }
-  else { float f=noise(p*vec3(90.)); col=vec3(.012,.020,.016)*mix(.7,1.3,f); }
+  else { float f=noise(p*vec3(90.)); col=uDay>.5?vec3(.86,.865,.85):vec3(.012,.020,.016)*mix(.7,1.3,f); }
   return vec4(col,rough); }
 
 // One march per loop turn: camera, bounce and shadow rays share it, which
@@ -285,6 +293,8 @@ vec3 trace(vec3 ro, vec3 rd){
   vec3 L=vec3(0), T=vec3(1), gain=vec3(0), next=rd; bool spec=true, shadow=false; int b=0;
   for(int step_=0;step_<10;step_++){
     float m; float t=march(ro,rd,shadow?12.:26.,m);
+    // By day the table runs up into the backdrop, like a photographer's cove.
+    if(uDay>.5&&step_==0&&(t<0.||(m>3.5&&rnd()<smoothstep(5.,13.,t)))) return uBack;
     if(shadow){
       if(t<0.) L+=gain;
       shadow=false; rd=next; spec=false; b++;
@@ -330,10 +340,10 @@ void main(){
 }`;
 
 const SHOW = `#version 300 es
-precision highp float; uniform sampler2D uAcc; uniform vec2 uRes; uniform float uExp; out vec4 o;
+precision highp float; uniform sampler2D uAcc; uniform vec2 uRes; uniform float uExp, uDay; out vec4 o;
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
 void main(){ vec4 s=texelFetch(uAcc,ivec2(gl_FragCoord.xy),0); vec3 c=s.rgb/max(s.a,1.)*uExp;
-  vec2 v=gl_FragCoord.xy/uRes-.5; c*=1.-.35*dot(v,v)*2.;
+  vec2 v=gl_FragCoord.xy/uRes-.5; c*=1.-.35*(1.-uDay)*dot(v,v)*2.;
   c=aces(c); o=vec4(pow(c,vec3(1./2.2)),1); }`;
 
 /* ---------- Running it ---------- */
@@ -341,7 +351,8 @@ const q = new URLSearchParams(location.search);
 const name = q.get("scene") ?? "opening";
 const spp = Number(q.get("spp") ?? 64);
 const W = Number(q.get("w") ?? 960), H = Number(q.get("h") ?? 540);
-const scene = { ...LIGHT, ...SCENES[name] };
+const day = q.has("day");
+const scene = { ...LIGHT, ...SCENES[name], ...(day && DAY) };
 for (const k of ["cam", "at", "focus"]) if (q.get(k)) scene[k] = q.get(k).split(",").map(Number);
 for (const k of ["fov", "lens"]) if (q.get(k)) scene[k] = Number(q.get(k));
 if (q.get("fen")) scene.fen = q.get("fen");
@@ -411,6 +422,20 @@ try {
   gl.uniform3fv(U(trace, "uKey"), dir(Number(q.get("key") ?? scene.key), Number(q.get("up") ?? scene.up)));
   gl.uniform3fv(U(trace, "uRim"), dir(Number(q.get("rim") ?? scene.rim), 0));
   gl.uniform1f(U(trace, "uFill"), Number(q.get("fill") ?? scene.fill));
+  const exp = Number(q.get("exp") ?? scene.exp);
+  gl.uniform1f(U(trace, "uDay"), day ? 1 : 0);
+  gl.uniform1f(U(trace, "uSun"), day ? Number(q.get("sun") ?? scene.sun) : 1);
+  gl.uniform1f(U(trace, "uSky"), day ? Number(q.get("sky") ?? scene.sky) : 1);
+  // The light that comes out as PAPER after exposure and the film curve.
+  const film = (x) => (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);
+  gl.uniform3fv(U(trace, "uBack"), PAPER.map((v) => {
+    let lo = 0, hi = 40;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (film(mid) < (v / 255) ** 2.2) lo = mid; else hi = mid;
+    }
+    return lo / exp;
+  }));
   gl.viewport(0, 0, W, H);
 
   const began = performance.now();
@@ -435,14 +460,15 @@ try {
     if (i % 8 === 7 || i === spp - 1) {
       gl.useProgram(show); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.bindTexture(gl.TEXTURE_2D, buffers[src].tex);
-      gl.uniform2f(U(show, "uRes"), W, H); gl.uniform1f(U(show, "uExp"), Number(q.get("exp") ?? scene.exp));
+      gl.uniform2f(U(show, "uRes"), W, H); gl.uniform1f(U(show, "uExp"), exp);
+      gl.uniform1f(U(show, "uDay"), day ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       status.textContent = `${name} ${i + 1}/${spp} ${((performance.now() - began) / 1000).toFixed(1)} s`;
     }
   }
   if (q.get("save")) {
     const blob = await new Promise((r) => canvas.toBlob(r, "image/webp", Number(q.get("q") ?? 0.86)));
-    await fetch(`/save/${q.get("as") ?? name}.webp`, { method: "POST", body: blob });
+    await fetch(`/save/${q.get("as") ?? name + (day ? "-day" : "")}.webp`, { method: "POST", body: blob });
     status.textContent += ` saved ${(blob.size / 1024).toFixed(0)} KB`;
   }
   status.textContent += " done";

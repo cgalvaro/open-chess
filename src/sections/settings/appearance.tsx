@@ -282,8 +282,8 @@ function SoundBlock() {
       <GroupTitle id="sound-label">
         Sounds
         <span>
-          A wooden piece set down on a wooden board. Slide to zero to play in
-          silence.
+          Short and dry, like a piece tapped on the board. Slide to zero to play
+          in silence.
         </span>
       </GroupTitle>
       <VolumeRow>

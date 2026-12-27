@@ -49,18 +49,6 @@ const ROLES: (keyof ColorTokens)[] = [
   "scrim",
   "evalWhite",
   "evalBlack",
-  "illoLine",
-  "illoCream",
-  "illoCreamEdge",
-  "illoInk",
-  "illoInkEdge",
-  "illoGold",
-  "illoGoldEdge",
-  "illoGreen",
-  "illoGreenEdge",
-  "illoSky",
-  "illoSkyEdge",
-  "illoSpot",
   "wood",
   "woodInk",
   "room",
@@ -165,20 +153,27 @@ describe("the token block", () => {
     expect(shared["--edge-button"]).toBe("0px");
   });
 
-  it("keeps the photographed room the same in both modes, and its words readable", () => {
-    for (const role of ["wood", "woodInk", "room"] as const) {
-      expect(darkColors[role]).toBe(lightColors[role]);
-    }
+  it("takes the photographs in the light of the mode, with readable words", () => {
+    // By day the picture has no edge: its room is the page.
+    expect(lightColors.room).toBe(lightColors.paper);
+    expect(lightness(darkColors.room)).toBeLessThan(20);
     for (const t of [lightColors, darkColors]) {
       expect(contrast(t.wood, t.room)).toBeGreaterThanOrEqual(7);
-      expect(contrast(t.wood, t.baize)).toBeGreaterThanOrEqual(7);
       expect(contrast(t.woodInk, t.wood)).toBeGreaterThanOrEqual(7);
-      // Text on a photograph or the sidebar uses the dark roles.
-      for (const ground of [t.room, t.baize]) {
-        expect(contrast(darkColors.ink, ground)).toBeGreaterThanOrEqual(12);
-        expect(contrast(darkColors.ink2, ground)).toBeGreaterThanOrEqual(7);
-        expect(contrast(darkColors.muted, ground)).toBeGreaterThanOrEqual(4.5);
-      }
+      expect(contrast(t.ink, t.room)).toBeGreaterThanOrEqual(12);
+      expect(contrast(t.ink2, t.room)).toBeGreaterThanOrEqual(7);
+      expect(contrast(t.muted, t.room)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("gives the sidebar the light of its mode, and readable words", () => {
+    expect(lightness(lightColors.baize)).toBeGreaterThan(90);
+    expect(lightness(darkColors.baize)).toBeLessThan(25);
+    for (const t of [lightColors, darkColors]) {
+      expect(contrast(t.ink, t.baize)).toBeGreaterThanOrEqual(12);
+      expect(contrast(t.ink2, t.baize)).toBeGreaterThanOrEqual(7);
+      expect(contrast(t.muted, t.baize)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(t.accentSoftInk, t.accentSoft)).toBeGreaterThanOrEqual(7);
     }
   });
 
@@ -290,27 +285,6 @@ describe("the board", () => {
     expect(
       contrast(board.coordinates.onDark, board.darkSquare)
     ).toBeGreaterThanOrEqual(3);
-  });
-});
-
-describe("illustrations", () => {
-  it("outline every shape so it reads on the spot, the card and the page", () => {
-    for (const t of [lightColors, darkColors]) {
-      for (const fill of [t.illoCream, t.illoGold, t.illoSky, t.illoGreen]) {
-        expect(contrast(t.illoLine, fill)).toBeGreaterThanOrEqual(4.5);
-      }
-      for (const [fill, edge] of [
-        [t.illoCream, t.illoCreamEdge],
-        [t.illoInk, t.illoInkEdge],
-        [t.illoGold, t.illoGoldEdge],
-        [t.illoSky, t.illoSkyEdge],
-        [t.illoGreen, t.illoGreenEdge],
-      ]) {
-        expect(lightness(edge)).toBeLessThan(lightness(fill));
-      }
-      // A white piece and a black piece stay apart.
-      expect(contrast(t.illoCream, t.illoInk)).toBeGreaterThanOrEqual(4.5);
-    }
   });
 });
 

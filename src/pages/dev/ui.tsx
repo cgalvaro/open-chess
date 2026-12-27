@@ -23,8 +23,6 @@ import {
   Card,
   CardTitle,
   GameRow,
-  Illustration,
-  ILLUSTRATION_NAMES,
   ResultBadge,
   StickyActionBar,
   Tile,
@@ -140,12 +138,6 @@ const SWATCHES = [
   "accent-soft",
   "error",
   "error-soft",
-  "illo-cream",
-  "illo-ink",
-  "illo-gold",
-  "illo-sky",
-  "illo-green",
-  "illo-spot",
 ];
 
 function Group({ name, children }: { name: string; children: ReactNode }) {
@@ -193,7 +185,6 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
                   "accent",
                   "error",
                   "accent-edge",
-                  "illo-ink",
                 ].includes(s)
                   ? "var(--color-surface)"
                   : "var(--color-ink)",
@@ -368,18 +359,13 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
       </Group>
 
       <Group name="Cards and tiles">
-        <Card
-          href="/play"
-          tone="tint"
-          illustration={<Illustration name="play" size={112} />}
-        >
+        <Card href="/play" tone="tint">
           <CardTitle as="h4">Your next opponent</CardTitle>
           <Meta style={{ marginTop: 6 }}>
-            A pressable hero card with a spot illustration. The whole card is
-            the link.
+            A pressable card. The whole card is the link.
           </Meta>
         </Card>
-        <Card illustration={<Illustration name="puzzles" size={104} />}>
+        <Card>
           <CardTitle as="h4">Daily puzzles</CardTitle>
           <Meta style={{ marginTop: 6 }}>12 left today</Meta>
           <div style={{ marginTop: 12 }}>
@@ -439,44 +425,6 @@ function Showcase({ mode }: { mode: "dark" | "light" }) {
             />
           </RowList>
         </Card>
-      </Group>
-
-      <Group name="Illustrations">
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))",
-            gap: 12,
-          }}
-        >
-          {ILLUSTRATION_NAMES.map((n) => (
-            <figure
-              key={n}
-              style={{
-                margin: 0,
-                display: "grid",
-                justifyItems: "center",
-                gap: 4,
-              }}
-            >
-              <Illustration name={n} size={112} />
-              <Meta as="figcaption">{n}</Meta>
-            </figure>
-          ))}
-        </div>
-        <Row>
-          <Illustration name="review" size={64} />
-          <Illustration name="games" size={64} />
-          <Illustration name="allDone" size={64} />
-          <Meta>At 64 px</Meta>
-        </Row>
-        <EmptyState
-          size="card"
-          title="No saved games yet"
-          description="Play a bot or import from chess.com or Lichess."
-          illustration={<Illustration name="emptyGames" size={140} />}
-          actions={<Button variant="contained">Import a game</Button>}
-        />
       </Group>
 
       <Group name="Fields">

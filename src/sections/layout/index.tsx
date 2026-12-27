@@ -7,7 +7,8 @@ import CommandPalette from "@/sections/command";
 import { AppThemeProvider } from "@/theme";
 import { shell } from "@/theme/tokens";
 import { MobileBottomBar, MobileTopBar } from "./MobileNav";
-import { isWorkspaceRoute, sectionLabel } from "./navConfig";
+import { isWorkspaceRoute, sectionLabel, sectionOf } from "./navConfig";
+import { SectionTabs } from "./SectionTabs";
 import { SideNav } from "./SideNav";
 
 const Shell = styled("div")({
@@ -20,6 +21,9 @@ const Shell = styled("div")({
   [`@media (max-width: ${shell.mobileMax}px)`]: {
     "&, &[data-workspace='true']": { "--nav-w": "0px" },
   },
+  // What the section tabs take from a board that fills the screen.
+  "--tabs-h": "0px",
+  "&[data-tabs='true']": { "--tabs-h": `${shell.sectionTabsHeight}px` },
   display: "flex",
   minHeight: "100dvh",
   background: "var(--color-paper)",
@@ -35,18 +39,28 @@ const Column = styled("div")({
 const Main = styled("main")({
   flex: 1,
   minWidth: 0,
-  padding: "var(--space-xl) var(--space-2xl) var(--space-2xl)",
-  "&[data-workspace='true']": { padding: "var(--space-lg) var(--space-xl)" },
+  // The space over the page, so a photograph can climb exactly that far.
+  "--page-top": "var(--space-xl)",
+  padding: "var(--page-top) var(--space-2xl) var(--space-2xl)",
+  "&[data-workspace='true']": {
+    "--page-top": "var(--space-lg)",
+    padding: "var(--page-top) var(--space-xl)",
+  },
   "&:focus-visible": { outline: "none" },
 
   [`@media (max-width: ${shell.railMax}px)`]: {
-    padding: "var(--space-xl) var(--space-xl) var(--space-2xl)",
-    "&[data-workspace='true']": { padding: "var(--space-md) var(--space-lg)" },
+    padding: "var(--page-top) var(--space-xl) var(--space-2xl)",
+    "&[data-workspace='true']": {
+      "--page-top": "var(--space-md)",
+      padding: "var(--page-top) var(--space-lg)",
+    },
   },
   [`@media (max-width: ${shell.mobileMax}px)`]: {
-    padding: `var(--space-lg) var(--space-md) calc(${shell.mobileBarHeight}px + var(--space-xl) + env(safe-area-inset-bottom))`,
+    "--page-top": "var(--space-lg)",
+    padding: `var(--page-top) var(--space-md) calc(${shell.mobileBarHeight}px + var(--space-xl) + env(safe-area-inset-bottom))`,
     "&[data-workspace='true']": {
-      padding: `var(--space-sm) var(--space-md) calc(${shell.mobileBarHeight}px + var(--space-md) + env(safe-area-inset-bottom))`,
+      "--page-top": "var(--space-sm)",
+      padding: `var(--page-top) var(--space-md) calc(${shell.mobileBarHeight}px + var(--space-md) + env(safe-area-inset-bottom))`,
     },
   },
 });
@@ -81,6 +95,7 @@ const SkipLink = styled("a")({
 export default function Layout({ children }: PropsWithChildren) {
   const { pathname } = useRouter();
   const workspace = isWorkspaceRoute(pathname);
+  const section = sectionOf(pathname);
   const measure = useRef<HTMLDivElement>(null);
   usePageEnter(measure, pathname);
 
@@ -88,10 +103,21 @@ export default function Layout({ children }: PropsWithChildren) {
     <AppThemeProvider>
       <AppServices />
       <SkipLink href="#main">Skip to content</SkipLink>
-      <Shell data-workspace={workspace ? "true" : "false"}>
+      <Shell
+        data-workspace={workspace ? "true" : "false"}
+        data-tabs={section ? "true" : "false"}
+      >
         <SideNav pathname={pathname} collapsed={workspace} />
         <Column>
           <MobileTopBar pathname={pathname} section={sectionLabel(pathname)} />
+          {section?.tabs && (
+            <SectionTabs
+              label={section.label}
+              tabs={section.tabs}
+              pathname={pathname}
+              workspace={workspace}
+            />
+          )}
           <Main
             id="main"
             key={pathname}

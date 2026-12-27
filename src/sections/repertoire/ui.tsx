@@ -9,7 +9,7 @@ export const boardStage = {
   display: "grid",
   gridTemplateColumns: "minmax(0, 1fr) clamp(424px, 42%, 544px)",
   columnGap: { md: "var(--space-md)", lg: "var(--space-lg)" },
-  height: "calc(100dvh - 2 * var(--space-xl))",
+  height: "calc(100dvh - var(--tabs-h, 0px) - 2 * var(--space-xl))",
   minHeight: 560,
 } as const;
 

@@ -54,33 +54,13 @@ export interface ColorTokens {
   scrim: string;
   evalWhite: string;
   evalBlack: string;
-  /* Illustration palette: flat fills, each with a darker solid edge. */
-  /** Outline of every illustration shape. */
-  illoLine: string;
-  /** A white piece, a page, a cloud. */
-  illoCream: string;
-  illoCreamEdge: string;
-  /** A black piece. */
-  illoInk: string;
-  illoInkEdge: string;
-  /** Trophies, stars, the spark of a good move. */
-  illoGold: string;
-  illoGoldEdge: string;
-  /** The green of grass, flags and good marks in a scene (lighter than the accent). */
-  illoGreen: string;
-  illoGreenEdge: string;
-  /** A second supporting hue: lenses, water, the "idea" mark. */
-  illoSky: string;
-  illoSkyEdge: string;
-  /** The spot behind a scene. */
-  illoSpot: string;
-  /* The room the photographs are taken in; the same in both modes. */
-  /** Boxwood: the one action on a photograph, and the current place in the sidebar. */
+  /* The room the photographs are taken in: a bright one by day, a dark one in dark mode. */
+  /** The one action on a photograph: the green by day, boxwood in the dark room. */
   wood: string;
   woodInk: string;
-  /** The dark behind the pieces: photographs fade into it. */
+  /** What stands behind the pieces: photographs fade into it. The paper itself by day. */
   room: string;
-  /** The green cloth of the sidebar. */
+  /** The cloth of the sidebar: pale in light, deep green in dark. */
   baize: string;
 }
 
@@ -113,22 +93,10 @@ export const lightColors: ColorTokens = {
   scrim: "oklch(16% 0.012 160 / 0.5)",
   evalWhite: "oklch(97% 0.006 85)",
   evalBlack: "oklch(30% 0.01 75)",
-  illoLine: "oklch(27% 0.02 75)",
-  illoCream: "oklch(98% 0.012 90)",
-  illoCreamEdge: "oklch(83% 0.03 85)",
-  illoInk: "oklch(36% 0.015 75)",
-  illoInkEdge: "oklch(24% 0.012 75)",
-  illoGold: "oklch(82% 0.14 85)",
-  illoGoldEdge: "oklch(64% 0.13 70)",
-  illoGreen: "oklch(72% 0.13 150)",
-  illoGreenEdge: "oklch(50% 0.11 152)",
-  illoSky: "oklch(76% 0.09 230)",
-  illoSkyEdge: "oklch(58% 0.1 240)",
-  illoSpot: "oklch(92.5% 0.028 155)",
-  wood: "oklch(80% 0.082 84)",
-  woodInk: "oklch(24% 0.03 70)",
-  room: "oklch(17.6% 0.012 165)",
-  baize: "oklch(23.5% 0.026 163)",
+  wood: "oklch(41% 0.08 155)",
+  woodInk: "oklch(98.4% 0.006 95)",
+  room: "oklch(97.6% 0.004 120)",
+  baize: "oklch(95.8% 0.012 160)",
 };
 
 /** Derived, never inverted: elevation gets lighter, the accent gains lightness and loses a little chroma, hues hold. */
@@ -161,18 +129,6 @@ export const darkColors: ColorTokens = {
   scrim: "oklch(8% 0.008 165 / 0.66)",
   evalWhite: "oklch(82% 0.006 85)",
   evalBlack: "oklch(11% 0.005 80)",
-  illoLine: "oklch(13% 0.008 80)",
-  illoCream: "oklch(92% 0.014 90)",
-  illoCreamEdge: "oklch(70% 0.03 85)",
-  illoInk: "oklch(40% 0.015 75)",
-  illoInkEdge: "oklch(27% 0.012 75)",
-  illoGold: "oklch(80% 0.13 85)",
-  illoGoldEdge: "oklch(58% 0.12 70)",
-  illoGreen: "oklch(70% 0.12 150)",
-  illoGreenEdge: "oklch(48% 0.1 152)",
-  illoSky: "oklch(72% 0.09 230)",
-  illoSkyEdge: "oklch(52% 0.1 240)",
-  illoSpot: "oklch(28% 0.04 155)",
   wood: "oklch(80% 0.082 84)",
   woodInk: "oklch(24% 0.03 70)",
   room: "oklch(17.6% 0.012 165)",
@@ -419,6 +375,8 @@ export const shell = {
   railWidth: 76,
   mobileBarHeight: 68,
   mobileTopBarHeight: 52,
+  /** The strip of tabs over the pages that share a place in the menu. */
+  sectionTabsHeight: 60,
   /** Below this width the shell switches to the top bar and the bottom tab bar (60rem). */
   mobileMax: 959,
   /** Below this width (and above mobileMax) the sidebar collapses to the rail. */

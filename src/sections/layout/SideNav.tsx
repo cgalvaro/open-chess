@@ -29,6 +29,7 @@ const Aside = styled("aside")({
   flex: "none",
   alignSelf: "stretch",
   background: "var(--color-baize)",
+  boxShadow: "inset -1px 0 0 var(--color-rule-2)",
   zIndex: "var(--z-sticky)",
   [`@media (max-width: ${shell.mobileMax}px)`]: { display: "none" },
   [collapsed]: { width: shell.railWidth },
@@ -44,7 +45,6 @@ const Inner = styled("div")({
   padding: "var(--space-lg) var(--space-sm) var(--space-md)",
   overflowY: "auto",
   overflowX: "hidden",
-  background: "var(--color-baize)",
   color: "var(--color-ink-2)",
   ['[data-collapsed="true"] &']: railInner,
   [RAIL]: railInner,
@@ -141,7 +141,6 @@ export function SideNav({ pathname, collapsed: isCollapsed }: SideNavProps) {
   return (
     <Aside
       data-shell-nav
-      data-theme="dark"
       data-collapsed={isCollapsed ? "true" : "false"}
       aria-label="Main"
     >

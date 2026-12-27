@@ -72,6 +72,4 @@ export { GameRow, TIME_CLASS } from "./GameRow";
 export type { GameRowProps, TimeClass } from "./GameRow";
 export { StickyActionBar } from "./StickyActionBar";
 export type { StickyActionBarProps } from "./StickyActionBar";
-export { Illustration, ILLUSTRATION_NAMES } from "./illustrations";
-export type { IllustrationName, IllustrationProps } from "./illustrations";
 export { CountUp } from "./CountUp";
