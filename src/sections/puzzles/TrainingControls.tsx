@@ -38,7 +38,7 @@ const Due = styled("span")({
   height: 20,
   marginLeft: 6,
   padding: "0 6px",
-  borderRadius: "var(--radius-pill)",
+  borderRadius: "var(--radius-sm)",
   background: "var(--color-accent-soft)",
   color: "var(--color-accent-soft-ink)",
   fontSize: "var(--text-xs)",

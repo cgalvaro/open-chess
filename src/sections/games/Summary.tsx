@@ -24,7 +24,7 @@ const Bar = styled("div")({
   gap: 2,
   height: 8,
   marginTop: "var(--space-sm)",
-  borderRadius: "var(--radius-pill)",
+  borderRadius: "var(--radius-sm)",
   overflow: "hidden",
   background: "var(--color-inset)",
   "& > i": { display: "block", height: "100%" },
@@ -34,9 +34,7 @@ const Facts = styled("div")({
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   gap: "var(--space-md)",
-  marginTop: "var(--space-md)",
-  paddingTop: "var(--space-sm)",
-  borderTop: "1px solid var(--color-rule)",
+  marginTop: "var(--space-lg)",
   "& .v": {
     fontFamily: "var(--font-display)",
     fontSize: "var(--text-xl)",
@@ -54,8 +52,7 @@ const Facts = styled("div")({
   "& .s": { fontSize: "var(--text-xs)", color: "var(--color-muted)" },
   "@media (max-width: 599px)": {
     gap: "var(--space-sm)",
-    marginTop: "var(--space-sm)",
-    paddingTop: "var(--space-xs)",
+    marginTop: "var(--space-md)",
     "& .v": { fontSize: "var(--text-lg)" },
     "& .l": { marginTop: 0 },
   },
@@ -64,15 +61,14 @@ const Facts = styled("div")({
 const Track = styled("div")({
   height: 6,
   marginTop: 6,
-  borderRadius: "var(--radius-pill)",
-  background: "var(--color-inset)",
-  boxShadow: "inset 0 0 0 1px var(--color-rule)",
+  borderRadius: "var(--radius-sm)",
+  background: "var(--color-paper-3)",
   overflow: "hidden",
   "& > i": {
     display: "block",
     height: "100%",
     background: "var(--color-accent)",
-    borderRadius: "var(--radius-pill)",
+    borderRadius: "var(--radius-sm)",
   },
 });
 

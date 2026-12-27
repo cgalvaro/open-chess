@@ -105,16 +105,16 @@ export const sharedVars = (): Record<string, string> => {
     vars[`--text-${key}`] = `${value}rem`;
   }
   vars["--text-display"] = "var(--text-2xl)";
-  vars["--text-section"] = "var(--text-lg)";
+  vars["--text-section"] = "1.5rem";
   vars["--text-title"] = "var(--text-md)";
   vars["--font-display"] = fonts.display;
   vars["--font-body"] = fonts.body;
   vars["--font-outlier"] = fonts.outlier;
-  vars["--display-weight"] = "600";
-  vars["--title-weight"] = "700";
-  vars["--figure-weight"] = "700";
-  vars["--tracking-display"] = "-0.022em";
-  vars["--tracking-head"] = "-0.012em";
+  vars["--display-weight"] = "400";
+  vars["--title-weight"] = "400";
+  vars["--figure-weight"] = "400";
+  vars["--tracking-display"] = "-0.012em";
+  vars["--tracking-head"] = "-0.004em";
   vars["--radius-sm"] = `${radius.sm}px`;
   vars["--radius-control"] = `${radius.control}px`;
   vars["--radius-button"] = `${radius.button}px`;
@@ -145,11 +145,14 @@ export const sharedVars = (): Record<string, string> => {
   vars["--dur-short"] = `${motion.durations.short}ms`;
   vars["--dur-long"] = `${motion.durations.long}ms`;
   vars["--dur-piece-move"] = `${motion.durations.pieceMove}ms`;
+  vars["--dur-page"] = `${motion.durations.page}ms`;
   vars["--dur-eval-bar"] = `${motion.durations.evalBar}ms`;
   vars["--ease-out"] = motion.easings.out;
   vars["--ease-in"] = motion.easings.in;
   vars["--ease-in-out"] = motion.easings.inOut;
   vars["--ease-piece"] = motion.easings.piece;
+  vars["--ease-spring"] = motion.easings.spring;
+  vars["--ease-glide"] = motion.easings.glide;
   for (const [key, value] of Object.entries(zIndex)) {
     vars[`--z${toVarName(key).slice(1)}`] = String(value);
   }

@@ -92,10 +92,16 @@ const installCounterUuids = (): (() => void) => {
 
 // ---- actions ----------------------------------------------------------------
 
-/** The file each sound was played from before A16, by sound name. */
+/**
+ * The file each sound was played from before A16, by sound name. Castling,
+ * checks and promotions had no sound of their own then: a plain move.
+ */
 const SOUND_FILES: Record<Exclude<SoundName, "gameEnd">, string> = {
   move: "/sounds/move.mp3",
   capture: "/sounds/capture.mp3",
+  castle: "/sounds/move.mp3",
+  check: "/sounds/move.mp3",
+  promotion: "/sounds/move.mp3",
   illegalMove: "/sounds/error.mp3",
 };
 

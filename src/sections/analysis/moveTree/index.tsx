@@ -277,8 +277,6 @@ export default function MoveTree() {
           data-depth={row.depth}
           sx={{
             marginLeft: `calc(${NUMBER_COL} + ${row.depth - 1} * var(--space-md))`,
-            paddingLeft: "var(--space-xs)",
-            borderLeft: "2px solid var(--color-rule-2)",
             paddingBlock: "3px",
             display: "flex",
             flexWrap: "wrap",

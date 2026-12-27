@@ -11,14 +11,13 @@ import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import { PageTitle } from "@/components/pageTitle";
 import {
-  Card,
-  CardTitle,
-  Illustration,
-  Meta,
+  EmptyState,
+  Scene,
+  SceneActions,
+  SceneText,
   PageHeader,
   StickyActionBar,
   TIME_CLASS,
-  UiIcon,
 } from "@/components/ui";
 import LoadGameButton from "@/sections/loadGame/loadGameButton";
 import NewGameDialog from "@/sections/loadGame/loadGameDialog";
@@ -103,19 +102,6 @@ const Skeleton = styled("div")({
     background: "var(--color-paper-3)",
   },
   "& i:first-of-type": { height: 120 },
-});
-
-const Centered = styled("div")({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  textAlign: "center",
-  gap: "var(--space-sm)",
-  padding: "var(--space-lg) 0",
-  "& p": { margin: 0, maxWidth: "36ch" },
-  "& .art": { marginBottom: "var(--space-xs)" },
-  "& .MuiButton-root": { marginTop: "var(--space-sm)" },
-  [PHONE]: { "& .MuiButton-root": { width: "100%" } },
 });
 
 const ORIGINS: GameOrigin[] = ["chesscom", "lichess", "here", "pgn"];
@@ -211,37 +197,36 @@ export default function GamesPage() {
   return (
     <>
       <PageTitle title="Games" />
-      <PageTitleBar>
-        <PageHeader
-          title="Games"
-          compact
-          actions={
-            loaded && !empty ? (
-              <DesktopOnly>
-                <LoadGameButton
-                  size="large"
-                  label="Add a game"
-                  onOpen={openAdd}
-                />
-              </DesktopOnly>
-            ) : undefined
-          }
-        />
-      </PageTitleBar>
+      {!empty && (
+        <PageTitleBar>
+          <PageHeader
+            title="Games"
+            actions={
+              loaded ? (
+                <DesktopOnly>
+                  <LoadGameButton
+                    size="large"
+                    label="Add a game"
+                    onOpen={openAdd}
+                  />
+                </DesktopOnly>
+              ) : undefined
+            }
+          />
+        </PageTitleBar>
+      )}
 
       {empty ? (
-        <Card>
-          <Centered>
-            <div className="art">
-              <Illustration name="emptyGames" size={160} />
-            </div>
-            <CardTitle as="h2">No saved games yet</CardTitle>
-            <Meta as="p">
-              Games you import or play here stay on this device. A review finds
-              the moves that decided each one.
-            </Meta>
+        <Scene name="review">
+          <h1>No saved games yet</h1>
+          <SceneText>
+            Games you import or play here stay on this device. A review finds
+            the moves that decided each one.
+          </SceneText>
+          <SceneActions>
             <LoadGameButton
               size="hero"
+              color="wood"
               label="Add a game"
               fullWidth={false}
               onOpen={openAdd}
@@ -250,12 +235,12 @@ export default function GamesPage() {
               component={NextLink}
               href="/play"
               variant="outlined"
-              sx={{ minHeight: 48 }}
+              size="hero"
             >
               Or play a bot
             </Button>
-          </Centered>
-        </Card>
+          </SceneActions>
+        </Scene>
       ) : !loaded ? (
         <Skeleton aria-busy aria-label="Loading games">
           <i />
@@ -327,15 +312,15 @@ export default function GamesPage() {
                   onDelete={setPendingDelete}
                 />
               ) : (
-                <Card>
-                  <Centered>
-                    <UiIcon name="search" size={28} />
-                    <CardTitle as="h2">No games match</CardTitle>
-                    <Meta as="p">
-                      {filters.query.trim()
-                        ? `Nothing found for \u201c${filters.query.trim()}\u201d with these filters.`
-                        : "No saved game fits these filters."}
-                    </Meta>
+                <EmptyState
+                  icon="search"
+                  title="No games match"
+                  description={
+                    filters.query.trim()
+                      ? `Nothing found for \u201c${filters.query.trim()}\u201d with these filters.`
+                      : "No saved game fits these filters."
+                  }
+                  actions={
                     <Button
                       variant="outlined"
                       onClick={() => setFilters(NO_FILTERS)}
@@ -343,8 +328,8 @@ export default function GamesPage() {
                     >
                       Clear filters
                     </Button>
-                  </Centered>
-                </Card>
+                  }
+                />
               )}
             </Stack>
           </Layout>

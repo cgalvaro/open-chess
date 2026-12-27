@@ -133,6 +133,7 @@ function MiniBoardImpl({
 
   return (
     <Frame
+      data-mini-board=""
       className={className}
       role={label ? "img" : undefined}
       aria-label={label}

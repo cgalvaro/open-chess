@@ -56,7 +56,7 @@ const Root = styled("span", {
   gap: 5,
   height: size === "sm" ? 22 : 26,
   padding: size === "sm" ? "0 9px" : "0 11px",
-  borderRadius: "var(--radius-pill)",
+  borderRadius: "var(--radius-sm)",
   fontSize: "var(--text-xs)",
   fontWeight: 500,
   whiteSpace: "nowrap",

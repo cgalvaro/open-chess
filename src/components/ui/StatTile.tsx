@@ -145,6 +145,8 @@ export function Sparkline({
     >
       <path
         d={d}
+        pathLength={1}
+        className="oc-draw"
         fill="none"
         stroke={color}
         strokeWidth={2}

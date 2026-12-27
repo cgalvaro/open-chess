@@ -1,7 +1,9 @@
 import { styled } from "@mui/material/styles";
 import { useRouter } from "next/router";
-import type { PropsWithChildren } from "react";
+import { useRef, type PropsWithChildren } from "react";
+import { usePageEnter } from "@/lib/motion/enter";
 import AppServices from "@/sections/appServices";
+import CommandPalette from "@/sections/command";
 import { AppThemeProvider } from "@/theme";
 import { shell } from "@/theme/tokens";
 import { MobileBottomBar, MobileTopBar } from "./MobileNav";
@@ -9,6 +11,15 @@ import { isWorkspaceRoute, sectionLabel } from "./navConfig";
 import { SideNav } from "./SideNav";
 
 const Shell = styled("div")({
+  // The width the sidebar takes, so a photograph can run from edge to edge.
+  "--nav-w": `${shell.sidebarWidth}px`,
+  "&[data-workspace='true']": { "--nav-w": `${shell.railWidth}px` },
+  [`@media (max-width: ${shell.railMax}px)`]: {
+    "--nav-w": `${shell.railWidth}px`,
+  },
+  [`@media (max-width: ${shell.mobileMax}px)`]: {
+    "&, &[data-workspace='true']": { "--nav-w": "0px" },
+  },
   display: "flex",
   minHeight: "100dvh",
   background: "var(--color-paper)",
@@ -46,7 +57,7 @@ const Measure = styled("div")({
   maxWidth: "var(--container)",
   marginLeft: "auto",
   marginRight: "auto",
-  "[data-workspace='true'] > &": { maxWidth: "none" },
+  "main[data-workspace='true'] > &": { maxWidth: "none" },
 });
 
 const SkipLink = styled("a")({
@@ -70,12 +81,14 @@ const SkipLink = styled("a")({
 export default function Layout({ children }: PropsWithChildren) {
   const { pathname } = useRouter();
   const workspace = isWorkspaceRoute(pathname);
+  const measure = useRef<HTMLDivElement>(null);
+  usePageEnter(measure, pathname);
 
   return (
     <AppThemeProvider>
       <AppServices />
       <SkipLink href="#main">Skip to content</SkipLink>
-      <Shell>
+      <Shell data-workspace={workspace ? "true" : "false"}>
         <SideNav pathname={pathname} collapsed={workspace} />
         <Column>
           <MobileTopBar pathname={pathname} section={sectionLabel(pathname)} />
@@ -85,11 +98,12 @@ export default function Layout({ children }: PropsWithChildren) {
             tabIndex={-1}
             data-workspace={workspace ? "true" : "false"}
           >
-            <Measure>{children}</Measure>
+            <Measure ref={measure}>{children}</Measure>
           </Main>
         </Column>
       </Shell>
       <MobileBottomBar pathname={pathname} />
+      <CommandPalette />
     </AppThemeProvider>
   );
 }

@@ -32,6 +32,8 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Study",
     items: [
+      { label: "Coach", href: "/coach", icon: "target" },
+      { label: "Repertoire", href: "/repertoire", icon: "book" },
       { label: "Analysis", href: "/analysis", icon: "analysis" },
       { label: "Explorer", href: "/explorer", icon: "explorer" },
       { label: "Games", href: "/games", icon: "games" },

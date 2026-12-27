@@ -12,8 +12,9 @@ export interface WeekDay {
 }
 
 const Row = styled("ol")({
-  display: "flex",
-  gap: 8,
+  display: "grid",
+  gridTemplateColumns: "repeat(7, minmax(0, 1fr))",
+  gap: 4,
   margin: 0,
   padding: 0,
   listStyle: "none",
@@ -38,9 +39,9 @@ const Day = styled("li", {
     display: "grid",
     placeItems: "center",
     color: "var(--color-accent-ink)",
-    width: 22,
-    height: 22,
-    borderRadius: 6,
+    width: "100%",
+    height: 28,
+    borderRadius: "var(--radius-sm)",
     boxSizing: "border-box",
     background: "var(--color-paper-2)",
     ...((state === "done" || state === "todayDone") && {

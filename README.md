@@ -13,10 +13,14 @@ A private, offline-first chess trainer for one player. It has no ads, no account
 | `/play/game` | The game board against a bot. A reload resumes the game. |
 | `/puzzles` | Tactics from 50,000 Lichess puzzles, rated from 600 to 2399, with a retry queue for the ones you miss. |
 | `/learn` | Courses of pre-written lessons played on the board, with spaced review of the lines. `/learn/lesson?id=...` opens one lesson. |
+| `/coach` | What your reviewed games have in common: the habit that costs you most, when and where it happens, and your own positions to fix it. Reviews your games in the background if you ask it to. |
+| `/repertoire` | Your openings for White and Black: build them on the board, import them as PGN, and train them with spaced review. |
 | `/analysis` | The analysis board and game review: engine lines, move verdicts, accuracy and the evaluation graph. `?gameId=...` loads a saved game. |
 | `/explorer` | The moves database: what strong players played in a position (259,401 games rated 2200 to 2900) next to what you played. |
 | `/games` | Saved games, imported from chess.com or Lichess, pasted as PGN or played here. |
 | `/settings` | Accounts, board look, engine options, export and import, optional GitHub sync, and the credits. |
+
+Ctrl K (Cmd K) opens a search over pages, lessons, puzzle themes and your games.
 
 The bots come in three kinds (see `docs/BOTS.md`): the app's own engine for the low rungs, human-like Maia-2 bots, and Stockfish 18 Lite with a strength limit. The analysis engine is Stockfish 18 Lite, single threaded, in a Web Worker.
 
@@ -66,7 +70,7 @@ When you host the build for anyone else, you are distributing Stockfish too: kee
 - [Stockfish](https://stockfishchess.org) 18 Lite, the analysis and bot engine, GPL-3.0, shipped as a separate component.
 - [Maia-2](https://github.com/CSSLab/maia2) by CSSLab, University of Toronto, MIT, run with ONNX Runtime Web (MIT).
 - Puzzles, explorer games and opening names from the [Lichess open database](https://database.lichess.org) and `lichess-org/chess-openings`, CC0.
-- Epilogue and IBM Plex Mono fonts (SIL OFL-1.1), Material Design Icons (Apache-2.0), piece sets by their authors under their own licences.
+- Old Standard TT, Libre Franklin and IBM Plex Mono fonts (SIL OFL-1.1), Material Design Icons (Apache-2.0), piece sets by their authors under their own licences.
 
 ## Licence
 

@@ -3,105 +3,29 @@ import { styled } from "@mui/material/styles";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
 import {
-  Card,
-  Illustration,
-  IllustrationName,
   KeyHint,
   ResultBadge,
+  Scene,
+  SceneActions,
+  SceneContext,
+  SceneFacts,
+  type SceneName,
+  SceneText,
   TextLink,
   useKeyboardShortcut,
 } from "@/components/ui";
 import { sourceLabel } from "@/lib/home/recentGames";
 import { BlockState, NextAction } from "./hooks";
 
-/* Phone: the picture sits beside the title, the copy runs the full width.
-   Desktop: the picture stands at the left of the copy, close to it. */
-const Layout = styled("div")({
-  display: "grid",
-  gridTemplateAreas: '"title art" "body body"',
-  gridTemplateColumns: "minmax(0, 1fr) auto",
-  columnGap: "var(--space-md)",
-  alignItems: "center",
-  "& .title": { gridArea: "title", minWidth: 0 },
-  "& .art": { gridArea: "art", display: "grid", placeItems: "center" },
-  "& .art .big": { display: "none" },
-  "& .body": { gridArea: "body", minWidth: 0 },
-  "@media (min-width: 720px)": {
-    gridTemplateAreas: '"art title" "art body"',
-    gridTemplateColumns: "auto minmax(0, 1fr)",
-    columnGap: "var(--space-xl)",
-    alignItems: "start",
-    "& .art": { alignSelf: "center", gridRow: "1 / span 2" },
-    "& .art .small": { display: "none" },
-    "& .art .big": { display: "block" },
-  },
-});
-
-const Words = styled("div")({
-  minWidth: 0,
-  "& h2": {
-    margin: 0,
-    fontFamily: "var(--font-display)",
-    fontSize: "var(--text-xl)",
-    lineHeight: 1.2,
-    fontWeight: "var(--title-weight)",
-    letterSpacing: "var(--tracking-display)",
-    color: "var(--color-ink)",
-    textWrap: "balance",
-  },
-  "& p": {
-    margin: 0,
-    maxWidth: "56ch",
-    fontSize: "var(--text-md)",
-    lineHeight: 1.5,
-    color: "var(--color-accent-soft-ink)",
-    textWrap: "pretty",
-    "@media (max-width: 719px)": {
-      marginTop: "var(--space-sm)",
-      fontSize: "var(--text-sm)",
-      display: "-webkit-box",
-      WebkitLineClamp: 3,
-      WebkitBoxOrient: "vertical",
-      overflow: "hidden",
-    },
-  },
-});
-
-const Facts = styled("div")({
-  display: "flex",
-  alignItems: "center",
-  gap: "var(--space-xs)",
-  marginTop: "var(--space-sm)",
-  fontSize: "var(--text-sm)",
-  fontWeight: 600,
-  color: "var(--color-accent-soft-ink)",
-});
-
-const Actions = styled("div")({
-  display: "flex",
-  alignItems: "center",
-  flexWrap: "wrap",
-  gap: "var(--space-md)",
-  marginTop: "var(--space-md)",
-  "& > .MuiButton-root": { marginBottom: "var(--edge-button)" },
-  "@media (hover: none)": { "& .hint": { display: "none" } },
-  "@media (max-width: 599px)": {
-    "& > .MuiButton-root": { flex: "1 1 100%" },
-  },
-});
-
 const Ghost = styled("div")({
-  minHeight: 168,
   "& i": {
     display: "block",
-    height: 22,
-    width: "52%",
-    borderRadius: 6,
-    background: "var(--color-accent-soft-edge)",
-    opacity: 0.25,
-    marginBottom: "var(--space-sm)",
+    height: 44,
+    width: "82%",
+    background: "color-mix(in oklch, var(--color-ink) 9%, transparent)",
+    marginBottom: "var(--space-md)",
   },
-  "& i + i": { width: "74%", height: 14 },
+  "& i + i": { width: "58%", height: 16 },
 });
 
 const SECONDARY: Partial<
@@ -110,107 +34,104 @@ const SECONDARY: Partial<
   "review-game": { label: "All games", href: "/games" },
 };
 
-const SCENE: Record<NextAction["kind"], IllustrationName> = {
+const SCENE: Record<NextAction["kind"], SceneName> = {
   "review-game": "review",
-  "review-puzzles": "puzzles",
-  "review-lessons": "learn",
-  lesson: "learn",
-  puzzles: "puzzles",
-  ladder: "play",
-  play: "play",
+  "review-puzzles": "tactic",
+  "review-lessons": "endgame",
+  lesson: "opening",
+  puzzles: "tactic",
+  ladder: "start",
+  play: "start",
 };
 
-const scene = (n: NextAction): IllustrationName =>
-  n.doneForToday ? "allDone" : (SCENE[n.kind] ?? "play");
+const scene = (n: NextAction): SceneName =>
+  n.doneForToday ? "endgame" : SCENE[n.kind];
 
 /**
- * The one thing to do now: the green hero card with one hero button. Which
- * thing is decided by chooseNext (src/lib/home/nextAction.ts).
+ * The one thing to do now, over a photograph of the pieces it is about, with
+ * one button. Which thing is decided by chooseNext (src/lib/home/nextAction.ts).
  */
-export function NextUp({ state }: { state: BlockState<NextAction> }) {
+export function NextUp({
+  state,
+  date,
+}: {
+  state: BlockState<NextAction>;
+  /** Today, in words. Empty until the client knows it. */
+  date: string;
+}) {
   const router = useRouter();
   const next = state.status === "ready" ? state.data : undefined;
   useKeyboardShortcut("n", () => {
     if (next) router.push(next.href);
   });
 
+  const day = <SceneContext>{date || "\u00a0"}</SceneContext>;
   if (state.status === "loading") {
     return (
-      <Card as="section" tone="tint" aria-busy aria-label="Next up">
-        <Ghost aria-hidden>
-          <i />
-          <i />
-        </Ghost>
-      </Card>
+      <Scene name="start" size="lg" aria-busy aria-label="Next up">
+        <>
+          {day}
+          <Ghost aria-hidden>
+            <i />
+            <i />
+          </Ghost>
+        </>
+      </Scene>
     );
   }
   if (!next) {
     return (
-      <Card
-        as="section"
-        tone="tint"
-        role="alert"
-        illustration={<Illustration name="offline" size={104} />}
-      >
-        <Words>
-          <h2>Your next step could not be worked out</h2>
-          <p style={{ marginTop: "var(--space-sm)" }}>
+      <Scene name="start" size="lg" role="alert">
+        <>
+          {day}
+          <h1>Your next step could not be worked out</h1>
+          <SceneText>
             Something on this device could not be read. Reload the page, or pick
             a step from the plan below.
-          </p>
-        </Words>
-      </Card>
+          </SceneText>
+        </>
+      </Scene>
     );
   }
 
   const g = next.game;
   const secondary = SECONDARY[next.kind];
   return (
-    <Card as="section" tone="tint" aria-label="Next up">
-      <Layout>
-        <Words className="title">
-          <h2>{next.title}</h2>
-        </Words>
-        <div className="art" aria-hidden>
-          <span className="small">
-            <Illustration name={scene(next)} size={80} />
-          </span>
-          <span className="big">
-            <Illustration name={scene(next)} size={144} />
-          </span>
-        </div>
-        <Words className="body">
-          <p>{next.description}</p>
-          {g && (
-            <Facts>
-              {g.outcome && <ResultBadge outcome={g.outcome} size={24} />}
-              <span>
-                {sourceLabel(g)}
-                {g.moves > 0 ? `, ${g.moves} moves` : ""}
+    <Scene name={scene(next)} size="lg" aria-label="Next up">
+      <>
+        {day}
+        <h1>{next.title}</h1>
+        <SceneText>{next.description}</SceneText>
+        {g && (
+          <SceneFacts>
+            {g.outcome && <ResultBadge outcome={g.outcome} size={24} />}
+            <span>
+              {sourceLabel(g)}
+              {g.moves > 0 ? `, ${g.moves} moves` : ""}
+            </span>
+          </SceneFacts>
+        )}
+        <SceneActions>
+          <Button
+            component={NextLink}
+            href={next.href}
+            variant="contained"
+            color="wood"
+            size="hero"
+            aria-keyshortcuts="N"
+            endIcon={
+              <span className="hint">
+                <KeyHint keys={["N"]} tone="onAccent" />
               </span>
-            </Facts>
+            }
+          >
+            {next.label}
+          </Button>
+          {secondary && (
+            <TextLink href={secondary.href}>{secondary.label}</TextLink>
           )}
-          <Actions>
-            <Button
-              component={NextLink}
-              href={next.href}
-              variant="contained"
-              size="hero"
-              aria-keyshortcuts="N"
-              endIcon={
-                <span className="hint">
-                  <KeyHint keys={["N"]} tone="onAccent" />
-                </span>
-              }
-            >
-              {next.label}
-            </Button>
-            {secondary && (
-              <TextLink href={secondary.href}>{secondary.label}</TextLink>
-            )}
-          </Actions>
-        </Words>
-      </Layout>
-    </Card>
+        </SceneActions>
+      </>
+    </Scene>
   );
 }

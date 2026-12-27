@@ -50,7 +50,7 @@ export default function EngineLines() {
 
   return (
     <Panel as="section" padding="md" aria-label="Engine">
-      <BlockHeader style={{ paddingLeft: "var(--space-sm)" }}>
+      <BlockHeader>
         <Box
           component="span"
           aria-hidden
@@ -105,7 +105,7 @@ export default function EngineLines() {
       </BlockHeader>
 
       {board.isCheckmate() ? (
-        <Meta style={{ padding: "var(--space-xs) var(--space-sm)" }}>
+        <Meta style={{ padding: "var(--space-xs) 0" }}>
           Checkmate. There is nothing left to calculate.
         </Meta>
       ) : (

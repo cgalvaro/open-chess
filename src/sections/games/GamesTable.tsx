@@ -154,7 +154,7 @@ const ReviewLink = styled(NextLink, {
   alignItems: "center",
   gap: 5,
   whiteSpace: "nowrap",
-  borderRadius: "var(--radius-pill)",
+  borderRadius: "var(--radius-sm)",
   "&::before": { content: '""', position: "absolute", inset: "-10px -4px" },
   "@container (max-width: 479px)": { justifySelf: "end" },
   ...(done

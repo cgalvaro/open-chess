@@ -74,35 +74,43 @@ export interface ColorTokens {
   illoSkyEdge: string;
   /** The spot behind a scene. */
   illoSpot: string;
+  /* The room the photographs are taken in; the same in both modes. */
+  /** Boxwood: the one action on a photograph, and the current place in the sidebar. */
+  wood: string;
+  woodInk: string;
+  /** The dark behind the pieces: photographs fade into it. */
+  room: string;
+  /** The green cloth of the sidebar. */
+  baize: string;
 }
 
 export const lightColors: ColorTokens = {
-  paper: "oklch(95.2% 0.008 85)",
-  paper2: "oklch(93% 0.01 85)",
-  paper3: "oklch(90.2% 0.012 85)",
-  surface: "oklch(99.4% 0.003 85)",
-  edge: "oklch(84.5% 0.014 85)",
-  inset: "oklch(91.8% 0.011 85)",
-  ink: "oklch(21% 0.01 75)",
-  ink2: "oklch(33% 0.01 75)",
-  muted: "oklch(46.5% 0.012 75)",
-  rule: "oklch(86.5% 0.012 85)",
-  rule2: "oklch(91.5% 0.01 85)",
-  accent: "oklch(49% 0.1 152)",
-  accentInk: "oklch(98.8% 0.005 85)",
-  accentSoft: "oklch(90% 0.058 152)",
-  accentSoftInk: "oklch(31% 0.07 152)",
-  accentEdge: "oklch(36% 0.085 152)",
-  accentSoftEdge: "oklch(82% 0.07 152)",
-  focus: "oklch(49% 0.1 152)",
+  paper: "oklch(97.6% 0.004 120)",
+  paper2: "oklch(95.2% 0.006 120)",
+  paper3: "oklch(91.8% 0.008 120)",
+  surface: "oklch(99.3% 0.002 120)",
+  edge: "oklch(80% 0.012 120)",
+  inset: "oklch(93% 0.007 120)",
+  ink: "oklch(20% 0.012 160)",
+  ink2: "oklch(33% 0.012 160)",
+  muted: "oklch(47% 0.012 160)",
+  rule: "oklch(84% 0.01 130)",
+  rule2: "oklch(90.5% 0.008 130)",
+  accent: "oklch(41% 0.08 155)",
+  accentInk: "oklch(98.4% 0.006 95)",
+  accentSoft: "oklch(92.5% 0.028 155)",
+  accentSoftInk: "oklch(31% 0.065 155)",
+  accentEdge: "oklch(33% 0.068 155)",
+  accentSoftEdge: "oklch(84% 0.045 155)",
+  focus: "oklch(41% 0.08 155)",
   error: "oklch(50% 0.17 27)",
   errorSoft: "oklch(93.5% 0.03 27)",
   errorSoftInk: "oklch(38% 0.13 27)",
   errorEdge: "oklch(38% 0.14 27)",
   onSolid: "oklch(99% 0.004 85)",
-  success: "oklch(48% 0.1 152)",
+  success: "oklch(43% 0.09 155)",
   warning: "oklch(48% 0.1 70)",
-  scrim: "oklch(22% 0.01 75 / 0.32)",
+  scrim: "oklch(16% 0.012 160 / 0.5)",
   evalWhite: "oklch(97% 0.006 85)",
   evalBlack: "oklch(30% 0.01 75)",
   illoLine: "oklch(27% 0.02 75)",
@@ -116,37 +124,41 @@ export const lightColors: ColorTokens = {
   illoGreenEdge: "oklch(50% 0.11 152)",
   illoSky: "oklch(76% 0.09 230)",
   illoSkyEdge: "oklch(58% 0.1 240)",
-  illoSpot: "oklch(91% 0.05 152)",
+  illoSpot: "oklch(92.5% 0.028 155)",
+  wood: "oklch(80% 0.082 84)",
+  woodInk: "oklch(24% 0.03 70)",
+  room: "oklch(17.6% 0.012 165)",
+  baize: "oklch(23.5% 0.026 163)",
 };
 
 /** Derived, never inverted: elevation gets lighter, the accent gains lightness and loses a little chroma, hues hold. */
 export const darkColors: ColorTokens = {
-  paper: "oklch(16% 0.006 80)",
-  paper2: "oklch(20.5% 0.007 80)",
-  paper3: "oklch(25% 0.008 80)",
-  surface: "oklch(22.5% 0.008 80)",
-  edge: "oklch(10.5% 0.005 80)",
-  inset: "oklch(14% 0.006 80)",
-  ink: "oklch(94% 0.006 85)",
-  ink2: "oklch(85.5% 0.006 85)",
-  muted: "oklch(71% 0.008 85)",
-  rule: "oklch(33% 0.008 80)",
-  rule2: "oklch(28% 0.008 80)",
-  accent: "oklch(75% 0.11 152)",
-  accentInk: "oklch(16% 0.006 80)",
-  accentSoft: "oklch(30% 0.05 152)",
-  accentSoftInk: "oklch(89% 0.06 152)",
-  accentEdge: "oklch(52% 0.09 152)",
-  accentSoftEdge: "oklch(19% 0.035 152)",
-  focus: "oklch(75% 0.11 152)",
+  paper: "oklch(15.5% 0.01 165)",
+  paper2: "oklch(19% 0.012 165)",
+  paper3: "oklch(23.5% 0.014 165)",
+  surface: "oklch(20% 0.012 165)",
+  edge: "oklch(10% 0.008 165)",
+  inset: "oklch(12.5% 0.008 165)",
+  ink: "oklch(94.5% 0.012 95)",
+  ink2: "oklch(85% 0.012 100)",
+  muted: "oklch(70.5% 0.012 120)",
+  rule: "oklch(34% 0.014 160)",
+  rule2: "oklch(27% 0.014 160)",
+  accent: "oklch(76% 0.09 155)",
+  accentInk: "oklch(17% 0.015 160)",
+  accentSoft: "oklch(28% 0.04 155)",
+  accentSoftInk: "oklch(89% 0.05 155)",
+  accentEdge: "oklch(54% 0.075 155)",
+  accentSoftEdge: "oklch(21% 0.03 155)",
+  focus: "oklch(76% 0.09 155)",
   error: "oklch(72% 0.13 27)",
   errorSoft: "oklch(29% 0.05 27)",
   errorSoftInk: "oklch(87% 0.06 27)",
   errorEdge: "oklch(50% 0.12 27)",
   onSolid: "oklch(16% 0.006 80)",
-  success: "oklch(75% 0.1 152)",
+  success: "oklch(76% 0.09 155)",
   warning: "oklch(80% 0.1 80)",
-  scrim: "oklch(8% 0.005 80 / 0.6)",
+  scrim: "oklch(8% 0.008 165 / 0.66)",
   evalWhite: "oklch(82% 0.006 85)",
   evalBlack: "oklch(11% 0.005 80)",
   illoLine: "oklch(13% 0.008 80)",
@@ -160,7 +172,11 @@ export const darkColors: ColorTokens = {
   illoGreenEdge: "oklch(48% 0.1 152)",
   illoSky: "oklch(72% 0.09 230)",
   illoSkyEdge: "oklch(52% 0.1 240)",
-  illoSpot: "oklch(27% 0.045 152)",
+  illoSpot: "oklch(28% 0.04 155)",
+  wood: "oklch(80% 0.082 84)",
+  woodInk: "oklch(24% 0.03 70)",
+  room: "oklch(17.6% 0.012 165)",
+  baize: "oklch(19% 0.02 163)",
 };
 
 export const colorsByMode: Record<ThemeMode, ColorTokens> = {
@@ -265,7 +281,7 @@ export const board = {
     print: { light: "oklch(95% 0.012 85)", dark: "oklch(77% 0.022 80)" },
   },
   badgeRing: "0 0 0 1.5px oklch(18% 0 0 / 0.55)",
-  frame: { radius: 6, shadow: "none" },
+  frame: { radius: 2, shadow: "none" },
   pieceSet: "chessnut",
   /** Piece set drawn as figurines in notation. Fixed, so notation reads the same whatever the board set. */
   figurineSet: "chessnut",
@@ -274,29 +290,30 @@ export const board = {
 } as const;
 
 export const fonts = {
-  /** Epilogue, self-hosted through @fontsource-variable/epilogue. */
+  /** Old Standard: the roman of the old tournament books. Titles and big figures. */
   display:
-    '"Epilogue Variable", "Epilogue", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
-  body: "var(--font-display)",
+    '"Old Standard TT", "Times New Roman", "Nimbus Roman", ui-serif, serif',
+  /** Libre Franklin: the grotesque of a newspaper chess column. Everything you read or press. */
+  body: '"Libre Franklin Variable", "Libre Franklin", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   /** IBM Plex Mono: notation, engine lines, clocks and figures that compare in a column. */
   outlier: '"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace',
 } as const;
 
-/** The fixed app type scale, in rem: 13, 15, 16, 19, 23, 29, 36, 44 px. Rows read at md (16). */
+/** The fixed app type scale, in rem: 13, 15, 16, 20, 26, 36, 50, 66 px. Reading sizes sit close, titles jump. */
 export const typeScale = {
   xs: 0.8125,
   sm: 0.9375,
   md: 1,
-  lg: 1.1875,
-  xl: 1.4375,
-  "2xl": 1.8125,
-  "3xl": 2.25,
-  "4xl": 2.75,
+  lg: 1.25,
+  xl: 1.625,
+  "2xl": 2.25,
+  "3xl": 3.125,
+  "4xl": 4.125,
 } as const;
 
 /**
- * Headings are semibold (600) up to region level, page titles and big figures
- * bold (700). Labels and row titles sit at 600 so they hold on a phone.
+ * Titles and big figures are set in the roman at its regular weight; size
+ * makes them loud. Labels and row titles sit at 600 in the grotesque.
  */
 export const fontWeights = {
   regular: 400,
@@ -321,37 +338,37 @@ export const space = {
 
 export const radius = {
   /** Kbd, result badges, evaluation chips. */
-  sm: 6,
+  sm: 2,
   /** Inputs, rows, menu items, small buttons. */
-  control: 12,
+  control: 3,
   /** Buttons. */
-  button: 14,
+  button: 3,
   /** Cards, tiles, menus. */
-  card: 20,
+  card: 3,
   /** Dialogs and sheets (and the legacy panel name, now a card). */
-  panel: 20,
+  panel: 4,
   pill: 999,
 } as const;
 
 /**
- * Elevation: three steps, all solid. Raised surfaces stand on a hard lower
- * edge (an offset shadow with no blur) in the darker `edge` role, so a card
- * or a button reads as a thing you can press. Only overlays (menus, dialogs,
- * sheets) get a soft drop, and only in light. No glows, no gradients.
+ * Elevation. The page is a printed page: parts of it are set apart by a rule
+ * and by space, never lifted. Only what truly floats (menus, dialogs, sheets)
+ * casts a shadow.
  */
 export const elevation = {
-  /** Height of the solid lower edge, px. Buttons drop by `press` when pressed. */
-  edge: { card: 3, button: 4, press: 2 },
+  /** Kept at zero: nothing stands on a coloured edge. A press moves 1 px. */
+  edge: { card: 0, button: 0, press: 1 },
   light: {
     flat: "none",
-    raised: "0 0 0 1px var(--color-rule-2), 0 3px 0 0 var(--color-edge)",
+    raised: "0 0 0 1px var(--color-rule)",
     overlay:
-      "0 0 0 1px var(--color-rule), 0 18px 36px -12px oklch(20% 0 0 / 0.28)",
+      "0 0 0 1px var(--color-rule-2), 0 24px 48px -16px oklch(20% 0.02 160 / 0.34)",
   },
   dark: {
     flat: "none",
-    raised: "0 0 0 1px var(--color-rule-2), 0 3px 0 0 var(--color-edge)",
-    overlay: "0 0 0 1px var(--color-rule), 0 4px 0 0 var(--color-edge)",
+    raised: "0 0 0 1px var(--color-rule)",
+    overlay:
+      "0 0 0 1px var(--color-rule), 0 24px 48px -16px oklch(5% 0.01 160 / 0.7)",
   },
 } as const;
 
@@ -366,14 +383,22 @@ export const motion = {
     micro: 120,
     short: 220,
     long: 420,
-    pieceMove: 180,
-    evalBar: 420,
+    pieceMove: 220,
+    evalBar: 620,
+    /** A page, a sheet or a card arriving. */
+    page: 520,
   },
   easings: {
     out: "cubic-bezier(0.16, 1, 0.3, 1)",
     in: "cubic-bezier(0.7, 0, 0.84, 0)",
     inOut: "cubic-bezier(0.65, 0, 0.35, 1)",
-    piece: "cubic-bezier(0.25, 0.1, 0.25, 1)",
+    piece: "cubic-bezier(0.3, 0.9, 0.3, 1)",
+    /** A light overshoot, for small things that pop: badges, dots, marks. */
+    spring:
+      "linear(0, 0.066, 0.221, 0.411, 0.599, 0.763, 0.893, 0.985, 1.043, 1.074, 1.083, 1.079, 1.067, 1.051, 1.035, 1.021, 1.01, 1.002, 0.997, 0.994, 0.993, 0.993, 0.994, 0.996, 1)",
+    /** The same spring with no visible overshoot, for things that travel. */
+    glide:
+      "linear(0, 0.066, 0.21, 0.375, 0.531, 0.664, 0.769, 0.849, 0.906, 0.946, 0.972, 0.988, 0.997, 1.002, 1.004, 1.005, 1.005, 1.004, 1.003, 1.002, 1)",
   },
 } as const;
 

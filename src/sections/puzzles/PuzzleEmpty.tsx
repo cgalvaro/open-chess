@@ -1,6 +1,6 @@
 import { Button } from "@mui/material";
 import Link from "next/link";
-import { EmptyState, Illustration, MiniBoard } from "@/components/ui";
+import { EmptyState, MiniBoard } from "@/components/ui";
 import { dueLabel, type PuzzleQuery } from "@/lib/puzzles";
 import type { MistakeSource } from "./hooks";
 import { triedAllText, type ReviewQueue } from "./queue";
@@ -32,24 +32,15 @@ export function PuzzleEmpty({
   compact,
 }: PuzzleEmptyProps) {
   const size = compact ? "card" : "page";
-  const board = (
-    fen: string,
-    from: string,
-    to: string,
-    label: string,
-    art: "learn" | "allDone" = "learn"
-  ) =>
-    compact ? (
-      <Illustration name={art} size={120} />
-    ) : (
-      <MiniBoard
-        fen={fen}
-        size={240}
-        arrows={[{ from, to }]}
-        coordinates={false}
-        label={label}
-      />
-    );
+  const board = (fen: string, from: string, to: string, label: string) => (
+    <MiniBoard
+      fen={fen}
+      size={compact ? 176 : 240}
+      arrows={[{ from, to }]}
+      coordinates={false}
+      label={label}
+    />
+  );
 
   if (query.mode === "review") {
     const next = progress.nextDue;
@@ -118,13 +109,7 @@ export function PuzzleEmpty({
       <EmptyState
         size={size}
         visualAbove={compact}
-        illustration={board(
-          BACK_RANK,
-          "d1",
-          "d8",
-          "A back rank mate: Rd8",
-          "allDone"
-        )}
+        illustration={board(BACK_RANK, "d1", "d8", "A back rank mate: Rd8")}
         title={total === 0 ? "No mistakes found" : "All caught up"}
         description={
           total === 0

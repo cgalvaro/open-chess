@@ -1,6 +1,7 @@
 import {
   Box,
   MenuItem,
+  NoSsr,
   Select,
   Slider as MuiSlider,
   Switch,
@@ -41,7 +42,10 @@ interface NumberSettingProps {
   max: number;
 }
 
-/** A slider with marks, a value label on drag and the number beside it. */
+/**
+ * A slider with marks, a value label on drag and the number beside it. Drawn
+ * in the browser only: the stored value and the number of cores live there.
+ */
 function NumberSetting({
   label,
   value,
@@ -55,32 +59,35 @@ function NumberSetting({
         display: "flex",
         alignItems: "center",
         gap: "var(--space-sm)",
+        minHeight: 44,
         width: { xs: "100%", sm: 260 },
       }}
     >
-      <MuiSlider
-        aria-label={label}
-        min={min}
-        max={max}
-        step={1}
-        value={value}
-        marks
-        valueLabelDisplay="auto"
-        onChange={(_, v) => setValue(v as number)}
-      />
-      <Box
-        component="span"
-        sx={{
-          minWidth: "2ch",
-          textAlign: "right",
-          fontFamily: "var(--font-outlier)",
-          fontVariantNumeric: "tabular-nums",
-          fontSize: "var(--text-sm)",
-          color: "var(--color-ink)",
-        }}
-      >
-        {value}
-      </Box>
+      <NoSsr>
+        <MuiSlider
+          aria-label={label}
+          min={min}
+          max={max}
+          step={1}
+          value={value}
+          marks
+          valueLabelDisplay="auto"
+          onChange={(_, v) => setValue(v as number)}
+        />
+        <Box
+          component="span"
+          sx={{
+            minWidth: "2ch",
+            textAlign: "right",
+            fontFamily: "var(--font-outlier)",
+            fontVariantNumeric: "tabular-nums",
+            fontSize: "var(--text-sm)",
+            color: "var(--color-ink)",
+          }}
+        >
+          {value}
+        </Box>
+      </NoSsr>
     </Box>
   );
 }
@@ -115,7 +122,6 @@ export default function EngineSettings() {
     <SettingsCard
       id="engine"
       collapsible
-      icon="cpu"
       title="Engine"
       description="The engine that checks your games and plays the Stockfish bot. It runs on this device."
     >
@@ -170,7 +176,8 @@ export default function EngineSettings() {
       />
       <SettingRow
         label={ENGINE_WORKERS.label}
-        description={workersHelp()}
+        // The number of cores is only known in the browser.
+        description={<NoSsr>{workersHelp()}</NoSsr>}
         control={
           <NumberSetting
             label={ENGINE_WORKERS.label}

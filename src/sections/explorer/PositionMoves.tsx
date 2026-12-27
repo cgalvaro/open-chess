@@ -2,7 +2,7 @@ import { Button } from "@mui/material";
 import { reachedPositionTail } from "./copy";
 import { styled } from "@mui/material/styles";
 import { ReactNode, useEffect, useState } from "react";
-import { EmptyState, Illustration, TextLink } from "@/components/ui";
+import { EmptyState, TextLink } from "@/components/ui";
 import { formatCount, MastersMoves, SplitWords, UserMoves } from "./MovesList";
 import { hasTinyPart, MastersBar, UserBar } from "./ResultBar";
 import { useMasterPosition, useUserExplorer } from "./hooks";
@@ -60,7 +60,6 @@ const Empty = ({ title, children }: { title: string; children: ReactNode }) => (
     size="inline"
     align="center"
     visualAbove
-    illustration={<Illustration name="explorer" size={56} />}
     title={title}
     description={children}
   />
@@ -233,7 +232,6 @@ function MineView({
         size="inline"
         align="center"
         visualAbove
-        illustration={<Illustration name="explorer" size={56} />}
         title="No games to learn from yet"
         description={
           total.skipped > 0

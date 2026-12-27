@@ -1,66 +1,38 @@
 import { styled } from "@mui/material/styles";
+import { useAtomValue } from "jotai";
 import { useMemo } from "react";
-import {
-  buildWeek,
-  Card,
-  Illustration,
-  TextLink,
-  UiIcon,
-  WeekStrip,
-} from "@/components/ui";
-import { BotMark } from "@/sections/ladder/BotMark";
+import { pieceSetAtom } from "@/components/board/states";
+import { buildWeek, Section, TextLink, WeekStrip } from "@/components/ui";
+import { assetPath } from "@/lib/assetPath";
+import { botMarkPiece } from "@/sections/ladder/labels";
 import { RecordMarks } from "@/sections/ladder/RecordMarks";
 import { HomeData } from "./hooks";
 import { Block, RowsSkeleton } from "./parts";
 
-const Heading = styled("h2")({
-  margin: 0,
-  fontFamily: "var(--font-display)",
-  fontSize: "var(--text-lg)",
-  fontWeight: 600,
-  letterSpacing: "var(--tracking-display)",
-  color: "var(--color-ink)",
-});
-
-const Group = styled("div")({
+const Stack = styled("div")({
   display: "flex",
   flexDirection: "column",
-  gap: "var(--space-sm)",
-  "& + &": { marginTop: "var(--space-xl)" },
+  alignItems: "stretch",
+  gap: "var(--space-md)",
 });
 
 const Big = styled("div")({
+  display: "flex",
+  alignItems: "baseline",
+  gap: "var(--space-xs)",
   fontFamily: "var(--font-display)",
-  fontSize: "var(--text-xl)",
-  fontWeight: 600,
+  fontSize: "var(--text-3xl)",
+  fontWeight: "var(--figure-weight)",
+  lineHeight: 0.95,
   letterSpacing: "var(--tracking-display)",
-  fontVariantNumeric: "tabular-nums",
+  fontVariantNumeric: "tabular-nums lining-nums",
   color: "var(--color-ink)",
   "& small": {
     fontFamily: "var(--font-body)",
     fontSize: "var(--text-sm)",
-    fontWeight: 400,
     letterSpacing: 0,
     color: "var(--color-muted)",
-    marginLeft: 6,
   },
-});
-
-const Flame = styled("span")({
-  display: "inline-grid",
-  placeItems: "center",
-  flex: "none",
-  width: 48,
-  height: 48,
-  borderRadius: "var(--radius-control)",
-  background: "var(--color-accent-soft)",
-  color: "var(--color-accent-soft-ink)",
-});
-
-const StreakHead = styled("div")({
-  display: "flex",
-  alignItems: "center",
-  gap: "var(--space-md)",
 });
 
 const Note = styled("p")({
@@ -70,23 +42,31 @@ const Note = styled("p")({
   color: "var(--color-ink-2)",
 });
 
-const Marks = styled("div")({
-  display: "flex",
-  alignItems: "center",
-  // One line at 390 px: ten marks and nine small gaps fit the panel.
-  flexWrap: "nowrap",
-  gap: 4,
-  // Locked bots stay legible in dark mode: a ring and less fade.
-  "& [data-locked] > span": {
-    opacity: 0.85,
-    boxShadow: "inset 0 0 0 1.5px var(--color-rule)",
+/* The ladder is a rank of the board: each bot's own piece on its square. */
+const Rank = styled("ol")({
+  display: "grid",
+  gridAutoFlow: "column",
+  gridAutoColumns: "minmax(0, 1fr)",
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+  "& li": {
+    position: "relative",
+    aspectRatio: "1",
+    background: "var(--sq-light)",
   },
-});
-
-/* Empty days of the week strip need an edge on the card in dark mode. */
-const Week = styled("div")({
-  "& li:not([aria-label*='today']) i:empty": {
-    boxShadow: "inset 0 0 0 1.5px var(--color-rule)",
+  "& li:nth-of-type(even)": { background: "var(--sq-dark)" },
+  "& i": {
+    position: "absolute",
+    inset: "8%",
+    backgroundSize: "contain",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  },
+  "& li[data-s='locked'] i": { opacity: 0.4 },
+  // The next one stands on a marked square, as the last move does.
+  "& li[data-s='current']": {
+    boxShadow: "inset 0 0 0 2px var(--color-ink)",
   },
 });
 
@@ -94,6 +74,7 @@ const Next = styled("div")({
   display: "flex",
   alignItems: "center",
   gap: "var(--space-sm)",
+  fontSize: "var(--text-sm)",
   "& .who": { minWidth: 0, flex: 1 },
   "& .name": { fontWeight: 600, color: "var(--color-ink)" },
 });
@@ -112,94 +93,81 @@ export function StreakCard({ data }: { data: HomeData }) {
     });
   }, [today, streak]);
   return (
-    <Card as="section" aria-label="Training streak">
-      <Heading>Training streak</Heading>
-      <Group style={{ marginTop: "var(--space-md)" }}>
-        <Block
-          state={streak}
-          skeleton={<RowsSkeleton rows={1} />}
-          what="Your streak"
-        >
-          {(s) => (
-            <>
-              <StreakHead>
-                <Flame aria-hidden>
-                  <UiIcon name="flame" size={26} />
-                </Flame>
-                <Big>
-                  {days(s.current)}
-                  {s.best > s.current && <small>best {days(s.best)}</small>}
-                </Big>
-              </StreakHead>
-              <Week>
-                <WeekStrip days={week} label="This week" />
-              </Week>
-              <Note>
-                {s.current === 0
-                  ? "Finish a lesson, a puzzle or a game today to start one."
-                  : s.trainedToday
-                    ? "You trained today. Come back tomorrow to keep it."
-                    : "Train today to keep it going."}
-              </Note>
-            </>
-          )}
-        </Block>
-      </Group>
-    </Card>
+    <Section title="Training streak" aria-label="Training streak">
+      <Block
+        state={streak}
+        skeleton={<RowsSkeleton rows={1} />}
+        what="Your streak"
+      >
+        {(s) => (
+          <Stack>
+            <Big>
+              {s.current}
+              <small>
+                {s.current === 1 ? "day" : "days"}
+                {s.best > s.current ? `, best ${days(s.best)}` : ""}
+              </small>
+            </Big>
+            <WeekStrip days={week} label="This week" />
+            <Note>
+              {s.current === 0
+                ? "Finish a lesson, a puzzle or a game today to start one."
+                : s.trainedToday
+                  ? "You trained today. Come back tomorrow to keep it."
+                  : "Train today to keep it going."}
+            </Note>
+          </Stack>
+        )}
+      </Block>
+    </Section>
   );
 }
-
-const Top = styled("div")({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "var(--space-md)",
-});
 
 /** Progress up the bot ladder. */
 export function LadderCard({ data }: { data: HomeData }) {
   const { ladder } = data;
+  const pieceSet = useAtomValue(pieceSetAtom);
   return (
-    <Card as="section" aria-label="Bot ladder">
-      <Top>
-        <div style={{ minWidth: 0 }}>
-          <Heading>Bot ladder</Heading>
-          <Group style={{ marginTop: "var(--space-sm)" }}>
-            {ladder.loading ? (
-              <RowsSkeleton rows={1} />
-            ) : ladder.error ? (
-              <Note role="alert">
-                The ladder could not be read on this device.
-              </Note>
-            ) : (
-              <Big>
-                {ladder.beaten} of {ladder.total}
-                <small>bots beaten</small>
-              </Big>
-            )}
-          </Group>
-        </div>
-        <span aria-hidden style={{ flex: "none", display: "grid" }}>
-          <Illustration name="play" size={88} />
-        </span>
-      </Top>
-      {!ladder.loading && !ladder.error && (
-        <Group style={{ marginTop: "var(--space-md)" }}>
-          <Marks aria-label="Bots on the ladder">
-            {ladder.rungs.map((r) => (
-              <span
-                key={r.bot.id}
-                data-locked={r.status === "locked" ? "" : undefined}
-                title={`${r.bot.name}, ${r.status === "beaten" ? "beaten" : r.status === "locked" ? "locked" : "next"}`}
-              >
-                <BotMark
-                  botId={r.bot.id}
-                  size={26}
-                  locked={r.status === "locked"}
-                />
-              </span>
-            ))}
-          </Marks>
+    <Section
+      title="Bot ladder"
+      aria-label="Bot ladder"
+      note={<TextLink href="/play">Open the ladder</TextLink>}
+    >
+      {ladder.loading ? (
+        <RowsSkeleton rows={1} />
+      ) : ladder.error ? (
+        <Note role="alert">The ladder could not be read on this device.</Note>
+      ) : (
+        <Stack>
+          <Big>
+            {ladder.beaten}
+            <small>of {ladder.total} bots beaten</small>
+          </Big>
+          <Rank aria-label="Bots on the ladder">
+            {ladder.rungs.map((r) => {
+              const word =
+                r.status === "beaten"
+                  ? "beaten"
+                  : r.status === "locked"
+                    ? "locked"
+                    : "next";
+              return (
+                <li
+                  key={r.bot.id}
+                  data-s={word === "next" ? "current" : word}
+                  title={`${r.bot.name}, ${word}`}
+                  aria-label={`${r.bot.name}, ${word}`}
+                >
+                  <i
+                    aria-hidden
+                    style={{
+                      backgroundImage: `url(${assetPath(`/piece/${pieceSet}/${botMarkPiece(r.bot.id)}.svg`)})`,
+                    }}
+                  />
+                </li>
+              );
+            })}
+          </Rank>
           {ladder.current && !ladder.complete ? (
             <Next>
               <div className="who">
@@ -211,9 +179,8 @@ export function LadderCard({ data }: { data: HomeData }) {
           ) : ladder.complete ? (
             <Note>You beat every bot on the ladder.</Note>
           ) : null}
-          <TextLink href="/play">Open the ladder</TextLink>
-        </Group>
+        </Stack>
       )}
-    </Card>
+    </Section>
   );
 }

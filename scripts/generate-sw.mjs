@@ -45,12 +45,13 @@ const walk = (dir) =>
 
 /**
  * Data fetched in the background after the first visit, so Puzzles, Learn,
- * the explorer and the default analysis engine work offline without having
+ * the photographs, the explorer and the default analysis engine work offline without having
  * been opened online first. Not part of the install precache, which stays
  * the small app shell.
  */
 const isWarmed = (f) =>
   /^(puzzles|explorer|lessons|openings)\/.+\.json$/.test(f) ||
+  /^scenes\/.+\.webp$/.test(f) ||
   DEFAULT_ENGINE_FILES.includes(f);
 
 /** Pure selection logic, exported for tests. */

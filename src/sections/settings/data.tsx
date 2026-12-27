@@ -32,7 +32,7 @@ import {
 import { clearAllRecords, listAllRecords } from "@/lib/storage/records";
 import { subscribeRecords } from "@/lib/storage/events";
 import { isSyncConfigured, loadSyncConfig } from "@/lib/sync/config";
-import { CardNote, SettingRow, SettingsCard, SETTINGS_PAD } from "./parts";
+import { CardNote, SettingRow, SettingsCard } from "./parts";
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
@@ -177,7 +177,6 @@ export default function DataSettings() {
       <SettingsCard
         id="data"
         collapsible
-        icon="database"
         title="Data"
         description={
           counts
@@ -260,7 +259,6 @@ export default function DataSettings() {
 
       <SettingsCard
         id="erase"
-        icon="trash"
         danger
         title="Erase local data"
         description={
@@ -269,7 +267,7 @@ export default function DataSettings() {
             : "Deletes all progress and saved games from this browser. It cannot be undone, so export a backup first if you may want them back."
         }
       >
-        <Box sx={{ px: SETTINGS_PAD, py: "var(--space-xs)" }}>
+        <Box sx={{ py: "var(--space-xs)" }}>
           <Button
             variant="outlined"
             color="error"

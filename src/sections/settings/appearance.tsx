@@ -1,4 +1,4 @@
-import { Button } from "@mui/material";
+import { Button, NoSsr, Slider } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useAtom, useSetAtom } from "jotai";
 import {
@@ -12,6 +12,8 @@ import { boardHueAtom, pieceSetAtom } from "@/components/board/states";
 import { MiniBoard, MoveSequence, UiIcon } from "@/components/ui";
 import { PIECE_SETS } from "@/constants";
 import { assetPath } from "@/lib/assetPath";
+import { play, soundVolumeAtom } from "@/lib/sounds";
+import type { SoundName } from "@/lib/soundSynth";
 import {
   BOARD_COLOR_PRESETS,
   boardColorsAtom,
@@ -226,10 +228,7 @@ const PreviewWrap = styled("div")({
 });
 
 const Pad = styled("div")({
-  padding: "var(--space-xs) var(--space-md) var(--space-md)",
-  "@media (min-width: 600px)": {
-    padding: "var(--space-xs) var(--space-lg) var(--space-lg)",
-  },
+  padding: "var(--space-xs) 0 var(--space-lg)",
 });
 
 const Caption = styled("figcaption")({
@@ -267,6 +266,75 @@ const NotationSample = styled("span")({
   fontWeight: 400,
 });
 
+const SOUNDS: { name: SoundName; label: string }[] = [
+  { name: "move", label: "Move" },
+  { name: "capture", label: "Capture" },
+  { name: "castle", label: "Castling" },
+  { name: "check", label: "Check" },
+  { name: "gameEnd", label: "Game over" },
+];
+
+/** How loud the pieces land, with each sound to hear before choosing. */
+function SoundBlock() {
+  const [volume, setVolume] = useAtom(soundVolumeAtom);
+  return (
+    <Block>
+      <GroupTitle id="sound-label">
+        Sounds
+        <span>
+          A wooden piece set down on a wooden board. Slide to zero to play in
+          silence.
+        </span>
+      </GroupTitle>
+      <VolumeRow>
+        <NoSsr>
+          <Slider
+            aria-labelledby="sound-label"
+            min={0}
+            max={100}
+            step={10}
+            value={volume}
+            valueLabelDisplay="auto"
+            valueLabelFormat={(v) => (v === 0 ? "Silent" : `${v}%`)}
+            onChange={(_, v) => setVolume(v as number)}
+            onChangeCommitted={() => {
+              void play("move");
+              scheduleSettingsPush();
+            }}
+          />
+        </NoSsr>
+      </VolumeRow>
+      <Listen>
+        {SOUNDS.map((s) => (
+          <Button
+            key={s.name}
+            variant="outlined"
+            size="small"
+            onClick={() => void play(s.name)}
+            aria-label={`Hear ${s.label.toLowerCase()}`}
+          >
+            {s.label}
+          </Button>
+        ))}
+      </Listen>
+    </Block>
+  );
+}
+
+const VolumeRow = styled("div")({
+  maxWidth: 320,
+  paddingInline: 10,
+  minHeight: 44,
+  display: "grid",
+  alignItems: "center",
+});
+
+const Listen = styled("div")({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "var(--space-xs)",
+});
+
 export default function AppearanceSettings() {
   const { preference, setPreference } = useThemeMode();
   const [boardColors, setBoardColors] = useAtom(boardColorsAtom);
@@ -298,7 +366,6 @@ export default function AppearanceSettings() {
     <>
       <SettingsCard
         id="appearance"
-        icon="palette"
         title="Appearance"
         description="How the app looks. Included in backups and sync."
       >
@@ -377,7 +444,6 @@ export default function AppearanceSettings() {
 
       <SettingsCard
         id="board"
-        icon="puzzle"
         title="Board and pieces"
         description="Pick a board and a piece set. The preview shows both, and the choice applies to every board in the app."
       >
@@ -481,6 +547,8 @@ export default function AppearanceSettings() {
                     : `Show all ${PIECE_SETS.length} sets`}
                 </Button>
               </Block>
+
+              <SoundBlock />
             </div>
             <figure style={{ margin: 0, paddingTop: "var(--space-xs)" }}>
               <MiniBoard

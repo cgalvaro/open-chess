@@ -50,6 +50,14 @@ export { AccuracyBar } from "./Progress";
 export type { AccuracyBarProps } from "./Progress";
 export { parseSan, moveNumberLabel, sideOfPly, PIECE_NAMES } from "./san";
 export type { ParsedSan, SanPart, SanPiece } from "./san";
+export {
+  Scene,
+  SceneActions,
+  SceneContext,
+  SceneFacts,
+  SceneText,
+} from "./Scene";
+export type { SceneName, SceneProps } from "./Scene";
 export { Card, Tile, TileRow } from "./Card";
 export type {
   CardProps,
@@ -66,3 +74,4 @@ export { StickyActionBar } from "./StickyActionBar";
 export type { StickyActionBarProps } from "./StickyActionBar";
 export { Illustration, ILLUSTRATION_NAMES } from "./illustrations";
 export type { IllustrationName, IllustrationProps } from "./illustrations";
+export { CountUp } from "./CountUp";

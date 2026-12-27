@@ -1,8 +1,7 @@
 import { Box, Button } from "@mui/material";
 import { useState } from "react";
-import { Card, Meta, RowItem, RowList, Section, UiIcon } from "@/components/ui";
-import type { UiIconName } from "@/components/ui";
-import type { BotLadderState, BotStatus, LadderState } from "@/lib/bots";
+import { Meta, RowItem, RowList, Section } from "@/components/ui";
+import type { BotLadderState, LadderState } from "@/lib/bots";
 import { BotMark } from "./BotMark";
 import { ladderGameHref } from "./hooks";
 import { recordWords, shortDate, unlockHint } from "./labels";
@@ -25,49 +24,6 @@ const Name = ({ state }: { state: BotLadderState }) => (
 );
 
 const hideOnPhone = { "@media (max-width: 599px)": { display: "none" } };
-
-const STATE_ICON: Record<BotStatus, UiIconName> = {
-  beaten: "star",
-  current: "target",
-  locked: "lock",
-};
-
-/** The bot's mark with a small corner badge that says where it stands. */
-function Rung({ state }: { state: BotLadderState }) {
-  const { status } = state;
-  return (
-    <Box
-      component="span"
-      sx={{ position: "relative", display: "inline-flex", flex: "none" }}
-    >
-      <BotMark botId={state.bot.id} size={44} locked={status === "locked"} />
-      <Box
-        component="span"
-        sx={{
-          position: "absolute",
-          right: -5,
-          bottom: -5,
-          display: "grid",
-          placeItems: "center",
-          width: 20,
-          height: 20,
-          borderRadius: "var(--radius-sm)",
-          background:
-            status === "locked"
-              ? "var(--color-paper-3)"
-              : "var(--color-accent)",
-          color:
-            status === "locked"
-              ? "var(--color-ink-2)"
-              : "var(--color-on-solid)",
-          boxShadow: "0 0 0 2px var(--color-surface)",
-        }}
-      >
-        <UiIcon name={STATE_ICON[status]} size={12} strokeWidth={2.4} />
-      </Box>
-    </Box>
-  );
-}
 
 /**
  * The whole ladder as one list, weakest at the top, so the list reads as the path you take: each
@@ -104,7 +60,7 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
           : `${toGo} to go, win to climb`
       }
     >
-      <Card padding="sm" as="div">
+      <>
         <RowList aria-label="Opponents, weakest first">
           {rungs.map((state) => {
             const current = state.status === "current";
@@ -114,7 +70,13 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
                 key={state.bot.id}
                 current={current}
                 href={ladderGameHref(state.bot.id)}
-                leading={<Rung state={state} />}
+                leading={
+                  <BotMark
+                    botId={state.bot.id}
+                    size={48}
+                    locked={state.status === "locked"}
+                  />
+                }
                 title={<Name state={state} />}
                 meta={
                   current ? (
@@ -146,12 +108,9 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
                       <Box
                         component="span"
                         sx={{
-                          padding: "4px 10px",
-                          borderRadius: "var(--radius-sm)",
-                          background: "var(--color-accent)",
-                          color: "var(--color-on-solid)",
+                          color: "var(--color-accent)",
                           fontSize: "var(--text-sm)",
-                          fontWeight: 700,
+                          fontWeight: 600,
                           whiteSpace: "nowrap",
                         }}
                       >
@@ -165,7 +124,7 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
                       </Box>
                       <Box
                         component="span"
-                        sx={{ color: "var(--color-accent)", fontWeight: 700 }}
+                        sx={{ color: "var(--color-accent)", fontWeight: 600 }}
                       >
                         Play again
                       </Box>
@@ -202,17 +161,21 @@ export function LadderList({ ladder }: { ladder: LadderState }) {
         {collapsible && (
           <Button
             variant="text"
-            fullWidth
             aria-expanded={expanded}
             onClick={() => setExpanded((e) => !e)}
-            sx={{ minHeight: 48, marginTop: "var(--space-2xs)" }}
+            sx={{
+              minHeight: 48,
+              marginTop: "var(--space-sm)",
+              marginLeft: "-12px",
+              alignSelf: "flex-start",
+            }}
           >
             {expanded
               ? "Show fewer opponents"
               : `Show all ${ladder.bots.length} opponents`}
           </Button>
         )}
-      </Card>
+      </>
       {locked0(ladder) && (
         <Meta style={{ margin: "var(--space-sm) 0 0" }}>
           A friendly game against a locked opponent counts for your rating, not

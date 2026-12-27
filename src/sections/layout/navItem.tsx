@@ -30,25 +30,24 @@ export const navItemStyles = {
   "& svg": { flex: "none", color: "var(--color-muted)" },
   "@media (hover: hover)": {
     "&:hover": {
-      background: "var(--color-paper-3)",
+      background: "color-mix(in oklch, var(--color-ink) 7%, transparent)",
       color: "var(--color-ink)",
-      "& svg": { color: "var(--color-ink-2)" },
+      "& svg": { color: "var(--color-ink)" },
     },
     "&[aria-current='page']:hover": {
-      background: "var(--color-accent)",
-      color: "var(--color-accent-ink)",
-      "& svg": { color: "var(--color-accent-ink)" },
+      color: "var(--color-wood)",
+      "& svg": { color: "var(--color-wood)" },
     },
   },
-  "&:active": { background: "var(--color-rule-2)" },
-  "&[aria-current='page']:active": { background: "var(--color-accent)" },
-  // The current page: the solid green pill, as in the mobile tab bar.
+  "&:active": {
+    background: "color-mix(in oklch, var(--color-ink) 11%, transparent)",
+  },
+  // The current page: boxwood on the green cloth, on a lighter patch of it.
   "&[aria-current='page']": {
-    background: "var(--color-accent)",
-    color: "var(--color-accent-ink)",
-    fontWeight: 700,
-    boxShadow: "0 2px 0 0 var(--color-accent-edge)",
-    "& svg": { color: "var(--color-accent-ink)" },
+    background: "color-mix(in oklch, var(--color-wood) 13%, transparent)",
+    color: "var(--color-wood)",
+    fontWeight: 600,
+    "& svg": { color: "var(--color-wood)" },
   },
 };
 
@@ -111,22 +110,10 @@ const iconBtn = {
     outline: "2px solid var(--color-focus)",
     outlineOffset: -2,
   },
-  // The current page: an accent icon with a short bar under it, not a filled
-  // square that reads as a stuck pressed or focus state.
+  // The current page: the icon in the accent, on its soft tint.
   "&[aria-current='page']": {
-    color: "var(--color-accent)",
-    background: "transparent",
-    "&::after": {
-      content: '""',
-      position: "absolute",
-      left: "50%",
-      bottom: 5,
-      width: 16,
-      height: 3,
-      marginLeft: -8,
-      borderRadius: "var(--radius-pill)",
-      background: "var(--color-accent)",
-    },
+    color: "var(--color-accent-soft-ink)",
+    background: "var(--color-accent-soft)",
   },
 };
 

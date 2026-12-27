@@ -5,7 +5,6 @@ import LinearProgressBar from "@/components/LinearProgressBar";
 import {
   Card,
   GameOutcome,
-  Illustration,
   Meta,
   ResultBadge,
   UiIcon,
@@ -253,34 +252,15 @@ export default function PanelHeader() {
           }}
         >
           {empty && (
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "var(--space-md)",
-                minWidth: 0,
-              }}
-            >
-              <Box
-                aria-hidden
-                sx={{
-                  flex: "none",
-                  lineHeight: 0,
-                  "& svg": { display: "block" },
-                }}
-              >
-                <Illustration name="review" size={92} />
+            <Box sx={{ minWidth: 0 }}>
+              <Box component="h1" sx={headingSx("var(--text-2xl)")}>
+                {title}
               </Box>
-              <Box sx={{ minWidth: 0 }}>
-                <Box component="h1" sx={headingSx("var(--text-xl)")}>
-                  {title}
-                </Box>
-                <Meta style={{ marginTop: 4 }}>
-                  Load a game and the engine marks every move, then says in
-                  plain words where it turned. It runs on this device; nothing
-                  is uploaded.
-                </Meta>
-              </Box>
+              <Meta style={{ marginTop: 8 }}>
+                Load a game and the engine marks every move, then says in plain
+                words where it turned. It runs on this device; nothing is
+                uploaded.
+              </Meta>
             </Box>
           )}
           {hasPlayers && (

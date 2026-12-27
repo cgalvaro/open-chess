@@ -130,13 +130,10 @@ export function RatingSummary({
 
   let ratingTile: React.ReactNode;
   if (loading) {
-    ratingTile = (
-      <Tile icon="trophy" label="Game rating" emptyValue="Loading" />
-    );
+    ratingTile = <Tile label="Game rating" emptyValue="Loading" />;
   } else if (error) {
     ratingTile = (
       <Tile
-        icon="trophy"
         label="Game rating"
         emptyValue="Not available"
         sub="Could not be read on this device"
@@ -145,7 +142,6 @@ export function RatingSummary({
   } else if (view.unseeded) {
     ratingTile = (
       <Tile
-        icon="trophy"
         label="Game rating"
         emptyValue="Not rated yet"
         sub={`Starts at ${DEFAULT_START_RATING} with your first game`}
@@ -155,7 +151,6 @@ export function RatingSummary({
     const r = Math.round(view.rating.rating);
     ratingTile = (
       <Tile
-        icon="trophy"
         label="Game rating"
         value={`${r}${view.rating.provisional ? "?" : ""}`}
         corner={
@@ -193,8 +188,7 @@ export function RatingSummary({
     <Box component="div" role="listitem" sx={{ minWidth: 0 }}>
       <Box
         sx={{
-          fontSize: "var(--text-xs)",
-          fontWeight: 600,
+          fontSize: "var(--text-sm)",
           color: "var(--color-muted)",
         }}
       >
@@ -204,8 +198,8 @@ export function RatingSummary({
         sx={{
           marginTop: "2px",
           fontFamily: "var(--font-display)",
-          fontSize: "var(--text-md)",
-          fontWeight: 700,
+          fontSize: "var(--text-xl)",
+          lineHeight: 1.1,
           color: "var(--color-ink)",
         }}
       >
@@ -259,10 +253,9 @@ export function RatingSummary({
           <Box role="listitem">{ratingTile}</Box>
           <Box role="listitem">
             {ladderLoading ? (
-              <Tile icon="flag" label="Ladder" emptyValue="Loading" />
+              <Tile label="Ladder" emptyValue="Loading" />
             ) : (
               <Tile
-                icon="flag"
                 value={`${ladder.beaten} of ${total}`}
                 label="Opponents beaten"
                 progress={(ladder.beaten / total) * 100}
@@ -272,10 +265,9 @@ export function RatingSummary({
           </Box>
           <Box role="listitem">
             {ladderLoading ? (
-              <Tile icon="swords" label="Ladder games" emptyValue="Loading" />
+              <Tile label="Ladder games" emptyValue="Loading" />
             ) : (
               <Tile
-                icon="swords"
                 value={played === 0 ? undefined : played}
                 emptyValue="None yet"
                 label="Ladder games"

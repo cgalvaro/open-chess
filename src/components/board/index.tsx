@@ -16,7 +16,7 @@ import { useChessActions } from "@/hooks/useChessActions";
 import { assetPath } from "@/lib/assetPath";
 import { playIllegalMoveSound } from "@/lib/sounds";
 import { MoveClassification, Color } from "@/types/enums";
-import type { MoveQuality } from "@/theme/tokens";
+import { motion, type MoveQuality } from "@/theme/tokens";
 import type { CurrentPosition } from "@/types/eval";
 import type { Player } from "@/types/game";
 import EvaluationBar from "./evaluationBar";
@@ -453,6 +453,7 @@ export default function Board({
   if (lastMove) {
     at(lastMove.from).lastMove = true;
     at(lastMove.to).lastMove = true;
+    if (lastMove.captured) at(lastMove.to).taken = true;
   }
   for (const mark of squareMarks) {
     const v = at(mark.square);
@@ -624,6 +625,7 @@ export default function Board({
             )}
             <Box
               ref={frameRef}
+              data-board-frame=""
               sx={{
                 position: "relative",
                 flex: "none",
@@ -659,7 +661,9 @@ export default function Board({
                     customSquare={BoardSquare}
                     customPieces={customPieces}
                     showBoardNotation={false}
-                    animationDuration={reducedMotion ? 0 : 150}
+                    animationDuration={
+                      reducedMotion ? 0 : motion.durations.pieceMove
+                    }
                     onSquareClick={handleSquareClick}
                     onSquareRightClick={handleRightClick}
                     onPieceDragBegin={handleDragBegin}

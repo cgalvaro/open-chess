@@ -6,9 +6,8 @@ import { CardTitle } from "./Typography";
 /*
  * A region of a screen: a plain heading row, then the content. Regions are
  * parted by whitespace (--region-gap between them), never by a rule.
- * tone="sunken" and tone="accent" render the region as a card (a raised
- * surface, or the green card) for content of another kind. No card inside a
- * card: a sunken Section inside a Card or Panel stays plain.
+ * tone="sunken" is plain too, kept for callers; tone="accent" stands on the
+ * soft green. Inside a Card or Panel both stay plain.
  */
 const Root = styled("section", {
   shouldForwardProp: (p) => p !== "tone",
@@ -18,16 +17,10 @@ const Root = styled("section", {
   display: "flex",
   flexDirection: "column",
   ...(tone !== "default" && {
-    background:
-      tone === "accent" ? "var(--color-accent-soft)" : "var(--color-surface)",
-    boxShadow:
-      tone === "accent"
-        ? "0 var(--edge-card) 0 0 var(--color-accent-soft-edge)"
-        : "var(--elev-raised)",
-    marginBottom: "var(--edge-card)",
-    borderRadius: "var(--radius-card)",
-    padding: "var(--card-pad)",
-    "@media (max-width: 599px)": { padding: "var(--card-pad-phone)" },
+    ...(tone === "accent" && {
+      background: "var(--color-accent-soft)",
+      padding: "var(--space-lg)",
+    }),
     "[data-panel] &, [data-card] &, & &": {
       background: "transparent",
       boxShadow: "none",

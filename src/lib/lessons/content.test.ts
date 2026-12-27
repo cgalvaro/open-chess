@@ -61,16 +61,17 @@ describe("shipped lesson files", () => {
 
   it("matches the course sources (run scripts/lessons/build-lessons.ts after editing them)", () => {
     const built = buildCatalogue(COURSES);
-    expect(readFileSync(join(DIR, "catalogue.json"), "utf8")).toBe(
-      toJson(built.catalogue)
-    );
+    // A Windows checkout may write the files with \r\n.
+    const read = (file: string) =>
+      readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+    expect(read(join(DIR, "catalogue.json"))).toBe(toJson(built.catalogue));
     for (const lesson of built.lessons) {
       const file = join(
         DIR,
         lesson.courseId,
         `${lesson.id.split(".")[1]}.json`
       );
-      expect(readFileSync(file, "utf8"), file).toBe(toJson(lesson));
+      expect(read(file), file).toBe(toJson(lesson));
     }
   });
 });

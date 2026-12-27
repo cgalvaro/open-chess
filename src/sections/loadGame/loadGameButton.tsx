@@ -10,6 +10,7 @@ interface LoadGameButtonProps {
   label?: string;
   size?: ButtonProps["size"];
   variant?: ButtonProps["variant"];
+  color?: ButtonProps["color"];
   fullWidth?: boolean;
   /** When given, the parent owns the dialog (so it outlives this button). */
   onOpen?: () => void;
@@ -20,6 +21,7 @@ export default function LoadGameButton({
   label = "Load a game",
   size,
   variant = "contained",
+  color,
   fullWidth,
   onOpen,
 }: LoadGameButtonProps) {
@@ -29,6 +31,7 @@ export default function LoadGameButton({
     <>
       <Button
         variant={variant}
+        color={color}
         size={size}
         fullWidth={fullWidth}
         onClick={() => (onOpen ? onOpen() : setOpen(true))}

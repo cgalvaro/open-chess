@@ -12,6 +12,8 @@ const Row = styled("div", {
   columnGap: "var(--space-sm)",
   minHeight: 44,
   padding: "var(--space-2xs) var(--space-sm)",
+  // The chip lines up with the panel's titles; the wash reaches past it.
+  marginInline: "calc(-1 * var(--space-sm))",
   borderRadius: "var(--radius-control)",
   color: lead ? "var(--color-ink)" : "var(--color-ink-2)",
   transition: "background-color var(--dur-micro) var(--ease-out)",

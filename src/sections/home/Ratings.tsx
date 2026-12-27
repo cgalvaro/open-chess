@@ -14,10 +14,10 @@ const Grid = styled("div", {
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   gap: "var(--space-sm)",
-  "& > *:last-child:nth-child(odd)": { gridColumn: "1 / -1" },
+  "& > *:last-of-type:nth-of-type(odd)": { gridColumn: "1 / -1" },
   "@media (min-width: 600px)": {
     gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))`,
-    "& > *:last-child:nth-child(odd)": { gridColumn: "auto" },
+    "& > *:last-of-type:nth-of-type(odd)": { gridColumn: "auto" },
   },
 }));
 
@@ -37,7 +37,8 @@ const note = (s: RatingStat) =>
 
 /**
  * The ratings that exist, side by side. A rating with no data gets no tile
- * (the Puzzles card and the first game say how to start); chess.com only
+ * (the first game says how to start). The puzzle rating stands with the
+ * puzzles; chess.com only
  * shows when an account is linked.
  */
 export function Ratings({ data }: { data: HomeData }) {
@@ -54,7 +55,6 @@ export function Ratings({ data }: { data: HomeData }) {
           tiles.push(
             <Tile
               key="play"
-              icon="swords"
               label="Game rating"
               href="/play"
               value={figure(r.play)}
@@ -66,27 +66,10 @@ export function Ratings({ data }: { data: HomeData }) {
               sub={note(r.play) || undefined}
             />
           );
-        if (r.puzzle)
-          tiles.push(
-            <Tile
-              key="puzzle"
-              icon="puzzle"
-              label="Puzzle rating"
-              href="/puzzles"
-              value={figure(r.puzzle)}
-              corner={
-                r.puzzle.delta30d !== undefined
-                  ? signed(r.puzzle.delta30d)
-                  : undefined
-              }
-              sub={note(r.puzzle) || undefined}
-            />
-          );
         if (chessCom.linked)
           tiles.push(
             <Tile
               key="cc"
-              icon="user"
               label="chess.com Rapid"
               href="/settings#accounts"
               value={chessCom.rapid}
@@ -104,10 +87,10 @@ export function Ratings({ data }: { data: HomeData }) {
                 </div>
               ))}
             </Grid>
-            {(r.play?.provisional || r.puzzle?.provisional) && (
+            {r.play?.provisional && (
               <Hint>
-                A ? after a rating means it is still settling: it moves faster
-                while you have played few games or puzzles.
+                The ? goes away after a few more games: until then the rating
+                moves a lot.
               </Hint>
             )}
             {!chessCom.linked && (

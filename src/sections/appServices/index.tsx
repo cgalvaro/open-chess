@@ -17,6 +17,7 @@ import {
   subscribeChessComStatus,
 } from "./chessComSync";
 import { appStatusAtom } from "./states";
+import { useBackgroundReview } from "@/sections/coach/backgroundReview";
 import { startSettingsMirror } from "@/sections/settings/syncedSettings";
 
 const safely = (label: string, fn: () => unknown) => {
@@ -37,6 +38,7 @@ const safely = (label: string, fn: () => unknown) => {
  */
 export default function AppServices() {
   const setStatus = useSetAtom(appStatusAtom);
+  useBackgroundReview();
 
   useEffect(() => {
     const cleanups: (() => void)[] = [];

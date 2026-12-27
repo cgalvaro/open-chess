@@ -4,11 +4,16 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useRef } from "react";
 import { useGameDatabase } from "@/hooks/useGameDatabase";
 import { fetchLichessGame } from "@/lib/lichess";
-import { countMoves } from "@/lib/tree";
+import { countMoves, mainLineIdAt } from "@/lib/tree";
 import LoadGameButton from "@/sections/loadGame/loadGameButton";
 import { isMyName } from "@/sections/settings/accountsStore";
 import { ownerOrientation } from "../orientation";
-import { evaluationProgressAtom, gameLoadedAtom, treeAtom } from "../states";
+import {
+  cursorAtom,
+  evaluationProgressAtom,
+  gameLoadedAtom,
+  treeAtom,
+} from "../states";
 import { loadIncoming, orientationFromHeaders } from "./loadSource";
 
 interface Props {
@@ -31,6 +36,8 @@ export default function LoadGame({ variant, hero = false }: Props) {
   const { gameFromUrl } = useGameDatabase();
   const lichessId = router.query.lichessGameId;
   const lichessOrientation = router.query.orientation;
+  // ?ply= opens a saved game at one of its moves.
+  const ply = Number(router.query.ply);
 
   // The source and text loaded last, so a saved game that comes back after a
   // save (or a repeated link) does not load again.
@@ -74,7 +81,9 @@ export default function LoadGame({ variant, hero = false }: Props) {
       gameEval: gameFromUrl.eval,
       keepEqual: true,
     });
-  }, [gameFromUrl, store]);
+    const at = ply > 0 ? mainLineIdAt(store.get(treeAtom), ply) : undefined;
+    if (at !== undefined) store.set(cursorAtom, at);
+  }, [gameFromUrl, store, ply]);
 
   useEffect(() => {
     if (typeof lichessId !== "string" || lichessId === "") return;

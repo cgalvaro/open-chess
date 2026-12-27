@@ -29,38 +29,25 @@ const Eco = styled("span")({
 
 const Picks = styled("div")({
   display: "flex",
-  alignItems: "center",
-  gap: "var(--space-xs)",
-  marginTop: "var(--space-xs)",
-  marginInline: "calc(-1 * var(--space-xs))",
-  paddingInline: "var(--space-xs)",
-  overflowX: "auto",
-  scrollbarWidth: "none",
-  "&::-webkit-scrollbar": { display: "none" },
-  // Fades at the right edge: more chips are scrolled out of view.
-  maskImage: "linear-gradient(to right, black calc(100% - 28px), transparent)",
+  alignItems: "baseline",
+  flexWrap: "wrap",
+  columnGap: "var(--space-md)",
+  marginTop: "var(--space-2xs)",
   fontSize: "var(--text-sm)",
   color: "var(--color-muted)",
-  "& > span": { flex: "none" },
   "& button": {
-    flex: "none",
     minHeight: 44,
-    padding: "0 var(--space-sm)",
+    padding: 0,
     border: "none",
-    borderRadius: "var(--radius-control)",
-    background: "var(--color-accent-soft)",
+    background: "none",
     font: "inherit",
     fontWeight: 600,
-    color: "var(--color-accent-soft-ink)",
+    color: "var(--color-accent)",
     cursor: "pointer",
-    transition: "background-color var(--dur-micro) var(--ease-out)",
     "@media (hover: hover)": {
-      "&:hover": {
-        background:
-          "color-mix(in oklch, var(--color-accent-soft) 88%, var(--color-accent))",
-      },
+      "&:hover": { textDecoration: "underline", textUnderlineOffset: 3 },
     },
-    "&:active": { background: "var(--color-paper-3)" },
+    "&:active": { color: "var(--color-accent-soft-ink)" },
     "&:focus-visible": {
       outline: "2px solid var(--color-focus)",
       outlineOffset: 2,
@@ -68,13 +55,7 @@ const Picks = styled("div")({
   },
 });
 
-const QUICK_PICKS = [
-  "Italian Game",
-  "Sicilian Defense",
-  "Caro-Kann Defense",
-  "Queen's Gambit",
-  "London System",
-];
+const QUICK_PICKS = ["Italian Game", "Sicilian Defense", "Queen's Gambit"];
 
 export interface OpeningSearchProps {
   /** Jump to the position at the end of a named line. */

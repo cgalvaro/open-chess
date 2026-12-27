@@ -9,27 +9,22 @@ import {
   UiIconName,
 } from "@/components/ui";
 
-/** Inline padding shared by a card's header and rows, so everything lines up. */
-const PAD = { xs: "var(--space-md)", sm: "var(--space-lg)" };
-
 interface SettingsCardProps {
   id?: string;
-  icon: UiIconName;
   title: ReactNode;
   description?: ReactNode;
   /** A chip or short fact at the top right of the header. */
   status?: ReactNode;
-  /** Red icon tile, for the destructive group. */
+  /** Red heading, for the destructive group. */
   danger?: boolean;
   /** Rarely used: folded away on phones until the header is tapped. */
   collapsible?: boolean;
   children: ReactNode;
 }
 
-/** One group of settings: a raised card with an icon, a heading, a short description and its rows. */
+/** One group of settings: a heading, a short description and its rows, all on one left edge. */
 export function SettingsCard({
   id,
-  icon,
   title,
   description,
   status,
@@ -58,32 +53,15 @@ export function SettingsCard({
           display: "flex",
           alignItems: "flex-start",
           gap: "var(--space-sm)",
-          px: PAD,
-          pt: { xs: "var(--space-md)", sm: "var(--space-lg)" },
           pb: "var(--space-xs)",
         }}
       >
-        <Box
-          aria-hidden
-          sx={{
-            display: "grid",
-            placeItems: "center",
-            width: 40,
-            height: 40,
-            flex: "none",
-            borderRadius: "var(--radius-control)",
-            background: danger
-              ? "var(--color-error-soft)"
-              : "var(--color-accent-soft)",
-            color: danger
-              ? "var(--color-error-soft-ink)"
-              : "var(--color-accent-soft-ink)",
-          }}
-        >
-          <UiIcon name={icon} size={22} strokeWidth={1.8} />
-        </Box>
         <Box sx={{ minWidth: 0, flex: 1 }}>
-          <CardTitle>{title}</CardTitle>
+          <CardTitle
+            style={danger ? { color: "var(--color-error)" } : undefined}
+          >
+            {title}
+          </CardTitle>
           {description && (
             <Typography
               sx={{
@@ -186,18 +164,21 @@ export function SettingRow({
           sm: "var(--space-xs) var(--space-lg)",
         },
         minHeight: "var(--row-h)",
-        px: PAD,
         py: "var(--space-sm)",
         cursor: asLabel ? "pointer" : undefined,
         "[data-row] + &::before": {
           content: '""',
           position: "absolute",
           top: 0,
-          insetInline: PAD,
+          insetInline: asLabel ? 12 : 0,
           height: "1px",
           background: "var(--color-rule)",
         },
         ...(asLabel && {
+          // The hover ground reaches past the text, which keeps the left edge.
+          mx: "-12px",
+          px: "12px",
+          borderRadius: "var(--radius-control)",
           "@media (hover: hover)": {
             "&:hover": { background: "var(--color-paper-2)" },
           },
@@ -267,7 +248,6 @@ export function HelpText({ children }: { children: ReactNode }) {
         fontSize: "var(--text-sm)",
         lineHeight: 1.55,
         color: "var(--color-muted)",
-        px: PAD,
         py: "var(--space-xs)",
         maxWidth: 680,
         textWrap: "pretty",
@@ -316,13 +296,11 @@ export function CardNote({
   children: ReactNode;
 }) {
   return (
-    <Box sx={{ px: PAD, pb: "var(--space-xs)" }}>
+    <Box sx={{ pb: "var(--space-xs)" }}>
       <Feedback tone={tone}>{children}</Feedback>
     </Box>
   );
 }
-
-export const SETTINGS_PAD = PAD;
 
 /** A state chip a step stronger than the kit default, with a ring so it reads in dark. */
 export function Chip({

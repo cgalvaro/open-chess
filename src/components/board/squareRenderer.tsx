@@ -9,6 +9,8 @@ import type { Piece, SquareHighlightKind, SquareRingKind } from "./types";
 /** Everything a square draws besides its piece. */
 export interface SquareVisual {
   lastMove?: boolean;
+  /** The last move captured here: a ring opens once as the piece lands. */
+  taken?: boolean;
   selected?: boolean;
   check?: boolean;
   /** The checkmated king: a stronger mark than check, with a "#" badge. */
@@ -92,8 +94,12 @@ export const BoardSquare = forwardRef<HTMLDivElement, CustomSquareProps>(
         }}
       >
         {v?.lastMove && (
-          <div style={{ ...layer, background: "var(--sq-last)" }} />
+          <div
+            className="sq-fade"
+            style={{ ...layer, background: "var(--sq-last)" }}
+          />
         )}
+        {v?.taken && <div className="sq-taken" style={layer} />}
         {v?.highlight && (
           <div
             style={{ ...layer, background: HIGHLIGHT_BACKGROUND[v.highlight] }}
@@ -122,7 +128,10 @@ export const BoardSquare = forwardRef<HTMLDivElement, CustomSquareProps>(
           />
         )}
         {v?.check && !v.mate && (
-          <div style={{ ...layer, background: "var(--sq-check)" }} />
+          <div
+            className="sq-check"
+            style={{ ...layer, background: "var(--sq-check)" }}
+          />
         )}
         {v?.mate && (
           <div
@@ -198,6 +207,7 @@ export const BoardSquare = forwardRef<HTMLDivElement, CustomSquareProps>(
 
         {v?.dot && !v.capture && (
           <div
+            className="sq-dot"
             style={{
               position: "absolute",
               left: "36%",
@@ -214,6 +224,7 @@ export const BoardSquare = forwardRef<HTMLDivElement, CustomSquareProps>(
         {v?.mate && (
           <span
             aria-hidden
+            className="oc-pop"
             style={{
               position: "absolute",
               top: "-4%",
@@ -236,6 +247,7 @@ export const BoardSquare = forwardRef<HTMLDivElement, CustomSquareProps>(
         )}
         {v?.capture && (
           <div
+            className="sq-dot"
             style={{
               ...layer,
               borderRadius: "50%",

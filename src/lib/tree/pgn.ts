@@ -202,7 +202,10 @@ const normalizeSan = (san: string): string =>
  * Throws PgnParseError on malformed input or an illegal move.
  */
 export const parsePgn = (pgn: string): GameTree => {
-  const tokens = tokenize(pgn.replace(/^\uFEFF/, ""));
+  const tokens = tokenize(
+    // Files written on Windows end their lines with \r\n.
+    pgn.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n")
+  );
   const headers: Record<string, string> = {};
   let pos = 0;
 

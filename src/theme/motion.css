@@ -1,0 +1,204 @@
+/* Motion. One idea: things move the way a piece does, quickly off the square
+ * and softly onto the next one. Transform, opacity and clip only, so it stays
+ * smooth on a phone. design.md, "Motion", has the rules. */
+
+@keyframes oc-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes oc-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes oc-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+}
+@keyframes oc-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes oc-draw-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes oc-taken-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+@keyframes oc-check-beat {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.45;
+  }
+}
+@keyframes oc-settle {
+  from {
+    transform: scale(1.07);
+  }
+}
+@keyframes oc-shake {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+/* The only thing without a motion query: at rest it must stay hidden. */
+.sq-taken {
+  opacity: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--color-surface);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- The board ---- */
+  [data-piece] {
+    transition-timing-function: var(--ease-piece) !important;
+  }
+  .sq-fade {
+    animation: oc-fade-in var(--dur-short) var(--ease-out);
+  }
+  .sq-dot {
+    animation: oc-pop-in var(--dur-short) var(--ease-spring) backwards;
+  }
+  .sq-check {
+    animation: oc-check-beat 560ms var(--ease-in-out);
+  }
+  .sq-taken {
+    animation: oc-taken-ring 420ms var(--ease-out) var(--dur-micro) backwards;
+  }
+  .oc-arrow line {
+    stroke-dasharray: 1;
+    animation: oc-draw-in var(--dur-long) var(--ease-out) backwards;
+  }
+  .oc-arrow polygon {
+    animation: oc-fade-in var(--dur-short) var(--ease-out) 140ms backwards;
+  }
+
+  /* A photograph settles, as if the camera had just been put down. */
+  .oc-scene {
+    transform-origin: 75% 60%;
+    animation:
+      oc-fade-in 700ms var(--ease-out) backwards,
+      oc-settle 1800ms var(--ease-out) backwards;
+  }
+
+  /* ---- Small things that arrive ---- */
+  .oc-pop {
+    animation: oc-pop-in var(--dur-long) var(--ease-spring) backwards;
+  }
+  /* A badge waits for the piece to land. */
+  .oc-land {
+    animation-delay: var(--dur-piece-move);
+  }
+  .oc-rise {
+    animation: oc-rise-in var(--dur-page) var(--ease-glide) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  .oc-swap {
+    animation: oc-fade-in var(--dur-short) var(--ease-out);
+  }
+  .oc-shake {
+    animation: oc-shake 320ms var(--ease-in-out);
+  }
+  .oc-draw {
+    stroke-dasharray: 1;
+    animation: oc-draw-in 900ms var(--ease-in-out) backwards;
+  }
+  @starting-style {
+    .oc-fill {
+      transform: scaleX(0) !important;
+    }
+  }
+
+  /* ---- From page to page ----
+   * The shell keeps its place and the green pill slides to the new section;
+   * the old page leaves at once and the new one rises (see lib/motion). */
+  .vt-nav {
+    view-transition-name: side-nav;
+  }
+  .vt-tabs {
+    view-transition-name: tab-bar;
+  }
+  .vt-top {
+    view-transition-name: top-bar;
+  }
+  .vt-nav [aria-current="page"],
+  .vt-tabs :is([aria-current="page"], [data-active="true"]) .tab-icon {
+    view-transition-name: nav-pill;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 380ms;
+    animation-timing-function: var(--ease-glide);
+  }
+  ::view-transition-group(root) {
+    animation: none;
+  }
+  ::view-transition-old(root) {
+    animation: oc-fade-out 130ms var(--ease-out) both;
+  }
+  ::view-transition-new(root) {
+    animation: oc-fade-in 180ms var(--ease-out) 60ms both;
+  }
+  ::view-transition-old(side-nav),
+  ::view-transition-new(side-nav) {
+    width: auto;
+    height: 100%;
+    object-fit: none;
+    object-position: left top;
+  }
+  ::view-transition-group(side-nav) {
+    overflow: clip;
+  }
+  ::view-transition-old(nav-pill),
+  ::view-transition-new(nav-pill) {
+    height: 100%;
+    width: 100%;
+  }
+  ::view-transition-old(board),
+  ::view-transition-new(board) {
+    height: 100%;
+    width: 100%;
+  }
+
+  /* The other mode opens in a circle from the switch that was pressed. */
+  [data-reveal="theme"] * {
+    view-transition-name: none !important;
+  }
+  [data-reveal="theme"]::view-transition-old(root) {
+    animation: none;
+  }
+  [data-reveal="theme"]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sq-taken {
+    display: none;
+  }
+}

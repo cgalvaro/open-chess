@@ -27,7 +27,7 @@ const Root = styled("div", {
       ? "var(--space-lg) 0"
       : size === "card"
         ? "var(--space-lg) 0"
-        : "var(--space-md) 0",
+        : "0",
   "@media (max-width: 899px)": {
     gridTemplateColumns: "minmax(0, 1fr)",
     gap: "var(--space-lg)",
@@ -65,7 +65,7 @@ const Title = styled("h2", {
   shouldForwardProp: (p) => p !== "size",
 })<{ size: Size }>(({ size }) => ({
   margin: 0,
-  fontFamily: "var(--font-display)",
+  fontFamily: size === "inline" ? "var(--font-body)" : "var(--font-display)",
   fontSize:
     size === "page"
       ? "var(--text-xl)"
@@ -73,7 +73,7 @@ const Title = styled("h2", {
         ? "var(--text-lg)"
         : "var(--text-md)",
   lineHeight: 1.25,
-  fontWeight: 600,
+  fontWeight: size === "inline" ? 600 : "var(--title-weight)",
   letterSpacing: "var(--tracking-head)",
   color: "var(--color-ink)",
   textWrap: "balance",

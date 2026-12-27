@@ -55,9 +55,11 @@ export default function BoardOverlay({
             return (
               <g
                 key={`${arrow.from}${arrow.to}${arrow.kind ?? ""}`}
+                className="oc-arrow"
                 style={{ opacity: "var(--arrow-opacity)" }}
               >
                 <line
+                  pathLength={1}
                   x1={g.x1}
                   y1={g.y1}
                   x2={g.x2}
@@ -83,6 +85,7 @@ export default function BoardOverlay({
         return (
           <span
             key={`${square}-${quality}`}
+            className="oc-pop oc-land"
             style={{ position: "absolute", left, top, lineHeight: 0 }}
           >
             <QualityBadge quality={quality} size={badgeSize} ring />

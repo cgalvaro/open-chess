@@ -1,13 +1,13 @@
 import { Box, Button } from "@mui/material";
+import { styled } from "@mui/material/styles";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { PageTitle } from "@/components/pageTitle";
 import {
-  Card,
   EmptyState,
-  Meta,
-  PageHeader,
+  Scene,
+  SceneContext,
   StickyActionBar,
 } from "@/components/ui";
 import { useLadderState } from "@/lib/bots";
@@ -15,12 +15,40 @@ import { shell } from "@/theme/tokens";
 import { CustomGameDialog } from "./CustomGameDialog";
 import { useGameInProgress } from "./hooks";
 import { LadderList } from "./LadderList";
-import { NextOpponent, nextActionHref, nextActionLabel } from "./NextOpponent";
+import {
+  HowToBeat,
+  NextOpponent,
+  nextActionHref,
+  nextActionLabel,
+} from "./NextOpponent";
 import { RatingSummary } from "./RatingSummary";
+
+/* The page under the photograph: the climb, and beside a thin rule the
+ * opponent's habit and your rating. */
+const Columns = styled("div")({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr) minmax(0, 340px)",
+  marginTop: "var(--space-2xl)",
+  "& > .main": { minWidth: 0, paddingRight: "var(--space-2xl)" },
+  "& > .aside": {
+    minWidth: 0,
+    paddingLeft: "var(--space-2xl)",
+    borderLeft: "1px solid var(--color-rule-2)",
+    display: "flex",
+    flexDirection: "column",
+    gap: "var(--space-2xl)",
+  },
+  "@media (max-width: 1099px)": {
+    gridTemplateColumns: "minmax(0, 1fr)",
+    rowGap: "var(--space-2xl)",
+    "& > .main": { paddingRight: 0, order: 2 },
+    "& > .aside": { paddingLeft: 0, borderLeft: 0, order: 1 },
+  },
+});
 
 /**
  * /play: the bot ladder. The next opponent and the one action lead, the
- * rating tiles sit beside it, then the climb. A custom game is the quiet
+ * climb follows, with the opponent's habit and your rating beside it. A custom game is the quiet
  * second way in. On phones the main action docks in the sticky bar.
  */
 export default function LadderPage() {
@@ -44,24 +72,10 @@ export default function LadderPage() {
     .filter((b) => b.playable)
     .map((b) => b.bot.id);
   const ready = !loading && !error && !!lead;
-  const fresh = ready && ladder.beaten === 0 && lead.record.games === 0;
 
   return (
     <>
       <PageTitle title="Play" />
-      <PageHeader
-        title="Play"
-        description={
-          loading
-            ? "Ten opponents from 600 to 2200. Win a game to unlock the next."
-            : ladder.complete
-              ? "You beat all ten opponents. Friendly games keep your rating honest."
-              : fresh
-                ? "Ten opponents from 600 to 2200, each with a habit you can learn to beat. Win a game to unlock the next."
-                : `Ten opponents from 600 to 2200. Win a game to unlock the next; ${ladder.beaten} beaten so far.`
-        }
-      />
-
       {error ? (
         <EmptyState
           icon="games"
@@ -70,59 +84,29 @@ export default function LadderPage() {
           size="card"
         />
       ) : (
-        <Box
-          sx={{
-            display: "grid",
-            columnGap: "var(--space-xl)",
-            rowGap: "var(--space-xl)",
-            alignItems: "start",
-            gridTemplateColumns: {
-              xs: "minmax(0, 1fr)",
-              lg: "minmax(0, 1fr) 300px",
-            },
-            gridTemplateAreas: {
-              xs: '"hero" "tiles" "list"',
-              lg: '"hero tiles" "list tiles"',
-            },
-          }}
-        >
-          <Box sx={{ gridArea: "hero", minWidth: 0 }}>
-            {!ready ? (
-              <Card aria-busy="true">
-                <Box
-                  sx={{
-                    minHeight: 220,
-                    display: "grid",
-                    alignContent: "center",
-                  }}
-                >
-                  <Meta style={{ margin: 0 }}>Loading the ladder</Meta>
-                </Box>
-              </Card>
-            ) : (
-              <NextOpponent
-                state={lead}
-                inProgress={inProgress}
-                onCustom={() => setCustomOpen(true)}
-              />
-            )}
-          </Box>
-          <Box
-            sx={{
-              gridArea: "tiles",
-              minWidth: 0,
-              "@media (min-width: 1200px)": {
-                position: "sticky",
-                top: "var(--space-lg)",
-              },
-            }}
-          >
-            <RatingSummary ladder={ladder} ladderLoading={loading} />
-          </Box>
-          <Box sx={{ gridArea: "list", minWidth: 0 }}>
-            {!loading && <LadderList ladder={ladder} />}
-          </Box>
-        </Box>
+        <>
+          {ready ? (
+            <NextOpponent
+              state={lead}
+              inProgress={inProgress}
+              onCustom={() => setCustomOpen(true)}
+            />
+          ) : (
+            <Scene name="start" aria-busy="true" aria-label="Next opponent">
+              <SceneContext>Ten opponents from 600 to 2200</SceneContext>
+              <h1>Setting up the board</h1>
+            </Scene>
+          )}
+          <Columns>
+            <div className="main">
+              {!loading && <LadderList ladder={ladder} />}
+            </div>
+            <div className="aside">
+              {ready && <HowToBeat state={lead} />}
+              <RatingSummary ladder={ladder} ladderLoading={loading} />
+            </div>
+          </Columns>
+        </>
       )}
 
       {ready && (
